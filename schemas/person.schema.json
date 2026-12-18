@@ -59,7 +59,7 @@
     },
     "ownCrafts": {
       "type": "object",
-      "description": "CCODE-847: crafts that are this person's own, written through the JSON creation step from what the story showed them doing (`observedAs`), keyed `own-…`. Read beside the catalogue, never into it.",
+      "description": "CCODE-847: crafts that are this person's own, written through the JSON creation step from what the story showed them doing (`observedAs`), keyed `own-…`. Read beside the catalogue, never into it. CCODE-1151: only for work no craft of the game does, and whole: a tradition and three ranks, as ability.schema.json asks. One without them is from before, is read by nothing, and is put right at the next asking (`askedAgain`: the day it was).",
       "additionalProperties": { "type": "object", "required": ["id", "name", "functions"] }
     },
     "isMinor": {
@@ -73,7 +73,7 @@
     },
     "seenAs": {
       "type": "object",
-      "description": "CCODE-899 (Aevi's P128): words the story showed them doing that were answered as the same as a craft they have: words → that craft's id. Read by `craftsOf` as that craft.",
+      "description": "CCODE-899 (Aevi's P128): words the story showed them doing that were answered as the same as a craft they have: words → that craft's id. Read by `craftsOf` as that craft. CCODE-1151: or as one of the game's crafts, or `none`, for a manner that is no skill.",
       "additionalProperties": { "type": "string" }
     },
     "practised": {

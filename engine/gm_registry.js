@@ -43,7 +43,7 @@ import { localLayoutFor } from "./localmap.js";
 import { holdingsForGM, debtsForGM } from "./holdings.js";
 import { reckoningsForGM } from "./mending.js";   // ✅ SNG-679 Part R · R3: the one sent about damage has come
 import { purseLine, worthOf } from "./purse.js";     // ⛔ CCODE-441: the GM is shown the purse —
-import { moneyToldForGM, framesForGM } from "./telling.js";   // CCODE-809
+import { moneyToldForGM, framesForGM, saidAgainForGM } from "./telling.js";   // CCODE-809; CCODE-1151
 import { moneyLine } from "./money.js";     // — and the money of the place it stands in
 import { caravansForGM } from "./caravan.js";   // R49: loads on the road
 import { loreForLocation, eventsForGM, traditionMotivationsForGM } from "./state.js";
@@ -98,7 +98,7 @@ import { partnersOf, partnerActionForGM } from "./partyvoice.js";   // CCODE-773
 import { tableForGM } from "./table.js";   // CCODE-774: the party's one cast
 import { partyTimeForGM } from "./partytime.js";
 import { strandsForGM } from "./strands.js";   // CCODE-792
-import { narrativeRegister, resolutionForGM } from "./gm.js";
+import { narrativeRegister, resolutionForGM, waitsForSomething } from "./gm.js";
 import { livingWorldForGM } from "./generate.js";
 import { standingForGM } from "./standing.js"; // BATCH-12 §3
 import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
@@ -273,7 +273,8 @@ export const GM_CONTEXT = [
       // (tier floors, level per meeting) was read by exactly one file: the test that gates it. In play a
       // legendary with no authored level was LEVEL 1, 3 health, soak 0 — the Lightless Seraph, measured.
       return present.length ? sheetsForGM(present, { catalog: env.CONTENT.abilities, day: env.time?.day,
-        cfg: env.CONTENT.rules?.npcStanding || {} }) : "";
+        cfg: env.CONTENT.rules?.npcStanding || {}, tierBands: env.CONTENT.rules?.leveling?.tierUnlockBands || null,   // CCODE-1151: their people's crafts, as a fight reaches them
+        withYou: new Set((env.character?.company || []).map(c => c?.npcId).filter(Boolean)) }) : "";
     } },
   { key: "rules", slot: "world", changes: "static", heads: ["RECOVERY GUIDE", "WHAT MAKES A QUEST"], builder: "CONTENT.rules", carries: ["world rules", "recovery", "precursor bands"],
     reachedBy: "always", spec: "§7", views: ALL,
@@ -724,7 +725,7 @@ export const GM_CONTEXT = [
   { key: "framesUsedDetail", slot: "telling", changes: "turn", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
     reachedBy: "the same frame of comparison in two of the last four tellings (or every one of them, for the plain ones)", spec: "CCODE-809 (Aevi's F203)", views: ["turn"],
     say: v => `## ALREADY SAID THAT WAY\n${v}`,
-    build: (env) => framesForGM((env.sceneTurns || []).map(t => t?.narration).filter(Boolean)) },
+    build: (env) => { const told = (env.sceneTurns || []).map(t => t?.narration).filter(Boolean); return [framesForGM(told), saidAgainForGM(told)].filter(Boolean).join("\n") || null; } },
   { key: "mindHeldDetail", slot: "rolled", changes: "turn", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
     reachedBy: "somebody is held, or somebody here could do it, or the player won a craft that does", spec: "CCODE-808 (Aevi's architecture §15)", views: ["turn"],
     say: v => `## A MIND THAT ISN'T ITS OWN (the engine rolls; what it says here has already happened — HARD)\n${v}`,
@@ -1087,8 +1088,21 @@ export const GM_CONTEXT = [
     build: (env) => readAloudDirective(env.profile?.readAloud) },
   { key: "scenePacingDetail", slot: "telling", changes: "turn", builder: "gm_registry (scene length pressure; a lead handed over, CCODE-868)", carries: ["scene has run long", "find its close", "the lead is handed over"],
     reachedBy: "always (paced)", spec: "§11", views: ["turn"],
-    build: (env) => [leadHandedOver(env), scenePressure(env)].filter(Boolean).join("\n") || null },
+    build: (env) => [leadHandedOver(env) || waitEnds(env), scenePressure(env)].filter(Boolean).join("\n") || null },
 ];
+
+/** ⛔ CCODE-1151 (Erik, playing Splarf: "a lot of turns with no real movement forward") — A WAIT IS TOLD TO ITS END. "Keep watching the bend with Cevaine until the thing below either comes up or goes", and the telling gave neither: the light
+ *  climbed, the bend stayed empty, and the choices were to go on watching. Fifteen of the session's turns were spent that way. A wait is over when something ends it, so the beat that waits is the beat that ends it. Nobody's lead is in it
+ *  (that is `leadHandedOver`'s), and it isn't a fight. */
+export const WAIT_WORDS = /^(?:\W*(?:i|we)\s+)?(?:(?:just|then|quietly|silently|patiently|keep|continue to|go on|sit and|stand and|stay (?:still |here |put |low |quiet )?and|hold still (?:\w+ ){0,3}and|lie still and)\s+)*(?:wait(?:ing)?|watch(?:ing)?|listen(?:ing)?|stay (?:still|put|here|where|quiet|low)|hold still|keep (?:still|quiet|watch)|say nothing|do nothing|stand (?:still|watch)|sit (?:still|quietly|and wait))\b/i;
+/** Is this act only waiting? Aevi's P152 found the words for a beat with no roll in it; these are for any. Pure. */
+export const onlyWaits = (words) => WAIT_WORDS.test(String(words || "").trim()) || waitsForSomething(words);
+export function waitEnds(env = {}) {
+  const words = String(env.exactWords || env.playerInput || env.resolution?.action?.label || "").trim();
+  if (!words || env.app?.activeEnc?.() || !onlyWaits(words)) return null;
+  const until = /\buntil\b\s*([^.;!?]{4,120})/i.exec(words)?.[1]?.trim();
+  return `⛔ THE WAIT ENDS IN THIS BEAT. The player is waiting, watching or listening ("${smartClamp(words, 160)}"). Pass the time in a sentence, however long it takes, and set it with timeOps. Then tell what ends it${until ? ` (they said until: ${smartClamp(until, 120)})` : ""}: what they are waiting for comes, shows itself for what it is, or is gone for good and they can tell; or somebody says what they were going to; or something else of the scene's own won't wait any longer. End on what is new. "Nothing yet" is not an ending, and nothing the last telling showed is told again. None of the choices is to go on waiting.`;
+}
 
 /** The scene's length, said once it runs long. Pure. */
 function scenePressure(env) {

@@ -88,8 +88,23 @@ function weigh(character, { here = [], words = "", last = "", not = [], walking 
       : only && here2(only) && namedAt(only, last) >= 0 ? [only] : [];
   const played = new Set(not.map(plain)), mates = beside.filter(p => !called(p).some(n => played.has(n)) && !/^(?:dead|gone)/i.test(p.status || "") && actsIn(p, last, others(p)));
   const alive = present.filter(p => !/^(?:dead|gone)/i.test(p.status || "")), does = alive.filter(p => actsIn(p, last, others(p))).map(p => ({ p, i: namedAt(p, last, others(p)) })).sort((a, b) => a.i - b.i).map(x => x.p);   // in the order the telling came to them
-  return { on: [...new Set([...spoken, ...present.filter(p => target && namedAt(p, target, others(p)) >= 0 && here2(p))])], stirred: able.filter(moved),
+  // ⛔ CCODE-1151 (Erik, playing Splarf: "some of the mind stuff for Cevaine seems off") — WHO TRAVELS WITH THEM HAS A WHOLE MIND WHEN IT IS THEM THE TURN IS ABOUT. They were only ever asked in short, whatever was said to
+  //  them: in 41 turns, most of them alone with her and talking to her, Cevaine was asked 35 times in short and never once in full, while a thing in the roots had eight. Named in the words, the one the act is turned on, spoken
+  //  to with everybody, or the only other person there when the last telling was with them.
+  const along = beside.filter(p => walking.some(w => called(p).includes(plain(w))) && !played.has(plain(p.name)) && !/^(?:dead|gone)/i.test(p.status || "") && matters(p, drivesOf(drives[p.id], p)));
+  const toThem = along.map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0 || (target && namedAt(x.p, target, others(x.p)) >= 0));
+  const alone = !present.length && !toThem.length && along.length === 1 && namedAt(along[0], last) >= 0 ? along : [];
+  const order = p => { const i = namedAt(p, words, others(p)); return i < 0 ? 1e6 : i; }, all = ALL.test(words) && !toThem.length ? along : [];
+  const on = [...new Set([...spoken, ...present.filter(p => target && namedAt(p, target, others(p)) >= 0 && here2(p))])];
+  return { on: toThem.length ? [...on, ...toThem.map(x => x.p)].sort((a, b) => order(a) - order(b)) : [...on, ...alone, ...all], stirred: able.filter(moved),
     edge: [...new Set([...alive.filter(p => namedAt(p, words, others(p)) >= 0), ...does.filter(p => !p.mind), ...does, ...mates])] };
+}
+/** ⛔ CCODE-1151 (Erik, playing Splarf) — WHAT SOMEBODY BESIDE YOU THINKS IS ASKED, NOT WON. "Ask Cevaine what she thinks we should do" was rolled, and failed, so the telling gave her nothing to say. A plain question about their own mind, put to
+ *  somebody who travels with the character and is at least warm to them, takes no dice: they have a mind, and it answers as it likes. What they keep back still wants a roll that wins it, and so does work, knowledge or a favour. Pure. */
+const THEIR_MIND = /^(?:quietly |softly |gently )?ask (.{2,60}?) (?:quietly |softly |gently |again |plainly )*(?:what (?:she|he|they|it) (?:thinks?|feels?|felt|thought|wants?|wanted|heard|saw|sees|would do|makes? of)\b|how (?:she|he|they|it)(?:['’]s| is| are| feels?| felt)\b|(?:if|whether) (?:she|he|they|it)(?:['’]s| is| are) (?:all right|alright|okay|ok|well|hurt|tired|cold|hungry|afraid|scared|ready)\b|what we should\b)/i;
+export function asksTheirMind(character, words, { walking = [] } = {}) {
+  const m = THEIR_MIND.exec(String(words || "").trim()); if (!m) return null;
+  return Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).find(p => p.name && walking.some(w => called(p).includes(plain(w))) && (Number(p.relationship) || 0) >= 2 && namedAt(p, m[1]) >= 0) || null;
 }
 /** WHO THINKS THIS TURN, and how much: `{full, short}`. In full, whoever it is turned on, and with room left whoever's standing has moved since they were last asked in full. Short, everybody else who has a part in it. Pure. */
 export function whoThinks(character, o = {}) {
@@ -138,7 +153,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,
   ], restLines = [
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
-    was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818
+    was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)} You have had that thought: don't have it over again. Either something has changed since, or your mind is on something else of your own.` : null,   // CCODE-818; CCODE-1151: handed back as it was, it came back as it was, fifteen times
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
     // ⛔ CCODE-981 (§30b): fear, told to them as their own. It is not trust, and they know it
     fearNow(person, day) ? `You are ${fearLevel(fearNow(person, day))} ${you}${person.regard?.fear?.of ? `, because of ${person.regard.fear.of}` : ""}. That is fear, not trust: you comply or step aside, and you may wait for your chance.` : null,
@@ -164,7 +179,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     // ⛔ CCODE-1138 (one list §13): what is true in the world now, as people where they live have heard it. Their own sheet may have been written before it
     (world || []).length ? `WHAT IS SO IN THE WORLD NOW, as everybody where you live has heard it. It is newer than anything else written here: where they differ, this is how it is. It needn't come up.\n${world.map(l => `- ${l}`).join("\n")}` : null,
     place ? `WHERE: ${String(place).replace(/[.\s]+(?=,|$)/g, "")}${when ? `, ${when}` : ""}.` : null,
-    beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map((t, i) => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, i === beats.length - 1 ? MIND.newest : 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
+    beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; ${person.name} in it is YOU, and those are your hands and your breath; what ${you} thinks or notices there, you can't see):\n${beats.map((t, i) => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, i === beats.length - 1 ? MIND.newest : 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
   ];
   const held = heldLines.filter(Boolean).join("\n"), rest = restLines.filter(Boolean).join("\n"), text = [held, rest].filter(Boolean).join("\n");
   return { text, held, rest, things, thing, readings: readOn ? readingsHeld(person, rung) : [] };
@@ -217,6 +232,7 @@ ${shown ? `- "why" is the reason under the look, the step or the silence: what y
 ` : ""}- What you want is your own. If the whole room wants it, want something nearer to you.
 - You know only what is written below. Never make up an event, a place or a person, and never say you know what nobody told you. Somebody whose name isn't written below, you call by what they are to you.
 - What ${you} does, and how it goes, is already decided, and ${you} isn't yours to speak for. It isn't your moment: what you do is small, and doesn't take it over.
+- Say "I" for yourself, and never your own name.
 - At most 20 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
 Reply with one JSON object and nothing else: {${shown ? `"why": "the reason for what you were just shown doing", ` : ""}"wants": "what you want right now", "would": "the one small thing you do next, which somebody could see or hear"${shown ? `, "keep": true if you would not want ${you} to know the why, false if you wouldn't mind` : ""}}`;
   return { system: `${system}\n\n${held}`, user: `${[rest, shown ? `WHAT YOU WERE JUST SHOWN DOING: ${shown}` : ""].filter(Boolean).join("\n\n")}\n\nNOW: ${you} — ${smartClamp(words || "waits.", 500)}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}\n\nWhat do you want, and what do you do?`, things: [] };
@@ -277,10 +293,19 @@ export function mindForGM(person, mind) {
     mind.hides && `- keeps back: ${mind.hides} ${known ? `(The character has read this in them already${known.day != null ? `, on day ${known.day}` : ""}${known.felt ? ", and they know it" : ", and they don't know that"}. It is out between those two and nobody else.)` : "⛔ NEVER state this. A sign of it may show, and only a roll that won it brings it out."}`,
     `Tell them from this, in your own words and voice. It is what they bring to the beat and not the whole of it: tell the beat as fully as you would without it. Where the roll, a rule or an established fact says otherwise, that stands. It is ${person.name}'s alone: it decides nothing for the character, and nobody else here knows it.`].filter(Boolean).join("\n");
 }
+/** ⛔ CCODE-1151: THE SAME THOUGHT OVER AGAIN IS NO NEWS. What somebody at the edge is thinking, held against what they thought last: the words that carry it, and how many of them are the same. The line isn't handed to the storyteller a second
+ *  time, or it is told a second time: "her own want, the lattice's shape of it" was in five tellings running. What they do next is still theirs. Pure. */
+const EMPTY = new Set("that this with from have been what when were will would could their there them they your yours mine into onto over than then want wants need needs know before after still only just because down back".split(" "));
+const carries = (s) => new Set(String(s || "").toLowerCase().match(/\p{L}{4,}/gu)?.filter(w => !EMPTY.has(w)).map(w => w.slice(0, 6)) || []);
+export function sameThought(person, mind) {
+  const was = carries(person?.mind?.lately), now = carries([mind?.why, mind?.wants].filter(Boolean).join(" ")); if (was.size < 4 || now.size < 4) return false;
+  return [...now].filter(w => was.has(w)).length / Math.min(was.size, now.size) >= SAME_THOUGHT;
+}
+export const SAME_THOUGHT = 0.5;
 /** The ones at the edge, together, in a line each (CCODE-818). What they want is the reason for what they were shown doing, so it has to come out somewhere; and it is still not their scene. Null when there are none. Pure. */
 export function edgesForGM(asked = []) {
-  const end = s => String(s).replace(/[.\s]+$/, ""), all = asked.filter(a => a?.mind && a.short), open = all.find(a => a.mind.why && !a.mind.keep);   // one a beat has its reason out, and no more than one: it isn't their scene
-  const l = all.map(a => `- ${a.person.name}${a.mind.why ? `. Why they did what you last showed them doing: ${end(a.mind.why)}.${a.mind.keep ? " ⛔ They keep that back: a sign of it may show, and only a roll that won it brings it out." : a === open ? " They wouldn't mind that being known: let it out in this beat, plainly, in a few words of their own or somebody's asking." : ""} They want` : " wants"}: ${end(a.mind.wants) || "to be left out of it"}.${a.mind.does ? ` Would: ${end(a.mind.does)}.` : ""}`);
+  const end = s => String(s).replace(/[.\s]+$/, ""), all = asked.filter(a => a?.mind && a.short).map(a => (sameThought(a.person, a.mind) ? { ...a, again: true, mind: { does: a.mind.does } } : a)).filter(a => !a.again || a.mind.does), open = all.find(a => a.mind.why && !a.mind.keep);   // one a beat has its reason out, and no more than one: it isn't their scene
+  const l = all.map(a => `- ${a.person.name}${a.mind.why ? `. Why they did what you last showed them doing: ${end(a.mind.why)}.${a.mind.keep ? " ⛔ They keep that back: a sign of it may show, and only a roll that won it brings it out." : a === open ? " They wouldn't mind that being known: let it out in this beat, plainly, in a few words of their own or somebody's asking." : ""} They want` : a.again ? "" : " wants"}${a.again ? ` is of the same mind as before, which has been told: don't tell it again.` : `: ${end(a.mind.wants) || "to be left out of it"}.`}${a.mind.does ? ` Would: ${end(a.mind.does)}.` : ""}`);
   return l.length ? `AT THE EDGE OF IT, each worked out apart, from only what they know:\n${l.join("\n")}\nThe beat stays with whoever it is about. Beyond that, give one or two of them a touch where there is room. A look nobody ever explains is worse than none. Each is theirs alone: it decides nothing for the character, and nobody else here knows it.` : null;
 }
 /** All of them, one after another, and the edges last. Null when nobody answered. Pure. */

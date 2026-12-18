@@ -59,7 +59,7 @@ import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js";
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
 import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing, settleComing, onTheDay } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
-import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
+import { whoThinks, asksTheirMind, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
 import { syncReasonWords, whyNot } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
@@ -144,7 +144,7 @@ import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkill
 import { toolkitForGM } from "./engine/toolkit.js";
 import { fallbackPersonalArc, isFallbackArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
-import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
+import { assembleGMContext, namesFreeHere, GM_CONTEXT, onlyWaits } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, reachesBeyond, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen, hubWaygate } from "./engine/waygate.js";
@@ -189,7 +189,7 @@ import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367:
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
 import { workWeight } from "./engine/workcredit.js";   // ⛔ CCODE-877: a champion's fight, weighed
-import { derivedLevel, deathRankFor, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
+import { derivedLevel, deathRankFor, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts, craftsInReach, isWholeCraft } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
 import { STANCE_NAMES, FIGHT_FAMILIES, FAMILY_WORDS, FAMILY_LANDS, stanceTable, stanceOf, allocateTurn, allyChoice, partyRound } from "./engine/orderofbattle.js";   // CCODE-448: the order of battle
@@ -272,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.5";
+const APP_VERSION = "2.49.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5604,7 +5604,7 @@ function renderSettings(note = "") {
       <div class="hint">Sets how intense narration and generated content get: G · PG · PG-13 · R · R+ (full intensity). Two floors are ALWAYS on regardless of ceiling: never any prohibited content, and a minor is never portrayed in romantic or sexual content.</div></div>
     <div class="field"><label>Narration richness — the telling</label>
       <select id="set-narrationtier">
-        <option value="fast" ${profile.narrationTier === "fast" ? "selected" : ""}>Fast — Haiku (cheaper + snappier)</option>
+        <option value="fast" ${profile.narrationTier === "fast" ? "selected" : ""}>Fast — Haiku (cheapest; shorter and plainer, and it loses the thread more)</option>
         <option value="standard" ${(!profile.narrationTier || profile.narrationTier === "standard") ? "selected" : ""}>Standard — Sonnet, the normal telling</option>
         <option value="rich" ${profile.narrationTier === "rich" ? "selected" : ""}>Rich — Sonnet, fuller + more vivid every beat</option>
       </select>
@@ -17656,7 +17656,7 @@ async function onChoice(choice) {
     if (entry) { await fireEncounter(entry); return; }
   }
   // trivial actions — no real chance of failure, no cost: no dice, no energy
-  if (choice.trivial && !choice.abilityId && !(choice.comboAbilities || []).length && !action.novel) {
+  if ((choice.trivial || asksTheirMind(character, choice.exactWords || choice.label, { walking: walkingHere().filter(Boolean) })) && !choice.abilityId && !(choice.comboAbilities || []).length && !action.novel) {   // CCODE-1151: what somebody beside you thinks is asked, not won
     const resolution = { action, degree: "auto", roll: null, chance: null };
     renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null } });
     const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null });
@@ -17805,7 +17805,7 @@ async function onChoice(choice) {
   if (!helper874 && aff.bonus !== 0) resolution.locationAffinity = affinityReceipt(aff);
   if (usesAbility) { resolution.intensity = intensity; resolution.intensityBy = spend.by; resolution.energySpent = energyCost; }
   if (usesAbility && intensity !== "standard") resolution.intensitySays = spend.crafts.map(c => ({ name: c.name, says: intensitySays(fullCatalog()[c.id], intensity, c.level).says })).filter(x => x.says);
-  resolution.crafts = spend.crafts.map(c => ({ id: c.id, name: c.name, cost: c.cost }));   // the narrator and the roll line both name them
+  resolution.crafts = spend.crafts.map(c => ({ id: c.id, name: c.name, cost: c.cost, cannot: [].concat(fullCatalog()[c.id]?.notFor || []).filter(Boolean).join("; ") }));   // the narrator and the roll line both name them
   craftsUpAfter(resolution, { them: them916, spend, mine: usesAbility && !helper874 });   // ⛔ CCODE-924: a ward thrown up by reflex, or one you raised, stays up
   // SNG-090: surface the substrate when it bit (starved/crowded) — a receipt line + a note the GM
   // narrates so the fiction matches ("the lattice is thin here; your craft runs at a fraction").
@@ -18369,9 +18369,9 @@ function boardTick991(turn = null) {
     const after = trackBoard(character, boardEntries(character, boardCtx991()));
     // ⛔ CCODE-992 (§33.2): what moved, and the swirl. A swirl push wins the beat over pacing's, and resets pacing's streak.
     const sheet = (character.sheetChanges || []).filter(s => !since || String(s?.at || "") > since);
-    const moved = movedOn(turn, { before, after, sheet });
+    const moved = movedOn(turn, { before, after, sheet, letGo: (character._cases?.log || []).filter(x => x?.is === "over" && x.by === "let go").map(x => x.id) });   // CCODE-1151: a question nobody answered isn't the story moving
     const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
-      held: !!activeEnc() || !!character.plotBoard?.emergency, pushedLast: pushedThisBeat991 });   // CCODE-996: an open emergency has its own clock
+      held: !!activeEnc() || !!character.plotBoard?.emergency, pushedLast: pushedThisBeat991, waited: onlyWaits(sceneTurns.at(-1)?.player) });   // CCODE-1151: a beat of waiting that brought nothing is two · CCODE-996: an open emergency has its own clock
     // ⛔ CCODE-995 (§33.3, §33.7): what this beat cost goes on the ledger; what closed by the character's own hand is landed, sized from the record; the beat has its weight
     noteCost(character, turn, { beat: character.plotBoard.beat });
     // ⛔ CCODE-996 (§33.3): an emergency's clock, one turn a telling; a live fight holds it; at nought it is lost
@@ -29434,16 +29434,18 @@ async function growOwnCraftsAfter() {
     .sort((a, b) => (Number(b.n.met) || 0) - (Number(a.n.met) || 0))[0];
   if (!owing) return;
   _ownCraftsBusy = true;
-  const me = character, verbs = genContractDeps().vocabs["function_vocabulary.verbs"];
+  const me = character, verbs = genContractDeps().vocabs["function_vocabulary.verbs"], traditions = Object.keys(CONTENT.traditionIndex?.byId || {});
+  const reach = craftsInReach(owing.n, { catalog: CONTENT.abilities || {}, traditionIndex: CONTENT.traditionIndex, domainAccess, day, cfg: CONTENT.rules?.npcStanding || {}, tierBands: CONTENT.rules?.leveling?.tierUnlockBands || null, words: owing.owed });
   const check = (def) => { const rep = checkBorn(def, "skill", CONTENT.consumerContract, { vocabs: genContractDeps().vocabs }); if (rep.gated && rep.verdict !== "clean") console.warn(`[born-contract] ${owing.n.name}'s craft ${describeBorn(rep)}`); };
   let raw = null;
   try {
-    const { system, user } = craftsAskFor(owing.n, owing.owed, { verbs, catalog: CONTENT.abilities || {} });   // CCODE-899: shown what they have
+    const { system, user } = craftsAskFor(owing.n, owing.owed, { verbs, catalog: CONTENT.abilities || {}, reach, traditions });   // CCODE-899: shown what they have; CCODE-1151: and the game's own crafts, which come first
     raw = await callClaudeJSON([{ role: "user", content: user }], { task: "person-crafts", system });
   } catch (err) { console.warn("[people] their crafts were not written:", err?.message); }
   finally { _ownCraftsBusy = false; }
   if (character !== me) return;
-  const practised = [], kept = keepOwnCrafts(owing.n, raw, owing.owed, { verbs, day, check, catalog: CONTENT.abilities || {}, cfg: CONTENT.rules?.npcStanding || {}, practised });
+  const practised = [], settled = [], kept = keepOwnCrafts(owing.n, raw, owing.owed, { verbs, day, check, catalog: CONTENT.abilities || {}, cfg: CONTENT.rules?.npcStanding || {}, practised, reach, traditions, settled });
+  if (settled.length) console.log(`[people] ${owing.n.name}: ${settled.map(x => `"${x.was || x.words}" is ${x.now || "no craft"}`).join("; ")}`);   // CCODE-1151
   if (kept.length) console.log(`[people] ${owing.n.name} has ${kept.map(k => k.name).join(", ")} now`);
   if (practised.length) console.log(`[people] ${owing.n.name} practised ${practised.map(p => `${p.name} (rank ${p.rank})`).join(", ")}`);   // CCODE-899: the same craft seen again
   saveCharacter(character);
@@ -31507,7 +31509,9 @@ function personGrownHtml(rec) {
 }
 /** ⛔ CCODE-849 (Aevi, Session 46): the crafts a person earned in play (CCODE-847), on their page. Sol had three, and the news said so, and her page showed none. Only their own:
  *  what the story showed them doing, so nothing is told that wasn't seen. */
-const ownCraftsShown = rec => Object.values(rec?.ownCrafts && typeof rec.ownCrafts === "object" ? rec.ownCrafts : {}).filter(c => c?.name);
+const ownCraftsShown = rec => Object.values(rec?.ownCrafts && typeof rec.ownCrafts === "object" ? rec.ownCrafts : {}).filter(c => c?.name && isWholeCraft(c));
+/** ⛔ CCODE-1151: the game's own crafts they have shown, by name and with what each does. A row with a day on it was seen in play; what is only on somebody's written sheet isn't told here. */
+const craftsShownOf = rec => (Array.isArray(rec?.abilities) ? rec.abilities : []).filter(a => a?.abilityId && a.gainedDay != null).map(a => ({ ab: CONTENT.abilities?.[a.abilityId], rank: Number(a.level) || 1 })).filter(x => x.ab);
 function personSheetOnly(rec) {
   if (!rec) return "";
   const s = playerSheetFor(rec, { cfg: CONTENT.rules?.npcStanding || {}, day: absoluteWorldDay(), npcs: CONTENT.npcs || null });
@@ -31535,6 +31539,7 @@ function personSheetOnly(rec) {
   return `${doing14}<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Their sheet <span class="hint" style="text-transform:none">— as much of it as you have seen</span></h3>
     ${s.witnessed.length ? `<div class="hint" style="margin:0 0 4px">What you have watched them do</div>
       ${s.witnessed.map(w => `<div class="codex-fact">${datedHtml(w)}</div>`).join("")}` : ""}
+    ${(real => real.length ? `<div class="hint" style="margin:8px 0 4px">Crafts they have shown</div>${real.map(x => `<div class="codex-fact"><strong>${esc(x.ab.name)}</strong> <span class="hint">rank ${x.rank}</span><br><span class="hint" style="text-transform:none">${esc(playerText(x.ab.description || ""))}</span></div>`).join("")}` : "")(craftsShownOf(rec))}
     ${(own => own.length ? `<div class="hint" style="margin:8px 0 4px">Crafts of their own</div>${own.map(c => `<div class="codex-fact"><strong>${esc(c.name)}</strong>${c.observedAs ? ` <span class="hint">— from what you saw: ${esc(String(c.observedAs))}</span>` : ""}</div>`).join("")}` : "")(ownCraftsShown(rec))}
     ${s.is ? `<div class="hint" style="margin:8px 0 4px">What they are</div>
       ${row("", s.is.role)}${row("", s.is.description)}

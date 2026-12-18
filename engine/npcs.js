@@ -926,6 +926,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
         // median witnessed craft across the live saves runs past it. 120 fits the phrase; the cut that remains is
         // a clean one.
         const skill = smartClamp(String(s), 120);
+        if (n.seenAs?.[skill.toLowerCase().trim()] === "none") continue;   // CCODE-1151: settled already as a manner, and no skill
         if (!n.skillsObserved.includes(skill)) n.skillsObserved = [...n.skillsObserved, skill].slice(-CAPS.skills);
       }
     }

@@ -120,6 +120,27 @@ export function framesForGM(tellings) {
   const worn = framesOverused(tellings); if (!worn.length) return null;
   return `${worn.map(f => `"${f.frame}" has been in ${f.in} of the last ${Math.min(LOOK_BACK, arr(tellings).length)} tellings: ${f.words.slice(-4).map(w => `“${w.length > 90 ? `${w.slice(0, 90).replace(/\s+\S*$/, "")}…` : w}”`).join(", ")}.`).join("\n")}\n⛔ Not once in this telling: not ${worn.length > 1 ? "those frames" : "that frame"}, and nothing else out of the same trade or the same room. Most things need no comparison. Say what is done and what is there; if one is truly needed, make it of something that is in this scene.`;   // prose-cap-ok: a quotation in the prompt
 }
+// ── THE SAME SENTENCE ──
+/** ⛔ CCODE-1151 (Erik, playing Splarf: "several turns seemed to repeat larger portions of the previous turn") — WHAT THE LAST TELLINGS HAVE SAID TWICE, WORD FOR WORD. "The fire is a low red bed at your feet", "her thumb moves once against your
+ *  knuckles", and a whole line of hers given again the turn after. The rule against it names no words, and a storyteller that repeats itself doesn't know that it does. So the engine reads the last tellings and quotes it. What anybody SAYS is left
+ *  out: somebody may have a saying. Longest first. Pure. */
+export const SAID_TWICE = { look: 5, words: 6, most: 6 };
+export function saidAgain(tellings, { look = SAID_TWICE.look, words = SAID_TWICE.words, most = SAID_TWICE.most } = {}) {
+  const lines = arr(tellings).slice(-look).map(t => sentences(unspoken(t)).map(s => s.toLowerCase().match(/[\p{L}\p{N}'’-]+/gu) || [])), seen = new Map();
+  lines.forEach((ss, at) => { for (const w of ss) for (let i = 0; i + words <= w.length; i++) { const k = w.slice(i, i + words).join(" "); (seen.get(k) || seen.set(k, new Set()).get(k)).add(at); } });
+  const twice = (w, i) => (seen.get(w.slice(i, i + words).join(" "))?.size || 0) >= 2, out = [];
+  for (const ss of [...lines].reverse()) for (const w of ss) for (let i = 0; i + words <= w.length; i++) {
+    if (!twice(w, i)) continue;
+    let j = i + 1; while (j + words <= w.length && twice(w, j)) j++;
+    const p = w.slice(i, j + words - 1).join(" "); if (!out.some(q => q.includes(p) || p.includes(q))) out.push(p); i = j + words - 2;
+  }
+  return out.sort((a, b) => b.length - a.length).slice(0, most);
+}
+/** The same, as the GM is told it. Null when nothing has been said twice. Pure. */
+export function saidAgainForGM(tellings) {
+  const l = saidAgain(tellings); if (!l.length) return null;
+  return `ALREADY SAID TWICE, word for word, in the last few tellings: ${l.map(p => `“${p.length > 130 ? `${p.slice(0, 130).replace(/\s+\S*$/, "")}…` : p}”`).join(", ")}.\n⛔ Say none of it again, in those words or near them. Where a thing is still as it was, leave it out: the player remembers. Give the space to what is new.`;   // prose-cap-ok: a quotation in the prompt
+}
 /** ⛔ CCODE-825 (§22) · THE WORDS ONLY THIS GAME HAS, as the GM uses them: which were in a telling, and which of those stood with no plain word to say what they are. `list`: rules/house_words.json. Pure. */
 export function houseWordsIn(narration, list) {
   const t = String(narration || "").replace(/\s+/g, " "), said = arr(list).filter(w => w.told && new RegExp(w.find, "i").test(t));

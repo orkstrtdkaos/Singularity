@@ -129,10 +129,14 @@ const SHEET_MOVES = new Set(["wants", "refuses", "pushesBackWhen"]);
 /** The people on the board: those its groups and threads are about. Pure. */
 export const boardPeople = (entries) => new Set(entries.flatMap((e) => (e.kind === "group" ? [e.name] : arr(e.by))).map(nameKey).filter(Boolean));
 /** What moved on the board this beat. `before`/`after` are entries (or `{ key, sig }`); `sheet` the sheet lines written this beat. → the reasons; empty is none. Pure. */
-export function movedOn(turn, { before = [], after = [], sheet = [] } = {}) {
+const kindOf = (e) => e.kind || String(e.key || "").split(":")[0];
+export function movedOn(turn, { before = [], after = [], sheet = [], letGo = [] } = {}) {
   const why = [], was = new Map(before.map((e) => [e.key, e.sig])), now = new Set(after.map((e) => e.key));
-  for (const e of after) if (!was.has(e.key)) why.push(`opened: ${e.name}`); else if (was.get(e.key) !== e.sig) why.push(`moved: ${e.name}`);
-  for (const e of before) if (!now.has(e.key)) why.push(`closed: ${e.name || e.key}`);
+  // ⛔ CCODE-1151 (Erik, playing Splarf: "I ended up taking a lot of turns with no real movement forward") — A QUESTION OPENED IS NOT THE STORY MOVING, and neither is one let go unanswered. Nothing came up the slope for
+  //  thirteen beats, and each new noise in the dark was put on file as a thread, counted as movement, and set the swirl back to nought: five times. A quest counts as opened when this telling took it up, and a thread when it is answered.
+  const took = arr(turn?.questUpdates).length > 0, dropped = new Set(arr(letGo).map((id) => keyOf("thread", id)));
+  for (const e of after) if (!was.has(e.key)) { if (!before.length || (kindOf(e) === "quest" ? took : !/^(?:thread|group|arc)$/.test(kindOf(e)))) why.push(`opened: ${e.name}`); } else if (was.get(e.key) !== e.sig) why.push(`moved: ${e.name}`);
+  for (const e of before) if (!now.has(e.key) && !dropped.has(e.key) && kindOf(e) !== "group") why.push(`closed: ${e.name || e.key}`);
   if (arr(turn?.debtOps).length || arr(turn?.exchangeOps).length) why.push("a cost paid");
   const names = after.map((e) => nameKey(e.name)).filter((n) => n.length > 3), people = boardPeople(after);
   for (const u of arr(turn?.factUpdates)) {
@@ -145,12 +149,14 @@ export function movedOn(turn, { before = [], after = [], sheet = [] } = {}) {
 }
 /** One beat's swirl count. `held`: a fight is live (or an emergency open): the count holds. `pushedLast`: a push went out on this beat, so none is due on the
  *  next. Mutates `plotBoard.swirl`; → `{ n, due }`. */
-export function swirlStep(character, { moved = false, place = null, people = [], held = false, pushedLast = false } = {}) {
+export function swirlStep(character, { moved = false, place = null, people = [], held = false, pushedLast = false, waited = false } = {}) {
   const pb = character.plotBoard || (character.plotBoard = { beat: 0, seen: {} }), s = pb.swirl || { n: 0, place: null, with: "" };
   const company = [...new Set(arr(people).map(nameKey).filter(Boolean))].sort().join("|");
   if (held) { pb.swirl = s; return { n: s.n, due: false }; }
-  if (moved || s.place !== place || s.with !== company) s.n = 0; else s.n += 1;
-  s.place = place; s.with = company; pb.swirl = s;
+  // ⛔ CCODE-1151: somebody NEW is a change of company. One the list left out for a beat and named again (Boo, four times) isn't. And a beat spent only waiting, with nothing come of it, is two
+  const before = new Set(String(s.with || "").split("|").filter(Boolean)), came = company.split("|").filter(Boolean).some((n) => !before.has(n));
+  if (moved || s.place !== place || came) { s.n = 0; s.with = company; } else s.n += waited ? 2 : 1;
+  s.place = place; pb.swirl = s;
   return { n: s.n, due: s.n >= SWIRL.beats && !pushedLast };
 }
 /** §33.2's three pushes, in order of fit: a point on its own clock (the arc in reach longest unmoved), the way out made plain (a step toward the point that

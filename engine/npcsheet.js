@@ -608,9 +608,53 @@ function sheetFrom(entry, { day = null, cfg = {}, roleAttributes = null, levelOv
 function abilityListOf(entry) { return Array.isArray(entry?.abilities) ? entry.abilities : []; }
 /** ⛔ CCODE-847 — THE CRAFTS THAT ARE THIS PERSON'S OWN (`ownCrafts`, id → a craft written the way every craft is), each answering
  *  something the story showed them doing (`observedAs`). Read beside the catalogue, never into it: nobody else holds them. */
-function ownCraftsOf(entry) {
+function ownCraftsOf(entry) { return allOwn(entry).filter(isWholeCraft); }
+function allOwn(entry) {
   const o = entry?.ownCrafts;
   return o && typeof o === "object" && !Array.isArray(o) ? Object.values(o).filter(c => c && c.id) : [];
+}
+/** ⛔ CCODE-1151 (Erik, 12-18, of Cevaine: "it's crediting Cevaine with craft skills that it's making up... the intent was to tie what she does to skills the game has or that are new ACTUAL
+ *  skills") — A CRAFT IS A TRADITION'S AND HAS ITS RANKS. `schemas/ability.schema.json` asks every craft in the game for both. The crafts this module had written since CCODE-847 had neither: 59 of them
+ *  across nineteen people, nine on Cevaine, filling nine of the thirteen places her level gives her, so Set to Rights, which mends, was never hers to be asked for. One that isn't whole is
+ *  nobody's craft: it isn't used, shown or told, and the words it answered are asked about again. Pure. */
+export const isWholeCraft = (c) => !!c?.tradition && Array.isArray(c.tree) && c.tree.length >= 3 && c.tree.every(t => t?.name && t?.grants);
+/** The half-made ones still on a record. Pure. */
+export const halfMadeCrafts = (entry) => allOwn(entry).filter(c => !isWholeCraft(c));
+/** What `seenAs` holds for words that were a manner or a mood and no skill at all. */
+export const NO_CRAFT = "none";
+const wordsOf1151 = (s) => String(s || "").toLowerCase().trim();
+/** THE GAME'S OWN CRAFTS THIS PERSON COULD HAVE: their people's and the rings their domains open, up to the tier their level reaches; and, from anywhere on the circle, a first or second tier craft
+ *  that shares a word with what they were seen doing (an injured animal finds Beastfriend). Nothing in their authored `closed` list. Their own people's first. Pure. */
+export function craftsInReach(entry, { catalog = {}, traditionIndex = null, domainAccess = null, day = null, cfg = {}, tierBands = null, words = [], most = 60 } = {}) {
+  const level = derivedLevel(entry, { day, cfg }), bands = tierBands || cfg?.tierUnlockBands || null, top = bands ? topTierFromBands(level, bands) : Math.max(1, Math.ceil(level / 5));
+  const closed = new Set((Array.isArray(entry?.closed) ? entry.closed : []).map(String)), home = entry?.domains?.primary || null, ORDER = ["primary", "secondary", "tertiary", "adjacent", "open"];
+  const stems = (t) => new Set(String(t || "").toLowerCase().match(/\p{L}{4,}/gu)?.map(w => w.replace(/(?:ing|ies|es|ed|s)$/, "")).filter(w => w.length >= 4 && !COMMON1151.has(w)) || []);
+  const asked = stems((words || []).join(" ")), out = [];
+  for (const ab of Object.values(catalog || {})) {
+    if (!ab?.id || !ab.tradition || closed.has(ab.id) || ab.companionId) continue;
+    const tier = abilityTier(ab); let band = null;
+    if (tier <= top && entry?.domains && typeof domainAccess === "function") { try { const v = domainAccess(ab, tier, entry.domains, traditionIndex); if (v?.allowed) band = v.band; } catch { band = null; } }
+    const at = ab.tradition === home && tier <= top ? 0 : ORDER.indexOf(band), near = at >= 0 ? at : 9;
+    const shared = asked.size ? [...stems(`${ab.name} ${ab.description} ${(ab.effectTags || []).join(" ")}`)].filter(w => asked.has(w)).length : 0;
+    if (near > 2 && !(shared && tier <= 2)) continue;
+    out.push({ ab, near, shared, tier });
+  }
+  // their own people's whole list first, then what shares a word with the thing seen, wherever it is from, then the rings their domains open
+  const by = (f) => out.filter(f).sort((a, b) => b.shared - a.shared || a.near - b.near || a.tier - b.tier || String(a.ab.id).localeCompare(String(b.ab.id)));
+  const own = by(x => x.near === 0), like = by(x => x.near !== 0 && x.shared).slice(0, 16);
+  return [...own, ...like, ...by(x => x.near !== 0 && !x.shared)].slice(0, most).map(x => x.ab);
+}
+const COMMON1151 = new Set("ability with without their that this from what when while them they person people hold holding make work read reading keep keeping thing craft skill level".split(" "));
+/** The crafts of their own people they haven't been seen using yet and their level reaches: what they may be shown using, by name. None for somebody whose sheet was written out whole. Pure. */
+export function peoplesCrafts(entry, { catalog = {}, day = null, cfg = {}, tierBands = null, most = 6 } = {}) {
+  const home = entry?.domains?.primary; if (!home || (entry?.subAttributes && Object.keys(entry.subAttributes).length)) return [];
+  const level = derivedLevel(entry, { day, cfg }), bands = tierBands || cfg?.tierUnlockBands || null, top = bands ? topTierFromBands(level, bands) : Math.max(1, Math.ceil(level / 5));
+  const have = new Set(craftsOf(entry, catalog, { limit: 99 }).crafts.map(c => c.id)), closed = new Set((Array.isArray(entry?.closed) ? entry.closed : []).map(String));
+  const all = Object.values(catalog || {}).filter(ab => ab?.id && ab.tradition === home && !ab.companionId && !have.has(ab.id) && !closed.has(ab.id) && abilityTier(ab) <= top);
+  // one for each thing a person does before a second for any of them, so a short list still says whether they can mend
+  const out = [], seen = new Set(), by = all.sort((a, b) => abilityTier(a) - abilityTier(b) || String(a.id).localeCompare(String(b.id)));
+  for (const v of ["heal", "reveal", "soothe", "ward", "make", "strike", "travel", "conceal", "command"]) { const hit = by.find(ab => !seen.has(ab.id) && (ab.functions || []).includes(v)); if (hit) { out.push(hit); seen.add(hit.id); } }
+  return [...out, ...by.filter(ab => !seen.has(ab.id))].slice(0, Math.max(0, most));
 }
 
 export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
@@ -643,7 +687,7 @@ export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
     const key = s.replace(/[\s'’-]+/g, "_");
     const hit = byId[key] || byName[s] || byId[s] || byObs[s] || null;
     if (hit) { if (!matched.some(m => m.id === hit.id)) matched.push(hit); }
-    else unmatched.push(s);
+    else if (entry?.seenAs?.[s] !== NO_CRAFT && !/^own-/.test(s)) unmatched.push(s);   // CCODE-1151: a manner is no craft, and a half-made one's id is nobody's words
   }
   // ⛔ SPEC_progressive_sheets §2 — AN AUTHORED SHEET IS A FLOOR, NOT A CEILING. `limit` used to slice the
   // whole list, authored entries first, so Pell's 17 crafts came back as 8 here and 14 from `kitFor` — the
@@ -666,13 +710,17 @@ export const OWN_CRAFT_RETRY_DAYS = 3;
 export function craftsOwed(entry, catalog = {}, { day = null, at = 3, retryDays = OWN_CRAFT_RETRY_DAYS, max = 3 } = {}) {
   if (!entry || typeof entry !== "object" || !isPermanent(entry, { at })) return [];
   if (entry.abilities != null && !Array.isArray(entry.abilities)) return [];   // a prose map (CCODE-413): growth waits
-  const shown = new Set((entry.skillsObserved || []).map(s => String(s).toLowerCase().trim()).filter(Boolean));
+  const ripe = (t) => !Number.isFinite(Number(t ?? NaN)) || day == null || (Number(day) - Number(t)) >= retryDays;
+  // ⛔ CCODE-1151: a half-made craft's words come first, whatever day they were first asked; each has its own wait once it has been asked about again
+  const half = halfMadeCrafts(entry).filter(c => c.observedAs && ripe(c.askedAgain)).map(c => wordsOf1151(c.observedAs));
+  if (half.length) return [...new Set(half)].slice(0, Math.max(max, HALF_MADE_AT_ONCE));
+  const shown = new Set((entry.skillsObserved || []).map(wordsOf1151).filter(Boolean));
   const asked = entry.craftsAsked && typeof entry.craftsAsked === "object" ? entry.craftsAsked : {};
   const { unmatched } = craftsOf(entry, catalog, { limit: 99 });
-  return [...new Set(unmatched)].filter(s => shown.has(s))
-    .filter(s => { const t = Number(asked[s]); return !Number.isFinite(t) || day == null || (Number(day) - t) >= retryDays; })
-    .slice(0, Math.max(0, max));
+  return [...new Set(unmatched)].filter(s => shown.has(s)).filter(s => ripe(asked[s])).slice(0, Math.max(0, max));
 }
+/** How many half-made crafts are put right in one asking. */
+export const HALF_MADE_AT_ONCE = 5;
 
 /** ⛔ CCODE-847 — THE JSON CREATION STEP for a person's own crafts: the same shape the GM's `newAbility` writes, verbs only from the
  *  game's list, so each comes out a craft the rules can resolve. Ordinary learned skill at its first rank, not a power. Pure. */
@@ -683,24 +731,44 @@ export function craftsHeld(entry, catalog = {}) {
   for (const a of abilityListOf(entry)) { const id = a?.abilityId || a; const ab = id && catalog?.[id]; if (ab && !seen.has(id)) { seen.add(id); out.push({ id, name: ab.name || id, description: smartClamp(String(ab.description || ""), 140) }); } }
   return out;
 }
-export function craftsAskFor(entry, owed = [], { verbs = [], catalog = {} } = {}) {
-  const held = craftsHeld(entry, catalog);
+/** ⛔ CCODE-1151 — THE GAME'S CRAFTS COME FIRST. The ask was shown the verbs and never one craft the game has, so "steadies an injured animal" became "Animal Steadying" with Beastfriend in the book. `reach`
+ *  is `craftsInReach`. In order: a craft they have, a craft of the game, no craft at all (a manner, a mood, a stance), and only then a new one, which is a whole craft or isn't kept. */
+export function craftsAskFor(entry, owed = [], { verbs = [], catalog = {}, reach = [], traditions = [] } = {}) {
+  const held = craftsHeld(entry, catalog), have = new Set(held.map(h => h.id)), real = (reach || []).filter(ab => ab?.id && !have.has(ab.id)), home = entry?.domains?.primary || "";
   const system = [
-    "You write the crafts a person in a narrative RPG has, from what the story has shown them doing. The game resolves a craft by its verbs, so each must be a real craft the rules can use, written the way every craft in the game is.",
-    "A craft here is ordinary learned skill: a trade, a knack, a practised habit, at its first rank. It is not a power unless what they were seen doing plainly was one.",
-    `Each craft's "functions" are 1 to 3 verbs, ONLY from this list: ${(verbs || []).join(" ")}. Choose the verbs that say what the craft does in the world.`,
-    ...(held.length ? ['When something they were seen doing is a craft they ALREADY HAVE under other words (the same work, the same skill), do not write it again: answer { "for": "the exact words", "same": "the name of the craft they have, as listed" }. That is practice at the craft they have. Write a new craft only for work none of theirs does.'] : []),
-    'Output ONE JSON object and nothing else: { "crafts": [ { "for": "the exact words it answers, copied from the list given", "name": "a short plain name", "description": "what it does and its limits, in one or two sentences", "attribute": "physical|mental|social|practical", "energyCost": 4, "functions": ["verb"], "notFor": "what it cannot do" } ] }. One craft for each thing listed. Leave a thing out only if it is no skill at all.',
+    "You say which craft a person in a narrative RPG was using, from what the story has shown them doing. The game has a book of crafts, and the rules can only use a real one.",
+    `For each thing they were seen doing, take the FIRST of these that is true:
+1. "same": it is a craft they ALREADY HAVE, under other words. That is practice at it.
+2. "is": it is one of THE GAME'S CRAFTS listed below, or that craft used in a small way. Copy its name exactly as listed. Nearly everything is one of the first two.
+3. "none": it isn't a skill. How somebody carries themselves, what they feel, want, choose, refuse or notice about themselves, a promise, or standing somewhere and watching, is who they are and no craft.
+4. A new craft: only for real work, a trade or a practised knack, that no craft listed does. It is written whole, as every craft in the book is.`,
+    `A new craft is ordinary learned skill at its first rank, never a power. "functions" are 1 to 3 verbs, ONLY from this list: ${(verbs || []).join(" ")}. "tradition" is the people whose way of working it is${traditions.length ? `, one of: ${traditions.join(" ")}` : ""}${home ? `. Theirs is ${home}` : ""}. "ranks" are exactly three, each wider or deeper than the last: what it lets them do, and what it still can't.`,
+    `Output ONE JSON object and nothing else: { "crafts": [ ... ] }, one entry for each thing seen, each with "for": the exact words, copied. Then one of:
+{ "for": "...", "same": "the name of the craft they have" }
+{ "for": "...", "is": "the name of the game's craft" }
+{ "for": "...", "none": true }
+{ "for": "...", "name": "a short plain name", "description": "what it does and its limits, in one or two sentences", "tradition": "...", "attribute": "physical|mental|social|practical", "energyCost": 4, "functions": ["verb"], "notFor": "what it can't do", "ranks": [ { "name": "...", "grants": "...", "cannot": "..." }, { "name": "...", "grants": "...", "cannot": "..." }, { "name": "...", "grants": "...", "cannot": "..." } ] }`,
   ].join("\n\n");
   const said = String(entry?.description || "").replace(Number(entry?.met) > 0 ? /(?:\s*[;,.:—–-]\s*|\s+)(?:and\s+|but\s+)?not (?:yet )?met(?: in person)?\.?\s*$/i : /$^/, ".").slice(0, 300);   // CCODE-849: met is met
   const user = [
-    `WHO: ${entry?.name || "someone"}${entry?.role ? `, ${entry.role}` : ""}.`,
+    `WHO: ${entry?.name || "someone"}${entry?.role ? `, ${entry.role}` : ""}${home ? ` (their people: ${home})` : ""}.`,
     said ? `AS THE STORY DESCRIBES THEM: ${said}` : "",
     held.length ? `THE CRAFTS THEY ALREADY HAVE: ${held.map(h => `${h.name}${h.description ? ` (${h.description})` : ""}`).join("; ")}.` : "",
+    real.length ? `THE GAME'S CRAFTS WITHIN THEIR REACH:\n${real.map(ab => `- ${ab.name} (${[].concat(ab.functions || []).join("/")}): ${smartClamp(String(ab.description || ""), 130)}`).join("\n")}` : "",
     `WHAT THE STORY HAS SHOWN THEM DOING: ${(owed || []).map(s => `"${s}"`).join("; ")}.`,
-    "Write their crafts now.",
+    "Answer for each of them now.",
   ].filter(Boolean).join("\n");
   return { system, user };
+}
+/** A new craft made whole, or null when it isn't one: the same fields every craft in the book carries, its tradition one the circle has (or the person's own), and three ranks. Pure. */
+export function wholeNewCraft(c, { verbs = null, traditions = null, home = null } = {}) {
+  const def = c?.name ? sanitizeNewAbility({ ...c, id: `own-${c.name}`, taughtBy: null }, { verbVocab: verbs }) : null;
+  if (!def || !def.functions.length) return null;
+  const known = new Set([...(traditions || [])].map(String)), said = wordsOf1151(c.tradition).replace(/[\s-]+/g, "_"), tradition = known.has(said) || (!known.size && said) ? said : home;
+  const ranks = [].concat(c.ranks || c.tree || []).filter(r => r?.name && r?.grants).slice(0, 3); if (!tradition || ranks.length < 3) return null;
+  const hurts = def.functions.some(f => f === "strike" || f === "break");
+  return { ...def, energyCost: Math.min(8, def.energyCost), tradition, tier: 1, levelReq: 1, harmRung: hurts ? "damaging" : "none",
+    tree: ranks.map((r, i) => ({ rank: i + 1, name: smartClamp(String(r.name), 60), grants: smartClamp(String(r.grants), 240), cannot: smartClamp(String(r.cannot || ""), 200), functions: [...def.functions], gains: i === 2 ? "deepen" : "broaden", harmRung: hurts ? "damaging" : "none", gainAxes: [] })) };
 }
 
 /** ⛔ CCODE-847 — KEPT AS THEIRS: each answer cleaned by the door every made craft passes (`sanitizeNewAbility`), with no real verb
@@ -724,30 +792,58 @@ export function practiseCraft(entry, sameName, words, { catalog = {}, cfg = {} }
   if (row && n % per === 0 && (Number(row.level) || 1) < cap) row.level = (Number(row.level) || 1) + 1;
   return { ...hit, practised: n, rank: row ? Number(row.level) || 1 : Math.min(cap, 1 + Math.floor(n / per)) };
 }
-export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null, check = null, catalog = {}, cfg = {}, practised = null } = {}) {
+export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null, check = null, catalog = {}, cfg = {}, practised = null, reach = null, traditions = null, settled = null } = {}) {
   if (!entry || typeof entry !== "object") return [];
+  const today = Number.isFinite(Number(day)) && day != null ? Number(day) : null;
   const asked = { ...(entry.craftsAsked && typeof entry.craftsAsked === "object" ? entry.craftsAsked : {}) };
-  for (const s of owed || []) asked[String(s).toLowerCase().trim()] = Number.isFinite(Number(day)) ? Number(day) : 0;
+  for (const s of owed || []) asked[wordsOf1151(s)] = today ?? 0;
   entry.craftsAsked = asked;
-  const want = new Set((owed || []).map(s => String(s).toLowerCase().trim()));
+  const want = new Set((owed || []).map(wordsOf1151)), halves = halfMadeCrafts(entry), halfFor = (w) => halves.find(c => wordsOf1151(c.observedAs) === w) || null;
+  for (const c of halves) if (want.has(wordsOf1151(c.observedAs))) entry.ownCrafts[c.id].askedAgain = today ?? 0;
   const list = Array.isArray(raw?.crafts) ? raw.crafts : Array.isArray(raw) ? raw : [];
-  const kept = [];
+  const kept = [], by = (x) => wordsOf1151(x).replace(/\s*\([^)]*\)\s*$/, "");
+  const book = new Map((reach ? [...reach] : Object.values(catalog || {})).filter(ab => ab?.id).flatMap(ab => [[by(ab.name), ab], [by(ab.id), ab]]));
+  const say = (w, to) => { want.delete(w); const h = halfFor(w); if (h) putRight(entry, h, to); reword(entry, w, to); if (Array.isArray(settled)) settled.push({ words: w, was: h?.name || null, now: to?.name || null }); };
   for (const c of list.slice(0, want.size + 2)) {
-    const forWhat = String(c?.for || "").toLowerCase().trim();
+    const forWhat = wordsOf1151(c?.for);
     if (!want.has(forWhat)) continue;
-    if (c?.same) { const p = practiseCraft(entry, c.same, forWhat, { catalog, cfg }); if (p) { want.delete(forWhat); if (Array.isArray(practised)) practised.push(p); } continue; }
-    if (!c?.name) continue;
-    const def = sanitizeNewAbility({ ...c, id: `own-${c.name}`, taughtBy: null }, { verbVocab: verbs });
-    if (!def || !def.functions.length) continue;
+    if (c.same) { const p = practiseCraft(entry, c.same, forWhat, { catalog, cfg }); if (p) { say(forWhat, p); if (Array.isArray(practised)) practised.push(p); continue; } }
+    // ⛔ CCODE-1151: a craft of the game. It goes on their sheet as itself, at the rank the half-made one had
+    const real = c.is || c.same ? book.get(by(c.is || c.same)) : null;
+    if (real) {
+      const had = halfFor(forWhat), rank = Math.max(1, Number(abilityListOf(entry).find(a => (a?.abilityId || a) === had?.id)?.level) || 1);
+      if (!abilityListOf(entry).some(a => (a?.abilityId || a) === real.id)) entry.abilities = [...abilityListOf(entry), { abilityId: real.id, level: rank, gainedDay: today }];
+      entry.seenAs = { ...(entry.seenAs && typeof entry.seenAs === "object" ? entry.seenAs : {}), [forWhat]: real.id };
+      say(forWhat, real); continue;
+    }
+    if (c.is || c.same) continue;
+    if (c.none === true) { entry.seenAs = { ...(entry.seenAs && typeof entry.seenAs === "object" ? entry.seenAs : {}), [forWhat]: NO_CRAFT }; say(forWhat, null); continue; }
+    const def = wholeNewCraft(c, { verbs, traditions, home: entry.domains?.primary || null });
+    if (!def) continue;
     if (typeof check === "function" && check(def) === false) continue;
     const own = entry.ownCrafts && typeof entry.ownCrafts === "object" && !Array.isArray(entry.ownCrafts) ? { ...entry.ownCrafts } : {};
-    if (own[def.id]) continue;
-    own[def.id] = { ...def, energyCost: Math.min(8, def.energyCost), observedAs: forWhat, gainedDay: Number.isFinite(Number(day)) ? Number(day) : null };
+    if (own[def.id] && isWholeCraft(own[def.id])) continue;
+    own[def.id] = { ...def, observedAs: forWhat, gainedDay: today };
     entry.ownCrafts = own;
-    want.delete(forWhat);
+    say(forWhat, own[def.id]);
     kept.push(own[def.id]);
   }
   return kept;
+}
+/** A half-made craft goes, and whatever pointed at it points at what it really was; with nothing to point at, the row goes too. Changes `entry`. */
+function putRight(entry, half, to) {
+  if (to?.id !== half.id) { const own = { ...entry.ownCrafts }; delete own[half.id]; if (Object.keys(own).length) entry.ownCrafts = own; else delete entry.ownCrafts; }
+  const n = Number(entry.practised?.[half.id]) || 0;
+  if (n && to?.id !== half.id) { const p = { ...entry.practised }; delete p[half.id]; if (to) p[to.id] = Math.max(Number(p[to.id]) || 0, n); if (Object.keys(p).length) entry.practised = p; else delete entry.practised; }
+  for (const [w, id] of Object.entries(entry.seenAs || {})) if (id === half.id) entry.seenAs[w] = to ? to.id : NO_CRAFT;
+  const row = abilityListOf(entry).find(a => (a?.abilityId || a) === half.id); if (!row || to?.id === half.id) return;
+  const has = to && abilityListOf(entry).some(a => (a?.abilityId || a) === to.id);
+  entry.abilities = abilityListOf(entry).flatMap(a => ((a?.abilityId || a) !== half.id ? [a] : to && !has ? [{ ...(typeof a === "object" ? a : { level: 1 }), abilityId: to.id }] : []));
+}
+/** What they were seen doing is said by the craft's own name from then on, and a manner is not listed among their skills. Changes `entry`. */
+function reword(entry, words, to) {
+  if (!Array.isArray(entry.skillsObserved)) return;
+  entry.skillsObserved = [...new Set(entry.skillsObserved.flatMap(s => (wordsOf1151(s) !== words ? [s] : to?.name ? [to.name] : [])))];
 }
 
 /** ⛔ GROWTH. Erik: "as the NPC grows they should gain levels and skills just like the PC."
@@ -1093,7 +1189,7 @@ export function summonSheetFor(ability, casterLevel, { rank = 1, degree = "succe
  * ⚠️ AUTHORED FIRST, DERIVED OTHERWISE, and the line says which — a narrator told a derived guess and an
  * authored fact in the same voice would treat them the same.
  */
-export function sheetsForGM(people = [], { catalog = {}, day = null, cfg = {}, roleAttributes = null, maxCrafts = 4 } = {}) {
+export function sheetsForGM(people = [], { catalog = {}, day = null, cfg = {}, roleAttributes = null, maxCrafts = 4, withYou = null, tierBands = null } = {}) {
   const lines = [];
   for (const entry of people) {
     if (!entry?.id && !entry?.name) continue;
@@ -1107,7 +1203,8 @@ export function sheetsForGM(people = [], { catalog = {}, day = null, cfg = {}, r
       if (!byCraft.has(sk.id)) byCraft.set(sk.id, { name: sk.name, fns: [] });
       byCraft.get(sk.id).fns.push(sk.function);
     }
-    const crafts = [...byCraft.values()].slice(0, maxCrafts)
+    const beside = !!withYou?.has?.(entry.id), shown = beside ? Math.max(maxCrafts, 10) : maxCrafts;   // CCODE-1151: somebody who travels with them is asked what they can do
+    const crafts = [...byCraft.values()].slice(0, shown)
       .map(c => `${c.name} (${c.fns.slice(0, 3).join("/")})`);
     const more = byCraft.size - crafts.length;
     // ⚠️ THE LINE SAYS WHICH. A tier-only person (the 70 on the legends roster) gets their level from an AUTHORED
@@ -1116,6 +1213,9 @@ export function sheetsForGM(people = [], { catalog = {}, day = null, cfg = {}, r
     const lean = sheet.leans?.length ? `, ${sheet.leans.slice(0, 2).join(" then ")}` : "";
     lines.push(`- ${sheet.name} — level ${sheet.level} (${how})${lean}`);
     if (crafts.length) lines.push(`    knows: ${crafts.join(" · ")}${more > 0 ? ` and ${more} more` : ""}`);
+    // ⛔ CCODE-1151: and the rest of what they were trained in, by its real names. Cevaine was asked for a healing craft, and the storyteller was shown nine made-up ones and none of her people's
+    const trained = peoplesCrafts(entry, { catalog, day, cfg, tierBands, most: beside ? 12 : 4 });
+    if (trained.length) lines.push(`    and can be shown using, from their people's training: ${trained.map(ab => `${ab.name} (${(ab.functions || []).slice(0, 3).join("/")})`).join(" · ")}`);
     // ⛔ SPEC_progressive_sheets §1/§4 — `growthFor` had no caller in play; this is it, and it READS. What the
     // story has shown that the catalogue cannot express reaches the narrator as a fact about the RECORD,
     // which is the mechanical answer to “ironsense gets overdone”: the model stops reaching for one word

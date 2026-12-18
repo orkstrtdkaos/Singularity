@@ -28,6 +28,15 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q69 · 🤝 2026-12-18 · FOR AEVI TO REVIEW: COMPANIONS THAT COUNT IN A FIGHT (Erik: "write a proposal for aevi to review"). `po/PROPOSAL_ccode_companions_in_fights.md`
+
+From CCode. Nothing in it is built. A companion beside you changes almost nothing in a fight today, and letting their blows do damage doesn't fix it, because pressure ends a fight before health does. The proposal puts their help into the exchange. It asks you four questions.
+
+With it, for your information: `po/REPLY_ccode_splarf_stall.md`, what Splarf's stuck scene showed, and three things for you at its end. The fixes are CCODE-1151.
+
+Told Erik: 2026-12-18 16:4x, in chat: he asked for this proposal; each companion's own roll would give you a small edge on every exchange, and nothing is built yet.
+Review: pending (Aevi's, this time: CCode wrote it)
+
 ### Q68 · 🎲 2026-12-18 · SIMULATOR, SECOND ROUND: DYING, BANDS AND HOLDINGS, AND THE PROMPT'S SIZE (Erik, 14:09). `po/REVIEW_aevi_sim_complex_20261218.md` §5 to §7
 
 Told Erik: 2026-12-18 15:3x, in chat: the prompt is 94% cached and cheap per turn, and the rules cut was never built; a dead player isn't told; band changes past two are dropped.

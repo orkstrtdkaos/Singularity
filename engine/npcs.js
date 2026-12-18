@@ -357,6 +357,16 @@ export function sexForRomance(p) {
  *  is known and they aren't family. The record has to say they are an adult: an age of 18 or more, or an authored `romanceEligible: true`. An authored
  *  `false` closes it (86 people in the content say so), and so does the minor marker. With `character`, the two have to be of opposite sexes (R24),
  *  and the character's own sex has to be on record. `authored`: the content's record of this person, when there is one. Pure. */
+/** ⛔ CCODE-1130 (Erik, 12-18: "Aevi takes her shape at bond rank 3 for Aevi style companions"): THE SHAPE A PERSON IS IN, for this character. A shape
+ *  given in play wins (`shape`); else a record that takes one at a bond (`shapeAt: { bond, shape }`) is in it once the character's bond with them, or with
+ *  the companion that is part of them (`companionId`, the legend's side of the link `legendId` makes), reaches that bond. Pure. */
+export function shapeNow(person, character = null, { authored = null } = {}) {
+  if (person?.shape) return String(person.shape);
+  const at = person?.shapeAt ?? authored?.shapeAt; if (!at?.shape) return null;
+  const ids = [person?.id, person?.companionId ?? authored?.companionId].filter(Boolean);
+  const bond = Math.max(0, ...ids.map(id => Number(character?.companionBonds?.[id]) || 0));
+  return bond >= (Number(at.bond) || 0) ? String(at.shape) : null;
+}
 export function romanceable(person, character = null, { authored = null } = {}) {
   if (!person) return { ok: false, why: "no one" };
   if (/^dead/i.test(String(person.status || ""))) return { ok: false, why: "they are dead" };
@@ -365,9 +375,9 @@ export function romanceable(person, character = null, { authored = null } = {}) 
   // `_gen.romanceEligible === false` means minor. Its absence says nothing either way.
   if ((person._gen && person._gen.romanceEligible === false) || isMinorSubject(person)) return { ok: false, why: "not an adult" };
   // ⛔ CCODE-1127 (Erik, 12-18: "She can be romanced once she takes her woman shape"): a record that names the shape romance waits for is refused in
-  // any other. Aevi is a constellation of motes until she takes hers. ⚠️ Nothing in play gives anyone a `shape` yet, so for now this refuses.
+  // any other. Aevi is a constellation of motes until she takes hers: at bond 3 with her (CCODE-1130, `shapeNow`).
   const shape = person.romanceShape ?? authored?.romanceShape;
-  if (shape && String(person.shape || "") !== shape) { const she = /^she/i.test(String(person.pronouns || "")), he = /^he/i.test(String(person.pronouns || ""));
+  if (shape && shapeNow(person, character, { authored }) !== shape) { const she = /^she/i.test(String(person.pronouns || "")), he = /^he/i.test(String(person.pronouns || ""));
     return { ok: false, why: `not until ${she ? "she takes her" : he ? "he takes his" : "they take their"} ${shape} shape` }; }
   const said = person.romanceEligible ?? authored?.romanceEligible;
   if (said === false) return { ok: false, why: "not open to romance" };
@@ -1639,9 +1649,9 @@ export function sexUnsaid(n) {
  * one: first what their own record already says (their gender, else how they are spoken of), and the rest from one small read of who they are, which follows the
  * record where it says and chooses as the story's author would where it doesn't. "none" stays the answer for a being that has none. */
 /** What a person's own record already says their sex is, or null. Pure. */
-export const sexOnRecord = (n) => normalizeSex(n?.sex) || (NO_BODY.test(`${n?.people || ""} ${n?.kind || ""}`) ? null : sexFromGender(n?.gender) || sexFromGender(n?.pronouns));
-// ⚠️ A being that may have none is never settled by a word for how it is spoken of: Aevi is spoken of as "she" and was ruled to have none (CCODE-468). The read decides.
-const NO_BODY = /\b(construct|spirit|mote|automaton|golem|elemental|intelligence)s?\b/i;
+// ⛔ CCODE-1130 (Erik, 12-18: "In this game sex and gender are the same", and "Aevi is a woman"): a word for how somebody is spoken of IS their sex, for a
+// construct or a spirit as for anyone. This read once exempted them, with Aevi as the reason (CCODE-468); she is a woman now. Coil, "it", has none to read.
+export const sexOnRecord = (n) => normalizeSex(n?.sex) || sexFromGender(n?.gender) || sexFromGender(n?.pronouns);
 /** Give everybody whose record already says one their sex. Changes `character`; returns how many were given one. */
 export function fillSexFromRecord(character) {
   let filled = 0;

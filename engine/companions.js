@@ -229,7 +229,9 @@ export function companionsForGM(activeCompanions, character = null, rules = null
     const memLine = memory ? `\nWhat it has witnessed at your side (its memory — let it refer to this as shared history, in character; never as a list): ${memory}` : "";
     // ⛔ CCODE-444 (Erik: "the same for companion sink and well effects"): an aura the character has stilled moves no ground — say so
     const stilled = character?.aurasOff?.[c.id] && Number(c.substrateAura) ? `\nIts aura is STILLED at the character's word: it moves no ground now. Narrate the quiet, not the field.` : "";
-    return companionLine(c) + bondLine + memLine + stilled;
+    const pos = /^she/i.test(String(c.pronouns || "")) ? "her" : /^he/i.test(String(c.pronouns || "")) ? "his" : "their";
+    const shaped = c.shape ? `\nAt this bond ${c.name} has taken ${pos} ${c.shape} shape, and keeps it. Describe ${c.name} in it.` : "";   // CCODE-1130
+    return companionLine(c) + bondLine + memLine + stilled + shaped;
   }).join("\n\n");
 }
 
@@ -340,6 +342,8 @@ export function companionAs(base, character = {}) {
   // record for whoever draws and writes the last stage, and the page that asks who stays with you printed it. Until that stage, they are what they seem.
   else if (!chosen && seemsStill(base, character)) c = { ...c, gender: null, sex: null, pronouns: `${base.presents.as}/its`, seems: base.presents.as };
   if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
+  // ⛔ CCODE-1130 (Erik, 12-18): an Aevi-style companion takes a shape at a bond (`shapeAt: { bond, shape }`): Aevi, her woman shape at bond 3
+  if (base.shapeAt?.shape && (Number(character?.companionBonds?.[base.id]) || 0) >= (Number(base.shapeAt.bond) || 0)) c = { ...c, shape: String(base.shapeAt.shape) };
   return dn ? { ...c, name: dn, canonicalName: base.name } : c;
 }
 

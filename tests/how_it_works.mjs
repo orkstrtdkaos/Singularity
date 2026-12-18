@@ -47284,19 +47284,21 @@ console.log("\n── §627 · every character and every person has a sex (CCODE
     ann: { id: "ann", name: "Ann Reed", gender: "woman" }, bo: { id: "bo", name: "Bo Tarn", pronouns: "he/him" }, nyx: { id: "nyx", name: "Nyx", pronouns: "they/them", role: "a ferrywright", relationship: 3 },
     dot: { id: "dot", name: "Dot", people: "construct", pronouns: "she/her", role: "a lamp that walks" }, kel: { id: "kel", name: "Kel", sex: "male", gender: "woman" },
     old: { id: "old", name: "Old Ash", status: "dead", gender: "nonbinary" }, sam: { id: "sam", name: "Sam Pike", role: "a boatman", relationship: 1 } } };
+  // widened by CCODE-1130 (Erik, 12-18: "In this game sex and gender are the same", and "Aevi is a woman"): a construct spoken of as she is a woman too, so Dot is
+  // settled by her pronouns now and is no longer asked about; "it" and a gender that settles no sex still settle none
   const filled = N.fillSexFromRecord(c), r = c.npcRegistry;
   check("§627: what a person's own record says settles it: their gender, else how they are spoken of; a sex already recorded is never changed",
-    filled === 2 && r.ann.sex === "female" && r.ann._sexFrom === "gender" && r.bo.sex === "male" && r.bo._sexFrom === "pronouns" && r.kel.sex === "male" && N.sexOnRecord({ pronouns: "she/her" }) === "female");
-  check("§627: ⛔ a being that may have none isn't settled by a word for how it is spoken of, and a gender that settles no sex settles none",
-    r.dot.sex == null && N.sexOnRecord(r.dot) === null && r.nyx.sex == null && r.old.sex == null && N.sexOnRecord({ gender: "nonbinary" }) === null);
+    filled === 3 && r.dot.sex === "female" && r.dot._sexFrom === "pronouns" && r.ann.sex === "female" && r.ann._sexFrom === "gender" && r.bo.sex === "male" && r.bo._sexFrom === "pronouns" && r.kel.sex === "male" && N.sexOnRecord({ pronouns: "she/her" }) === "female");
+  check("§627: ⛔ a gender that settles no sex settles none, and \"it\" says none (a construct's she is a woman's, CCODE-1130)",
+    !N.sexOnRecord({ people: "construct", pronouns: "it/its" }) && r.nyx.sex == null && r.old.sex == null && N.sexOnRecord({ gender: "nonbinary" }) === null);
   const left = N.sexesToAllocate(c), ask = N.allocateAsk(left);
   check("§627: the rest are read, the living first and those closest first, each with what is written about them",
-    left.map(p => p.id).join() === "nyx,sam,dot,old" && /^- nyx: Nyx — a ferrywright\. spoken of as they\/them/m.test(ask.user) && /- dot: Dot — a lamp that walks\. construct/.test(ask.user)
+    left.map(p => p.id).join() === "nyx,sam,old" && /^- nyx: Nyx — a ferrywright\. spoken of as they\/them/m.test(ask.user)
     && /Where it says, follow it/.test(ask.system) && /choose what fits them, as the author of the story would/.test(ask.system) && /"none" is only for a being that has no sex/.test(ask.system) && /Never for a person who simply hasn't been described/.test(ask.system));
   const got = N.readAllocation('Here: {"nyx": "female", "sam": "Male", "dot": "none", "old": "unknown", "zed": "male"}', left.map(p => p.id));
   check("§627: ⛔ only the ones asked about, and only female, male or none, are taken from the answer, and none is written over a sex already given",
-    JSON.stringify(got) === '{"nyx":"female","sam":"male","dot":"none"}' && N.readAllocation("no json", ["nyx"]) && !Object.keys(N.readAllocation("no json", ["nyx"])).length
-    && N.giveSexes(c, { ...got, ann: "male" }) === 3 && r.nyx.sex === "female" && r.nyx._sexFrom === "read" && r.dot.sex === "none" && r.ann.sex === "female" && N.sexesToAllocate(c).map(p => p.id).join() === "old");
+    JSON.stringify(got) === '{"nyx":"female","sam":"male"}' && N.readAllocation("no json", ["nyx"]) && !Object.keys(N.readAllocation("no json", ["nyx"])).length
+    && N.giveSexes(c, { ...got, ann: "male", dot: "none" }) === 2 && r.nyx.sex === "female" && r.nyx._sexFrom === "read" && r.dot.sex === "female" && r.ann.sex === "female" && N.sexesToAllocate(c).map(p => p.id).join() === "old");
   check("§627: ⛔ no door of creation goes on without one, and the choice says why",
     /\["", "— choose one —"\]/.test(A) && !/unset \(cannot be romanced\)/.test(A) && /const valid = state\.name\.trim\(\)\.length > 0 && !!state\.sex && left === 0;/.test(A) && /!state\.sex && "a sex"/.test(A)
     && /id="dr-confirm" \$\{d\.primary && state\.sex \? "" : "disabled"\}/.test(A) && /id="p-go" \$\{state\.name\.trim\(\) && state\.sex \? "" : "disabled"\}/.test(A)
@@ -50335,6 +50337,40 @@ console.log("\n── §764 · the skill glass, reviewed (CCODE-1129) ──");
   const trs = new Set(DATA.traditions.map(t => t.id)), baked = new Set(DATA.crafts.map(c => c.id)), unbaked = Object.values(byId).filter(a => trs.has(a.tradition) && !baked.has(a.id) && !String(a.id).startsWith("_"));
   check("§764: ⛔ CONTENT: what the glass baked is the game's: every craft it shows is one the game has, by the same name, cost and level where it says one, and none is missing (rebuild: po/ref/skill_glass/build.py)",
     DATA.crafts.length >= 400 && stale.length === 0 && unbaked.length === 0, `${stale.slice(0, 5).map(c => c.id).join(", ")} | missing ${unbaked.slice(0, 5).map(a => a.id).join(", ")}`);
+}
+
+/* ═════ §765 — AEVI TAKES HER WOMAN SHAPE AT BOND 3, AND THE COMPANION IS PART OF THE LEGEND (CCODE-1130; Erik 12-18) ═════
+ * "Aevi takes her shape at bond rank 3 for Aevi style companions... Cellaceron's aevi is also part of the legendary Aevi... so we need to tie that up."
+ * A record that takes a shape at a bond (`shapeAt`) is in it once the bond with them, or with the companion that is part of them, reaches it; romance asks
+ * that shape (`romanceShape`). The companion names the legend it is part of (`legendId`), the legend names its companion (`companionId`). A save that step 68
+ * renamed wholesale gets its companion back: the person stays the legend, the companion its own id with its bond. And "sex and gender are the same". */
+console.log("\n── §765 · Aevi's woman shape, and the companion who is part of the legend (CCODE-1130) ──");
+{
+  const N = await import("../engine/npcs.js"), K = await import("../engine/companions.js"), D = await import("../engine/death.js"), R = await import("../engine/reconcile.js");
+  const { loadContentHeadless: lch765 } = await import("./headless_content.mjs"), C = await lch765(), rules = C.rules || {};
+  const aevi = C.companions.aevi, legend = C.npcs.aevi_the_watcher, man = (b) => ({ name: "X", sex: "male", companionBonds: { aevi: b } });
+  check("§765: ⛔ the two records name each other and the shape: the companion is part of Aevi the Watcher, and both take her woman shape at bond 3",
+    aevi.legendId === "aevi_the_watcher" && legend.companionId === "aevi" && aevi.shapeAt?.bond === 3 && aevi.shapeAt.shape === "woman" && legend.shapeAt?.bond === 3 && aevi.romanceShape === "woman" && legend.romanceShape === "woman");
+  check("§765: ⛔ the shape comes with the bond: none at 2, a woman at 3, for the companion and for the legend through her (and a shape given in play wins)",
+    N.shapeNow(K.companionAs(aevi, man(2)), man(2)) === null && N.shapeNow(K.companionAs(aevi, man(3)), man(3)) === "woman"
+    && N.shapeNow({ id: "aevi_the_watcher" }, man(3), { authored: legend }) === "woman" && N.shapeNow({ id: "aevi_the_watcher" }, man(2), { authored: legend }) === null && N.shapeNow({ shape: "mist" }, null) === "mist");
+  check("§765: ⛔ romance waits for it: refused at bond 2 with the reason, open at 3 (between a man and a woman only)",
+    N.romanceable(K.companionAs(aevi, man(2)), man(2)).why === "not until she takes her woman shape" && N.romanceable(K.companionAs(aevi, man(3)), man(3)).ok === true
+    && N.romanceable(K.companionAs(aevi, man(3)), { ...man(3), sex: "female" }).ok === false);
+  const told = K.companionsForGM([K.companionAs(aevi, man(4))], man(4), rules) || "";
+  check("§765: the storyteller is told she has taken it, and the companion carries it", K.companionAs(aevi, man(4)).shape === "woman" && /has taken her woman shape, and keeps it/.test(told) && !K.companionAs(aevi, man(1)).shape, told.slice(-160));
+  const ch = { id: "char-t", name: "T", sex: "male", companions: ["aevi_the_watcher"], companionBonds: { aevi_the_watcher: 10 }, bondLog: [{ companionId: "aevi_the_watcher", delta: 1 }, { companionId: "bristle", delta: 1 }],
+    npcRegistry: { aevi_the_watcher: { id: "aevi_the_watcher", name: "Aevi", relationship: 3, sex: "none", gender: "nonbinary", pronouns: "they/them", linkedByReveal: { authoredId: "aevi_the_watcher", fromId: "aevi" } } } };
+  const step = (R.CHARACTER_STEPS || []).find(s => s.version === 107) || null;
+  const out = step ? step.apply(ch, { content: C }) : null, again = step ? step.apply(ch, { content: C }) : null, reg = ch.npcRegistry.aevi_the_watcher;
+  check("§765: ⛔ a save renamed wholesale gets its companion back: the person stays the legend, the companion its own id with its bond, the two linked, once",
+    !!step && JSON.stringify(ch.companions) === '["aevi"]' && ch.companionBonds.aevi === 10 && ch.companionBonds.aevi_the_watcher === undefined && ch.bondLog[0].companionId === "aevi" && ch.bondLog[1].companionId === "bristle"
+    && reg.companionId === "aevi" && reg.sex === "female" && reg.pronouns === "she/her" && (out?.applied || []).length === 1 && Object.keys(again || {}).length === 0
+    && K.activeCompanions(ch, C.companions).map(c => c.id).join() === "aevi", JSON.stringify({ companions: ch.companions, out, again }));
+  check("§765: ⛔ …and the bond with the companion is the bond with the legend, for who would come for you too",
+    D.whoComesFor(ch, { aevi_the_watcher: reg }, { rules })[0]?.bond === 10 && N.romanceable(reg, ch, { authored: legend }).ok === true);
+  check("§765: ⛔ sex and gender are the same (Erik 12-18): a word for how a construct is spoken of is its sex too; \"it\" says none",
+    N.sexOnRecord({ people: "construct", gender: "she" }) === "female" && N.sexOnRecord({ people: "spirit", pronouns: "he/him" }) === "male" && !N.sexOnRecord({ pronouns: "it/its" }));
 }
 
 /* ══════════ REPORT ══════════ */

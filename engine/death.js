@@ -502,7 +502,8 @@ export function whoComesFor(character, people = {}, { rules = {}, rankFor = null
     if (n.status === "dead" || n.status === "departed") continue;
     // ⛔ CCODE-1122 (Aevi's death run, F3): a companion's bond is kept apart (`companionBonds`, by the same id), and this read only the registry's relationship. Silas's
     //  raven Marrow reads bond 10 there and 2 here, so the panel said the one person built to walk that road wouldn't bother. The larger of the two
-    const bond = Math.max(Number(n.relationship) || 0, Number(character?.companionBonds?.[id]) || 0);
+    // CCODE-1130: …and with the companion that is part of them (`companionId` on the person: Cellaceron's Aevi is part of Aevi the Watcher)
+    const bond = Math.max(Number(n.relationship) || 0, Number(character?.companionBonds?.[id]) || 0, n.companionId ? Number(character?.companionBonds?.[n.companionId]) || 0 : 0);
     const pledge = pledgeFrom(character, id);
     // ⛔ CCODE-1128: …and whether they would come at all asks the same bond. `wouldReachFor` reads `relationship`, so the raven at bond 10 "had no particular reason"
     const would = wouldReachFor(character, { ...n, relationship: bond }, { rules });

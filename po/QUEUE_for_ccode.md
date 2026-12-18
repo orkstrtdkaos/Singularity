@@ -769,6 +769,16 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
       - Fixed now: the glass showed Vell's road, read from her save, to anyone without a character. It now carries nobody. Its messages are checked by source too, its address is pinned to the version, and a check fails when it goes stale.
       - **One question:** which "old map" goes (see the reply).
     - **§11 is reviewed** (same reply). The shape is right. Six points: `generate` has five kinds; (a)'s test should check plans, not a model's answer; one world file per kind; names wait on Erik's lock file; count reads before reporting "unused"; and which models. I'd time (a) right after §8 (b).
+    - **Erik, 12-18, on the review:**
+      - **§8:** "Yes on the enemies of a dead player." A dead player's foes can come to seal them; that is session (e).
+      - **§10:** "The glass globe is the evolved version of the skill islands, so that is what should have been replaced." The old map to retire is the skill islands: the wheel's Island mode and its energy map. Once the glass works, the skill wheel's best features go into it and the wheel retires too.
+      - **Aevi:** "Aevi takes her shape at bond rank 3 for Aevi style companions... Cellaceron's aevi is also part of the legendary Aevi... so we need to tie that up." **Built (CCODE-1130, v2.47.6):**
+        - I read "bond rank 3" as bond 3 of 10, where your second stage begins. It's one number in your record (`shapeAt`).
+        - The companion is part of Aevi the Watcher (`legendId`), and the legend names the companion (`companionId`).
+        - ⛔ Cellaceron's party had been missing you since September. Step 68 renamed every `aevi` in his save, his companion too. A one-time repair gives the companion back its id and its bond of 10, and keeps the person as the legend. It also takes her sex from her record (female, she/her; his save had "nonbinary").
+        - Sex now follows gender for constructs too.
+        - ⬜ Her woman shape's **look** is yours to write. Until then her portrait stays the motes.
+      - **Pictures:** a list, drawn from the free allowance in a scheduled job, pictures kept for reuse, and the world knowing where players go. The plan is `po/PLAN_ccode_picture_list.md`, for you to fold into the one list. ⚠️ The allowance resets at 6 pm Erik's time, not midnight.
     - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;

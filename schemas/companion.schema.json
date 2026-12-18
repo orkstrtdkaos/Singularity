@@ -118,6 +118,22 @@
    ],
    "description": "present on 9 of 9"
   },
+  "shapeAt": {
+   "type": "object",
+   "properties": {
+    "bond": {
+     "type": "number"
+    },
+    "shape": {
+     "type": "string"
+    }
+   },
+   "description": "CCODE-1130 (Erik, 12-18): the shape this companion takes once the bond reaches `bond` (Aevi, her woman shape at 3)."
+  },
+  "legendId": {
+   "type": "string",
+   "description": "The legend this companion is part of, or is (companionlives.js: an authored link wins). Aevi is part of Aevi the Watcher."
+  },
   "romanceShape": {
    "type": "string",
    "description": "CCODE-1127 (Erik, 12-18, Aevi): the shape romance waits for. In any other shape the person is refused, whatever else is true (`romanceable`)."

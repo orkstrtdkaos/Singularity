@@ -3525,6 +3525,35 @@ export const CHARACTER_STEPS = [
       return dated ? { applied: [`${dated} meeting(s) dated on the world clock`] } : {};
     }
   },
+  {
+    version: 107, id: "a-companion-who-is-part-of-a-legend", playerFacing: true,
+    // ⛔ CCODE-1130 (Erik, 12-18: "Cellaceron's aevi is also part of the legendary Aevi... so we need to tie that up"). Step 68 made Cellaceron's Aevi one
+    // record with Aevi the Watcher by renaming every `aevi` in the save, and that renamed his COMPANION too: his party has listed `aevi_the_watcher`, which
+    // no companion is, so she has been missing from it since. The person stays the legend (the registry, the codex, the facts); the companion goes back to
+    // its own id with its bond, and the person carries the link (`companionId`), so the bond with one is the bond with the other. Generic: any companion
+    // whose record names the legend it is part of (`legendId`).
+    apply: (c, ctx) => {
+      const comps = ctx?.content?.companions || {}, list = Array.isArray(c?.companions) ? c.companions : null;
+      if (!list) return {};
+      const idOf = (e) => (typeof e === "string" ? e : e?.id), notes = [];
+      for (const def of Object.values(comps)) {
+        const L = def?.legendId; if (!L || !def.id) continue;
+        const at = list.findIndex(e => idOf(e) === L);
+        if (at < 0 || list.some(e => idOf(e) === def.id)) continue;
+        list[at] = typeof list[at] === "string" ? def.id : { ...list[at], id: def.id };
+        for (const k of ["companionBonds", "companionNames", "companionGenders"]) { const m = c[k]; if (m && typeof m === "object" && m[L] !== undefined && m[def.id] === undefined) { m[def.id] = m[L]; delete m[L]; } }
+        for (const e of Array.isArray(c.bondLog) ? c.bondLog : []) if (e && e.companionId === L) e.companionId = def.id;
+        const p = c.npcRegistry?.[L], rec = ctx?.content?.npcs?.[L];
+        if (p) {
+          p.companionId = def.id;
+          // one record (Erik, 09-18), and the rulings of 12-18: what the world's record says they are, they are here ("Aevi is a woman"; no non-binary)
+          if (rec?.sex && p.sex !== rec.sex) { p.sex = rec.sex; if (rec.gender) p.gender = rec.gender; if (rec.pronouns) p.pronouns = rec.pronouns; }
+        }
+        notes.push(`${def.name || def.id} travels with you again, part of the ${c.npcRegistry?.[L]?.name || def.name || "legend"} the world knows, and your bond is kept.`);
+      }
+      return notes.length ? { applied: notes } : {};
+    }
+  },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content
   // lands with SNG-017), Reach-tradition eligibility surfacing, universal-role tagging.
 ];

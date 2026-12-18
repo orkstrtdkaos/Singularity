@@ -378,3 +378,14 @@ This prototype draws everything with lines and circles on a flat canvas. Three w
 
 My lean: the first, with the second for backdrops, drawn by the graphics card. Three.js is the usual library for that in a browser. I have not tested any of this; the cut-out step is the part to try first, on one Ent.
 
+---
+
+## 19. Erik on prototype 11, and prototype 12 [A, 12-17]
+
+**[E] 12-17 18:43**, with a picture of the Stillhold's lanes from above: "pretty good. the bottom labels got out of whack though. we might want to show shadow skills when we click on one that has multiple action types, but its placement can be the first level and first use listed. search bar is ok, but maybe an autofill too from the relevant ability action words. agree on the painted cut outs for now."
+
+- **Lane names** stand on their own lanes at both ends, from any angle. I had nudged the gate-end ones sideways on the screen, which only worked from the side. Where the lanes are too close to read at the gate end, only the seat end is named. In this view the seat's own name moves above its emblem, out of the lane names' way.
+- **Shadows.** In the lanes view, point at or open a craft with more than one kind of act: a faint copy stands in the lane of each other act, joined to it by a dotted line and marked "also: ward". The craft itself stays where its first act puts it.
+- **Suggestions.** Click in the search box: on a plate it offers the acts that people's crafts can do, in the world view every act, narrowing as you type, with matching craft names under them. Choosing an act on a plate lights the crafts that do it; in the world view it opens the list across every people.
+- **[E] Painted cut-outs** are the way to make scenery real "for now".
+

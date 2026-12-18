@@ -13,6 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #crumb{position:fixed;left:14px;top:12px;font-size:15px;text-shadow:0 1px 6px #000;z-index:3}
 #crumb button{background:none;border:0;padding:2px 0;color:var(--gold)}
 #crumb .here{color:var(--ink)}
+#sugg{position:fixed;left:12px;bottom:58px;display:none;gap:6px;flex-wrap:wrap;z-index:4;max-width:min(560px,calc(100% - 24px));background:rgba(8,10,20,.92);border:1px solid var(--line);border-radius:12px;padding:8px}#sugg button{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:inherit}#sugg .sub{width:100%;font-size:11.5px;color:var(--dim)}
 #bar{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:3;max-width:calc(100% - 24px)}
 #bar input,#bar button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);backdrop-filter:blur(6px)}
 #bar input{width:150px;outline:none}
@@ -36,8 +37,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <canvas id="cv" aria-label="A glass orb holding the world of crafts. Drag to turn it, tap a people to go there."></canvas>
 <div id="crumb"></div>
 <div id="card"></div>
+<div id="sugg"></div>
 <div id="bar">
-  <input id="q" placeholder="A craft, or an act: heal" list="acts" autocomplete="off" aria-label="Find a craft">
+  <input id="q" placeholder="A craft, or an act: heal" autocomplete="off" aria-label="Find a craft">
   <button id="mine" aria-pressed="false"></button>
   <button id="opp" style="display:none"></button>
   <button id="arcsBtn" aria-pressed="true">Arcs: on</button><button id="viewBtn" style="display:none">Showing: everything</button><button id="prev" style="display:none"></button><button id="next" style="display:none"></button>
@@ -502,7 +504,9 @@ Object.assign(SCENE, {
 const wrapText = (txt, n = 48) => { const out = []; let line = ""; for (const w of String(txt || "").split(" ")) { if ((line + " " + w).length > n && line) { out.push(line); line = w; } else line = line ? line + " " + w : w; } if (line) out.push(line); return out.slice(0, 4); };
 const gateS = (t) => t.gate.atSeat ? .9 : .6;
 function stations(t, items) { const k = reduce ? 0 : time, one = t.foots.length === 1;
-  if (laneMix > .2) FAMS.forEach(([fam], fi) => { const s0 = t.band[1][0] - .01, s1 = t.band[5][1] + .01, a = walk(t, s0, laneLat(fi), .004), b = walk(t, s1, laneLat(fi), .004); items.push({ z: -8.5, y: .004, run() { poly([a, b], null, col(t, .32 * laneMix, 14), 1); for (const [p3, dy] of [[a, 0], [b, 0]]) { const q = P(p3); if (q) label(LANEWORD[fam] || fam, q.x + (p3 === a ? -28 - (fi % 2) * 50 : 30), q.y + 4, { c: `rgba(242,196,107,${.95 * laneMix})`, size: 12, weight: 600, force: true }); } } }); });
+  if (laneMix > .2) { const s0 = t.band[1][0] - .012, s1 = t.band[5][1] + .012, g0 = P(walk(t, s0 - .02, laneLat(0), .004)), g1 = P(walk(t, s0 - .02, laneLat(1), .004)), roomy = g0 && g1 && Math.hypot(g0.x - g1.x, g0.y - g1.y) > 40;
+    FAMS.forEach(([fam], fi) => { const a = walk(t, s0, laneLat(fi), .004), b = walk(t, s1, laneLat(fi), .004), la = walk(t, s0 - .02, laneLat(fi), .004), lb = walk(t, s1 + .02, laneLat(fi), .004); items.push({ z: -8.5, y: .004, run() { poly([a, b], null, col(t, .32 * laneMix, 14), 1); } });
+      items.push({ z: 9, y: .01, run() { const o = { c: `rgba(242,196,107,${.95 * laneMix})`, size: 12, weight: 600 }, qb = P(lb), qa = roomy && P(la); if (qb) label(LANEWORD[fam] || fam, qb.x, qb.y + 4, { ...o, force: true }); if (qa) label(LANEWORD[fam] || fam, qa.x, qa.y + 4, { ...o, force: true }); } }); }); }
   if (view === "people" && t.pbands) { const names = TIERWORD.slice(); t.pbands.forEach((b, k2) => { if (!t.folk.some(p => p.k === k2 && !p.pc)) return; for (const sd of [-1, 1]) { const q0 = walk(t, (b[0] + b[1]) / 2, sd * (k2 === 4 ? .1 : .175), 0); items.push({ z: 8, y: .01, run() { const q = P(q0); if (q) label(names[k2], q.x, q.y + (sd > 0 ? 18 : -8), { c: "#f2c46b", size: 13, weight: 600, force: true }); } }); } const e0 = walk(t, b[0], -.16, .004), e1 = walk(t, b[0], .16, .004); items.push({ z: -8.6, y: .004, run() { poly([e0, e1], null, "rgba(242,196,107,.4)", 1); } }); }); if (t.folk.some(p => p.pc)) { const q0 = walk(t, 1.36, .09, 0); items.push({ z: 8, y: .01, run() { const q = P(q0); if (q) label("Precursors", q.x, q.y + 18, { c: "rgba(190,230,255,.95)", size: 13, weight: 600, force: true }); } }); } }
   if (view !== "crafts") for (const j of (t.jewels || [])) it(items, walk(t, clamp(j.at, .25, .98), -.185, 0), q => { const r = clamp(q.s * .016, 6, 18), near = Math.hypot(q.x - ptr.x, q.y - r - ptr.y) < 22, cs = j.poles.slice(0, 2).map(p => col(TBY[p[2]], 1, 8)); glow(q.x, q.y - r, r * (near ? 3 : 2.2), j.both ? "rgba(255,255,255,.5)" : "rgba(255,230,170,.3)"); for (const [sd, c] of [[-1, cs[0]], [1, cs[1] || cs[0]]]) { g.fillStyle = c; g.beginPath(); g.moveTo(q.x, q.y - r * 2); g.lineTo(q.x + sd * r * .8, q.y - r); g.lineTo(q.x, q.y); g.closePath(); g.fill(); } g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 1; g.beginPath(); g.moveTo(q.x, q.y - r * 2); g.lineTo(q.x + r * .8, q.y - r); g.lineTo(q.x, q.y); g.lineTo(q.x - r * .8, q.y - r); g.closePath(); g.stroke(); if (near || j.both) label(j.n, q.x, q.y + 13, { c: "#fff", size: 11.5, force: near });
     hits.push({ x: q.x, y: q.y - r, r: 18, kind: "spot", spot: { n: j.n, sub: (j.both ? "Both ends of one axis run hot here · " : "More than one pole runs hot here · ") + j.poles.map(p => p[0] + " " + Math.round(p[1] * 100)).join(", "), say: j.say } }); }, .01, true);
@@ -597,7 +601,7 @@ function frame(now) {
     // the seat, with the people's emblem large over it
     const seatP = walk(t, 1.03), sq = P(seatP);
     if (sq) items.push({ z: sq.z, y: seatP[1], run() { const r = clamp(sq.s * (cam.focus > .4 && t === cur ? (SCENE[t.id] ? .03 : .085) : .034), 7, 96); g.globalAlpha = fd; glow(sq.x, sq.y, r * 2.2, col(t, .3)); emblem(t, sq.x, sq.y, r, t.i * .37); g.globalAlpha = 1;
-      if (fd > .5) { if (mode === "orb") { if (sq.z > -.25) label(t.name.replace(/^The /, ""), sq.x, sq.y + r + 15, { c: col(t, 1, 10), a: clamp(.55 + sq.z * .6, .35, 1), size: 12.5 }); } else if (t === cur) label("Seat · " + t.seat + (t.peril ? " · peril " + t.peril + " of 5" : ""), sq.x, sq.y + r + (SCENE[t.id] ? 34 : 16), { c: col(t, 1, 12), force: true, size: 13 }); }
+      if (fd > .5) { if (mode === "orb") { if (sq.z > -.25) label(t.name.replace(/^The /, ""), sq.x, sq.y + r + 15, { c: col(t, 1, 10), a: clamp(.55 + sq.z * .6, .35, 1), size: 12.5 }); } else if (t === cur) label("Seat · " + t.seat + (t.peril ? " · peril " + t.peril + " of 5" : ""), sq.x, laneMix > .5 ? sq.y - r - 26 : sq.y + r + (SCENE[t.id] ? 34 : 16), { c: col(t, 1, 12), force: true, size: 13 }); }
       hits.push({ x: sq.x, y: sq.y, r: Math.max(22, r * 1.4), kind: "t", t }); } });
     // its crafts: a mote from far off, the emblem itself from near
     for (const c of t.crafts) { if (t === cur && view === "people" && cam.focus > .4) continue; const cpos = t === cur && cam.focus > 0 ? craftAt(t, c) : c.pos, q = P(cpos); if (!q) continue;
@@ -619,6 +623,8 @@ function frame(now) {
         if (PLAN.has(c.id)) { glow(q.x, q.y, r * 2.4, "rgba(127,227,208,.5)"); g.globalAlpha = a; g.fillStyle = "rgba(127,227,208,.28)"; g.beginPath(); g.arc(q.x, q.y, r * 1.3, 0, TAU); g.fill(); g.strokeStyle = "#7fe3d0"; g.lineWidth = 1.8; g.setLineDash([3, 3]); g.beginPath(); g.arc(q.x, q.y, r * 1.5 + 3, 0, TAU); g.stroke(); g.setLineDash([]); }
         if (mineOn && mine) { g.strokeStyle = "#f2c46b"; g.lineWidth = 1.6; g.beginPath(); g.arc(q.x, q.y, r * 1.45 + 2, 0, TAU); g.stroke(); }
         if (mineOn && next) { const u = reduce ? .5 : (time * .7 + c.i * .13) % 1; g.strokeStyle = `rgba(242,196,107,${1 - u})`; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r * (1.3 + u * 1.2) + 2, 0, TAU); g.stroke(); }
+        if (inPlate && laneMix > .5 && (isSel || near > .6)) { const first = (c.fn || []).find(f => FAM[f] === c.f); for (const f of (c.fn || [])) { if (f === first || FAMX[FAM[f]] === undefined) continue; const verbs = FAMS[FAMX[FAM[f]]][1], sp = P(walk(t, c.ls, laneLat(FAMX[FAM[f]]) + (verbs.indexOf(f) - (verbs.length - 1) / 2) * .007, .03)); if (!sp) continue;
+            g.strokeStyle = col(t, .55, 16); g.lineWidth = 1; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(sp.x, sp.y); g.stroke(); g.setLineDash([]); g.globalAlpha = .42; emblem(t, sp.x, sp.y, r * .8, c.i * .618, c); g.globalAlpha = 1; g.strokeStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.arc(sp.x, sp.y, r * .95, 0, TAU); g.stroke(); label("also: " + f, sp.x, sp.y + r + 12, { c: "rgba(239,231,214,.95)", size: 11, force: true }); } }   // its shadows: the same craft, faint, in the lane of each other act it has
         if (hitQ && !inPlate) { g.strokeStyle = "#fff"; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r + 5, 0, TAU); g.stroke(); }
         g.globalAlpha = 1;
         if (inPlate && a > .2 && (mode === "plate" || isSel)) { const o = { c: isSel ? "#fff" : mine && mineOn ? "#f2c46b" : "#efe7d6", a: clamp(a, .4, 1), size: 12 }; if (isSel) label(c.n, q.x, q.y - r * 1.5 - 8, { ...o, force: true, size: 14, weight: 600 }); else if (near < .5) { o.a *= .78; label(c.n, q.x, q.y + r * 1.5 + 12, o) || label(c.n, q.x, q.y - r * 1.35 - 5, o); } }
@@ -745,7 +751,12 @@ $("viewBtn").onclick = () => { view = view === "all" ? "crafts" : view === "craf
 $("opp").onclick = goOpposite; $("prev").onclick = () => goStep(-1); $("next").onclick = () => goStep(1);
 $("home").onclick = () => { if (cur) { flyTo(plateCam(cur), 700); } };
 const mb = $("mine"); mb.textContent = DATA.mine.name.split(" ")[0] + "'s road"; mb.onclick = () => { mineOn = !mineOn; mb.setAttribute("aria-pressed", mineOn); if (mode !== "orb") showCard(); };
-$("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); if (mode === "orb" && !hub && !arcSel) showCard(); });
+function suggest() { const box = $("sugg"), typed = $("q").value.trim().toLowerCase(), here = mode !== "orb" && cur ? (cur.prof.cover || []) : [...ACTS].sort(), acts = here.filter(a => !typed || a.startsWith(typed)), names = typed.length >= 2 ? C.filter(c => TBY[c.tr] && c.n.toLowerCase().includes(typed) && (mode === "orb" || c.tr === cur.id)).slice(0, 6) : [];
+  if (document.activeElement !== $("q") || (!acts.length && !names.length)) { box.style.display = "none"; return; } box.innerHTML = (acts.length ? `<span class="sub">${mode !== "orb" && cur ? "What " + esc(cur.name.replace(/^The /, "the ")) + " can do" : "Kinds of act"}</span>` + acts.map(a => `<button data-sact="${a}">${a}</button>`).join("") : "") + (names.length ? `<span class="sub">Crafts</span>` + names.map(c => `<button data-craft="${c.id}">${esc(c.n)}</button>`).join("") : ""); box.style.display = "flex"; }
+function applyAct(a) { $("q").value = a; query = a; if (mode !== "orb" && cur) { actFilter = a; query = ""; $("q").value = ""; } showCard(); $("sugg").style.display = "none"; $("q").blur(); }
+$("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); if (mode !== "orb" && cur && ACTS.has(query)) { actFilter = query; showCard(); } else if (mode === "orb" && !hub && !arcSel) showCard(); suggest(); });
+$("q").addEventListener("focus", suggest); $("q").addEventListener("blur", () => setTimeout(() => { $("sugg").style.display = "none"; }, 180));
+$("sugg").addEventListener("mousedown", (e) => { const b = e.target.closest("[data-sact]"); if (b) { e.preventDefault(); applyAct(b.dataset.sact); } });
 { const dl = document.createElement("datalist"); dl.id = "acts"; dl.innerHTML = [...ACTS].sort().map(a => `<option value="${a}">`).join(""); document.body.appendChild(dl); }
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query) { const c = C.find(c => c.n.toLowerCase().includes(query) && TBY[c.tr]); if (c) { e.target.blur(); goCraft(c); } } });
 

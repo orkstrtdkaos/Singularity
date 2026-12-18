@@ -21,7 +21,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment, lookAtFigure } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords, setPortraitWorld } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.0";
+const APP_VERSION = "2.47.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1201,6 +1201,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   try {
     CONTENT = await loadContent();
     applyDevDials();   // SNG-263 r4: dev-only live balance overrides, applied over the loaded content
+    setPortraitWorld(CONTENT);   // CCODE-1125: a portrait's words read a people's dress, a place and an item's name from here
     setHeadsTall(CONTENT.rules?.pictures?.headsTall);   // CCODE-964 (§25 rule 3): how many heads tall, by age band, is content
     FN_INDEX = buildFunctionIndex(CONTENT.functionVocabulary); // SNG-124: verb→function-family index for coverage + badges
     GENERATABLE_TYPES = new Set(Object.keys(CONTENT.genSchemas || {})); // SNG-250 §5: derived, never a literal

@@ -50177,6 +50177,37 @@ console.log("\n── §759 · turning, and what losing costs (CCODE-1124) ─�
     && /"serviceDetail", "takenDetail"/.test(rd("engine/slots.js")) && /if \(takenDetail\) world\.push/.test(rd("engine/gm.js")));
 }
 
+/* ═════ §760 — WHAT A PORTRAIT ON THE AUTHOR'S SHEETS IS TOLD (CCODE-1125; Aevi's Q60 and Q61, the review of 191 first portraits) ═════
+ * The "show" words sent the look and nothing else of the body: 77 of 178 people with a sex had none in the words, and seven came back in underwear. Now: who (a grown
+ * person of their people, their sex, their age), the look, what they wear, how their people dress, what they hold, the style and "Everything worn is hand-made". Nobody
+ * who may be a child reaches here; nobody-to-see is drawn as their place. And two content checks: a look's pronouns match its sex; a look names a body or something worn. */
+console.log("\n── §760 · what a portrait is told (CCODE-1125) ──");
+{
+  const { loadContentHeadless: lch760 } = await import("./headless_content.mjs");
+  const C = await lch760(), S = await import("../engine/sheets.js"), ART = await import("../engine/art.js");
+  S.setPortraitWorld(C);
+  check("§760: ⛔ who is in the picture, from the record's sex (the body), people and age; androgynous and the body's sex for a nonbinary gender; an Ent is an Ent",
+    S.whoSaid({ sex: "female", people: "human", age: 45 }) === "A grown human woman of 45." && S.whoSaid({ sex: "male", people: "rootkin" }) === "A grown rootkin man."
+    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown androgynous human person, female-bodied." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown construct." && S.whoSaid({}) === "");
+  const quell = S.personFig(C.npcs.master_quell), w = S.sheetWords("show", quell) || "";
+  check("§760: ⛔ …and what they wear, how their people dress, and what they hold, from their gear and their people's look, ending hand-made (Master Quell)",
+    /A grown human man of 45\./.test(w) && /Wearing a good coat\./.test(w) && /Holding a ledger\./.test(w) && !/\bno pages\b/.test(w) && /Everything worn is hand-made\.$/.test(w) && /^One figure, full body from head to feet, standing, facing the viewer/.test(w), w);
+  const blaze = { id: "npc-x", look: "A tall broad woman with burn-scarred forearms", sex: "female", people: "human", tradition: "blazeborn" }, bw = S.sheetWords("show", blaze) || "";
+  check("§760: …a people's dress is their aesthetic's clothing sentences, never for a body that doesn't dress", /Dressed the way The Blazeborn dress: .*cloth/i.test(bw) && !/Dressed the way/.test(S.sheetWords("show", { ...blaze, people: "ent", look: "An old oak that walks" }) || ""), bw);
+  check("§760: ⛔ nobody who may be a child is drawn, and one there's nothing to see of is drawn as their place, with nobody in it",
+    S.sheetWords("show", { ...blaze, age: 12 }) === null && /Empty, and still/.test(S.sheetWords("show", { id: "npc-k", look: "Nothing to look at: a stillness", people: "precursor", homeLocation: "millbrook" }) || "") && !!ART.isMinorSubject({ age: 12 }));
+  const look = (p) => String(p.look || p.appearance || p.form || ""), people = Object.values(C.npcs || {});
+  const HE = /\b(?:he|him|his|himself)\b/i, SHE = /\b(?:she|her|hers|herself)\b/i;
+  const crossed = people.filter(p => (p.sex === "female" && HE.test(look(p)) && !SHE.test(look(p))) || (p.sex === "male" && SHE.test(look(p)) && !HE.test(look(p))));
+  check("§760: ⛔ CONTENT: a look's pronouns match the record's sex (how Vael's \"himself\" was found)", crossed.length === 0, crossed.map(p => p.id).join(", "));
+  const BODY = /\b(?:face|faced|hair|eyes?|hands?|tall|short|build|shoulders?|skin|body|beard|scar\w*|arms?|legs?|frame|young|old|aged|lean|broad|stout|slight|heavy|thin|small|large|huge|head|mouth|teeth|feathers?|fur|scales?|wings?|horns?|antlers?|bark|stone|glass|light|shape|figure|man|woman|child|girl|boy|elder|years?|middle)\b/i;
+  const WORN = /\b(?:coat|cloak|robes?|mail|armou?r|leathers?|hood|gown|dress\w*|tunic|boots?|cap|hat|mantle|veil|apron|vest|shirt|gloves?|sash|jerkin|scarf|wear\w*|worn|cloth\w*|clad|garb)\b/i;
+  const bare = people.filter(p => !(BODY.test(look(p)) || WORN.test(look(p))));
+  // ⚑ A RATCHET, NOT A WALL: 18 looks name neither on 12-18 (after Aevi's ten new lines), and the rest are hers to write. It may only go down.
+  check("§760: ⛔ CONTENT: a look names a body or something worn; the ones that don't may only grow fewer (18 on 12-18)", bare.length <= 18, `${bare.length}: ${bare.map(p => p.id).join(", ")}`);
+  check("§760: the game sets the world the words read from once its content is loaded", /applyDevDials\(\);[^\n]*\r?\n\s*setPortraitWorld\(CONTENT\);/.test(rd("app.js")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

@@ -50,6 +50,41 @@ export function groundOf(look) {
 }
 const lookOnly = look => String(look || "").replace(OWN_GROUND, "");
 /** The words one is drawn from: the record's own line and how to stand, and nothing else; for the figure, only what to keep of the portrait it is made from. Null when nothing is on file, and for anybody who may be a child. Pure. */
+/* ═════ ⛔ CCODE-1125 (Aevi's Q60 and Q61, the portrait review of 191 first portraits) — WHAT EVERY PORTRAIT ON THE AUTHOR'S SHEETS IS TOLD. The "show" words sent the look
+ *  and nothing else of the body: 77 of 178 people with a sex on their record had none in the words, and seven came back in underwear, because no clothes were sent.
+ *  Now, after the pose: WHO (a grown person of their people, their sex from `sex`, the body, R24; their age where written; androgynous and the body's sex for a nonbinary
+ *  gender; "An Ent."); the look as written; what they WEAR from their gear; how their people DRESS (the clothing sentences of their people's aesthetic, the layer the
+ *  ordinary picture already reads; never for bodies that don't dress); what they HOLD; and the style line with "Everything worn is hand-made." Nobody who may be a child
+ *  reaches here. One the record says there's nothing to see of is drawn as their place, empty. Nothing negative is said: a painter paints every word (§519). ═════ */
+let _portraitWorld = { aesthetics: {}, locations: {}, items: {} };
+/** The world the words read a people's dress, a place and an item's name from. Set once the content is loaded. */
+export function setPortraitWorld(content = {}) { _portraitWorld = { aesthetics: content?.traditionVisualAesthetics || {}, locations: content?.locations || {}, items: content?.items || {} }; }
+const NOT_DRESSED = /\b(?:ents?|precursors?|constructs?|dragons?|golems?)\b/i;
+const WORN = /\b(?:coat|cloak|robes?|mail|armou?r|leathers|hood|gown|dress|tunic|boots|cap|hat|mantle|veil|apron|vest|shirt|gloves|sash|jerkin|scarf|surcoat|tabard|breeches|trousers|skirt|habit|cassock|furs|helm|helmet|brigandine|gambeson|vestments?|livery|uniform|shawl|cowl)\b/i;
+const HELD = /\b(?:sword|blade|knife|dagger|staff|spear|bow|axe|hammer|mace|club|crossbow|lantern|lamp|ledger|book|quill|tongs|chisel|pick|scythe|sickle|crook|wand|rod|shield|flail|hook|net|whip|lute|harp|drum|flute|pipe|censer|scales|abacus)\b/i;
+const CLOTHES = /\b(?:wear\w*|worn|dress\w*|cloth\w*|robe\w*|coat\w*|cloak\w*|mantle\w*|hood\w*|tunic\w*|leather\w*|silk\w*|linen\w*|wool\w*|garment\w*|boot\w*|sash\w*|veil\w*|armou?r\w*|mail|jewel\w*|ornament\w*|embroider\w*|stitch\w*|sleeve\w*|collar\w*)\b/i;
+const cutName = (t) => String(t || "").split(/\s[—–-]\s|,|—/)[0].split(/\s(?:that|which|who|whose|without|never|with no|not|no|nobody|none)\b/i)[0].trim();   // the thing itself: a painter paints every word, a "never" too (§519)
+const gearName = (g) => cutName(typeof g === "string" ? (_portraitWorld.items?.[g]?.name || g) : (g?.name || _portraitWorld.items?.[g?.id || g?.item]?.name || g?.id || ""));
+/** Who is in the picture, in one line: "A grown human woman of 45." Empty when the record says nothing of a body. Pure. */
+export function whoSaid(fig) {
+  const people = String(fig?.people || "").replace(/\s*\([^)]*\)/g, "").trim(), sex = String(fig?.sex || "").toLowerCase(), gender = String(fig?.gender || "").toLowerCase();
+  if (/^ents?$/i.test(people)) return "An Ent.";
+  const noun = people && !/^(?:person|people)$/i.test(people) ? `${people} ` : "", age = fig?.age != null && String(fig.age).trim() ? ` of ${String(fig.age).trim()}` : "";
+  const body = sex === "female" ? "woman" : sex === "male" ? "man" : "";
+  if (/non-?binary|androgyn|agender|genderqueer/.test(gender) && body) return `A grown androgynous ${noun}person${age}, ${sex}-bodied.`;
+  if (!body) return sex === "none" || noun ? `A grown ${noun.trim() || "person"}${age}.` : "";
+  return `A grown ${noun}${body}${age}.`;
+}
+/** What they wear, how their people dress, and what they hold, each a line or empty. Pure (but for the world set at load). */
+export function dressSaid(fig) {
+  const gear = (Array.isArray(fig?.gear) ? fig.gear : []).map(gearName).filter(Boolean), people = String(fig?.people || "");
+  const worn = gear.filter(g => WORN.test(g)).slice(0, 3), held = gear.find(g => HELD.test(g) && !WORN.test(g)) || null;
+  const a = NOT_DRESSED.test(people) ? null : _portraitWorld.aesthetics?.[fig?.tradition] || _portraitWorld.aesthetics?.[fig?.domains?.primary] || null;
+  const said = String(a?.people || "").split(/(?<=[.!?])\s+/).filter(s => CLOTHES.test(s) && !/\b(?:no|without|nobody|never|not)\b/i.test(s)).slice(0, 2).join(" ").replace(/[.\s]+$/, "");
+  return { wearing: worn.length ? `Wearing ${worn.join(", ")}.` : "", dressed: said ? `Dressed the way ${a?.name || "their people"} dress: ${said}.` : "", holding: held ? `Holding ${held}.` : "" };
+}
+/** ⛔ Nothing to see (Akinetos, Kenosis): the record's people are precursors, or its look begins "Nothing to". Pure. */
+export const nothingToSee = (fig) => /^precursors?$/i.test(String(fig?.people || "").trim()) || /^\s*nothing to\b/i.test(String(fig?.look || ""));
 export function sheetWords(kind, fig, { from = null } = {}) {
   if (kind === "powerShow") return showcaseWords(fig);
   const line = up(plainForArt(kind === "power" ? powerAlone(lookOnly(fig?.powerLook)) : fig?.look)), ground = groundOf(fig?.powerLook);
@@ -57,8 +92,21 @@ export function sheetWords(kind, fig, { from = null } = {}) {
   // ⛔ §31.3: a craft's reference is made from its approved showcase, and keeps the power and nothing else of it
   const said = kind === "power" ? (refOf(from) ? `The same power as in image 1, and only the power: ${line}. Filling the picture, ${ground}, with nobody, no creature and no place from image 1. A painted study` : `${line}. The effect alone, filling the picture, ${ground}. A painted study`)   // CCODE-897 (F303)
     : kind === "sheet" ? (String(fig?.figureWords || "").trim().replace(/[.\s]+$/, "") || figureSaid(line))   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
+    : kind === "show" && nothingToSee(fig) ? placeSaid(fig)   // CCODE-1125: there's nobody to see, so their place, empty
+    : kind === "show" ? showSaid(fig, line)   // CCODE-1125: who, the look, what they wear, how their people dress, what they hold, the style, and hand-made
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
+}
+/** ⛔ CCODE-1125: a portrait's words, in Aevi's order after the pose: who, the look, what they wear, how their people dress, what they hold, the style, hand-made. Pure. */
+function showSaid(fig, line) {
+  const pose = `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}`;
+  const style = fig?.sheetStyle ? String(fig.sheetStyle).replace(/[.\s]+$/, "") : "low light from one side, plain dark ground", d = dressSaid(fig);
+  return `${pose}, ${style}. ${[whoSaid(fig), `${line}.`, d.wearing, d.dressed, d.holding].filter(Boolean).join(" ")}${fig?.sheetStyle ? "" : " A fantasy oil painting, rich brushwork."} Everything worn is hand-made.`;
+}
+/** ⛔ CCODE-1125: nobody to see, so the place they are of, with nobody in it. Pure (but for the world set at load). */
+function placeSaid(fig) {
+  const loc = _portraitWorld.locations?.[fig?.homeLocation] || null, what = String(loc?.description || loc?.appearance || loc?.look || "").trim().replace(/[.\s]+$/, "");
+  return `${loc?.name ? `${loc.name}` : "A place"}${what ? `: ${what}` : ""}. Empty, and still. A fantasy oil painting, rich brushwork`;
 }
 /** ⛔ §31.4 — WHAT A SHOWCASE IS TOLD, in this order: the craft's line, its subjects, its people's place, and the one style line. People in it are nobody in particular,
  *  of the craft's own people and in their dress, the face turned away, in shadow or small, so no picture invents a face a reference will later contradict (§31.2). Pure. */

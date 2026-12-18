@@ -352,3 +352,29 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 - **Mode and tail on the plate itself.** They are on the card; the plate does not yet show a craft as belonging to one shape of its people or to the far end.
 - **A chooser's view across peoples:** "show me everything in the world that heals, that I could learn next."
 
+---
+
+## 18. Erik on prototype 10, and prototype 11 [A, 12-17]
+
+**[E] 12-17 18:24:** "for the people view there should be tier labels on the edges so we know what they are, notable through mythic. for the skills only view it simplifies down nicely into tier as you move toward the seat. let's organize the skills in that view so they line up in their own lanes - at least the major labels and small movements left or right for the sub labels. I LOVE the arcs outside the glass look! i agree with your next steps. also consider what we could use to make the things like the ents and trees look a lot more realistic in the scenes once we make this for real."
+
+**What prototype 11 does:**
+
+- **Crafts only: eight lanes.** Each kind of act has its own lane running from the gate to the seat, named at both ends: Harm, Restore, Protect, Know, Shape, Sway, Move, Sustain. A craft stands in the lane of its first act, at its tier, and a small step left or right within the lane says which act of that kind it is (strike, break or hinder inside Harm). Crafts slide to their lanes when the view changes and slide back after. The lane words are mine for the catalogue's eight families; "Sway" stands for its INFLUENCE.
+- **People only: the standings are named** along both edges (Notables, Heroes, Epics, Legends, Mythic, Precursors), with a line across where each begins.
+- **The jewels.** A place where more than one pole runs hot stands on the far edge of every plate whose pole is hot there, as a gem in those peoples' two colours, set as far out along the walk as the pole runs there. Burnscar, where death and life both run hot, is on the Ashwardens' and the Rootkin's plates and is named without pointing. Tap one for its poles and its line. Twenty-seven such places are written, away from the seats.
+- **Marches.** The seams between a plate and its neighbours are marked "a March". That is all it says yet.
+- **A chooser across every people.** Type an act in the search box (it offers the list): every craft in the world that does it lights up, and a card lists them, first what she holds, then what is within her reach, then people by people. "heal": 37 crafts across 19 peoples.
+
+**Still open:** peril along the walk (the files give it at the seat and nowhere between); what a March holds; places that could come to be.
+
+**For when this is built for real: making Ents and trees look real [A]**
+
+This prototype draws everything with lines and circles on a flat canvas. Three ways up from there, cheapest first:
+
+1. **Painted cut-outs, standing in the scene.** The game already paints in each people's manner. Have it paint the things themselves (an Ent, an oak, a bramble, a lens tower) on a plain ground, cut the ground away, and stand each painting upright in the scene, always turned to face you. A few dozen per people, scattered and scaled. This is how the seats' pictures already sit behind the plates, taken one step further. It keeps the look the rest of the game has, and a new thing costs one picture. It needs one new step: cutting a painting out of its ground, which the painter does not do itself.
+2. **Depth in the paintings.** A second pass estimates how far away each part of a painting is, and the painting shifts a little as you turn the plate. The backdrops would stop looking like posters. Cheap to add once the scene is drawn by the graphics card and not line by line.
+3. **Real models.** Shaped Ents and trees with bark and leaves that the light falls across. The most real, and by far the most work: each is made by hand or bought, and they would need a painted finish to sit beside the rest of the game's art.
+
+My lean: the first, with the second for backdrops, drawn by the graphics card. Three.js is the usual library for that in a browser. I have not tested any of this; the cut-out step is the part to try first, on one Ent.
+

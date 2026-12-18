@@ -129,7 +129,8 @@
           "id"
         ],
         "vague": []
-      }
+      },
+      "pinned": true
     }
   ],
   "deeds": [
@@ -2272,8 +2273,8 @@
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4124,
-    "lastSharedReadAt": "2026-12-18T20:48:30.467Z",
+    "lastGenCount": 4125,
+    "lastSharedReadAt": "2026-12-18T21:02:00.749Z",
     "lastTickWorldDay": 171,
     "lastCanonWorldDay": 171,
     "pressureQueue": [
@@ -9934,7 +9935,7 @@
       }
     },
     "fatesReadWorldDay": 171,
-    "updatesToldTo": "2.49.1",
+    "updatesToldTo": "2.49.2",
     "newsLog": [
       {
         "day": 4,
@@ -12028,6 +12029,14 @@
         "worldDay": 171,
         "text": "The game was updated to v2.49.1 — 1 fixed.",
         "loggedAt": "2026-12-18T20:48:39.479Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.49.2",
+        "worldDay": 171,
+        "text": "The game was updated to v2.49.2 — 1 fixed.",
+        "loggedAt": "2026-12-18T21:02:06.350Z"
       }
     ],
     "seatsTaken": {
@@ -14692,8 +14701,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797626919494,
-  "rev": 547,
+  "updatedAt": 1797627752696,
+  "rev": 552,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15620,7 +15629,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797626549331,
+  "syncedAt": 1797626919494,
   "corrections": [
     {
       "kind": "gender",
@@ -15687,30 +15696,41 @@
     "ardent": 1
   },
   "_suggestCache": {
-    "level": 2,
+    "level": 4,
     "picks": [
       {
-        "abilityId": "greenlore",
-        "why": "At 7/10 progress this is the thing they said they want — field medicine and plant knowledge fills a real hole in a kit that can steady souls and sense the numinous but cannot yet treat a wound or identify what's safe to eat on the road.",
-        "fit": "aspiration"
-      },
-      {
-        "abilityId": "wayfinding",
-        "why": "Also at 7/10 progress and declared alongside Greenlore — reading trails and weather-sign pairs naturally with a cautious, patient character who already leans on knowledge crafts (Numen-Sense, Storykeeper) and who travels through diverse domains.",
-        "fit": "aspiration"
-      },
-      {
-        "abilityId": "mediators_tongue",
-        "why": "A social-9, generous-7, naive character who talks situations down and keeps peace has no formal arbitration craft yet — Mediator's Tongue gives their natural social instincts a structured mechanical expression rather than leaving them to improvise every tense moment.",
+        "abilityId": "stillness_field",
+        "why": "Your kit is almost all reading, talking and sustaining, but nothing holds a space still around you; Stillness Field gives you a quiet pocket that lets your social and cautious play work under pressure, and it rolls craft, your strong side.",
         "fit": "gap"
       },
       {
-        "abilityId": "hearthbinding",
-        "why": "Their four near-zero combat crafts (Brace, Strike, Break Away, Raise the Alarm) signal they are not a fighter — they are a sustainer; Hearthbinding turns a camp stop into genuine restoration for the group, which is exactly what a generous, cautious, patient character reaches for.",
+        "abilityId": "steady_hands",
+        "why": "You already reach for Steady the Soul and Unbroken Practice to hold people together, and Steady Hands extends that into the hands-on moment when someone is coming apart, rolling agility, one of your best attributes.",
         "fit": "synergy"
+      },
+      {
+        "abilityId": "public_grief",
+        "why": "Your amorous and social play-style runs on rapport, and Public Grief opens a feeling wide enough to carry your Storykeeper and Beastfriend work, rolling rapport at 4 where you are strong.",
+        "fit": "strength"
+      },
+      {
+        "abilityId": "resonant_shield",
+        "why": "Resonant Shield is one of your declared aspirations at 0 of 10, and it gives you a barrier against incoming force, a defence your offence-light, cautious kit lacks.",
+        "fit": "aspiration"
       }
     ],
-    "note": "Both aspirations are reachable right now with one skill point — you can only take one, so the real question is: do you need to treat injuries first (Greenlore) or find your way first (Wayfinding)? Everything else on this list is secondary to that choice."
+    "note": "The field is broad this level; the picks lean toward the defensive and social gaps your kit leaves open.",
+    "uses": {
+      "beastfriend": 3,
+      "storykeeper": 5,
+      "numen_sense": 11,
+      "steady_soul": 8,
+      "unbroken_practice": 2,
+      "the_kept_dark": 2,
+      "wayfinding": 14,
+      "greenlore": 13
+    },
+    "points": 5
   },
   "abilityImages": {
     "the_dimmed_meaning": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Dimmed%20Meaning%3A%20Strip%20numinous%20weight%20from%20a%20working%2C%20a%20symbol%2C%20or%20a%20belief%20%E2%80%94%20when%20meaning%20departs%2C%20what%20it%20was%20holding%20falls.%20%E2%80%94%20rendered%20in%20the%20aesthetic%20of%20the%20numinous%20tradition%3A%20pale%20gold%2C%20veil-white%2C%20thinning-air%20blue%3B%20almost%20nothing%20%E2%80%94%20meaning%20without%20matter%2C%20thinning%20veils%3B%20a%20light%20with%20no%20source%2C%20the%20mystic%20rumor%3B%20immaterial%2C%20half-there%2C%20reverent%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=1024&height=512&seed=93075&nologo=true",

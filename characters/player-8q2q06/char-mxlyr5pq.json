@@ -967,7 +967,11 @@
       "startedAt": "2026-12-18T04:24:31.262Z",
       "startedWorldDay": 171,
       "stageStartedAt": 235,
-      "takenUpAt": 235
+      "takenUpAt": 235,
+      "livedAskedAt": 235,
+      "lived": {
+        "s1": "You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud."
+      }
     }
   ],
   "npcRegistry": {
@@ -2383,7 +2387,13 @@
             "want": "Confess the lie to Wenna in person, not through Maren",
             "from": "mind"
           }
-        ]
+        ],
+        "carry": {
+          "day": 11,
+          "scene": "24:11",
+          "want": "Confess the lie to Wenna in person, not secondhand",
+          "by": "you let her go down the stair at her own pace"
+        }
       }
     },
     "wenna-rook": {
@@ -12206,8 +12216,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797567871290,
-  "rev": 1059,
+  "updatedAt": 1797567878982,
+  "rev": 1062,
   "corrections": [
     {
       "kind": "purse",
@@ -18332,11 +18342,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 196,
+    "asked": 197,
     "failed": 1,
-    "ms": 292938,
-    "read": 684891,
-    "wrote": 16741,
+    "ms": 294310,
+    "read": 689923,
+    "wrote": 16759,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -20047,7 +20057,7 @@
         "costed": 22,
         "plain": 180737,
         "kept": 639840,
-        "checked": 20,
+        "checked": 21,
         "read": 1246947,
         "midCosted": 16,
         "money": 1,
@@ -23682,12 +23692,12 @@
     },
     "n": 177,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 181,
-    "asked": 175,
+    "beats": 182,
+    "asked": 176,
     "failed": 0,
-    "ms": 283043,
-    "read": 253231,
-    "wrote": 21437,
+    "ms": 284536,
+    "read": 255387,
+    "wrote": 21584,
     "up": 36,
     "down": 34,
     "held": 32,

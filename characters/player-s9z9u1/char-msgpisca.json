@@ -14710,8 +14710,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797629628893,
-  "rev": 606,
+  "updatedAt": 1797629633411,
+  "rev": 609,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18665,7 +18665,7 @@
         "costed": 18,
         "plain": 109628,
         "kept": 395073,
-        "checked": 17,
+        "checked": 18,
         "read": 1061714,
         "midCosted": 16,
         "midKept": 236074
@@ -18690,12 +18690,12 @@
     },
     "n": 29,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 26,
-    "asked": 26,
+    "beats": 27,
+    "asked": 27,
     "failed": 0,
-    "ms": 37652,
-    "read": 36972,
-    "wrote": 2043,
+    "ms": 38691,
+    "read": 38676,
+    "wrote": 2105,
     "up": 0,
     "down": 2,
     "held": 7,
@@ -19485,12 +19485,13 @@
       "asks": [
         "Something slow is knocking in the dark hollow beyond the second bend",
         "The knocking inside the root-hollow has stopped",
-        "A faint whistling came from deep in the root-hollow and stopped"
+        "A faint whistling came from deep in the root-hollow and stopped",
+        "whatever is in the hollow is keeping the four-and-two rhythm"
       ],
       "day": 6,
       "beats": 1,
       "at": "the_crossing",
-      "on": false,
+      "on": true,
       "seen": 6,
       "is": "mystery",
       "answer": "The slow knocking in the hollow is a trapped, injured forest animal, a hollow-dweller that fell into a cracked root-cavity while fleeing the thing below and cannot climb out. Boo went down to free it and is kneeling in the mud beside it. The creature was panicked and frightened by the threshold-keeper's presence and wedged itself into a hole, and Boo, drawn by its distress, went to help rather than read the thing below.",
@@ -19523,18 +19524,6 @@
       },
       "since": 6,
       "filed": 6
-    },
-    {
-      "id": "m8",
-      "ask": "whatever is in the hollow is keeping the four-and-two rhythm",
-      "asks": [
-        "whatever is in the hollow is keeping the four-and-two rhythm"
-      ],
-      "day": 6,
-      "beats": 0,
-      "at": "the_crossing",
-      "on": true,
-      "seen": 6
     }
   ],
   "_caseNo": 8,
@@ -19781,11 +19770,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 28,
+    "asked": 29,
     "failed": 0,
-    "ms": 35504,
-    "read": 91774,
-    "wrote": 1278,
+    "ms": 36744,
+    "read": 95196,
+    "wrote": 1356,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -19857,6 +19846,14 @@
         "words": "You count the taps. Four, a gap, then two. It is not random. Whatever is in there is answering you, or answering something, and it is keeping time.",
         "thread": "m6",
         "so": "A faint whistling came from deep in the root-hollow and stopped"
+      },
+      {
+        "day": 6,
+        "at": "2026-12-18T21:33:49.916Z",
+        "kind": "new",
+        "words": "Then a single tap answers from deeper in the hollow, not the four-and-two pattern this time, but the same count you gave it, returned to you.",
+        "thread": "m6",
+        "so": "A faint whistling came from deep in the root-hollow and stopped"
       }
     ],
     "refused": [
@@ -19897,18 +19894,18 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 7
+    "new": 8
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
     "cut": 0,
     "mystery": 4,
     "back": 1,
     "owed": 0,
     "mood": 0,
-    "same": 1,
+    "same": 2,
     "bent": 0,
     "clues": 1,
     "loose": 2,
@@ -19917,9 +19914,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 28488,
-    "read": 35223,
-    "wrote": 3707,
+    "ms": 33007,
+    "read": 43243,
+    "wrote": 4508,
     "log": [
       {
         "day": 5,
@@ -19992,6 +19989,13 @@
         "is": "over",
         "by": "let go",
         "beats": 11
+      },
+      {
+        "day": 6,
+        "id": "m8",
+        "ask": "whatever is in the hollow is keeping the four-and-two rhythm",
+        "is": "same",
+        "to": "m6"
       }
     ],
     "shapes": [
@@ -20091,6 +20095,31 @@
             "n": null,
             "is": null,
             "chars": 71
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:33:53.411Z",
+        "day": 6,
+        "wrote": 801,
+        "ms": 4519,
+        "asked": 1,
+        "chars": 2163,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1935,
+            "clues": 4
+          },
+          {
+            "n": 2,
+            "is": "mood",
+            "chars": 140,
+            "clues": 0
           }
         ]
       }

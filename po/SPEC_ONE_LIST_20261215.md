@@ -332,7 +332,7 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
   The older energy map is still there, renamed.
 - **Since then:** playtest S74 (F441, F421) fitted the glass to its window and moved its card off its buttons.
 
-**(a) CCode's review first.** One session. Nothing below starts until it's done.
+**(a) CCode's review first.** One session. Nothing below starts until it's done. **✅ CCODE-1129, v2.47.5 · ⬜ not yet seen live** (`po/REPLY_ccode_one_list_8_to_10.md` §10: a module next, pictures by address)
 - Read Q61's code as if it were a PR: the frame, the message it's sent (origin checked both ways), what happens with no character, and phone widths.
 - Decide **frame or module.** A frame carries a copy of crafts, people and places from build day, which goes stale. My lean [A] is a module drawn from `CONTENT`; if the frame stays, a suite check must fail when the built page differs from the content.
 - Decide **pictures by address or inside** (the 5.7 MB).

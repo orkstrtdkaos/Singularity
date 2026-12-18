@@ -50315,6 +50315,28 @@ console.log("\n── §763 · the dead are come for: the fall, in the one world
     && /"fallenSelfDetail", "fallenDetail"/.test(slots) && /## ⛔ THE CHARACTER IS DEAD/.test(gm) && /## THE FALLEN WHO CAN STILL BE REACHED/.test(gm));
 }
 
+/* ═════ §764 — THE SKILL GLASS, REVIEWED: A FRAME FOR NOW, AND SAFE WHILE IT IS ONE (CCODE-1129; one list §10 (a); Erik 12-18 06:49) ═════
+ * An Aevi session put the glass in at 12-17 22:03 and nobody had reviewed it. The review is in `po/REPLY_ccode_one_list_8_to_10.md` §10: a module next, its
+ * pictures by address. While it stays a frame: it carries no player's character (it carried one, read from a save, and showed it as "you"); it takes the
+ * game's message only from the game; its address is pinned to the version; and a check fails when what it baked differs from the game's content. */
+console.log("\n── §764 · the skill glass, reviewed (CCODE-1129) ──");
+{
+  const page = rd("skill_glass.html"), tpl = rd("po/ref/skill_glass/template.html"), build = rd("po/ref/skill_glass/build.py"), app = rd("app.js");
+  const at = page.indexOf("const DATA = ") + 13, DATA = JSON.parse(page.slice(at, page.indexOf("\n", at)).trim().replace(/;$/, ""));
+  check("§764: ⛔ the glass carries nobody's character: no stand-in in the page, none read from a save to build it, and an empty road says \"Your road\"",
+    DATA.mine?.name === "" && Array.isArray(DATA.mine?.ids) && DATA.mine.ids.length === 0 && !/characters\//.test(build) && !/Vell Saumblau/.test(page)
+    && [page, tpl].every(s => s.includes(`mb.textContent = DATA.mine.name ? DATA.mine.name.split(" ")[0] + "'s road" : "Your road";`)));
+  check("§764: ⛔ it takes the character only from the game that holds it: same origin, from its parent, and the lists are lists",
+    [page, tpl].every(s => s.includes(`if (e.origin !== location.origin || e.source !== window.parent || !m || m.type !== "glass:character" || !Array.isArray(m.mine) || !Array.isArray(m.next)) return;`))
+    && /postMessage\(\{ type: "glass:character"[^\n]*location\.origin\)/.test(app));
+  check("§764: its address is pinned to the version, so a new build is never an old cached page", /<iframe id="skill-glass" src="skill_glass\.html\?v=\$\{APP_VERSION\}"/.test(app));
+  const { loadContentHeadless: lch764 } = await import("./headless_content.mjs"), C = await lch764(), byId = C.abilities || {};
+  const stale = DATA.crafts.filter(c => !byId[c.id] || byId[c.id].name !== c.n || (c.e != null && byId[c.id].energyCost !== c.e) || (c.lv != null && byId[c.id].levelReq !== c.lv));
+  const trs = new Set(DATA.traditions.map(t => t.id)), baked = new Set(DATA.crafts.map(c => c.id)), unbaked = Object.values(byId).filter(a => trs.has(a.tradition) && !baked.has(a.id) && !String(a.id).startsWith("_"));
+  check("§764: ⛔ CONTENT: what the glass baked is the game's: every craft it shows is one the game has, by the same name, cost and level where it says one, and none is missing (rebuild: po/ref/skill_glass/build.py)",
+    DATA.crafts.length >= 400 && stale.length === 0 && unbaked.length === 0, `${stale.slice(0, 5).map(c => c.id).join(", ")} | missing ${unbaked.slice(0, 5).map(a => a.id).join(", ")}`);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

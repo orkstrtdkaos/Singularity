@@ -169,11 +169,9 @@ for c in out["crafts"]:
     a = full.get(c["id"]) or {}
     c["d"] = clean(a.get("description")); c["pl"] = clean(a.get("plainly")); c["e"] = a.get("energyCost"); c["lv"] = a.get("levelReq"); c["nf"] = clean(a.get("notFor"))[:400]
     c["rk"] = [[clean(r.get("name")), clean(r.get("grants")), clean(r.get("cannot")), r.get("functions") or []] for r in (a.get("tree") or []) if isinstance(r, dict)]
-# Vell's own crafts, read from her save, for the "her road" lens
-try:
-    v = json.load(open(os.path.join(root, "characters/player-8q2q06/char-mxkh6igz.json"))); ch = v.get("character") or v
-    out["mine"] = {"name": ch.get("name", "Vell"), "ids": [a["abilityId"] for a in ch.get("abilities", [])]}
-except Exception: out["mine"] = {"name": "Vell", "ids": []}
+# CCODE-1129: no stand-in. The page once carried one player's character, read from her save, and showed it as "you" to anyone who opened
+# the glass without a character, or before theirs arrived. The game hands each player their own; until it does, the road is nobody's.
+out["mine"] = {"name": "", "ids": []}
 # the game's own pictures of these peoples' places, as they were stored in players' saves (see real/README.md)
 import base64
 out["real"] = {os.path.basename(p)[:-4]: "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode() for p in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "real", "*.jpg")))}

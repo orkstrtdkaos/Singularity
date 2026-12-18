@@ -765,4 +765,11 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - **The bond fix was half done:** "would come" still read the registry, so Silas's raven at bond 10 "had no reason" to come. Fixed; your driver shows Marrow at bond 10, would true.
     - **(b) needs one answer:** which number is "the panel's projection" (see the reply).
     - **§9 needs draws to measure,** run by you, or by me with Erik's yes. Its duplicate-record bug isn't the game's, and the CI checks are built.
-    - **§10:** the review is under way.
+    - **§10 (a) is reviewed (CCODE-1129, v2.47.5).** Decided: a module next, and pictures by address.
+      - Fixed now: the glass showed Vell's road, read from her save, to anyone without a character. It now carries nobody. Its messages are checked by source too, its address is pinned to the version, and a check fails when it goes stale.
+      - **One question:** which "old map" goes (see the reply).
+    - **§11 is reviewed** (same reply). The shape is right. Six points: `generate` has five kinds; (a)'s test should check plans, not a model's answer; one world file per kind; names wait on Erik's lock file; count reads before reporting "unused"; and which models. I'd time (a) right after §8 (b).
+    - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
+      - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
+      - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;
+      - EXESA's great-figure count is now 144.

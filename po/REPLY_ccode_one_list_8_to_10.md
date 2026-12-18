@@ -1,4 +1,4 @@
-# CCode's review of the one list §8 to §10 (2026-12-18)
+# CCode's review of the one list §8 to §11 (2026-12-18)
 
 Aevi's sections from Erik's 06:47 to 06:55 rulings. Order as §0 item 6: §8 (a), then §9, then §8 (b) to (f), then §10.
 
@@ -37,4 +37,51 @@ Aevi's sections from Erik's 06:47 to 06:55 rulings. Order as §0 item 6: §8 (a)
 
 ## §10 · The skill glass
 
-A review of Q61's code is under way. It goes here when it's done.
+**Reviewed (CCODE-1129).** I read Q61 (commit 2930b4bf3) and the two S74 fixes as a pull request. Findings, worst first. I checked 1 to 3 in the code; the phone points are read from the CSS and not tried on a device.
+
+1. ⛔ **Another player's character was shown as "you". Fixed.** `build.py` read Vell's crafts from her save into the page. Anyone who opened the glass without a character, or before theirs arrived, saw "Vell's road" and "Vell Saumblau holds this". A plan saved under her name too. The page now carries nobody, and the road says "Your road" until the game hands over the player's own.
+2. ⛔ **"Within reach" means "can pay for it now".** The game sends `next` from the learn gate, which says no at 0 skill points, so most of the time the list is empty. The price, the reason and "later" are dropped. This belongs with connection 2 (buying) and 3 (the advisor's pick): the glass needs the gate's whole answer, not its yes.
+3. **The cards show build-day numbers.** For 25 senses the page has no energy cost or level, while play charges 3 at level 1, the loader's defaults. A character's own crafts (braids, granted ones) never appear, because the page keeps only crafts it baked.
+4. **The plan is kept in the browser** under the character's display name. Renaming loses it, and two characters with one name share it. It isn't in the save or the backups. That is connection 1.
+5. **Messages.** The game sends once, to its own origin. The page checked the origin but not that the message came from its parent, and a bad message could throw. **Fixed:** origin, parent and the lists' shape are all checked now. Nothing the page sends can change a save; it sends nothing.
+6. **Phones, not tried on a device.**
+   - The page decodes all 403 pictures into canvases when it opens, roughly 114 MB, while only about 29 need it.
+   - On a landscape phone the frame is 420 px tall, taller than the window, and swipes inside it can't scroll the page.
+   - `100vh` on iOS can put the bar under the toolbar.
+7. **No version pin. Fixed:** the frame's address carries `?v=` of the version, as the rest of the game does.
+8. **Nothing tested the page. Fixed:** §764 fails when a baked craft's name, cost or level differs from the game's, or when a craft is missing.
+
+**Decisions:**
+- **A module, not a frame** (your lean [A]). Every connection left writes to the save or reads the live world: the plan, buying, the advisor, arcs and mysteries. Through a frame each would be a message the game must check. A module reads `CONTENT`, can't go stale, gets the version pin, and can be tested headless like §535.
+  - The cost is porting `build.py`'s extraction to JS.
+  - Until then the frame stays, safe as above.
+- **Pictures by address.**
+  - Inline costs a third more and is all fetched again on any text change.
+  - It is all decoded at once.
+  - The picture service already serves stored pictures with a year-long cache, so they can load as each card opens.
+  - Portraits have addresses (`po/ref/skill_glass/real/`); crafts and seats need checking.
+
+**One question before the old map goes** (Erik ruled yes at 06:55, once 1 to 3 work): which "old map"?
+- [A] Only the Library's world-map entry. One check in §535 changes.
+- [B] That entry, the skill wheel's "Island" mode, and `engine/energymap*.js`. All of §535 and §541 go.
+
+My lean is [A] first: the Island mode is where Learn happens on the wheel today, and the glass can't buy yet.
+
+## §11 · The Creator and the makers (added 07:05, reviewed the same morning)
+
+The shape is right, and it builds on what exists. Six points before (a):
+
+1. **`generate` already has five kinds, not three:** npc, location, arc, creature and item. The Creator's plan should be able to name an arc and a creature too, so it reuses those makers rather than waiting for new ones.
+2. **(a)'s "done when" depends on what a model answers,** so it can't be a test. I'd split it:
+   - The test is the plan **checker**, run on recorded plans: it reuses before it makes, every link names a part, the order puts new parts before what needs them, and each existing id is real.
+   - Your "seal a villain at the Last Cairn" becomes a logged trial in shadow, read by you.
+3. **The one world needs a file per kind,** as the fallen, the Hungers and the power minds have (`world/…/valley.json`, merged first-made-wins by id). Each game reads them into its own registry.
+   - A made person should arrive in another player's game as **known of, not met**. The storyteller already has a block for those (`mintedUnmetDetail`).
+   - (b)'s test runs on fixture saves, never a live one by name.
+4. **"Names are checked against everyone's"** needs the shared list of names. That waits on Erik's names lock file (Q59).
+5. **"Unused after 30 world days"** needs a count of reads. I'd count only where the storyteller or a screen asks for the part by id, and measure it in shadow before reporting anything.
+6. **Models:** the Creator on `claude-haiku-5-5`, and quest and ripple plans on `claude-sonnet-5-5`. The door rows are yours.
+
+**Timing:** (a) right after §8 (b), since a rescue that needs allies is its first customer.
+
+**Still Erik's:** questions 1 (a made skill waits for his yes) and 2 (made quests reach every board).

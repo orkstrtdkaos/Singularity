@@ -77,7 +77,7 @@
 | `custodian_vantrel` | Custodian Vantrel | person | `npcs/custodian_vantrel.json` | heroic | 27 | — | ✅ | ✅ | 13 | 2 | — |
 | `dame_iseult_hardline` | Iseult of the Kept Word | person | `npcs/dame_iseult_hardline.json` | epic | 42 | 16 | ✅ | ✅ | 21 | 2 | — |
 | `dara-holt` | Dara Holt | person | `npcs/dara_holt.json` | leader | 12 | — | ✅ | ✅ | 6 | 1 | — |
-| `dellow_the_fetcher` | Dellow the Fetcher | person | `npcs/dellow_the_fetcher.json` | heroic | 20 | — | ✅ | ✅ | 9 | 2 | — |
+| `dellow_the_fetcher` | Dellow the Fetcher | person | `npcs/dellow_the_fetcher.json` | heroic | 25 | — | ✅ | ✅ | 11 | 2 | — |
 | `delvewarden_hesk` | Hesk Stonecount | person | `npcs/delvewarden_hesk.json` | regional | 20 | 9 | ✅ | ✅ | 10 | 2 | — |
 | `deni-cors` | Deni Cors | person | `npcs/deni_cors.json` | notable | →5 | — | ✅ | ✅ | 3 | 2 | — |
 | `dessa_wyck` | Dessa Wyck | person | `npcs/dessa_wyck.json` | notable | 14 | — | ✅ | ✅ | 7 | 2 | — |
@@ -148,7 +148,7 @@
 | `sister_vreni` | Sister Vreni | person | `npcs/sister_vreni.json` | leader | →12 | — | ✅ | ✅ | 6 | 2 | — |
 | `solvace` | Solvace of Glasshome | person | `npcs/solvace.json` | leader | →12 | — | ✅ | ✅ | 6 | — | — |
 | `sorel` | Sorel Halloran | person | `npcs/sorel.json` | notable | 15 | — | ✅ | ✅ | 8 | 1 | — |
-| `sorrel_gaunt` | Sorrel Gaunt, the Tithe-Lord of the March | person | `npcs/sorrel_gaunt.json` | heroic | 24 | — | ✅ | ✅ | 11 | 2 | — |
+| `sorrel_gaunt` | Sorrel Gaunt, the Tithe-Lord of the March | person | `npcs/sorrel_gaunt.json` | heroic | 25 | — | ✅ | ✅ | 11 | 2 | — |
 | `speaker_istvane` | Speaker Istvane | person | `npcs/speaker_istvane.json` | heroic | 28 | — | ✅ | ✅ | 12 | 2 | — |
 | `stonefast_urd` | Urd Stonefast | person | `npcs/stonefast_urd.json` | epic | 47 | 16 | ✅ | ✅ | 24 | 2 | — |
 | `sunwarden_maelis` | Maelis Orrow | person | `npcs/sunwarden_maelis.json` | regional | 18 | 10 | ✅ | ✅ | 10 | 2 | — |

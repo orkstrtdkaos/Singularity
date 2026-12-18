@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.4";
+const APP_VERSION = "2.47.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -24812,10 +24812,11 @@ function islandLine(abilityId) {
 /** [Aevi] 2026-12-17, at Erik's word ("please put this into the game replacing the current energy prototype"). The skill glass is one built page,
  *  `skill_glass.html` (source and build: po/ref/skill_glass/). It is shown in a frame and handed the character at the table: what they hold, and
  *  what `canLearnAbility` says they can learn now (the wheel's `reachable`, the one gate). With no character it opens on its own stand-in.
- *  ⚠ NOT YET REVIEWED: Q61. The older map (`renderEnergyMapWorld`) and its checks are untouched and still reachable from the Library. */
+ *  ✅ Reviewed by CCode, 12-18 (CCODE-1129; po/REPLY_ccode_one_list_8_to_10.md §10): a frame for now, with no stand-in character, its messages
+ *  checked by origin and source, and its address pinned to the version; a module next. The older map (`renderEnergyMapWorld`) is still reachable from the Library. */
 function renderSkillGlass(back = () => renderLibrary()) {
   chrome(`<div class="screen screen-ground">
-    <iframe id="skill-glass" src="skill_glass.html" title="The world in a glass" style="width:100%; border:0; border-radius:12px; background:#05060d"></iframe>
+    <iframe id="skill-glass" src="skill_glass.html?v=${APP_VERSION}" title="The world in a glass" style="width:100%; border:0; border-radius:12px; background:#05060d"></iframe>
     <button class="btn secondary" id="glass-back" style="margin-top:10px">Back</button>
   </div>`);
   const fr = document.getElementById("skill-glass");

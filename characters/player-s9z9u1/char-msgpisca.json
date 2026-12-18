@@ -1334,13 +1334,26 @@
             "want": "Cevaine's own pace and her standing as the one who holds the watch from the ledge",
             "from": "mind",
             "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)"
+          },
+          {
+            "day": 6,
+            "scene": "9:6",
+            "turn": 33,
+            "did": "served",
+            "by": 0,
+            "how": "you took her steadiness and turned it on Boo",
+            "want": "Cevaine gives her steadiness and her own strength, sharing the work with you",
+            "from": "mind",
+            "cost": "you spent her gift and her breath on this",
+            "big": true,
+            "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)"
           }
         ],
         "days": [
           5,
           6
         ],
-        "big": 5,
+        "big": 6,
         "strain": {
           "n": 0,
           "why": [],
@@ -1974,7 +1987,7 @@
         "worldDay": 171
       },
       "mintedWorldDay": 171,
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d6] Read by Numen-Sense at surge as a threshold-keeper that decides who may pass the bend.",
         "[d6] Held its line as Splarf pushed a surge of steadying at Boo; never felt the working coming."
@@ -2001,7 +2014,20 @@
         "day": 6
       },
       "met": 3,
-      "regard": {},
+      "regard": {
+        "log": [
+          {
+            "day": 6,
+            "scene": "9:6",
+            "turn": 33,
+            "did": "crossed",
+            "by": -1,
+            "how": "you pushed Cevaine's steadiness through Boo, pressing toward the bend",
+            "want": "For Boo to stop pressing toward the bend until I've decided whether he may pass",
+            "from": "mind"
+          }
+        ]
+      },
       "grown": {
         "wants": [
           {
@@ -2066,7 +2092,32 @@
           "from": "Turn on unbroken practice, then use steady the soul on Boo to help him do whatever he needs to."
         }
       ],
-      "readingsMade": 1
+      "readingsMade": 1,
+      "craftsAsked": {
+        "holds a bend against a pressing animal without moving": 171
+      },
+      "ownCrafts": {
+        "own-rooted-stance": {
+          "id": "own-rooted-stance",
+          "name": "Rooted Stance",
+          "description": "Plants the feet and braces the body so a pressing creature cannot push the Keeper off its line, holding a narrow passage or bend while staying still. It works best against one heavy attacker met head on, and it lasts only while the Keeper can keep its footing.",
+          "energyCost": 4,
+          "attribute": "physical",
+          "axes": {},
+          "notFor": "It cannot stop blows from range, pressure from several sides at once, or a foe that outweighs and outlasts the Keeper's footing, and it does not move or push anything away.",
+          "narrationHints": "Plants the feet and braces the body so a pressing creature cannot push the Keeper off its line, holding a narrow passage or bend while staying still. It works best against one heavy attacker met…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "resist",
+            "hinder"
+          ],
+          "effectTags": [],
+          "observedAs": "holds a bend against a pressing animal without moving",
+          "gainedDay": 171
+        }
+      }
     }
   },
   "placeMemory": {
@@ -14876,8 +14927,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797630288478,
-  "rev": 626,
+  "updatedAt": 1797630292114,
+  "rev": 629,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18967,7 +19018,7 @@
         "costed": 22,
         "plain": 141787,
         "kept": 395073,
-        "checked": 21,
+        "checked": 22,
         "read": 1392562,
         "midCosted": 20,
         "midKept": 236074
@@ -18992,15 +19043,15 @@
     },
     "n": 33,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 29,
-    "asked": 29,
+    "beats": 30,
+    "asked": 30,
     "failed": 0,
-    "ms": 41544,
-    "read": 42296,
-    "wrote": 2377,
+    "ms": 43315,
+    "read": 44272,
+    "wrote": 2573,
     "up": 0,
-    "down": 2,
-    "held": 7,
+    "down": 3,
+    "held": 8,
     "talk": 5,
     "moves": [
       {
@@ -19115,6 +19166,31 @@
         "how": "you asked me to back you up as I see fit, and I took it",
         "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "threshold-keeper-root-hollow",
+        "name": "The Threshold-Keeper",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "For Boo to stop pressing toward the bend until I've decided whether he may pass",
+        "how": "you pushed Cevaine's steadiness through Boo, pressing toward the bend",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "Cevaine gives her steadiness and her own strength, sharing the work with you",
+        "how": "you took her steadiness and turned it on Boo",
+        "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
+        "from": "mind",
+        "cost": "you spent her gift and her breath on this"
       }
     ],
     "refused": [
@@ -20086,11 +20162,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 32,
+    "asked": 33,
     "failed": 0,
-    "ms": 41209,
-    "read": 107240,
-    "wrote": 1577,
+    "ms": 42275,
+    "read": 111287,
+    "wrote": 1595,
     "against": 0,
     "out": 1,
     "untold": 0,

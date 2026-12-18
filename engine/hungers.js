@@ -7,6 +7,7 @@
 // ⛔ THE TELLS ARE FIXED WHEN THE HUNGER IS MADE (point 1, §1). A telling shows one by its NUMBER (`hungerOps`), never a new seam; one not on the list is refused.
 // ⛔ THE LADDER IS A RECORD, NOT PROSE (point 3). Where they stand with THIS player is the player's own (`character.hungerSeen`); a refuted claim of theirs drops it a rung.
 
+import { smartClamp } from "./namematch.js";   // CCODE-1124: prose is cut on a word, never mid-word
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const plain = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 export const HUNGER = { ladder: ["help", "owe", "rescue", "isolate", "lure"], tellsMin: 3, tellsMax: 5, trustMost: 10, rate: 1 / 40 };   // rate: CCODE-1120, one minted person in forty (Aevi 17:2x; Erik's to change, `rules.fairHungers.rate`)
@@ -87,18 +88,27 @@ export function hungerForGM(here = [], you = "the character") {
     `- THE TELLS, fixed and the only ones: ${b.tells.map((t, i) => `(${i + 1}) ${t}`).join(" ")}${seen.shown.length ? `. Shown to ${you} so far: ${seen.shown.map(n => `(${n})`).join(", ")}` : `. None shown to ${you} yet`}.${nextTell(b, seen) ? ` A craft that sees through people, used on them and won, shows (${nextTell(b, seen)}), the first not yet shown, and never what they are.` : b.reveal ? ` Every tell has shown: a craft that sees through people, used on them and won, shows it whole: ${b.reveal}` : ""}`,   // reveal: CCODE-1120
     `- How far ${you} trusts them: ${Number(seen.trust) || 0}${arr(seen.deeds).length ? ` (${arr(seen.deeds).slice(-3).join("; ")})` : ""}. Trust is their food: they can climb no further than one rung past it, so from here they can reach ${b.ladder[Math.min(b.ladder.length - 1, Math.max(0, Number(seen.trust) || 0) + 1)]} and no higher.`,
     b.satisfiedBy.length ? `- What else would feed them, if anyone found out (never offered by you): ${b.satisfiedBy.join("; ")}` : null,
+    seen.turned ? `- ⛔ TURNED with ${you}: ${seen.turned.as} (${seen.turned.how}). They don't lure ${you} now, and regard may climb honestly; the hunger is still theirs: they may slip, may ask for more, others may hunt them, and the town may not forgive ${you} for walking with them.` : null,   // CCODE-1124
   ].filter(Boolean).join("\n");
   return `${here.map(one).join("\n\n")}
 HOW TO TELL THEM: they are lovely by the local idea of lovely, kind and useful, a step ahead of what ${you} needs. Never say what they are, never narrate that they lie, and never have them make a villain's speech. Show a tell only as what a careful eye could catch, and not every time; never a seam that isn't on the list. Most of what their mask says is true, or what they believe: a claim of that kind has "speakerBelieves": true. Only their few bare lies carry "truth": "false" and "speakerBelieves": false, so a craft that reads lies finds only those. When ${you} sees through a rung (a claim refuted, a tell named aloud, a refusal), they drop back a rung and try another way. Trust is their food: the more ${you} believes them, the further they get.
-Emit "hungerOps": [{"who": "their id", "rung": "the rung they are on after this beat", "tell": the number of a tell this telling showed, or null, "trust": "up, down or null", "why": "the deed that moved ${you}'s trust: ${[...TRUST_DEEDS.up, ...TRUST_DEEDS.down].join(", ")}"}] whenever a rung moved, a tell showed, or ${you} trusted them more or less by a deed.`;
+Emit "hungerOps": [{"who": "their id", "rung": "the rung they are on after this beat", "tell": the number of a tell this telling showed, or null, "trust": "up, down or null", "why": "the deed that moved ${you}'s trust: ${[...TRUST_DEEDS.up, ...TRUST_DEEDS.down].join(", ")}"}] whenever a rung moved, a tell showed, or ${you} trusted them more or less by a deed. If ${you} offers what else would feed them, add "turn": "fed, bargain or ally" and "how": what was offered. If ${you} reached their lure unprepared, add "lured": {"cost": "${LOSSES.join(", ")}", "what": "what was lost", "wayBack": "for a memory, how it could be found again"}: it costs, and play goes on.`;
 }
 
+/* ═════ ⛔ CCODE-1124 (Aevi's Q53, session (b) part 1; spec §3–§4) — TURNING, AND WHAT LOSING COSTS. A player who finds what else would feed one and offers it turns it:
+ *  FED (it stops luring them), a BARGAIN, or an ALLY that keeps its nature. Only an offer that is one of its `satisfiedBy` turns it, and the record keeps the change with
+ *  its how, never a silent rewrite. Reaching the lure unprepared costs something real and recoverable (§3): a purse, a debt with teeth, a companion's trust, a MEMORY, a
+ *  wound. A memory taken is written into the record as gone, with a way back to find, and the storyteller never lets them recall it until it is found. ═════ */
+export const TURNS = ["fed", "bargain", "ally"], LOSSES = ["purse", "debt", "trust", "memory", "wound"];
+const words = (t) => new Set(plain(t).split(" ").filter(w => w.length > 3));
+/** Whether an offer is one of what satisfies them: half the words of one of its lines, four letters or more, are in it. Pure. */
+export function satisfies(block, offer) { const o = words(offer); return arr(block?.satisfiedBy).some(line => { const l = [...words(line)]; return l.length && l.filter(w => o.has(w) || [...o].some(x => x.startsWith(w.slice(0, 5)))).length / l.length >= 0.5; }); }
 /** The first tell not yet shown to this player, by number; null when every one has shown. Pure. */
 export function nextTell(block, seen) { for (let i = 1; i <= arr(block?.tells).length; i++) if (!arr(seen?.shown).includes(i)) return i; return null; }
 /** ⛔ CCODE-1116 (N1): trust moved by one deed, one step, between 0 and `trustMost`. Changes `s`; returns the step taken. */
 function trustBy(s, dir, why) {
   const d = dir === "up" ? 1 : dir === "down" ? -1 : 0; if (!d) return 0;
-  const was = Number(s.trust) || 0; s.trust = Math.max(0, Math.min(HUNGER.trustMost, was + d)); s.deeds = [...arr(s.deeds), `${d > 0 ? "+" : "−"} ${String(why || (d > 0 ? "trusted" : "doubted")).slice(0, 60)}`].slice(-6);
+  const was = Number(s.trust) || 0; s.trust = Math.max(0, Math.min(HUNGER.trustMost, was + d)); s.deeds = [...arr(s.deeds), `${d > 0 ? "+" : "−"} ${smartClamp(String(why || (d > 0 ? "trusted" : "doubted")), 60)}`].slice(-6);
   return s.trust - was;
 }
 /** The storyteller's `hungerOps`, kept: a rung only from their ladder and no further than one past the player's trust, a tell only by a number on their list, and trust by a
@@ -111,10 +121,30 @@ export function applyHungerOps(character, content, ops = [], { day = null } = {}
     const b = p ? hungerOf(content, character, p.id) : null;
     if (!b) { refused.push({ who: o.who, why: "nobody by that id is one" }); continue; }
     const s = seenOf(character, p.id, b), rung = String(o.rung || "").toLowerCase().trim(), tell = o.tell == null || o.tell === "" ? null : Number(o.tell);
+    // ⛔ CCODE-1124 (§4): TURNED, only by an offer that is one of what feeds them some other way; kept with its how
+    const turn = String(o.turn || "").toLowerCase().trim();
+    if (turn) {
+      if (!TURNS.includes(turn)) refused.push({ who: p.id, why: `"${turn}" isn't fed, bargain or ally` });
+      else if (!satisfies(b, o.how)) refused.push({ who: p.id, why: `that offer ("${smartClamp(String(o.how || ""), 80)}") isn't one of what feeds them some other way; a turn needs one` });
+      else { s.turned = { as: turn, how: smartClamp(String(o.how), 200), day }; s.changes = [...arr(s.changes), { what: `turned: ${turn}`, how: smartClamp(String(o.how), 200), day }].slice(-8); kept.push({ who: p.id, turned: turn }); }
+    }
+    // ⛔ CCODE-1124 (§3): REACHED THE LURE. What it cost is kept; a memory goes into the record as gone, with its way back
+    const lost = o.lured && typeof o.lured === "object" ? o.lured : null;
+    if (lost) {
+      const cost = String(lost.cost || "").toLowerCase().trim();
+      if (!LOSSES.includes(cost)) refused.push({ who: p.id, why: `a lure costs ${LOSSES.join(", ")}; "${cost}" isn't one` });
+      else if (cost === "memory" && !(lost.what && lost.wayBack)) refused.push({ who: p.id, why: "a memory taken needs what it was of and a way back to find" });
+      else {
+        s.lured = [...arr(s.lured), { cost, what: smartClamp(String(lost.what || ""), 160), day }].slice(-4); kept.push({ who: p.id, lured: cost });
+        if (cost === "memory") character.memoriesTaken = [...arr(character.memoriesTaken), { of: smartClamp(String(lost.what), 160), by: p.id, wayBack: smartClamp(String(lost.wayBack), 200), day }];
+      }
+    }
+    if (o.found === true || /^true$/i.test(String(o.found ?? ""))) { const m = arr(character.memoriesTaken).find(x => x.by === p.id && !x.found); if (m) { m.found = { day }; kept.push({ who: p.id, found: m.of }); } }
     const moved = trustBy(s, String(o.trust || "").toLowerCase().trim(), o.why); if (moved) kept.push({ who: p.id, trust: s.trust });
     const cur = Number.isInteger(s.at) ? s.at : Math.max(0, b.ladder.indexOf(s.rung));
     let to = rung ? b.ladder.indexOf(rung, cur) : -1; if (rung && to < 0) to = b.ladder.indexOf(rung);
     if (rung && to < 0) refused.push({ who: p.id, why: `"${rung}" isn't on their ladder (${b.ladder.join(", ")})` });
+    else if (rung && to > cur && s.turned) refused.push({ who: p.id, why: `they are ${s.turned.as === "ally" ? "an ally" : s.turned.as} with ${character?.name || "the character"} now, and don't lure them` });   // CCODE-1124
     else if (rung && to > cur && to > (Number(s.trust) || 0) + 1) refused.push({ who: p.id, why: `they can't reach ${rung} yet: ${character?.name || "the character"} trusts them ${Number(s.trust) || 0}, and they climb no further than one rung past it` });
     else if (rung && to !== cur) { s.rung = rung; s.at = to; s.day = day; kept.push({ who: p.id, rung }); }
     if (tell != null) {
@@ -158,3 +188,11 @@ export function mintHunger(entity, id, doc, { rate = HUNGER.rate } = {}) {
 }
 /** Two copies of the shared blocks made one: the first made stays (a monster is what it was made). Pure. */
 export function mergeHungers(a = {}, b = {}) { const out = { ...(b || {}) }; for (const [id, h] of Object.entries(a || {})) if (!out[id]) out[id] = h; return out; }
+
+/** ⛔ CCODE-1124 (§3): WHAT THE CHARACTER HAS LOST, for the storyteller on every beat until it is found: a memory taken, and the way back. Null when nothing is lost. Pure. */
+export function takenForGM(character, { names = {} } = {}) {
+  const lost = arr(character?.memoriesTaken).filter(m => !m.found), you = character?.name || "the character";
+  if (!lost.length) return null;
+  return `${lost.map(m => `- ${you} does not remember ${m.of}. It was taken (by ${names[m.by] || "somebody they met"}; never say so). The way back: ${m.wayBack}.`).join("\n")}
+Never let ${you} recall it, or find anybody's mention of it ringing true, until they find the way back. When they do, the hungerOps line for whoever took it carries "found": true.`;
+}

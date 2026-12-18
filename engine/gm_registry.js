@@ -122,7 +122,7 @@ import { waygateBlockForGM, waygateTruthForGM } from "./waygate.js";
 import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
-import { hungersHere, hungerForGM } from "./hungers.js";
+import { hungersHere, hungerForGM, takenForGM } from "./hungers.js";   // takenForGM: CCODE-1124
 import { missionsAt, passingForGM, gatheringAt, feastForGM, invitedTo, serviceForGM } from "./powerminds.js";   // CCODE-1121: and service   // CCODE-1119: a gathering here   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
@@ -241,6 +241,10 @@ export const GM_CONTEXT = [
     build: (env) => { const c = env.character, all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
       const here = powersReaching(c?.currentLocationId, { content: env.CONTENT, character: c }), served = all.filter(p => c?.service?.[p.id] && !c.service[p.id].ended && !here.includes(p));
       return serviceForGM(c, [...here, ...served], { minds: c?.worldState?.powerMinds || {}, all, you: c?.name || "the character" }); } },
+  // ⛔ CCODE-1124 (Aevi's Q53 §3) — WHAT THE CHARACTER HAS LOST: a memory a Fair Hunger took, and the way back, on every beat until it is found.
+  { key: "takenDetail", slot: "people", changes: "turn", builder: "hungers.takenForGM", carries: ["memories taken from the character", "the way back"],
+    reachedBy: "a memory taken at a Fair Hunger's lure, not yet found", spec: "Q53 / SPEC_fair_hungers §3", views: ALL,
+    build: (env) => takenForGM(env.character, { names: Object.fromEntries([...Object.values(env.CONTENT?.npcs || {}), ...Object.values(env.character?.npcRegistry || {})].filter(n => n?.id).map(n => [n.id, n.name])) }) },
   { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
     reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
     build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, [...(env.sceneState?.npcsPresent || []).map(n => n?.name),

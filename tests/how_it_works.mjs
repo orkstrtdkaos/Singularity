@@ -50149,6 +50149,34 @@ console.log("\n── §758 · Dread Mantle again, and The Paid Price (CCODE-112
   check("§758: …and Deathless's line about its sister craft is right again, and the archetypes say so", /Where Dread Mantle shows the ending/.test(deathless?.description || "") && /Wither · Dread Mantle · Grief/.test(rd("docs/ARCHETYPES.md")) && /\*\*Survival:\*\* The Paid Price/.test(rd("docs/ARCHETYPES.md")));
 }
 
+/* ═════ §759 — TURNING A FAIR HUNGER, AND WHAT LOSING COSTS (CCODE-1124; Aevi's Q53, session (b) part 1; spec §3–§4) ═════
+ * A player who finds what else would feed one and offers it turns it (fed, a bargain, an ally that keeps its nature), and later tellings honour it; the record keeps the
+ * change with its how. Reaching the lure unprepared costs something real and recoverable, and play goes on; a memory taken is gone from the record with a way back. */
+console.log("\n── §759 · turning, and what losing costs (CCODE-1124) ──");
+{
+  const { loadContentHeadless: lch759 } = await import("./headless_content.mjs");
+  const C = await lch759(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js");
+  const b = C.hungers.oren_of_the_stacks, c = { id: "c759", name: "Vell", npcRegistry: { oren_of_the_stacks: { id: "oren_of_the_stacks", name: "Oren", met: 3 } }, establishedFacts: [] };
+  const bad = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", turn: "fed", how: "a bag of silver" }]);
+  const good = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", turn: "fed", how: "I told him freely my memory of my mother's last letter" }], { day: 9 });
+  const s = c.hungerSeen.oren_of_the_stacks;
+  check("§759: ⛔ only an offer that is one of what feeds them some other way turns them, and the record keeps it with its how (done-when 5)",
+    /isn't one of what feeds them some other way/.test(bad.refused[0]?.why || "") && s.turned?.as === "fed" && /mother's last letter/.test(s.turned.how) && s.changes.some(x => /turned: fed/.test(x.what)) && good.kept.some(k => k.turned === "fed"), JSON.stringify(b.satisfiedBy));
+  const up = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", trust: "up", why: "help accepted" }, { who: "oren_of_the_stacks", rung: "owe" }]);
+  const told = H.hungerForGM(H.hungersHere(c, C, ["Oren"]), "Vell");
+  check("§759: ⛔ …and later tellings honour it: they don't lure the player, and the storyteller is told the hunger is still theirs", /fed with Vell now, and don't lure them/.test(up.refused.at(-1)?.why || "") && /TURNED with Vell: fed/.test(told) && /the hunger is still theirs/.test(told));
+  const q = { id: "c759b", name: "Ro", npcRegistry: {}, establishedFacts: [] };
+  const no = H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "memory", what: "your sister's face" } }]);
+  H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "memory", what: "your sister's face", wayBack: "her letters, kept at the Hollow" } }], { day: 12 });
+  const lost = GR.GM_CONTEXT.find(r => r.key === "takenDetail").build({ character: q, CONTENT: C });
+  check("§759: ⛔ a lure reached costs something real and recoverable: a memory goes into the record as gone, with a way back, and the storyteller keeps it from them (done-when 2)",
+    /needs what it was of and a way back/.test(no.refused[0]?.why || "") && q.memoriesTaken?.[0]?.of === "your sister's face" && /Ro does not remember your sister's face/.test(lost || "") && /The way back: her letters/.test(lost) && /never say so/.test(lost));
+  H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", found: true }], { day: 20 });
+  check("§759: …until it is found, and then the storyteller is told nothing more of it; a lure costs only one of the five", q.memoriesTaken[0].found?.day === 20 && GR.GM_CONTEXT.find(r => r.key === "takenDetail").build({ character: q, CONTENT: C }) === null
+    && /a lure costs purse, debt, trust, memory, wound/.test(H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "soul" } }]).refused[0]?.why || "")
+    && /"serviceDetail", "takenDetail"/.test(rd("engine/slots.js")) && /if \(takenDetail\) world\.push/.test(rd("engine/gm.js")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

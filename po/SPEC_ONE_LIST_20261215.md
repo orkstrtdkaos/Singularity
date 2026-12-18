@@ -275,7 +275,7 @@ Each case reports when the depth changes, the seal day, and the share brought ba
 **Rollback:** `rules.death.comeFor` = `off` | `shadow` | `live`. Off is today's behaviour exactly. A bad session is reverted, not fixed forward.
 
 ⬜ **Erik:**
-1. Does a refusal stop the people who love you? (Lean [A]: yes, per O4.)
+1. ~~Does a refusal stop the people who love you?~~ **[E] Ruled 2026-12-18 06:55: yes.** A refusal stands every mission down, and the comers are told.
 2. Can a dead player's foes come to seal them? (Lean [A]: yes, rarely, only foes made in play.)
 
 ---
@@ -338,9 +338,9 @@ Each case reports when the depth changes, the seal day, and the share brought ba
 6. **Co-firing places (jewels), the Marches, and peril along the walk,** from the content files.
 7. **Mode and tail on the plate,** not only on the card.
 8. **The chooser across peoples:** "everything in the world that heals, that I could learn next".
-9. **Retire the older energy map** once 1 to 3 work. Say what §535 and §541 assert after.
+9. **Retire the older energy map** once 1 to 3 work (Erik ruled yes, 12-18 06:55). Say what §535 and §541 assert after.
 
 **Done when:** a test character opens the glass and sees their own crafts and their next steps, plans one, buys one at the Library's price, and the save shows both after a reload. The arcs and the mysteries come from that save. The old map's button is gone, and the suite says why.
 
-⬜ **Erik:** may the older map go once 1 to 3 work? (Lean [A]: yes.)
+✅ **[E] Ruled 2026-12-18 06:55: yes,** the older map goes once 1 to 3 work (plan into the save, buy, the advisor's pick).
 

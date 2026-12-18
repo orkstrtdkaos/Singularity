@@ -46,7 +46,7 @@ Erik, 09:42: "I want to make sure the ontology is kept up to date and i want to 
 - **Erik, 12-18, after:** "built to be adaptable", Haiku where it holds up, and the models page tied in. **Built (CCODE-1135, v2.47.11):**
   - Three jobs are on Haiku (the plan from the talk, the nemesis, what to learn next). A build from a description stays on Sonnet until it's tried from the models page.
   - `docs/agents/tasks.json` is generated from the code and refreshed by CI.
-  - The page's side is in `po/PLAN_ccode_models_page_feed.md` (the rating-apps repo).
+  - The page's side is built and live (rating-apps `6dbf8a6`, Erik's yes 12-18). The page reads the game's list hourly: five new jobs show "needs not set yet", and `chronicle-compress` shows as no longer called. Details are in `po/PLAN_ccode_models_page_feed.md`.
   - Five rules for building adaptably are in the reply.
   - ⚠️ Your agents list still says Sonnet for those three, and lists `chronicle-compress`. It could take model and limit from the feed.
 
@@ -124,7 +124,7 @@ Erik, 08:07: "Take a look at all the suites we run... how can we better optimize
 ### Q61 · 🔮 2026-12-17 · THE SKILL GLASS IS IN THE GAME, FROM THE LIBRARY (Erik, 22:00). CODE BY AEVI, NOT YET REVIEWED
 
 Told Erik: 2026-12-17, in chat, what it does and what it does not do yet.
-Review: pending
+Review: issues → `po/REPLY_ccode_one_list_8_to_10.md` §10 (CCode, 12-18: reviewed as one list §10 in CCODE-1129; three fixed then, the rest are §10's connections)
 
 Erik, 22:00: "please put this into the game replacing the current energy prototype." [E]
 
@@ -835,6 +835,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
           - in the art service: a spend count per UTC day, `/budget`, and the night run at 23:30 UTC with its report (`/tonight`), which every game reads.
         - ✅ **Deployed 12-18** through the Cloudflare connector, at Erik's word: the code (its hash matches the repo) and the cron `30 23 * * *`, with the bindings unchanged. `/budget` answers live. The first night run is tonight.
         - **Erik, 12-18: "it's ok to let pictures be drawn on the spot if someone is playing."** So nothing is held back from a player. Session (b) is pre-drawing where players are heading, and what was made in play but not yet shown.
+        - **(b), first half built (CCODE-1136, v2.47.12):** each game puts on the night list the places one road from its player, at the address a first visit shows. That way the night's picture is the one they see, and everyone else on that road sees it too. Still to build: what was made in play and not yet shown, and the shared index.
     - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;

@@ -129,8 +129,8 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
-import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
-import { ART_SERVICE } from "./engine/art.js";
+import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
+import { ART_SERVICE, firstAddress } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
@@ -267,7 +267,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.11";
+const APP_VERSION = "2.47.12";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6583,6 +6583,10 @@ function placeAesthetic(loc) {
   const aes = home ? doc[home] || null : null;
   return own && typeof own === "object" ? { ...(aes || {}), paintsLike: own } : aes;
 }
+/** What the art layer sees of a place, and how it asks: one pair for drawing it on arrival and for listing it ahead (CCODE-1136), so the two ask
+ *  for the same picture. */
+const placeForArt = (loc) => ({ id: loc.id, name: loc.name, appearance: loc.appearance, descriptionSeed: loc.descriptionSeed, encounterFlavor: loc.encounterFlavor, poleIntensity: loc.poleIntensity });
+const placeArtOpts = (loc) => ({ ratingLevel: viewerRatingLevel(), promptOpts: { aesthetic: placeAesthetic(loc), place: true } });
 function ensureLocationImage(locId) {
   if (!imagesEnabled()) return null;
   const loc = CONTENT.locations[locId];
@@ -6594,9 +6598,7 @@ function ensureLocationImage(locId) {
   // deliberately: `ensureImage` writes the minted url onto the record it is handed, and the record here is the LIVE one — a grown place's
   // is the character's own, so handing it over would persist a generated url into `image`, the field that means "authored or born with
   // one". The whole fallback chain the art branch reads is carried instead.
-  const url = ensureImage({ id: loc.id, name: loc.name, appearance: loc.appearance, descriptionSeed: loc.descriptionSeed,
-    encounterFlavor: loc.encounterFlavor, poleIntensity: loc.poleIntensity },
-    "location", { ratingLevel: viewerRatingLevel(), field: "image", promptOpts: { aesthetic: placeAesthetic(loc), place: true } });   // CCODE-965: in its people's manner
+  const url = ensureImage(placeForArt(loc), "location", { ...placeArtOpts(loc), field: "image" });   // CCODE-965: in its people's manner
   if (url) {
     character.locationImages[locId] = url;
     addGalleryImage(character, { kind: "location", prompt: loc.name, url, caption: loc.name, worldDay: absoluteWorldDay() });
@@ -9444,6 +9446,18 @@ async function wantPicture(entry) {
     return null;
   } catch (err) { return `Not added: ${err?.message || "the shared world could not be reached"}.`; }
 }
+/** ⛔ CCODE-1136 (session (b)): the places one step from where this player stands, never shown in this game, go on tonight's list at the address
+ *  a first visit would show (`firstAddress`, the computation `ensureLocationImage` makes). At most three each time, none already listed. */
+async function wantWhereHeading() {
+  if (!character?.currentLocationId || !imagesEnabled()) return;
+  const at = new Date().toISOString(), by = character.playerKey || getPlayerKey();
+  const add = {};
+  for (const id of headingPlaces(character.currentLocationId, CONTENT.locations || {}, { shown: (p) => !!locationImageFor(p) || !!_wantedNow[`place:${p}`] })) {
+    const loc = CONTENT.locations[id], e = wantedEntry({ kind: "place", id, url: firstAddress(placeForArt(loc), "location", placeArtOpts(loc)), why: "one step from where a player is", by, at });
+    if (e) add[e.key] = e;
+  }
+  if (Object.keys(add).length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = mergeWanted(add, fresh?.wanted || {}); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: at }; }, `pictures: the next steps from ${character.currentLocationId}`);
+}
 async function syncPictureList() {
   if (_picturesSyncing || !syncEnabled()) return;
   _picturesSyncing = true;
@@ -9453,6 +9467,7 @@ async function syncPictureList() {
     for (const e of Object.values(list)) if (e?.done && e.sheet?.at && (sheetTries()[e.sheet.at] || 0) < e.sheet.go) sheetTries(e.sheet.at, e.sheet.go);   // drawn: there to approve
     if (drawn.length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = fresh?.wanted || {}; markDrawn(l, tonight); pruneWanted(l, { today: tonight?.day || null }); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: new Date().toISOString() }; }, `pictures: ${drawn.length} drawn at the night run`);
     else _wantedNow = list;
+    await wantWhereHeading();
   } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _picturesSyncing = false; }
 }

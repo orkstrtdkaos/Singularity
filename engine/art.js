@@ -170,12 +170,12 @@ export function servicedURL(url) {
  *
  *  ⚠️ `raw` IS THE PRE-FLOOR LINE and `safe` is what the URL is built from. Compose before the floors,
  *  never after — the oldest law in this pipeline. */
-function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false, person = false }) {
+function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false, person = false, quiet = false }) {
   const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place, person });   // CCODE-1102: and whether somebody is in it
   if (!url) return url;
   const already = _composedFor ? _composedFor(url) : null;
   if (already) return already;
-  if (_onMinted) {
+  if (_onMinted && !quiet) {   // CCODE-1136: `quiet` is an address listed ahead (`firstAddress`); it is composed when it is shown, by `ensureImage`
     try { _onMinted({ record, field, kind, raw, ratingLevel, isMinor, seedKey: seed, aesthetic, url }); }
     catch { /* a composition is a grace on top of a picture that already exists — never a blocker */ }
   }
@@ -1016,11 +1016,8 @@ export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, 
  *  and the URL rides the save/sync like any other field. `field` defaults per kind (character →
  *  portrait, everything else → image). ratingLevel = the viewing player's ceiling; isMinor is
  *  derived from the subject unless forced. Mutates + returns the URL (or null when art is off). */
-export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, field = null, force = false, promptOpts = {} } = {}) {
-  if (!record || getArtMode() === "off") return null;   // ⛔ CCODE-936 (prompt diet §6): text only is text only, and a picture already kept is asked for too when it is shown
-  const key = field || (kind === "character" ? "portrait" : "image");
-  if (!force && record[key]) return record[key];
-  if (!imagesEnabled()) return record[key] || null;
+/** The words, floors and seed a picture of `record` is made from: one computation for drawing it and for listing it ahead. */
+function addressParts(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, promptOpts = {} } = {}) {
   const minor = isMinor == null ? isMinorSubject(record) : !!isMinor;
   const raw = assembleImagePrompt(kind, record, promptOpts); // SNG-110: one-off override / companion / provenance
   // CCODE-164: what the player has KEPT leads the prompt, and their most recent kept seed anchors the mint.
@@ -1028,6 +1025,24 @@ export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, see
   const looked = withLikeness(raw, promptOpts.keeps || []);
   const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast }); // THE FLOORS run AFTER every addition
   const usedSeed = seedKey || likenessSeed(promptOpts.keeps || []) || record.id || record.name || raw;
+  return { minor, looked, safe, usedSeed };
+}
+/** ⛔ CCODE-1136 (the picture list's session (b), Erik 12-18) — THE ADDRESS A FIRST SHOW WOULD ASK FOR, WITHOUT ASKING. No record is written and
+ *  no composition is started (that is a model call), so a place can be put on the night list before anyone goes there. It is the same computation
+ *  `ensureImage` makes, so the picture drawn ahead is the one a player is shown on arriving; a composition already known is handed back instead,
+ *  as `ensureImage` would. Null when pictures are off. */
+export function firstAddress(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, promptOpts = {} } = {}) {
+  if (!record || !imagesEnabled()) return null;
+  const { minor, looked, safe, usedSeed } = addressParts(record, kind, { ratingLevel, isMinor, seedKey, promptOpts });
+  return mintURL(kind, { raw: looked, safe, seed: usedSeed, record, ratingLevel, isMinor: minor, quiet: true,
+    aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place, person: kind === "moment" && !!promptOpts.person }) || null;
+}
+export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, field = null, force = false, promptOpts = {} } = {}) {
+  if (!record || getArtMode() === "off") return null;   // ⛔ CCODE-936 (prompt diet §6): text only is text only, and a picture already kept is asked for too when it is shown
+  const key = field || (kind === "character" ? "portrait" : "image");
+  if (!force && record[key]) return record[key];
+  if (!imagesEnabled()) return record[key] || null;
+  const { minor, looked, safe, usedSeed } = addressParts(record, kind, { ratingLevel, isMinor, seedKey, promptOpts });
   const url = mintURL(kind, { raw: looked, safe, seed: usedSeed, record, field: key, ratingLevel, isMinor: minor,
                               aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place, person: kind === "moment" && !!promptOpts.person });   // CCODE-965 · CCODE-1102
   record[key] = url;

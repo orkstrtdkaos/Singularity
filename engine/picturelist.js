@@ -13,6 +13,16 @@
 
 export const WANTED_FILE = "world/pictures/wanted.json";
 
+/** ⛔ CCODE-1136 (session (b); Erik 12-18: "the world agent needs to know where the players are so they can go to the same areas again, as can other
+ *  players who have never been there. Eventually we won't need as many new images") — WHERE A PLAYER IS HEADING: the places one step from where they
+ *  stand, by the map's own roads (`connections`), that this game has never shown a picture of, at most `max`. A place is drawn once and kept for
+ *  everyone, so the night run pictures the next step of every player before they take it. Pure. */
+export function headingPlaces(hereId, locations = {}, { shown = () => false, max = 3 } = {}) {
+  const here = locations?.[hereId];
+  if (!here || !Array.isArray(here.connections)) return [];
+  return [...new Set(here.connections)].filter(id => id && id !== hereId && locations[id]?.name && !shown(id)).slice(0, Math.max(0, max));
+}
+
 /** One picture wanted: what it is (`kind`: portrait, figure, power, showcase, place, person), whose (`id`), its exact address (`url`), why, who asked
  *  and when, how much it is wanted (1 to 3), and for an Author-page sheet, the try it becomes once drawn (`sheet: { kind, at, go }`). */
 export function wantedEntry({ kind, id, url, why = "", by = null, at = null, want = 1, sheet = null } = {}) {

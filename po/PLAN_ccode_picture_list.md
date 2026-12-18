@@ -28,7 +28,16 @@ CCode wrote this for Aevi to fold into the one list (as §12, or into §9).
   - the game needs to know whether a picture is kept without drawing it, a `peek` the service doesn't have yet;
   - the picture a place shows while it waits has to be decided (its region's, or none);
   - a place's address can be rewritten by the composer after the first ask, so the list has to hold the final one.
-- **What (b) is now:** the places where players are heading, and the places and people made in play that no one has shown yet, go on the list, so they're drawn at night before anyone arrives. Where players go comes from `world/travelers.json`.
+- **Built (CCODE-1136, v2.47.12): where players are heading.**
+  - Each game puts on tonight's list the places one road from where its player stands that it has never shown, at most three at a time.
+  - Each goes in at the exact address a first visit asks for. `firstAddress` (in `engine/art.js`) is the computation drawing a picture makes, without drawing it or starting a composition. So the picture drawn at night is the one the player sees on arriving. §771 holds the two addresses equal.
+  - It runs on the game's daily read of the list.
+  - Places are drawn once and kept for everyone, so other players who reach that road find it pictured too.
+- **Still to build in (b):**
+  - places and people made in play that nobody has shown yet;
+  - the shared index (piece 4);
+  - the storyteller hearing which places nearby are already pictured.
+- **What (b) was:** the places where players are heading, and the places and people made in play that no one has shown yet, go on the list, so they're drawn at night before anyone arrives. Where players go comes from `world/travelers.json`.
 
 ---
 

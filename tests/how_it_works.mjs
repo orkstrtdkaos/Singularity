@@ -22118,7 +22118,9 @@ console.log("\n── §275 · a place is drawn from its own look, at every door
     `${looks.length} of ${ids275.length} places carry a look · ${leads.length} lead their prompt · ${moved.length} draw a different picture than the seed did`);
   const A275 = rd("app.js").replace(/\r\n/g, "\n");
   check("§275: ⛔ THE FIELD REACHES EVERY DOOR — the first-visit banner carries it (and stays a subset, so a minted url is never written into `image`), the codex's place art reads the place's own look, and Draw-again hands over the whole record",
-    /const url = ensureImage\(\{ id: loc\.id, name: loc\.name, appearance: loc\.appearance, descriptionSeed: loc\.descriptionSeed,\n    encounterFlavor: loc\.encounterFlavor, poleIntensity: loc\.poleIntensity \},/.test(A275)
+    // CCODE-1136: the subset is one pair now, shared by drawing a place and by listing it ahead for the night run
+    /const placeForArt = \(loc\) => \(\{ id: loc\.id, name: loc\.name, appearance: loc\.appearance, descriptionSeed: loc\.descriptionSeed, encounterFlavor: loc\.encounterFlavor, poleIntensity: loc\.poleIntensity \}\);/.test(A275)
+    && /const url = ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\);/.test(A275)
     && /appearance: \(isPlace \? CONTENT\.locations\?\.\[artSeed\]\?\.appearance : null\) \|\| figureArtRecord\(fig\)/.test(A275)
     && /location: \{\n    needsId: true,\n    label: id => CONTENT\.locations\?\.\[id\]\?\.name \|\| "this place",\n    find: id => CONTENT\.locations\?\.\[id\] \|\| null,/.test(A275));
 }
@@ -48090,7 +48092,8 @@ console.log("\n── §650 · a place is painted the way its people paint (CCOD
   check("§650: ⛔ a place paints like its region's home people, or its own (an enclave), and its first picture and its redraw both say so",
     /function placeAesthetic\(loc\) \{/.test(A) && /if \(typeof own === "string"\) return doc\[own\] \|\| null;/.test(A)
     && /regionHomeTradition\(loc\?\.regionId \|\| loc\?\.region \|\| null, CONTENT\.traditionIndex, CONTENT\.regions, CONTENT\.substrateModel\?\.regionHomeTradition\)/.test(A)
-    && /"location", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ aesthetic: placeAesthetic\(loc\), place: true \} \}\);/.test(A)
+    && /const placeArtOpts = \(loc\) => \(\{ ratingLevel: viewerRatingLevel\(\), promptOpts: \{ aesthetic: placeAesthetic\(loc\), place: true \} \}\);/.test(A)   // CCODE-1136: one pair
+    && /ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\)/.test(A)
     && /promptOpts: rec => \(\{ aesthetic: rec \? placeAesthetic\(rec\) : null, place: true \}\),/.test(A)
     && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place(?:, person: kind === "moment" && !!promptOpts\.person)? \}\);/.test(S)   // CCODE-1102
     && /aesthetic: promptOpts\.aesthetic \|\| null, place: kind === "location" && !!promptOpts\.place \}\), seedKey: nextKey/.test(S));
@@ -50488,6 +50491,43 @@ console.log("\n── §770 · the game's model jobs, as one feed for the models
   check("§770: Erik's \"move to Haiku\": a plan from the talk, a nemesis from the shortlist and what to learn next are Haiku's kind of work; a whole character from a description stays on Sonnet until tried",
     ["gambit-extract", "nemesis-choose", "suggest-next-crafts"].every(k => feed.tasks[k]?.model === "claude-haiku-5-5") && feed.tasks["describe-build"]?.model === "claude-sonnet-5-5");
   check("§770: CI refreshes the feed with the other generated docs", /node scripts\/tasks_feed\.mjs --write/.test(rd(".github/workflows/ci.yml")));
+}
+
+/* ═════ §771 — THE NEXT STEP OF EVERY PLAYER IS PICTURED BEFORE THEY TAKE IT (CCODE-1136; the picture list's session (b), Erik 12-18) ═════
+ * "The world agent needs to know where the players are so they can go to the same areas again, as can other players who have never been there.
+ * Eventually we won't need as many new images." And: "it's ok to let pictures be drawn on the spot if someone is playing", so the list is for what
+ * nobody is looking at yet. Each game puts the places one step from its player, never shown there, on the night list, at the address a first visit
+ * asks for. That address is one computation shared with drawing it (`firstAddress`), or the night run would pay for a picture nobody is shown. */
+console.log("\n── §771 · the next step of every player is pictured before they take it (CCODE-1136) ──");
+{
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {};   // the art mode is a browser preference; the same shim as §IMG
+    return { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; } }; })();
+  const A = await import("../engine/art.js"), P = await import("../engine/picturelist.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const was = A.getArtMode(); A.setArtMode("generate");
+  let minted = 0; A.onImageMinted(() => { minted++; });
+  const locs = C.locations || {}, place = Object.values(locs).find(l => Array.isArray(l.connections) && l.connections.filter(id => locs[id]?.name).length >= 2 && l.appearance);
+  const asPlace = (l) => ({ id: l.id, name: l.name, appearance: l.appearance, descriptionSeed: l.descriptionSeed, encounterFlavor: l.encounterFlavor, poleIntensity: l.poleIntensity });
+  const opts = { ratingLevel: 2, promptOpts: { aesthetic: { palette: "ochre and slate", light: "low sun" }, place: true } };
+  const rec = asPlace(place), ahead = A.firstAddress(rec, "location", opts);
+  check("§771: ⛔ listing a place ahead writes nothing on its record and starts no composition (a model call)", !!ahead && !("image" in rec) && minted === 0);
+  const drawn = A.ensureImage(asPlace(place), "location", { ...opts, field: "image" });
+  check("§771: ⛔ the address listed ahead is the one drawing it asks for, for a place and for a person", ahead === drawn
+    && A.firstAddress({ id: "p1", name: "Wenna", look: "a tall woman in a grey coat" }, "character", { ratingLevel: 2 }) === A.ensureImage({ id: "p1", name: "Wenna", look: "a tall woman in a grey coat" }, "character", { ratingLevel: 2 }));
+  A.onComposedLookup((u) => (u === ahead ? "COMPOSED" : null));
+  check("§771: a composition already known is listed instead, as drawing would show it", A.firstAddress(asPlace(place), "location", opts) === "COMPOSED");
+  A.onComposedLookup(null); A.onImageMinted(null);
+  A.setArtMode("off");
+  check("§771: with pictures off nothing is listed", A.firstAddress(asPlace(place), "location", opts) === null);
+  A.setArtMode(was || "generate");
+  const next = P.headingPlaces(place.id, locs, { max: 9 }), named = [...new Set(place.connections)].filter(id => locs[id]?.name && id !== place.id);
+  check("§771: where a player is heading is the places one road from them, by the map's own connections", next.length === Math.min(9, named.length) && next.every(id => named.includes(id)));
+  check("§771: a place already pictured in that game is not listed again, and at most three go each time",
+    P.headingPlaces(place.id, locs, { shown: (id) => id === named[0] }).every(id => id !== named[0]) && P.headingPlaces(place.id, locs).length <= 3
+    && P.headingPlaces("no-such-place", locs).length === 0);
+  const app = rd("app.js");
+  check("§771: the game lists them on its daily read of the list, through the same pair it draws a place with",
+    /await wantWhereHeading\(\)/.test(app) && /ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\)/.test(app) && /firstAddress\(placeForArt\(loc\), "location", placeArtOpts\(loc\)\)/.test(app));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

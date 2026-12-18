@@ -21,16 +21,25 @@ The models page (`feedback.orkstrtdkaos.com/models`, `ask/models.js` in the rati
 The suite fails when it is stale, or when a job lacks any of those. Public at:
 `https://raw.githubusercontent.com/orkstrtdkaos/Singularity/main/docs/agents/tasks.json`
 
-## The page's side (to do, in the rating-apps repo)
+## The page's side (built 12-18, rating-apps `6dbf8a6`)
 
-The game owns **which jobs exist and what each runs on**. The page owns **its judgement**: what a job needs, and which model it advises.
+Erik said yes on 12-18. The game owns **which jobs exist and what each runs on**; the page owns **its judgement** (what a job needs, which model it advises).
 
-1. **Read the feed** with the page's morning cron (it already reads the model lists then). Keep the last good copy in D1 (`meta`), so a bad fetch changes nothing.
-2. **Build `APPS.singularity.tasks` from the feed**, keeping the page's own judgement:
-   - **a job in both:** the page's `needs` (quality, speed, cost, use) as now, with `current` set to the feed's model;
-   - **a job only in the feed:** shown with its name and what it gives, `current` from the feed, and "needs not set yet" in place of advice until someone sets them;
-   - **a job only on the page** (today `chronicle-compress`): shown as "the game no longer calls this" and left out of the advice.
-3. **Show both on each row:** the model the game sets, and any setting on the page that moves it. Then it is plain when the page, not the game, decides.
+1. **The page reads the game's list every hour** (`claude-ask`'s :07 run), not just in the morning. A job the game adds or moves reaches the page within the hour.
+   - It keeps the last good copy in D1 (`meta.singularity_feed`), and writes only when the list changed.
+   - A bad read, or a list that isn't one, changes nothing.
+   - The page's own "check now" reads it too.
+2. **`APPS.singularity.tasks` is built from the list**, keeping the page's judgement:
+   - **a job in both** (33 today): the page's needs as before, with `current` set to the game's model;
+   - **a job only in the game's list** (5 today: the plan from the talk, the nemesis, a build from a description, what to learn next, looking at a moment): its name, what it gives, the game's model, "Needs not set yet", no advice and auto off. Nothing moves it until someone sets its needs on the page, and then the advice appears;
+   - **a job only on the page** (`chronicle-compress`): "(the game no longer calls this)", with no advice and no auto moves.
+3. **Not done: a line naming the game's model when the page moves a job.** Each card already says "Using X" and why: "the app's own choice" when the game decides, "your choice for this task" when the page does. Naming the game's model beside that is a change to the page itself (`feedback/public/models.html`).
+
+Tests: `ask/test/feed.test.mjs` (5), and `runs.test.mjs` is still green (12).
+
+**A push to rating-apps `main` is a deploy.** A Cloudflare build ("Deploy main") runs `wrangler deploy -c ask/wrangler.toml` about a minute later. That is how this went live (16:51 UTC), and how Aevi's door rows went live on 12-17.
+
+✅ **Seen live 12-18 17:09 UTC:** the 17:07 run stored the game's list in the page's settings: 38 jobs, with the plan from the talk, the nemesis and what to learn next on Haiku, and a build from a description on Sonnet.
 
 After this, adding a job to the game means one row in its model table, plus its name and its line in the agents list. The suite names anything missing. The page picks the job up the next morning on its own.
 

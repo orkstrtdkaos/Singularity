@@ -444,3 +444,23 @@ My lean: the first, with the second for backdrops, drawn by the graphics card. T
 **Full now, thirteen:** Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers, Cogitants, Lattice-Cities, Stillhold, Blazeborn, Hourkeepers, Somatics, Threnodists.
 **Still to rebuild, eleven:** Churnfolk, Numinous, Syllogists, Veilwrights, Verists, Abyssal Choir, Masons, Figurists, Horizon-Walkers, Unmakers, Wrights.
 
+---
+
+## 23. The last eleven plates, prototype 16 [A, 12-17]
+
+On Erik's "do all the rest in as many turns as you need". Each of the eleven gained the same three things the full ones have: what the ground is, people at the people's own work, and the side the people do not show.
+
+- **Churnfolk:** ground that heaves, doors standing alone that open on other colours, people caught mid-change. Below: a black cube, "the one thing that holds still".
+- **Numinous:** flag-lines across the walk, smoke going straight up, rings of kneelers, robes that stand with no one in them. Below: "the bodies they left", on biers.
+- **Syllogists:** a climb built as a proof (P1, P2, P3, therefore), pairs arguing across a line of light, the floor cut with arrows from if to then. Below: a cracked foundation stone, "the premise nobody checks".
+- **Veilwrights:** the long table of guests, house-fronts held up by props. Below: masks on a rack and one plain figure, "what is behind".
+- **Verists:** stands where a witness speaks, scribes cutting what was said into stone, a line waiting to be heard. In place of a hidden side: a glass floor over an empty room, "nothing is kept under".
+- **Abyssal Choir:** desks where terms are struck with petitioners queued, the scales with a heart on one pan and coin on the other, cages hung over the slope. Below, past the Maw: "what was paid".
+- **Masons:** the quarry face cut in steps, dressed blocks in numbered rows, strings pulled true, an arch going up inside its scaffold. Below: "the weight below".
+- **Figurists:** stairs that come back to where they began with someone walking them, windows hung in the air that open on other skies, a shape turning. Below: a scribble that will not settle, "the thing with no figure".
+- **Horizon-Walkers:** a camp of tents and fires, map-tables, signposts with too many arms. Below: footprints that fade, and a pair of boots, "those who never arrived".
+- **Unmakers:** a tower taken down so its pieces turn in the air, cairns of stacked rubble, a crowd come to watch, flowers in the cleared ground. Below: one small lit door, "what they could not unmake".
+- **Wrights:** a figure being built from the feet up inside its scaffold, kilns, tables of plans, people wheeling material in. Below: the heap of "what was begun and left".
+
+**All twenty-four are rebuilt.** Every hidden side is mine, drawn from the people's own profile and seat, and is an example for Erik to keep, change or strike. I looked at each plate once, small, in a desktop browser: no errors, 51 frames a second in software. I have not judged each one closely, and they are still drawn with lines and circles; the painted cut-outs are what will make them look like places.
+

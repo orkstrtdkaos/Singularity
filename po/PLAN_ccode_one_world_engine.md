@@ -1,0 +1,50 @@
+# One world engine, and arcs that turn once a month (Erik, 2026-12-18): a plan
+
+> *"There needs to be only 1 offstage world engine and its effects. The players can add to that, but their own game doesn't control and run it... Each of these stage updates should be rooted in events that the saves that put in the most time have effected. Show me rationale by that standard and we'll unify the stages after that. And we should probably show how the arcs are being pushed and every month have the result take effect... They should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back."*
+
+This is the one list's §13 (c), grown. **Waiting on Erik:** the starting stages and the travel change below.
+
+## What is wrong today
+
+Each save runs its own offstage world. About 75 figures push the arcs in every game, each game rolls its own, and only the players' pushes are shared. So *What Wakes Beneath* stands at 1 in some games and 4 in others (17 saves measured, nothing changed).
+
+## Where each arc stands, by what players did
+
+Saves by turns played: Silas 380, Loki 278, Maren 259, Vell 159, Brynjar 117, Splarf 95, Cellaceron 67.
+
+| Arc | Stage | The events |
+|---|---|---|
+| What Wakes Beneath | **4, Awake** | Day 26: Silas gives the reclamation site its final instruction (his record: "the tremor became a stirring, and everyone sees it"). Days 74 to 78: Silas and Maren Ossitide go down to the waking system, and he reaches into it. Day 84: Cellaceron and Aevi wake Vessenaia (the quest's own push, +3). Beside it: Usnea has Millbrook's elders accept that a Precursor system runs beneath them; Loki's band is sworn with a Precursor thing at the Standing Annex. |
+| The Second Manifestation | **2, The Blooming** | Day 28: Silas makes the Made Gate ("a new way of making has manifested where none was"), and a Zone-creature comes up under a market stall. Splarf at the Thinning: a figure steps through the veil. Nobody has done what would bring the Storm or settle it: no birth shaped or stemmed, the maker not met. The 4 that most games show comes only from offstage pushes. |
+| The Poles Pull | **1, Drift** | Day 73: Silas brings out the proof that the pull is real, and raises the shrine at the Made Gate, "proof that balance can hold". Nobody has let a pole win. |
+| The Bleeding Grammar | **1, Seepage** | No player has been to the seam. The Still Lattice took a seat on day 90; that was offstage. |
+| The other six | **1** | Nothing played bears on them. |
+
+## Travel
+
+*What Wakes Beneath* slows every road in the world: 1.25 times at Stirring, 1.6 at Awake. The reasons written are "the ground is restless on the old roads" and "the old roads are in use again, by something". No player's event touches a road, except Silas's, who made one shorter. **Proposal:** no travel time from this arc. Awake already makes Precursor things 2.6 times as likely to be met, and that is the danger the words describe. And as a rule for every arc: a road cost falls only on the roads its reason names.
+
+## The engine
+
+1. **One job, once a day, for the whole world:** a scheduled GitHub job runs the game's own engine code on the shared world files and writes them back. No game has to be open, and it uses no model.
+2. **It runs in three steps, each its own build:**
+   - (a) the arcs: the offstage pushes, the month's count and the turn;
+   - (b) the figures' lives: their fights, wounds, deaths, births and seats, which every game rolls for itself today and then folds together;
+   - (c) the powers' daily acts, missions and gatherings.
+   Each game then reads the result, and its own copy of that part is switched off (`rules.worldEngine`).
+3. **A player's push** goes into the month's count as it happens, with who and why.
+4. **The turn:** every 30 world days (the next is day 180, Sunday 27 December). An arc moves one stage at most, the way the month's count leans.
+5. **Players outweigh the offstage world:** all the figures together count for at most 1 in a month. A quest's ending counts 1 to 3.
+
+## The heads-up
+
+On the World tab, for each arc that is moving:
+- where it stands, and how it got there (the events, and whose);
+- this month's count, each push with who made it;
+- where it is going at the turn, and how many days are left;
+- what that would change **for this character**: their crafts' costs, prices where they are, the roads they use;
+- what they could do to push it on or back: the quests whose endings move it, and where each starts.
+
+A week before a turn that would change something for them, the news says so once, and the storyteller may have somebody mention it.
+
+⬜ **Aevi:** five arcs have quests that can push them, and five have none written (The Disagreement, The Long Petition, The Glare, The Long Sleep, The Widening). A warning needs something to do about it. One quest each, with an ending each way, would be enough to start.

@@ -214,7 +214,7 @@ export function thingIs(id, { character = {} } = {}) {
 }
 
 /** Answer for one id. Returns { label, kind, lines[], codexId } or NULL when the world knows nothing. */
-export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster = [], faced = [], profile = null } = {}) {
+export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster = [], faced = [], profile = null, stageOf = null } = {}) {
   // ⛔ CCODE-395: the three kinds that had no answer — asked of the same records the rest of this module reads
   if (kind === "place") return placeIs(id, { content, character });
   if (kind === "creature") return creatureIs(id, { content, faced });
@@ -227,10 +227,10 @@ export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster 
   if (kind === "arc") {
     const arc = (content.greaterArcs || []).find(a => a.id === id);
     if (!arc) return null;
-    const stage = ws.arcStageSeen?.[arc.id];
+    const stage = typeof stageOf === "function" ? stageOf(arc.id) : ws.arcStageSeen?.[arc.id];   // ⛔ CCODE-1144: the world's stage. `arcStageSeen` is the engine's own working since CCODE-1142, and a game's copy of it stands still
     const def = (arc.stages || []).find(s => s.stage === stage);
     const lines = [];
-    if (def?.name) lines.push(`${def.name} — stage ${stage} of ${(arc.stages || []).length}`);
+    if (def?.name) lines.push(`It stands at "${def.name}".`);   // a stage is a reading, never a number (SNG-642)
     // ⛔ publicFace only. The arc's `truth` is sealed and is not the player's to read from a popup.
     const face = lensLine(def?.publicFace || arc.tendency || "", profile);
     if (face) lines.push(face);

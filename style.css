@@ -2935,3 +2935,8 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .craft-list .craft-row.owned .craft-row-name { font-weight: 700; }
 .craft-list .craft-row.can .craft-row-name { font-style: italic; }
 .craft-list .craft-row-meta { font-size: 13px; opacity: .8; }
+
+/* CCODE-1144: the words of a person or a place, on every card: who they are, what one would see, then each part under its heading */
+.subject-line { font-weight: 600; margin: 4px 0; }
+.subject-look { font-style: italic; color: var(--muted); margin: 2px 0 6px; }
+.subject-head { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 10px 0 2px; }

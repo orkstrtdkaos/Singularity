@@ -44127,7 +44127,7 @@ console.log("\n── §539 · the public face through the rating lens (CCODE-85
   check("§539: ⛔ the world's arcs, the state-of-the-world panel and the World tab, give the public face through this viewer's lens", pub(at("PG-13")) === "" && pub(at("R")) === lewd && pub(null) === lewd
     && /worldArcsPublic\(CONTENT, character, \{ profile \}\)/.test(A) && /arcPeopleView\(character, CONTENT, \{ profile \}\)/.test(A) && /return worldArcsPublic\(content, character, \{ profile \}\)\.map/.test(rd("engine/worldtick.js")));
   const card = WI.whoIs("tide", "arc", { ws: ch.worldState, content, character: ch, profile: at("PG-13") });
-  check("§539: …and so does the popup that says what an arc is, and the news of an arc moving", !(card?.lines || []).some(l => /brothel/.test(l)) && /roster: worldRoster\(ws, CONTENT\), faced: creaturesFaced\(\), profile \}/.test(A)
+  check("§539: …and so does the popup that says what an arc is, and the news of an arc moving", !(card?.lines || []).some(l => /brothel/.test(l)) && /roster: worldRoster\(ws, CONTENT\), faced: creaturesFaced\(\), profile[,} ]/.test(A)
     && /\$\{lensLine\(def\.publicFace \|\| "", profile\)\}/.test(rd("engine/worldtick.js")) && /await syncSharedWorld\(\{ character, content: CONTENT, profile \}\)/.test(A));
 }
 
@@ -50894,6 +50894,36 @@ console.log("\n── §778 · the powers' day, once for everybody (CCODE-1143) 
   check("§778: ⛔ a power's own feuds don't make it the player's rival; the player's blows do", !/st\.lost === "object"/.test(rd("engine/realms.js")) && /Object\.keys\(yourBlows\(st\)\)\.length\) return "rival"/.test(rd("engine/realms.js")));
   const job = rd("scripts/world_engine.mjs"), app = rd("app.js");
   check("§778: the daily job runs the powers' day and writes the minds where the games read them, and a game sends nobody out itself", /PW\.powersDay\(actor, \{ content: C, day, route \}\)/.test(job) && /files\[PM\.MINDS_FILE\]/.test(job) && /if \(!theWorlds\) for \(const p of near\) planMission\(/.test(app) && /if \(!theWorlds\) for \(const p of near\) planGathering\(/.test(app) && PW.powersOn(C.rules) && !PW.powersOn({ ...C.rules, worldPowers: "off" }) && !PW.powersOn({ worldPowers: "live" }));
+}
+
+/* ═════ §779 — ONE ANSWER TO "WHAT IS THIS?" (CCODE-1144; Erik 12-18, Aevi's Q66 step (b)) ═════
+ * "When i click on a place, a person, etc... i get the same picture for that thing and it's description - likely a codex single source." A person's card took whichever record answered first: of
+ * 189 people met, 142 had a codex page and were shown two facts of it and never who they were, and 69 cards had one line. `subjectOf` reads every record in one order, and each card is a view
+ * of it: who they are, what one would see, what you know, how things stand between you, and what the world says. */
+console.log("\n── §779 · one answer to \"what is this?\" (CCODE-1144) ──");
+{
+  const S = await import("../engine/subject.js"), W = await import("../engine/worldtick.js"), { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const roster = [{ id: "fig_ilse", name: "Ilse Marenne", role: "Threnodist", tradition: "threnodist", tier: "epic", signature: "She sings the drowned home." }];
+  const character = { npcRegistry: { fig_ilse: { id: "fig_ilse", name: "Ilse Marenne", role: "keeper of the old counts", description: "A tall woman who hums.", appearance: "Salt-white braid, and ink to the elbow. She limps.", statusNote: "waiting at the stair", lastSeenDay: 7, trueName: "SECRETNAME", wants: "SECRETWANT", secrets: ["SECRETKEPT"], drives: { hides: ["SECRETHIDE"] } } },
+    codex: { topics: { "person-ilse": { id: "person-ilse", entityId: "fig_ilse", kind: "person", label: "Ilse Marenne", summary: "She keeps the tide's dead by name. And more besides.", facts: ["[d1] First fact, long ago.", "[d2] She reset a net-hauler's shoulder.", "[d3] [while away] She walked the shingle.", "[d4] Her brother went out and didn't come back.", "[d5] She owes Corvane a song."] } } }, worldState: {} };
+  const ctx = { ws: { epicStatus: { fig_ilse: { status: "wounded" } }, figureTitles: { fig_ilse: { title: "the Last Count" } } }, content: C, character, roster };
+  const by = [["fig_ilse", "figure"], ["fig_ilse", "npc"], ["person-ilse", "codex"], ["fig_ilse", "person"]].map(([id, k]) => S.subjectOf(id, k, ctx)), a = by[0], heads = a.parts.map(p => p.head);
+  check("§779: ⛔ somebody is the same person whichever list their name was found in: the same line, look and parts", by.every(x => JSON.stringify([x.line, x.look, x.parts, x.codexId]) === JSON.stringify([a.line, a.look, a.parts, a.codexId])) && a.codexId === "person-ilse" && a.id === "fig_ilse");
+  check("§779: ⛔ who they are comes first, then what one would see, what you know, how things stand, and last what the world says", a.line === "Keeper of the old counts." && a.look === "Salt-white braid, and ink to the elbow." && heads.join() === "What you know,Between you,What the world says"
+    && /keeps the tide's dead by name/.test(a.parts[0].lines[0]) && a.parts[0].lines.some(l => /^While you were away: She walked/.test(l)) && a.parts[0].lines.some(l => /owes Corvane/.test(l)) && a.parts[1].lines.join(" ") === "Waiting at the stair. Last seen on day 7." && /Called the Last Count/.test(a.parts[2].lines.join(" ")) && /Wounded/.test(a.parts[2].lines.join(" ")));
+  check("§779: ⛔ nothing this character couldn't know: no true name, hidden want or kept secret is on any card, with a codex page or without one", !/SECRET/.test(JSON.stringify(by)) && !/SECRET/.test(JSON.stringify(S.subjectOf("fig_ilse", "npc", { ...ctx, character: { ...character, codex: { topics: {} } } }))) && !/SECRET/.test(JSON.stringify(S.subjectOf("fig_ilse", "npc", { ...ctx, character: { ...character, codex: { topics: {} } }, roster: [] }))));
+  const only = S.subjectOf("x", "npc", { content: C, character: { npcRegistry: { x: { id: "x", name: "Teva" } } }, roster: [] }), codexOnly = S.subjectOf("t", "codex", { content: C, character: { codex: { topics: { t: { id: "t", kind: "person", label: "The Grey Man", facts: ["[d1] He waited at the bend."] } } } }, roster: [] });
+  check("§779: somebody with one thin record still has a card, and somebody nobody has heard of has none", only.line === "Somebody you have met." && /waited at the bend/.test(codexOnly.line) && codexOnly.parts.length === 0 && S.subjectOf("nobody", "npc", { content: C, character: {}, roster: [] }) === null);
+  const ids = Object.keys(C.locations), place = (id, ch = {}) => S.subjectOf(id, "place", { content: C, character: ch });
+  check("§779: ⛔ every place has its line before anybody has been there, the one its picture is drawn from where it has a look", ids.every(id => place(id)?.line.length > 10 && (!C.locations[id].appearance || C.locations[id].appearance.replace(/\s+/g, " ").startsWith(place(id).line.replace(/…$|\.$/, "").slice(0, 60)))));
+  const been = place("millbrook", { placeMemory: { millbrook: { visits: 2, lastVisit: 9 } }, codex: { topics: { mb: { id: "mb", entityId: "millbrook", kind: "place", label: "Millbrook", facts: ["[d2] The elders meet at dusk."] } } } });
+  check("§779: …and what you know of it is there, whichever way its name was taken", been.parts.find(p => p.head === "What you know").lines.join() === "The elders meet at dusk." && /stood in it/.test(JSON.stringify(been.parts)) && S.subjectOf("mb", "codex", { content: C, character: { placeMemory: {}, codex: { topics: { mb: { id: "mb", kind: "place", label: "Millbrook", facts: [] } } } } }).line === been.line);
+  const arc = S.subjectOf("arc_what_wakes_beneath", "arc", { content: C, character: {}, ws: { arcStageSeen: { arc_what_wakes_beneath: 1 } }, stageOf: (id) => W.arcStageNow(C, {}, id) });
+  check("§779: ⛔ an arc's card reads the world's stage, not this game's old sum, and says it as a reading and never a number", /It stands at "Awake"\./.test(arc.lines[0]) && !/stage \d|\d of \d/.test(arc.lines.join(" ")));
+  const beast = (C.bestiary?.roster || [])[0], b = S.subjectOf(beast.id, "creature", { content: C });
+  check("§779: a kind with no subject of its own yet answers as before", !!b.line && b.kind === "creature" && S.subjectOf("legendary", "tier", {}).line.length > 10);
+  const app = rd("app.js").replace(/\r\n/g, "\n");
+  check("§779: ⛔ the name card and the map's card ask the one door, and nothing in the game asks the old one", /const known = subjectOf\(el\.dataset\.whois, el\.dataset\.whoiskind, whoIsCtx\(\)\);/.test(app) && /\$\{subjectHtml\(known\)\}/.test(app) && (app.match(/subjectOf\(l\.id, "place", whoIsCtx\(\)\)/g) || []).length === 2 && !/(?<![\w.])whoIs\(/.test(app) && /stageOf: \(id\) => arcStageNow\(CONTENT, character, id\)/.test(app));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

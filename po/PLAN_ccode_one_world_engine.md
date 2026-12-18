@@ -2,7 +2,7 @@
 
 > *"There needs to be only 1 offstage world engine and its effects. The players can add to that, but their own game doesn't control and run it... Each of these stage updates should be rooted in events that the saves that put in the most time have effected. Show me rationale by that standard and we'll unify the stages after that. And we should probably show how the arcs are being pushed and every month have the result take effect... They should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back."*
 
-This is the one list's §13 (c), grown. ✅ **Erik, 2026-12-18: yes** to the stages, the travel change, and build (a). **Build (a) is in (CCODE-1139).** ⬜ not yet seen live: the first daily run, and the first turn on day 180 (27 December).
+This is the one list's §13 (c), grown. ✅ **Erik, 2026-12-18: yes** to the stages, the travel change, and build (a). **Build (a) is in (CCODE-1139).** ✅ **Seen live 12-18, in Splarf's game (v2.48.4):** it read the world's stages (Awake, The Blooming), was told travelers' accounts now agree, sent its four facts and took the world's account of the figures. ⬜ not yet seen live: the first daily run (08:20 UTC, 19 December), and the first turn on day 180 (27 December).
 
 ## What is wrong today
 

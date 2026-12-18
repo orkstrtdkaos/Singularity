@@ -158,7 +158,8 @@ import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, seat
 import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat, markSeen } from "./engine/places.js";
 import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays, and what it sells moves on
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
-import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
+import { knownIndex, figureArtRecord } from "./engine/whois.js";
+import { subjectOf } from "./engine/subject.js";   // CCODE-1144: one answer to "what is this?"   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, syncOffstage, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
@@ -271,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.5";
+const APP_VERSION = "2.48.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -319,7 +320,7 @@ app.addEventListener("click", e => {
   const el = e.target.closest?.("[data-whois]");
   if (!el) return;
   e.preventDefault();
-  const known = whoIs(el.dataset.whois, el.dataset.whoiskind, whoIsCtx());
+  const known = subjectOf(el.dataset.whois, el.dataset.whoiskind, whoIsCtx());   // CCODE-1144: one answer to "what is this?", from every record of it
   if (known) showWhoIs(known);
 });
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-breakdown]"); if (el) { e.preventDefault(); try { showBreakdownPopover(JSON.parse(el.dataset.breakdown)); } catch { /* malformed — no popup */ } } });
@@ -519,7 +520,7 @@ function showStandingHere(communityId) {
 function whoIsCtx() {
   const ws = character?.worldState || {};
   // CCODE-395: `faced` is what a creature's card rests on — this character's own encounter records, and nothing else
-  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile };   // CCODE-854: the viewer, for the rating lens
+  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile, stageOf: (id) => arcStageNow(CONTENT, character, id) };   // CCODE-854: the viewer, for the rating lens
 }
 
 /** The popup itself. Deliberately shaped like the roll breakdown: what it is, what is known, and a way
@@ -621,6 +622,10 @@ function creaturesFaced() {
   return [...new Set(Object.values(character?.customEncounters || {}).map(d => d?.creatureId).filter(Boolean))];
 }
 
+/** ⛔ CCODE-1144 (Aevi's Q66, step (b)): the words of a subject as a card shows them: who or what it is, what one would see, and then each part under its own heading. */
+function subjectHtml(s, { whole = true } = {}) {
+  return `<div class="subject-line">${esc(s.line || s.lines?.[0] || "")}</div>${s.look ? `<div class="subject-look">${esc(s.look)}</div>` : ""}${whole ? (s.parts || []).map(p => `${p.head ? `<div class="subject-head">${esc(p.head)}</div>` : ""}${p.lines.map(l => `<div class="whois-line">${esc(l)}</div>`).join("")}`).join("") : ""}`;
+}
 /** ⛔ CCODE-1140 (Erik, 12-18: ordinary things "have a better home now"): what somebody, or a power, has been about lately, on their own card instead of in the world's news. */
 function latelyHtml(known) {
   const ids = [known?.id, known?.codexId].filter(Boolean), day = absoluteWorldDay();
@@ -668,7 +673,7 @@ function showWhoIs(known) {
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="${esc(known.label)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">${esc(known.label)} <span class="hint">· ${esc(known.kind)}</span></div>
     <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">${whoPortrait}
-      <div class="help-short">${known.lines.map(l => `<div class="whois-line">${esc(l)}</div>`).join("")}</div>
+      <div class="help-short">${subjectHtml(known)}</div>
       ${latelyHtml(known)}
       ${/* ⛔ THE GATE IS "DO I HAVE A RECORD OF THEM", NOT WHICH BRANCH OF `whoIs` ANSWERED. Measured in the
            running game: clicking Pell gave a card with `kind: "person"` — the CODEX branch answers before the
@@ -24357,14 +24362,14 @@ function placeCardHTML(selectedId) {
       ${(() => { const ppl = knownPeopleAt(character, l.id, { locations: CONTENT.locations, npcs: CONTENT.npcs }); return ppl.length ? `<div class="loc-people"><span class="hint">You know here: </span>${ppl.map(p => `<span class="known-here">${esc(p.name)} <span class="cost">${esc(p.label)}</span></span>`).join(", ")}</div>` : ""; })()}
       ${placePicture(l.id) ? `<img class="location-image" src="${esc(placePicture(l.id))}" alt="${esc(l.name)}" data-lightbox="location" data-regen-kind="location" data-regen-subject="${esc(l.id)}" loading="lazy" onerror="this.style.display='none'">` : ""}
       ${visited
-        ? `<p class="map-details-desc">${esc(l.descriptionSeed)}</p>${/* SNG-076: authored descriptionSeed renders IN FULL */""}
+        ? `${(() => { const line = subjectOf(l.id, "place", whoIsCtx())?.line; return line && !String(l.descriptionSeed || "").startsWith(line) ? `<p class="map-details-desc"><strong>${esc(line)}</strong></p>` : ""; })()}<p class="map-details-desc">${esc(l.descriptionSeed)}</p>${/* SNG-076: authored descriptionSeed renders IN FULL */""}
            ${(() => { const vs = vectorSummary(character, l.id, l, CONTENT.spectrums, CONTENT.rules); return vs ? `<div class="place-vectors">${esc(vs)}</div>` : ""; })()}
            ${pm?.visits ? `<div class="hint">${pm.visits} visit${pm.visits > 1 ? "s" : ""}${pm.lastVisit != null && l.id !== here ? ` · last on day ${pm.lastVisit}` : ""}</div>` : ""}
            ${(() => { const asks = leftOpenAt(l.id); return asks.length ? `<div class="map-details-notes"><span class="hint">Still open here:</span>${asks.map(a => `<div class="codex-fact">${esc(a)}</div>`).join("")}</div>` : ""; })()}
            ${pm?.notes?.length ? `<div class="map-details-notes">${pm.notes.slice(-3).map(n => `<div class="codex-fact">${datedHtml(n)}</div>`).join("")}</div>` : ""}
            ${Object.keys(pm?.subPlaces || {}).length ? `<div class="sub-places"><span class="hint">Places within: </span>${Object.entries(pm.subPlaces).map(([slug, sp]) => `<button class="codex-link ${sp.visited ? "" : "dead"}" data-subgo="${esc(slug)}" data-subloc="${esc(l.id)}" title="${esc(sp.note || (sp.visited ? "you have been here" : "heard of only"))}">${esc(sp.name)}</button>`).join(" ")}</div>` : ""}`
         : stoodOn842 ? `<p class="map-details-desc">${esc(l.descriptionSeed)}</p>`
-        : known ? `<p class="map-details-desc">You've heard travelers mention it, nothing more. Someone would have to go and see.</p>`
+        : known ? `<p class="map-details-desc">${esc(subjectOf(l.id, "place", whoIsCtx())?.line || "")}</p><p class="hint">That's how travelers tell it. You haven't been there.</p>`
         : `<p class="map-details-desc">No one has told you of this place. The roads reach it; what it is, you will learn by going.</p>`}
       ${l.id !== here ? ((reachable || routePlan || routeShort)
         ? `<button class="btn" id="map-travel" data-dest="${esc(l.id)}"${room846 ? ' data-near="1"' : ""} style="margin-top:8px">${(() => {

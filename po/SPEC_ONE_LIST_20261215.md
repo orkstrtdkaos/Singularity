@@ -31,6 +31,13 @@ The list went stale within a day: CCode stopped writing versions beside items, a
 4. **Death as an event** (spec §29), **then trust, fear, love and duty** (spec §30, which is CCode's to time and shape).
 5. **The long arc** (§4 below), starting with players changing the world.
 
+6. **Added 2026-12-18 (Erik, 06:47: "wrap all that up in the current spec… edit that one"; 06:49: the glass and its connections too): yesterday's rulings, in this order.** Each has its own section below; nothing here waits on Erik except the two marked ⬜.
+   1. **§8, the dead are come for,** session (a) first: the companion-bond fix, the fallen record and the storyteller told. These are three small changes, and they fix a panel that today shows odds nothing rolls.
+   2. **§9, pictures: one format per painter,** then the redraw batch.
+   3. **§8 sessions (b) to (f),** in order.
+   4. **§10, the skill glass in the game (Q61),** first CCode's review of the code an Aevi session put in at 22:03, then its connections to the game.
+   5. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
+
 **Parked by this order:**
 - §2.4, plain words layer 2: its approval batches need Erik's sittings.
 - §2.5, the prompt-slot A/B: it needs a measured 20-turn run.
@@ -207,3 +214,133 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 - **7.4 Two foothill folk have no `place`.** In `foothills.json`, god_named and bargainers have none. The lore puts them in Stair Hollow and the Low Market; write that into the file.
 - **7.5 Where is Entgrove?** The Crossing's measured layout puts it at 34° (near the Coliseum and the Hundred Markets). `crossing_wards.json` says the Green Ward, at 255°, "runs up to the edge of Entgrove". One of them moves.
 - **7.6 The scene kits.** `po/ref/crossing_skill_map/kits.js` gives every tradition a walk from its gate to its seat, with more than one motif (the Masons get scales, quarry terraces, cranes and the stepped Bedrock). They're my proposal [A]. Your eye on them comes before any picture prompts are written.
+
+---
+
+## 8 · The dead are come for (Erik 2026-12-17 18:00; finding in `po/RESULTS_aevi_20261217_what_happens_when_you_die.md`)
+
+> *"when you die the people who'd come for you set out on their own... they have minds now and they will do something like that because of how much you meant to them. they would even quest and find allies to assist them to get you back.... or to seal a foe."* And 17:32: *"it's one world."*
+
+**The finding:**
+- ⛔ Nothing ever rolls a retrieval for a player. Every player death seals on day 120 while the "If it goes badly" panel shows odds.
+- The storyteller is never told the player is dead.
+- `whoComesFor` ignores `companionBonds`: Silas's raven reads bond 2, not 10.
+
+⛔ **The rule: the number the panel shows is the number rolled.**
+
+**What it builds on, none of it rebuilt:** `death.js` (the clock, `whoComesFor`, `canReach`, `retrievalOdds`, `rollRetrieval`, `resolveRetrieval` with `changed`, `holdOpen`, `slowSink`, pledges), the crafts (`Calling Back`, `Names of the Lost`, `Kept Breath`, `Ask the Dead`), `ownsteps` (*they say what they set about, the engine says how it went*), and power missions (world-scoped, settled once on anyone's tick by `claimThinks`).
+
+**The shape:**
+- **The fallen record (one world).** At death, the dead player's game writes `ws.theFallen[charKey]` = who, where, when, body, cause, and a snapshot of `comers` (from `whoComesFor`, with bond = the larger of registry relationship and `companionBonds`; other players in the party by `playerKey`) and `foes`. When the dead player next opens the game, their save takes the record's outcome as the truth.
+- **Each comer's mind decides.** The top four (pledged first, then by bond) each get one Haiku call (task `rescue-mind`, one person per call), and answer one of:
+  1. **go**: set out now;
+  2. **gather**: find someone who can reach you first;
+  3. **sing**: hold your name (`slowSink`, `Names of the Lost`), which buys time;
+  4. **keep**: watch over and guard the body (`holdOpen`);
+  5. **can't**, and why.
+
+  The rest act without a call: pledged go, others sing. Nobody dies offstage, and nothing is decided for the dead player.
+- **The road.** A rescue is a mission of kind `rescue`: leave, travel days from the location graph, arrive. A leader who can't reach the depth you'll be at on arrival **gathers** first, from the nearest of: your other comers; someone they know with `Calling Back`; an authored Ashwarden at a known place; a power that loved or owed you (`join`). The party rolls at its best member's rank, its closest member's bond, and pledged if anyone is. News goes out at every leg, to every game.
+- **The attempt.** On arrival: `rollRetrieval` at the panel's odds, then `resolveRetrieval`: back, changed; failed, sinks, and seals at the deep dark; or no chance, which is news. Retry after `rules.death.retryDays` (7). A failure jolts the minds still at home.
+- **The dead player** (SNG-566 O1, O3, O4):
+  - sees the depth moving;
+  - sees who is coming, where they are, arriving when, and the odds on arrival, plus who sings and who keeps the body;
+  - can **Answer** (`Ask the Dead`), **Witness** (an attempt is told as a scene, once) or **Refuse** (the sealed road, honoured);
+  - can do no other play while dead.
+- **The storyteller is told:** in the dead player's game, a block saying where you are, who's coming and what you can do; in living games, the reachable fallen and the missions passing through. It narrates the engine's outcomes, never its own.
+- **The mirror: sealing a foe.** When someone hated dies, those with a grudge get the same say: seal, gather or leave it. A seal mission is opposed by any hold on the body. **Two missions to one body is a race**, and the first to arrive acts first.
+- **Cost:** mind calls only at the death (≤ 4), at a jolt and at a gather choice. Settling is code. One door row, `singularity:rescue-mind` → haiku, is mine to add.
+
+**Sessions, one goal each:**
+
+| | Goal | Done when |
+|---|---|---|
+| (a) | The bond fix, the fallen record, the GM told, the news | The driver lists Huginn at bond 10. A killed test character writes `theFallen` with comers. Both GM prompts carry their block. |
+| (b) | Rescue missions without minds: pledged go, others sing; travel, attempt, retry, settled once | Over 2,000 seeded runs the share brought back matches the panel's projection within 2 points. No seal before day 120 without a failed deep-dark reach or a refusal. |
+| (c) | The minds: go, gather, sing, keep, can't; allies; jolts. Shadow for three days, then live | A logged death shows a *gather* that raised the party's odds above the leader's alone. |
+| (d) | The dead player's screen: who's coming, Answer, Witness, Refuse | A refusal seals and stands every mission down. An attempt is told once as a scene. |
+| (e) | Sealing a foe, and the race | A rescue and a seal heading for one body: the first to arrive acts first. |
+| (f) | Other players join: `retrieve` can target `theFallen` | A second player at the body rolls at the odds the panel shows for them. |
+
+**⛔ The simulator test covers what keeps a death reachable longer** (Erik, 06:48: *"a person has somebody… watch over your body and mourn or sing for you… that prolongs how long you can be saved"*). The driver `po/drive_player_death.mjs` and the sim's party test run these cases on every session from (b):
+- nobody;
+- a mourner who **sings the name** (`Names of the Lost` → `slowSink`, the clock ×2);
+- someone who **keeps the body** (`holdOpen`: no days counting down while held);
+- an infirmary (tended ×2);
+- **sing and keep together**;
+- a lost body (where keeping is impossible and singing is all there is).
+
+Each case reports when the depth changes, the seal day, and the share brought back by a party that has to gather first. It's the case where the singing is the difference between back and sealed.
+
+**Rollback:** `rules.death.comeFor` = `off` | `shadow` | `live`. Off is today's behaviour exactly. A bad session is reverted, not fixed forward.
+
+⬜ **Erik:**
+1. Does a refusal stop the people who love you? (Lean [A]: yes, per O4.)
+2. Can a dead player's foes come to seal them? (Lean [A]: yes, rarely, only foes made in play.)
+
+---
+
+## 9 · Pictures: one format per painter (Erik 2026-12-18 06:49), then the redraw batch
+
+> *"we should make sure that there's a format for each type of image generator that we're sending it out to. So that we know exactly what parts of the various context are most important and best for the portrait prompt."*
+
+**The finding** (`po/RESULTS_aevi_20261217_portrait_review.md`): `sheetWords` sends the look alone. Sex, clothes, gear and the people's dress never reached the painter. Eleven test draws on the same seeds with the fuller words fixed what each one aimed at.
+
+**The painters the art service sends to today** (`worker/src/index.js`):
+
+| Painter | Takes | What the words are for | Order of the words |
+|---|---|---|---|
+| **FLUX.2 Klein 4B** (`with=flux-2-klein-4b`), first portraits and everything drawn from pictures | words, a seed, up to **four reference pictures** | **With no reference:** everything, since the words are the only source. **With references:** what *changes* (pose, place, action, what's worn now). The face and body come from the reference, and re-describing them fights it. | (1) pose and frame; (2) **who**: grown, sex, people, age; (3) the look; (4) **wearing** (worn gear); (5) **dressed like their people**; (6) **holding**; (7) ground and light; (8) style plus "everything worn is hand-made". With references: name each ("the person in image 1… the power in image 2"), then only what changes. |
+| **FLUX.1 Schnell** (Workers AI), places, objects and anything without a face | words only, **no seed** | Short and front-loaded. Its text encoder reads a limited number of tokens, so whatever sits at the end can be lost. | The same order, cut from the end: style last, and drop the people's dress before the clothes. Keep it within the measured limit (below). |
+| **Pollinations** (old host) | nothing new | Pictures players already have, kept, never drawn again from new words | n/a |
+
+**What to measure before writing the formatters** (that's how we'll *know* which parts matter, rather than guess):
+1. For each painter, the prompt length past which words stop showing. Put a test detail at the end of prompts of rising length (a red scarf) on fixed seeds.
+2. For FLUX.2 with references: whether re-stating the reference's sex and clothing helps or fights it, tested on Vell's references.
+3. ⛔ **One layer at a time** (Aevi's block 71): every try stamps which layers it was sent (`who`, `look`, `wearing`, `dressed`, `holding`, `ground`, `style`), so a misfire names its own layer.
+
+**Then the formatter.** One function per painter (`wordsFor(painter, kind, parts)`), each with its own order and limit, fed the same parts from the record. `sheetWords`, the moment, the fight and the place pictures all call it. The test words are in `po/ref/portrait_review/proposed_words.py`.
+
+**Then, in order:**
+1. **The duplicate-record bug.** `the_high_luminary` and `the_deep_warden` exist in their own files with full looks and again in `npcs/legends.json` without; the portrait read the empty copy. One id must resolve to one record, and the full one wins.
+2. **Two CI content checks:** a look's pronouns must match its sex; a look must name a body or something worn.
+3. **The redraw batch:** 53 people (`po/ref/portrait_review/redraw_words.json`, ranked), each on its first seed, through `sheetURL`, never as hand-made URLs. Kept pictures are filed as `show` looks in `world/canon/valley.json` (the Starless One, the Pattern Prophet, the Glad Dissolution, the Mire-Man), and the batch must not touch them.
+4. **Erik's rulings to hold to:** the picture follows `sex` and never `gender`; the game has no non-binary; "androgynous" is only for certain constructs; the Undecided is sexless, "it".
+
+---
+
+## 10 · The skill glass in the game (Q61): review it, then connect it (Erik 2026-12-18 06:49)
+
+> *"I believe that the Fable session pushed the new prototype skills and World Explorer overnight. And I'm concerned that C Code didn't do the work. And I know that there's a bunch of connections left to do."*
+
+**Where it stands** (commit `2930b4bf`, 12-17 22:03, Erik's word at 22:00: "put this into the game replacing the current energy prototype"):
+- An Aevi session wrote it, not CCode, and nobody has reviewed it. Q61's own header says so.
+- **What it built:**
+  - `skill_glass.html` at the root: the prototype as built, 5.7 MB with the pictures inside;
+  - `renderSkillGlass` in `app.js`: a frame that posts the character's crafts and the one gate's allowances to it;
+  - a Library button.
+
+  The older energy map is still there, renamed.
+- **Since then:** playtest S74 (F441, F421) fitted the glass to its window and moved its card off its buttons.
+
+**(a) CCode's review first.** One session. Nothing below starts until it's done.
+- Read Q61's code as if it were a PR: the frame, the message it's sent (origin checked both ways), what happens with no character, and phone widths.
+- Decide **frame or module.** A frame carries a copy of crafts, people and places from build day, which goes stale. My lean [A] is a module drawn from `CONTENT`; if the frame stays, a suite check must fail when the built page differs from the content.
+- Decide **pictures by address or inside** (the 5.7 MB).
+- Bump the version, write the changeset, and add rows to STATE and HOW_IT_WORKS.
+
+**(b) The connections left** (Q61's own list and the intent doc's "Gaps left", §17), each a stand-in today:
+1. **Plan-to-learn goes into the save,** not the browser.
+2. **Buying a craft from the glass,** through the same gate and price as the Library. It's the intent doc's point 23: *this is where you choose.*
+3. **The game's recommendation and its reason** on the glass: the advisor's pick, told.
+4. **Arcs advance from the world,** not all at once.
+5. **Mysteries found come from the save,** not always none.
+6. **Co-firing places (jewels), the Marches, and peril along the walk,** from the content files.
+7. **Mode and tail on the plate,** not only on the card.
+8. **The chooser across peoples:** "everything in the world that heals, that I could learn next".
+9. **Retire the older energy map** once 1 to 3 work. Say what §535 and §541 assert after.
+
+**Done when:** a test character opens the glass and sees their own crafts and their next steps, plans one, buys one at the Library's price, and the save shows both after a reload. The arcs and the mysteries come from that save. The old map's button is gone, and the suite says why.
+
+⬜ **Erik:** may the older map go once 1 to 3 work? (Lean [A]: yes.)
+

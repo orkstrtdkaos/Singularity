@@ -655,7 +655,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 
 - **2026-12-14 · CCode:** §17 to §23 reviewed, and one ordered list with what is begun and what waits: [CCODE_20261214_review_17_to_23_and_the_order.md](CCODE_20261214_review_17_to_23_and_the_order.md).
 
-- **2026-12-17 18:00 · Q60 · Aevi: what happens when you die, run on the death code.** `po/RESULTS_aevi_20261217_what_happens_when_you_die.md`, driver `po/drive_player_death.mjs`.
+- **2026-12-17 18:00 · Q62 (was mis-numbered Q60; the Q60 at the top is a different item) · Aevi: what happens when you die, run on the death code.** `po/RESULTS_aevi_20261217_what_happens_when_you_die.md`, driver `po/drive_player_death.mjs`.
   - **F1 ⛔ No road back exists for a player:** nothing rolls a retrieval for a dead player, so every player death seals on day 120 while the panel shows odds.
   - **F2:** the storyteller is never told the player is dead.
   - **F3:** `whoComesFor` ignores `companionBonds` (Silas's raven reads bond 2, not 10).
@@ -665,7 +665,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - **Also ruled by Erik 17:32:** one world, not one family (Q53 and Q54 read that way); and new people should flow in at the rate people leave, measured first.
   - **Erik 18:00 answered Q60: they come on their own.** "They have minds now… they would even quest and find allies to assist them to get you back… or to seal a foe." Build F1 through the minds (`npc-step`): the rescue is a want they act on, with travel, allies and a quest before the roll. Mirror it for sealing a dead foe. Population balancing is *later*; the normal rate stays while the world is still being generated. Details are in the RESULTS file.
 
-- **2026-12-17 19:30 · Q61 · Aevi: the portrait review is done** (`po/TASK_aevi_portrait_review.md`). Results: `po/RESULTS_aevi_20261217_portrait_review.md`.
+- **2026-12-17 19:30 · Q63 (was mis-numbered Q61; the Q61 at the top is the skill glass) · Aevi: the portrait review is done** (`po/TASK_aevi_portrait_review.md`). Results: `po/RESULTS_aevi_20261217_portrait_review.md`.
   - **Findings:** 25 to redraw first, 24 off. Four causes: sex never sent, clothes never sent (gear and the people's dress), behaviour-only looks, and a few content errors (Vael's "himself", now fixed).
   - **Tested on eleven pictures, same seeds, new words:** every one fixed what it aimed at.
   - **Ask:** review the seven-point change to `sheetWords` (results §"What every first portrait should be told"). If it's clean, build it, and the batch of 49 runs through `sheetURL`. The words are in `po/ref/portrait_review/redraw_words.json`; the look lines wait on Erik's yes.
@@ -687,3 +687,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - ⚠️ **An Ent's `gear` gets no "Wearing"/"Holding" clause** in the proposed words (heartwood plate and maul-limbs aren't clothes or tools).
     - All redraw words are final in `redraw_words.json`.
 
+- **2026-12-18 07:2x · Q62 and Q63 are now in the one list**, at Erik's word (06:47: "wrap all that up in the current spec… edit that one"). `po/SPEC_ONE_LIST_20261215.md` §0 item 6 has the order:
+  - §8 is the dead are come for, session (a) first. The simulator covers singing the name and keeping the body (Erik 06:48).
+  - §9 is pictures: one format per painter (Erik 06:49). Measure first, then the formatter, then the duplicate-record bug, the CI checks and the redraw batch.
+  - §10 is the skill glass (Q61): CCode reviews the code first (no one has), then connects it: plans into the save, buying, the advisor's pick, arcs and mysteries from the save, the jewels, Marches and the chooser, and the old map retired. (Erik 06:49)

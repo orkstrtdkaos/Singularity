@@ -307,3 +307,48 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 - **Twelve portraits are back in** (Erik cleared them). Veyra's and Lissome's stay out.
 - The button reads "Reset view".
 
+---
+
+## 17. What a pole is, by the lore, against what the glass shows [A, 12-17]
+
+**[E] 12-17 18:02:** "The poles need a rethink after you read the lore about what the poles are... you'll probably find that a comparison against what we have so far is pretty good, but you have gaps to close. As you do these, take a second to think about what this is for. and what might make it better." Also: the sheen in the arc's own colour; "out to the right of the arc if it's advancing, out left if it's moving backwards... perhaps a circle sheen on the arc item itself too. should we move the arcs out of the glass sphere?"; "an option to turn off the extra stuff too so the skills and their choices are clear. similarly to show the people only."
+
+**Read:** `the_twelve_reaches.json`, `the_pole_intensity_model.json`, `tradition_profiles.json`.
+
+**What the lore says, and where the glass stood:**
+
+| the lore | the glass before this round |
+|---|---|
+| The world is the axis-space made land. You travel it by moving along an axis, "and you become more of what that axis makes as you go." | **Held.** Every plate is a walk from the Crossing out to a seat, crafts by tier along it. |
+| A Reach is one axis: two poles, two peoples, two crafts, a crisis, environs. | **Half.** Opposites face each other through the Crossing. The Reach itself, its name and its crisis, was nowhere. |
+| The locus is "where the axis is purest and most dangerous." | **Missing.** Nothing got purer or more perilous toward the seat. |
+| Poles are not opposites. A seat has other poles riding with its own (the Redline: violence, with body and chaos). "The combination doesn't average, it manifests." | **Missing.** Each plate was one colour. |
+| "A tradition is a distribution, not a center": its modes, and its tail. What it gives at creation, with mastery, and what it costs. | **Missing, and it is the point.** The card gave a line about the plate's look. |
+| "A foothill: a pole made usable." The God-Named and the Bargainers have profiles of their own. | **Wrong.** I wrote "no town is written for it" and showed nothing. |
+| The Valley is one basin near the centre, where the axes are gentle. | **Missing.** |
+| Six Reaches are written; six are "named-but-unbuilt frontier". | Not said. |
+
+**What this is for.** Choosing what to learn. So a people's card now answers a chooser's questions in order: what is this craft, what do I get at the start, what does mastery look like, what does it cost me, what can it do.
+
+**Closed this round:**
+
+- **The card leads with the people's own profile:** its one line, "At the start", "With mastery", "What it costs". Under "More": the craft in full, who practises it, across the axis, the shapes it takes, and its far end by name (The Sentence, for the Orders).
+- **What its crafts can do** is a row of acts from the profile. Tap one and the crafts that do it stay lit on the plate; the rest go dim.
+- **The Reach** is on the card: its name, its crisis, its environs. For the twelve peoples whose Reach is not written, the card says so.
+- **Purity.** The ground brightens toward the seat by how pure the seat's own record says the pole runs. The card gives the number, and the seat's peril out of five.
+- **What rides with the pole** circles the seat as the other people's own emblem, named ("body rides here").
+- **Foothills** use their own profiles. The God-Named and the Bargainers have their line now.
+- **The Valley** is on the Crossing's card, in the lore's own sentence.
+
+**Arcs:** hung outside the glass now, round the world, reaching in. The sheen is the arc's own colour. A circling sheen on each arc turns clockwise while it advances and the other way if it is pushed back. On each thread the light runs out to a people whose great figures drive the arc on, and back from a people whose figures resist it (read from the figures' own leanings). No live game feeds this file, so every arc is shown advancing.
+
+**Showing:** a button on a plate turns through everything, crafts only, people only.
+
+**Gaps left:**
+
+- **Co-firing places**, the "jewels" where two poles run hot together, and posed places that could come to be. The glass shows only seats.
+- **Marches**, the blend-lands between Reaches where most cross-Reach play happens. The continuous ground is where they would go; nothing marks them.
+- **Peril along the walk**, not only at the seat.
+- **Mode and tail on the plate itself.** They are on the card; the plate does not yet show a craft as belonging to one shape of its people or to the far end.
+- **A chooser's view across peoples:** "show me everything in the world that heals, that I could learn next."
+

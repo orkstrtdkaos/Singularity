@@ -41,6 +41,25 @@ for t in d["traditions"]:
         "gate": ({"name": g["name"], "at": g["at"], "atSeat": g["parent"] == t.get("seatId")} if g else None),
         "foots": [{"id": f["id"], "name": f.get("name") or pretty.get(f["id"], f["id"]), "say": first((locs.get(f.get("place")) or {}).get("descriptionSeed")), "with": [tname[o].replace("The ", "the ", 1) for o in f["parents"] if o != t["id"] and o in tname]} for f in foots]})
 out["hub"] = hub
+# what a pole IS, from the lore: each people's own profile, the Reach its axis makes, and what rides with the pole at its seat
+tp = json.load(open(os.path.join(root, "content/packs/valley/lore/tradition_profiles.json")))
+prof = {x["id"]: x for x in tp.get("traditions", []) if isinstance(x, dict) and x.get("id")}
+side = {x["id"]: x for x in (tp.get("foothills", []) + tp.get("folkCrafts", [])) if isinstance(x, dict) and x.get("id")}
+reaches = {x["axis"]: x for x in json.load(open(os.path.join(root, "content/packs/valley/lore/the_twelve_reaches.json"))).get("reaches", [])}
+pole2t = {t["pole"]: t["id"] for t in d["traditions"]}; axisOf = {t["id"]: t.get("axis") for t in d["traditions"]}; seatOf = {t["id"]: t.get("seatId") for t in d["traditions"]}
+cl = lambda s2: re.sub(r"\s+", " ", str(s2 or "")).replace("**", "").strip()
+for t in out["traditions"]:
+    pr = prof.get(t["id"]) or {}; dist = pr.get("distribution") or {}; rc = reaches.get(axisOf.get(t["id"])); st = locs.get(seatOf.get(t["id"])) or {}
+    t["prof"] = {"one": cl(pr.get("oneLine")), "craft": cl(pr.get("theCraft")), "create": cl(pr.get("atCreation")), "master": cl(pr.get("withMastery")), "trade": cl(pr.get("theTrade")), "who": cl(pr.get("whoPractices")), "across": cl(pr.get("acrossTheAxis")),
+                 "modes": [cl(m) for m in (dist.get("modes") or [])], "tail": [cl((dist.get("tail") or {}).get("name")), cl((dist.get("tail") or {}).get("what"))], "cover": pr.get("functionCoverage") or []}
+    t["reach"] = ({"name": cl(rc.get("name")), "crisis": cl(rc.get("crisis")), "environs": cl(rc.get("environs"))} if rc else None)
+    t["peril"] = st.get("dangerLevel")
+    t["rides"] = sorted([[pl, v, pole2t[pl]] for pl, v in (st.get("poleIntensity") or {}).items() if pole2t.get(pl) and pole2t[pl] != t["id"]], key=lambda q: -q[1])
+    t["pure"] = max([v for pl, v in (st.get("poleIntensity") or {}).items() if pole2t.get(pl) == t["id"]] or [0])
+    for f in t["foots"]:
+        sp = side.get(f["id"])
+        if sp: f["name"] = cl(sp.get("name")) if "no town" in f["name"] else f["name"]; f["one"] = cl(sp.get("oneLine")); f["trade"] = cl(sp.get("theTrade")); f["say"] = f.get("say") or cl(sp.get("oneLine"))
+out["valley"] = first(json.load(open(os.path.join(root, "content/packs/valley/lore/the_twelve_reaches.json"))).get("the_valley_placement"))
 # every written person: the 66 great figures and the 155 people in the valley's npc files, each on their own people's plate
 RANK = {"riffraff": 0, "notable": 0, "regional": 0, "leader": 0, "heroic": 1, "epic": 2, "legendary": 3, "mythic": 4}
 clean = lambda s2: re.sub(r"\s+", " ", str(s2 or "")).replace("**", "").strip()
@@ -88,6 +107,10 @@ for a in garcs:
         for af in (e.get("arcAffinities") or ([e["arcAffinity"]] if e.get("arcAffinity") else [])):
             if af.get("arcId") == a["id"] and e.get("tradition") in tids: wts[e["tradition"]] = wts.get(e["tradition"], 0) + af.get("weight", 1)
         if e.get("wantArcId") == a["id"]: who.append(e["name"])
+    push = {}
+    for e in epics:
+        for af in (e.get("arcAffinities") or ([e["arcAffinity"]] if e.get("arcAffinity") else [])):
+            if af.get("arcId") == a["id"] and e.get("tradition") in tids: push[e["tradition"]] = push.get(e["tradition"], 0) + af.get("dir", 1) * af.get("weight", 1)
     stakes = {k: clean(v.get("stake")) for k, v in mot.items() if isinstance(v, dict) and v.get("stakeArc") == a["id"] and k in tids}
     for k in stakes: wts[k] = wts.get(k, 0) + 4
     for pl in (a.get("places") or []):
@@ -100,7 +123,7 @@ for a in garcs:
         hinge.append(x.get("name")); tr3 = x.get("tradition") or (x.get("domains") or {}).get("primary")
         if tr3 in tids: wts[tr3] = wts.get(tr3, 0) + 2
     out["arcs"].append({"id": a["id"], "n": a["name"], "scale": a.get("scale"), "stage": a.get("currentStage") or 1, "stages": [[clean(st.get("name")), clean(st.get("publicFace"))] for st in a.get("stages", []) if isinstance(st, dict)],
-        "say": first(a.get("tendency")), "pace": clean(a.get("pressure")), "where": a.get("crossesRegions") or [], "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8], "hinge": hinge})
+        "say": first(a.get("tendency")), "pace": clean(a.get("pressure")), "where": a.get("crossesRegions") or [], "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8], "hinge": hinge, "push": push})
 # the acts a craft can have, and which of the eight families each belongs to (the little stage plays a family)
 fv = json.load(open(os.path.join(root, "content/packs/core/rules/function_vocabulary.json"))); out["fam"] = {}
 for fam, vs in (fv.get("families") or {}).items():

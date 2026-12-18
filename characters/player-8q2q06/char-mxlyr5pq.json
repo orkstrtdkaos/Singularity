@@ -1074,7 +1074,12 @@
       "startedAt": "2026-12-18T12:26:43.089Z",
       "startedWorldDay": 171,
       "stageStartedAt": 257,
-      "takenUpAt": 257
+      "takenUpAt": 257,
+      "livedAskedAt": 257,
+      "lived": {},
+      "livedNo": [
+        "s3"
+      ]
     }
   ],
   "npcRegistry": {
@@ -2210,7 +2215,8 @@
           4,
           5,
           6,
-          9
+          9,
+          12
         ],
         "big": 5,
         "log": [
@@ -2299,6 +2305,17 @@
             "did": "released",
             "by": 0,
             "how": "what they pledged came due"
+          },
+          {
+            "day": 12,
+            "scene": "27:12",
+            "turn": 199,
+            "did": "served",
+            "by": 0,
+            "how": "you hung the lamp so I would cross for you",
+            "want": "Crossing the water to reach the far landing",
+            "from": "mind",
+            "held": "devotion takes ten days of knowing each other (8 so far)"
           }
         ],
         "draw": {
@@ -12611,8 +12628,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797596803112,
-  "rev": 1172,
+  "updatedAt": 1797596829565,
+  "rev": 1176,
   "corrections": [
     {
       "kind": "purse",
@@ -19045,11 +19062,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 218,
+    "asked": 219,
     "failed": 1,
-    "ms": 328757,
-    "read": 796321,
-    "wrote": 17993,
+    "ms": 330326,
+    "read": 801134,
+    "wrote": 18011,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -20784,7 +20801,7 @@
         "costed": 42,
         "plain": 344552,
         "kept": 918433,
-        "checked": 42,
+        "checked": 43,
         "read": 2670365,
         "midCosted": 33,
         "money": 1,
@@ -24621,29 +24638,17 @@
     },
     "n": 199,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 201,
-    "asked": 195,
+    "beats": 202,
+    "asked": 196,
     "failed": 0,
-    "ms": 310548,
-    "read": 293153,
-    "wrote": 23685,
+    "ms": 311698,
+    "read": 294956,
+    "wrote": 23773,
     "up": 42,
     "down": 34,
-    "held": 33,
+    "held": 34,
     "talk": 17,
     "moves": [
-      {
-        "day": 7,
-        "id": "corvane-ledgerlow",
-        "name": "Corvane Ledgerlow",
-        "was": -1,
-        "by": -1,
-        "now": -2,
-        "want": "to stay within the bounds he has set for himself; not to be drawn past the salt-works road",
-        "how": "you asked him to leave his desk and carry a message into the dark",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 7,
         "id": "sol-tidewell-old-counts",
@@ -25118,6 +25123,18 @@
         "want": "She wants the closing to prove a mercy and not a fear",
         "how": "you left her alone with the cord and the stair",
         "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 12,
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel",
+        "was": 6,
+        "by": 0,
+        "now": 6,
+        "want": "Crossing the water to reach the far landing",
+        "how": "you hung the lamp so I would cross for you",
+        "held": "devotion takes ten days of knowing each other (8 so far)",
         "from": "mind"
       }
     ],

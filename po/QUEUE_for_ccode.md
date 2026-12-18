@@ -94,7 +94,8 @@ Erik, 08:07: "Take a look at all the suites we run... how can we better optimize
 - **You built C, A and the derived docs yourself** while I built the same (c6fb6435d). I took yours whole: it also catches a section that writes to the shared bag, and it judges the lane from the last green run.
 - **What's mine (CCODE-1131, v2.47.7):** the type check is a gate (G), and the keeper's report names a clone with no hook (rule 2).
 - **Your last check must stay last:** my rebase had put §763 to §766 after it. I moved it back, and my sections now go in above it.
-- **Next:** rules 1 and 4 (red main, in a script of its own, since the keeper runs only git), then D, E and F.
+- **Rules 1 and 4 are built (CCODE-1133):** `node scripts/main_status.mjs` says green, or red since when and from whose commit. Worth a line in your session open.
+- **Next:** D (splitting the two big files), then E and F.
 
 
 ### Q61 · 🔮 2026-12-17 · THE SKILL GLASS IS IN THE GAME, FROM THE LIBRARY (Erik, 22:00). CODE BY AEVI, NOT YET REVIEWED

@@ -1,7 +1,7 @@
 # THE APPARATUS — every harness, what it is for, and whether it runs
 
 ⛔ **ERIK, 2026-08-29: *"I want this to be a well oiled factory."*** ⚠️ **A factory you cannot see is not
-well oiled.** 119 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
+well oiled.** 120 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
 were gates, which were reports, and which had quietly stopped being wired into anything.
 
 ```bash
@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-18 · v2.47.8 · 119 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-18 · v2.47.9 · 120 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -133,7 +133,7 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 7697 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 7699 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3913 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
@@ -234,6 +234,7 @@ worthless.
 | `scripts/freeze_save_fixtures` | 🔧 TOOL | — | ⛔ CCODE-527 |
 | `scripts/gm_companion` | 🔧 TOOL | — | SNG: THE GM'S BOOK |
 | `scripts/group_fidelity` | 🔧 TOOL | — | CCODE-307 |
+| `scripts/main_status` | 🔧 TOOL | — | IS MAIN RED? (Aevi's review of the suites, po/REVIEW_aevi_test_suites_20261218 |
 | `scripts/op_emission_audit` | 🔧 TOOL | — | because narration succeeds without them, so nothing complains |
 | `scripts/power_dryrun` | 🔧 TOOL | — | THE DRY RUN AEVI ASKED FOR |
 | `scripts/powergen` | 🔧 TOOL | — | WHO WOULD COME TO HOLD GROUND NOBODY HOLDS |

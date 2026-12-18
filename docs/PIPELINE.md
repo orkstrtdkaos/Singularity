@@ -521,6 +521,7 @@ blast radius includes every structure keyed to the thing being migrated.**
 | `docs/ARCHETYPES.md` | how each vocation looks per domain, and the holes it found | Aevi |
 | ⛔ `docs/BALANCE.md` | ⛔ **which numbers can be turned, what each one moves, and HOW TO KNOW A MEASUREMENT IS REAL** — Erik: *"we need to build toward balance and use the dials"*. ⚠️ Its §5 is the hard-won half: four confounds in one session, each a strong and stable correlation that was an artefact | us |
 | ⛔ `docs/EXESA.md` | ⛔ **what is out there and who is moving in it** — the setting end to end: the Three, the four sources, the six arcs. ⚠️ **A READER'S GUIDE, NOT RULES** — the companion to `PLAYERS_GUIDE` (how it feels to play) and the front door to `ARCS.md` (the same arcs *with* the answers) | ⛔ **the player**, and us |
+| `docs/AGENTS.md` | **every agent, what it takes in and what it gives out**: generated from `docs/agents/agents.json` by `docs/agents/build.py`, with a filtered page at `docs/agents/index.html` (Aevi, 12-18) | us |
 | `docs/PIPELINE.md` | how work moves | us |
 | `po/*.md` | working papers — proposals, reviews, replies | us, in flight |
 

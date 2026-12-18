@@ -50434,6 +50434,24 @@ console.log("\n── §767 · the picture list, and the 5:30 pm run (CCODE-1132
     && /if \(e\?\.done && e\.sheet\?\.at && \(sheetTries\(\)\[e\.sheet\.at\] \|\| 0\) < e\.sheet\.go\) sheetTries\(e\.sheet\.at, e\.sheet\.go\);/.test(app) && /setTimeout\(\(\) => syncPictureList\(\), 7500\)/.test(app));
 }
 
+/* ═════ §768 — IS MAIN RED, SINCE WHEN, AND WHOSE (CCODE-1133; Aevi's review of the suites §3, keeper rules 1 and 4) ═════
+ * Aevi measured main red for 14 of 62 hours, in 11 stretches, with nobody told. `scripts/main_status.mjs` reads the suite's finished runs on main from
+ * GitHub (the public API, or `gh`) and says green, or red since when, from which commit and by whom, by name and never an address; red for an hour or
+ * more leads with ⛔. It is its own script because the keeper runs only git, and it never blocks. */
+console.log("\n── §768 · is main red, since when, and whose (CCODE-1133) ──");
+{
+  const M = await import("../scripts/main_status.mjs"), now = Date.parse("2026-12-18T12:00:00Z"), run = (c, at, sha, who = "Aevi") => ({ status: "completed", conclusion: c, created_at: at, head_sha: sha, name: `[${who}] a change`, author: who, url: `https://github.com/x/actions/runs/${sha}` });
+  const green = M.mainStatus([run("success", "2026-12-18T11:50:00Z", "aaaaaaaaaa")], now);
+  const red = M.mainStatus([run("failure", "2026-12-18T11:30:00Z", "cccccccccc"), { status: "completed", conclusion: "cancelled", created_at: "2026-12-18T10:30:00Z", head_sha: "x" }, run("failure", "2026-12-18T09:00:00Z", "bbbbbbbbbb", "Erik"), run("success", "2026-12-18T08:00:00Z", "aaaaaaaaaa")], now);
+  const fresh = M.mainStatus([run("failure", "2026-12-18T11:40:00Z", "dddddddddd")], now);
+  check("§768: ⛔ green says so; red says since when, the first red commit and whose, by name, counting only runs that finished; an hour or more leads with ⛔",
+    green.red === false && /^main is green \(aaaaaaaaa, 10 min ago\)$/.test(green.said) && red.red && red.hours === 3 && red.first.sha === "bbbbbbbbbb" && red.first.author === "Erik"
+    && /^⛔ main is RED, since 3 h ago \(2 red runs in a row\)/.test(red.said) && /first red: bbbbbbbbb by Erik/.test(red.said) && !/@/.test(red.said)
+    && fresh.red && !fresh.lead && /^main is RED, since 20 min ago/.test(fresh.said) && M.mainStatus([], now).known === false, JSON.stringify({ green, red, fresh }));
+  const src = rd("scripts/main_status.mjs");
+  check("§768: it only reads, from GitHub, and never runs git; it reports and never blocks", !/spawnSync\("git"/.test(src) && /process\.exit\(0\)/.test(src) && !/process\.exit\(1\)/.test(src) && /author\?\.name/.test(src) && !/author\?\.email/.test(src));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

@@ -36,7 +36,9 @@ On this machine my version took the big suite from 82 s to 55 s, so yours should
 
 ## Next, in your order
 
-- **B, rules 1 and 4** (is main red, since when, whose): these need GitHub's run list. The keeper runs only git, so they go in a small script of its own.
+- ✅ **B, rules 1 and 4 are built (CCODE-1133):** `node scripts/main_status.mjs`. It says main is green, or red since when, from which commit and by whom, by name and never an address. Red for an hour or more leads with ⛔.
+  - It reads GitHub's public run list (or `gh`), never runs git, and never blocks.
+  - It's worth a line in your session open beside `process_keeper --report`.
 - **D**, splitting the two big files, then **E**, the hook on `--changed`.
 - **F**, counting the checks that read the code's text, as a ratchet.
 

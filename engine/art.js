@@ -170,8 +170,8 @@ export function servicedURL(url) {
  *
  *  ⚠️ `raw` IS THE PRE-FLOOR LINE and `safe` is what the URL is built from. Compose before the floors,
  *  never after — the oldest law in this pipeline. */
-function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false }) {
-  const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place });
+function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false, person = false }) {
+  const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place, person });   // CCODE-1102: and whether somebody is in it
   if (!url) return url;
   const already = _composedFor ? _composedFor(url) : null;
   if (already) return already;
@@ -745,6 +745,8 @@ function meInIt(words, character) {
 const named = (words, who) => { const n = String(who?.name || "").split(/\s+/)[0].replace(/[^\p{L}'-]/gu, ""); return n.length > 2 && new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, "u").test(String(words || "")); };
 /** The people on the character's record whom these words name. Pure. */
 export const whoIsInIt = (words, character = {}) => Object.values(character.npcRegistry || {}).filter(p => p?.name && !p.nameUnknown && named(words, p));
+/** An address keeps a picture's key behind `#k=`, which no request carries: → the key to draw from, or the address where there is none. The one reader of it; `sheets.js` `refOf` is this. Pure. */
+export const refKeyOf = (url) => String(url || "").match(/#k=([0-9a-f]{40})$/)?.[1] || String(url || "").split("#")[0];
 /** Is anybody in this moment a child? The player's character, or somebody these words name. Pure. */
 export const someoneYoung = (words, character = {}) => isMinorSubject(character) || whoIsInIt(words, character).some(p => isMinorSubject(p));
 /** ⛔ CCODE-964 (spec §25 rule 2, "Describe what is, never what isn't. 'Not bulky' draws bulk."; Aevi's §34.3 point 7) — SAY WHAT IS THERE.
@@ -820,6 +822,38 @@ export function momentWithLikeness(prompt, character = {}, { ref = "", seedKey =
   const words = [put.charAt(0).toUpperCase() + put.slice(1), `The person in image 1 keeps exactly the same face, build and colouring${tall ? `, ${tall}` : ""}`, ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
   const safe = sanitizeImagePrompt(words, { ratingLevel, isMinor, kind: "moment" });
   return { prompt: safe, url: drawnFromURL(`${safe}, ${houseStyleFor(aesthetic)}`, { ...IMG_SIZES.moment, seedKey, refs: [ref] }) };
+}
+
+/** ⛔ CCODE-986 (§25c, Erik 12-14: "we need to have everything have a reference"; Aevi's order when there are more than four) — THE REFERENCES A MOMENT IS
+ *  DRAWN FROM, at most four: the character's own when they are in it (`mine`, their key), then the people the words name, in the order the words name them, so
+ *  whoever the beat is about comes first; each by the figure kept for them (`refPicture.figure`). Nobody who may be a child. Anybody without a slot or a figure
+ *  is described from their record, the same words every time. ⚑ A place has no reference yet: when it has one it goes after whoever the beat is about.
+ *  → { refs: [{ who, key, person? }], others: [person] }. Pure. */
+export function refsForMoment(words, character = {}, { mine = null, most = 4 } = {}) {
+  const said = String(words || ""), refs = mine ? [{ who: "you", key: mine }] : [], others = [];
+  const at = p => { const n = String(p?.name || "").split(/\s+/)[0].replace(/[^\p{L}'-]/gu, ""), m = n ? said.search(new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, "u")) : -1; return m < 0 ? Infinity : m; };
+  for (const p of whoIsInIt(said, character).sort((a, b) => at(a) - at(b))) {
+    const key = p.refPicture?.figure && !isMinorSubject(p) ? refKeyOf(p.refPicture.figure) : "";
+    if (key && refs.length < most) refs.push({ who: p.id, key, person: p }); else others.push(p);
+  }
+  return { refs, others };
+}
+/** ⛔ CCODE-986 (§25c): A MOMENT DRAWN FROM ITS REFERENCES, the character's and everybody else's: each person with one is "the person in image N" and keeps
+ *  that face, build and colouring; up to two more are said from their record. `mine`: the character's key, when they have one. null when nobody in it has
+ *  a reference, and it is drawn from words as before. Pure. */
+export function momentFromRefs(prompt, character = {}, { mine = "", seedKey = "", ratingLevel = 2, isMinor = false, aesthetic = null } = {}) {
+  const said = sayWhatIs(wholeBeat(prompt, 340)), me = mine ? meInIt(said, character) : null;
+  const { refs, others } = refsForMoment(said, character, { mine: me?.me && me.re ? mine : null });
+  if (!refs.length) return null;
+  let put = said; const keep = [];
+  refs.forEach((r, i) => {
+    const n = i + 1, tall = headsTallOf(r.who === "you" ? character : r.person);
+    if (r.who === "you") { put = put.replace(me.re, `the person in image ${n}`).replace(/\[YOU\]/gi, "them"); keep.push(`The person in image ${n} keeps exactly the same face, build and colouring${tall ? `, ${tall}` : ""}`); }
+    else keep.push(`${String(r.person.name).split(/\s+/)[0]} is the person in image ${n} and keeps exactly the same face, build and colouring${tall ? `, ${tall}` : ""}`);
+  });
+  const words = [put.charAt(0).toUpperCase() + put.slice(1), ...keep, ...others.slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
+  const safe = sanitizeImagePrompt(words, { ratingLevel, isMinor, kind: "moment" });
+  return { prompt: safe, url: drawnFromURL(`${safe}, ${houseStyleFor(aesthetic)}`, { ...IMG_SIZES.moment, seedKey, refs: refs.map(r => r.key) }), refs: refs.map(({ who, key }) => ({ who, key })) };
 }
 
 /** SNG-110: name a piece of gear in a portrait WITH ITS PROVENANCE — a player-named item reads as
@@ -956,13 +990,21 @@ export function assembleImagePrompt(kind, subject = {}, ctx = {}) {
   return String(subject.name || subject || "");
 }
 
+/** ⛔ CCODE-1102 (Q56, `po/REPLY_ccode_people_pictures.md` points 1 and 3; Erik 12-17: people are never drawn from words alone, no plain first picture for a face).
+ *  A PERSON IS DRAWN BY FLUX.2 FROM THE FIRST PICTURE ON: a portrait, a fight and a death always have somebody in them, and a moment does when the app has found
+ *  somebody in its words (`person`). The words, the style and the seed are what they were; only the painter changes, so the floors, the keeps, the composer and
+ *  a kept picture all hold, and the service never asks the old cache for one (`worker/src/index.js`, the `with=` branch). Everything after the portrait (the
+ *  figure made from it, the moments drawn from figures) was already FLUX.2. Pure. */
+const FLUX_PEOPLE = new Set(["character", "npc", "battle", "death"]);
+export const drawnByFlux2 = (kind, person = false) => FLUX_PEOPLE.has(kind) || (!!person && kind === "moment");
 /** Build the endpoint URL for a floors-sanitized prompt at a kind's size, seeded stably. Pure. */
-export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null, place = false } = {}) {
+export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null, place = false, person = false } = {}) {
   const size = IMG_SIZES[kind] || IMG_SIZES.moment;
   // CCODE-179: the wrapper follows the PEOPLE when we know them; the medium never moves —
   // ⛔ CCODE-357: except for a picture a CHARACTER made, which is in the medium they made it in.
   // ⛔ CCODE-965: and a place's own picture, where its people paints like a master (Erik, 12-16)
   const style = artworkStyle(medium) || (place && kind === "location" ? placeStyle(aesthetic) : null) || houseStyleFor(aesthetic);
+  if (drawnByFlux2(kind, person)) return drawnFromURL(`${safePrompt}, ${style}`, { ...size, seedKey: String(seedKey) || safePrompt });   // ⛔ CCODE-1102: the same seed, by FLUX.2
   return pictureURL(safePrompt, { ...size, seed: seedFrom(String(seedKey) || safePrompt), style });
 }
 
@@ -987,7 +1029,7 @@ export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, see
   const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast }); // THE FLOORS run AFTER every addition
   const usedSeed = seedKey || likenessSeed(promptOpts.keeps || []) || record.id || record.name || raw;
   const url = mintURL(kind, { raw: looked, safe, seed: usedSeed, record, field: key, ratingLevel, isMinor: minor,
-                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place });   // CCODE-965
+                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place, person: kind === "moment" && !!promptOpts.person });   // CCODE-965 · CCODE-1102
   record[key] = url;
   // ⛔ CCODE-193 — THE COMPOSER REACHES EVERY PICTURE, ONE BEAT LATE. Erik: "do this for every image
   // because i think it will be hugely valuable" — and it reached two paths out of fourteen, because

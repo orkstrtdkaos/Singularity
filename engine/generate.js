@@ -17,6 +17,8 @@
 //    all generative metadata lives in a `_gen` sidecar.
 
 import { isDescriptiveNotName, isCoercedObjectName } from "./state.js";
+import { mintHunger } from "./hungers.js";   // ⛔ CCODE-1120 (Q53): one minted person in forty is a Fair Hunger, decided here and nowhere else
+import { locationDensity } from "./substrate.js";   // CCODE-998: a made place's ground
 import { slugify } from "./quests.js";
 import { namesMatch, smartClamp } from "./namematch.js";
 import { worldPosForGenerated } from "./worldmap.js";   // G0: the address walk the finisher needs
@@ -75,6 +77,13 @@ export function commitPlace(character, locations, id, rec, { content = null } = 
     const pos = worldPosForGenerated(id, (k) => (k === id ? rec : (locations?.[k] || character.generated?.location?.[k] || null)));
     if (pos) rec.worldPos = { colatitude: pos.colatitude, longitude: pos.longitude, depth: pos.depth };
   }
+  // ⛔ CCODE-998 (Q52 review point 1): a place made where its region has no ground of its own (the 17 pocket realms) takes the ground of the place it was made
+  // from: its parent, a place it joins, or where the character stands. Without it no craft is grounded there and no aura does anything.
+  if (content?.substrateModel && typeof rec.substrateDensity !== "number" && locationDensity(rec, content.substrateModel) == null) {
+    const near = [rec.parentId, ...(Array.isArray(rec.connections) ? rec.connections : []), character.currentLocationId].map(k => (k ? locations?.[k] || character.generated?.location?.[k] : null))
+      .find(l => l && locationDensity(l, content.substrateModel) != null);
+    if (near) rec.substrateDensity = locationDensity(near, content.substrateModel);
+  }
   character.generated.location[id] = rec;   // persists on the save (hydrateGeneratedIntoContent revives it)
   if (locations) locations[id] = rec;       // live this session
   // ✅ M4 (CCODE-712): a mint is a change to the world — the same counter a map change bumps (`mapstate.applyMapChange`)
@@ -121,6 +130,7 @@ export function mintWorld(content, peopleVocab = null) {
   const arcs = Array.isArray(content?.greaterArcs) ? content.greaterArcs : Object.values(content?.greaterArcs?.arcs || content?.greaterArcs || {});
   return {
     npcStanding: content?.rules?.npcStanding || null,
+    fairHungers: content?.fairHungers || null, hungerRate: content?.rules?.fairHungers?.rate ?? null,   // CCODE-1120: the kinds a minted Fair Hunger is drawn from, and how often
     locations: content?.locations || null,
     regions: content?.regions || null,
     nearestTraditionWithinDeg: content?.regionRules?.nearestTraditionWithinDeg ?? null,
@@ -683,6 +693,12 @@ export async function generate(type, context = {}, deps = {}) {
         if (entity._gen) entity._gen.tierDraw = { tier: drawn, evidence: ev.sources.map(s => s.from), of: Object.values(census).reduce((a, b) => a + b, 0) };
       }
     } catch (err) { if (typeof console !== "undefined") console.warn("[generate] tier draw skipped:", err?.message); }
+  }
+  // ⛔ CCODE-1120 (Aevi's Q53, her answers of 17:2x): THE ONE PLACE A PERSON IS MINTED IS THE ONE PLACE ONE BECOMES A FAIR HUNGER. Drawn by the person's id (so it is the
+  //  same in every game), never a child, its tells and lure fixed now. The block goes in the character's store and never on this record.
+  if (type === "npc" && context.fairHungers && context.character && !isMinorEntity(entity)) {
+    try { const b = mintHunger(entity, entityId, context.fairHungers, { rate: context.hungerRate ?? undefined }); if (b) { const c = context.character; c.hungers = c.hungers && typeof c.hungers === "object" ? c.hungers : {}; c.hungers[entityId] = { block: b, day: context.day ?? null, made: true }; } }
+    catch (err) { if (typeof console !== "undefined") console.warn("[generate] no hunger drawn:", err?.message); }   // prose-cap-ok: a console diagnostic
   }
   // SNG-166 §1: a generated PLACE gets an address derived from what it is, not from where the player
   // happened to be standing. 6 of 6 in Erik's save were stamped "valley", the Crossing included.

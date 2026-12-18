@@ -584,7 +584,8 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .known-npc { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .npc-name { color: var(--ink); font-size: 13px; }
 .quest { margin-bottom: 8px; }
-.quest-click .cost { color: var(--ink-dim); }   /* a button's own ink is black */
+.quest-click .cost, .quest-click .hint { color: var(--ink-dim); }   /* a button's own ink is black */
+.quest-click .hint { font-size: 12px; margin-top: 1px; }   /* F418: where the quest is */
 .quest-click { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 .quest-click:hover { background: var(--panel2); }
 .trivial-tag { color: var(--ink-dim); font-style: italic; }
@@ -1229,6 +1230,7 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 /* SNG-015 variable power — tune panel + intensity + surge backlash */
 .choice-wrap { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; }
 .choice-wrap .choice { flex: 1; }
+.choice-wrap .aura-advice { flex: 1 1 100%; order: 1; font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); }   /* F415: under its choice, not beside it at the telling's size */
 .tune-toggle { background: #241c14; border: 1px solid #4a3c2c; color: #b7a488; border-radius: 6px; padding: 0 9px; cursor: pointer; font-size: 14px; align-self: stretch; }
 .tune-toggle:hover { background: #3a2d1e; color: #e6d8c8; }
 .tune-panel { flex-basis: 100%; margin: 4px 0 8px; padding: 8px; border: 1px solid #4a3c2c; border-radius: 8px; background: #1b140d; }
@@ -1693,6 +1695,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .company-row[data-far] .company-name, .company-row[data-far] .hint:has(.whois) { display: flex; gap: 4px; }
 .company-row[data-far] .hint { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .company-row[data-far] .whois { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.company-group .aura-here { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); margin: 0 0 4px; }   /* F416: a line under the row, not a word-wide column in it */
 .company-badge.on { color: var(--accent2); border-color: var(--accent2); }
 .company-actions { flex: 0 0 auto; display: inline-flex; gap: 3px; }
 .company-action { font-size: 11px; line-height: 1; padding: 2px 5px; background: none; border: 1px solid var(--border); color: var(--ink-dim); border-radius: 5px; }

@@ -17,6 +17,7 @@ const MODEL_MAP = {
   "mind-short": "claude-haiku-5-5",   // CCODE-818 (§16): somebody at the edge of the scene, whom the last telling showed doing something: what they want and the one thing they would do. About sixty words out
   "npc-step": "claude-haiku-5-5",   // CCODE-816, on the same footing: did this one person do anything about what they want while the days went by? Usually not, and nobody waits for it
   "canon-keeper": "claude-haiku-5-5",   // CCODE-798, on the same trial footing as the minds: which of the things already so bear on this moment. It picks numbers off a list and writes nothing
+  "power-mind": "claude-haiku-5-5",   // CCODE-1113 (Q54 §3): what one of the world's powers is working toward, at a season's turn or a jolt. A few a day across the family, and nobody waits for it
   "party-recall": "claude-haiku-5-5",   // CCODE-951 (§3.3b): one player's own story, held by their own game for the party's telling. It points at numbered entries of their record, and nobody waits for it
   "continuity": "claude-haiku-5-5",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
   "case-file": "claude-haiku-5-5",   // CCODE-824 (§18): the scene has left a question open, and nobody has decided what lies behind it. Asked once for each, up to five together, and nobody waits for it
@@ -50,12 +51,13 @@ const MODEL_MAP = {
   // in front of an image call that already costs more. CCODE-928: on Haiku 5.5 thinking is turned off (THINK_RUNGS), so the 300 are all answer.
   "image-prompt": "claude-haiku-5-5",
   "battle-scene": "claude-haiku-5-5",   // CCODE-829 (§25): one fight as one moment, in five parts of a fixed shape. Once for a fight, and kept
+  "moment-check": "claude-haiku-5-5",   // CCODE-985 (§34.3 point 8): the same look at a moment, and its reference when it has one. Its own task, so the door can leave it out at lean and minimal
   "picture-check": "claude-haiku-5-5",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
   "chronicle": "claude-sonnet-5-5",
   _default: "claude-sonnet-5-5"
 };
 
-const BUDGETS = { "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

@@ -19,7 +19,7 @@
 //
 // Pure. The drawing is the picture service's (`worker/src/index.js`), and it costs nothing until somebody presses Draw.
 
-import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf } from "./art.js";
+import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf, refKeyOf } from "./art.js";
 import { shortLook } from "./battlescene.js";
 
 const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 }, powerShow: { width: 768, height: 768 } };
@@ -50,6 +50,42 @@ export function groundOf(look) {
 }
 const lookOnly = look => String(look || "").replace(OWN_GROUND, "");
 /** The words one is drawn from: the record's own line and how to stand, and nothing else; for the figure, only what to keep of the portrait it is made from. Null when nothing is on file, and for anybody who may be a child. Pure. */
+/* ═════ ⛔ CCODE-1125 (Aevi's Q60 and Q61, the portrait review of 191 first portraits) — WHAT EVERY PORTRAIT ON THE AUTHOR'S SHEETS IS TOLD. The "show" words sent the look
+ *  and nothing else of the body: 77 of 178 people with a sex on their record had none in the words, and seven came back in underwear, because no clothes were sent.
+ *  Now, after the pose: WHO (a grown person of their people, their sex from `sex`, the body, R24; their age where written; androgynous and the body's sex for a nonbinary
+ *  gender; "An Ent."); the look as written; what they WEAR from their gear; how their people DRESS (the clothing sentences of their people's aesthetic, the layer the
+ *  ordinary picture already reads; never for bodies that don't dress); what they HOLD; and the style line with "Everything worn is hand-made." The body is `sex` alone
+ *  (Erik 18:30, CCODE-1126: gender never changes it). Nobody who may be a child
+ *  reaches here. One the record says there's nothing to see of is drawn as their place, empty. Nothing negative is said: a painter paints every word (§519). ═════ */
+let _portraitWorld = { aesthetics: {}, locations: {}, items: {} };
+/** The world the words read a people's dress, a place and an item's name from. Set once the content is loaded. */
+export function setPortraitWorld(content = {}) { _portraitWorld = { aesthetics: content?.traditionVisualAesthetics || {}, locations: content?.locations || {}, items: content?.items || {} }; }
+const NOT_DRESSED = /\b(?:ents?|precursors?|constructs?|dragons?|golems?)\b/i;
+const WORN = /\b(?:coat|cloak|robes?|mail|armou?r|leathers|hood|gown|dress|tunic|boots|cap|hat|mantle|veil|apron|vest|shirt|gloves|sash|jerkin|scarf|surcoat|tabard|breeches|trousers|skirt|habit|cassock|furs|helm|helmet|brigandine|gambeson|vestments?|livery|uniform|shawl|cowl)\b/i;
+const HELD = /\b(?:sword|blade|knife|dagger|staff|spear|bow|axe|hammer|mace|club|crossbow|lantern|lamp|ledger|book|quill|tongs|chisel|pick|scythe|sickle|crook|wand|rod|shield|flail|hook|net|whip|lute|harp|drum|flute|pipe|censer|scales|abacus)\b/i;
+const CLOTHES = /\b(?:wear\w*|worn|dress\w*|cloth\w*|robe\w*|coat\w*|cloak\w*|mantle\w*|hood\w*|tunic\w*|leather\w*|silk\w*|linen\w*|wool\w*|garment\w*|boot\w*|sash\w*|veil\w*|armou?r\w*|mail|jewel\w*|ornament\w*|embroider\w*|stitch\w*|sleeve\w*|collar\w*)\b/i;
+const cutName = (t) => String(t || "").split(/\s[—–-]\s|,|—/)[0].split(/\s(?:that|which|who|whose|without|never|with no|not|no|nobody|none)\b/i)[0].trim();   // the thing itself: a painter paints every word, a "never" too (§519)
+const gearName = (g) => cutName(typeof g === "string" ? (_portraitWorld.items?.[g]?.name || g) : (g?.name || _portraitWorld.items?.[g?.id || g?.item]?.name || g?.id || ""));
+/** Who is in the picture, in one line: "A grown human woman of 45." Empty when the record says nothing of a body. Pure. */
+export function whoSaid(fig) {
+  const people = String(fig?.people || "").replace(/\s*\([^)]*\)/g, "").trim(), sex = String(fig?.sex || "").toLowerCase();
+  if (/^ents?$/i.test(people)) return "An Ent.";
+  const noun = people && !/^(?:person|people)$/i.test(people) ? `${people} ` : "", age = fig?.age != null && String(fig.age).trim() ? ` of ${String(fig.age).trim()}` : "";
+  const body = sex === "female" ? "woman" : sex === "male" ? "man" : "";
+  // ⛔ CCODE-1126 (Erik, 12-17 18:30, Lenten): the picture follows `sex` only, and `gender` never changes the body. (The proposal's "androgynous, female-bodied" is gone.)
+  if (!body) return sex === "none" || noun ? `A grown ${noun.trim() || "person"}${age}.` : "";
+  return `A grown ${noun}${body}${age}.`;
+}
+/** What they wear, how their people dress, and what they hold, each a line or empty. Pure (but for the world set at load). */
+export function dressSaid(fig) {
+  const gear = (Array.isArray(fig?.gear) ? fig.gear : []).map(gearName).filter(Boolean), people = String(fig?.people || "");
+  const worn = gear.filter(g => WORN.test(g)).slice(0, 3), held = gear.find(g => HELD.test(g) && !WORN.test(g)) || null;
+  const a = NOT_DRESSED.test(people) ? null : _portraitWorld.aesthetics?.[fig?.tradition] || _portraitWorld.aesthetics?.[fig?.domains?.primary] || null;
+  const said = String(a?.people || "").split(/(?<=[.!?])\s+/).filter(s => CLOTHES.test(s) && !/\b(?:no|without|nobody|never|not)\b/i.test(s)).slice(0, 2).join(" ").replace(/[.\s]+$/, "");
+  return { wearing: worn.length ? `Wearing ${worn.join(", ")}.` : "", dressed: said ? `Dressed the way ${a?.name || "their people"} dress: ${said}.` : "", holding: held ? `Holding ${held}.` : "" };
+}
+/** ⛔ Nothing to see (Akinetos, Kenosis): the record's people are precursors, or its look begins "Nothing to". Pure. */
+export const nothingToSee = (fig) => /^precursors?$/i.test(String(fig?.people || "").trim()) || /^\s*nothing to\b/i.test(String(fig?.look || ""));
 export function sheetWords(kind, fig, { from = null } = {}) {
   if (kind === "powerShow") return showcaseWords(fig);
   const line = up(plainForArt(kind === "power" ? powerAlone(lookOnly(fig?.powerLook)) : fig?.look)), ground = groundOf(fig?.powerLook);
@@ -57,8 +93,21 @@ export function sheetWords(kind, fig, { from = null } = {}) {
   // ⛔ §31.3: a craft's reference is made from its approved showcase, and keeps the power and nothing else of it
   const said = kind === "power" ? (refOf(from) ? `The same power as in image 1, and only the power: ${line}. Filling the picture, ${ground}, with nobody, no creature and no place from image 1. A painted study` : `${line}. The effect alone, filling the picture, ${ground}. A painted study`)   // CCODE-897 (F303)
     : kind === "sheet" ? (String(fig?.figureWords || "").trim().replace(/[.\s]+$/, "") || figureSaid(line))   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
+    : kind === "show" && nothingToSee(fig) ? placeSaid(fig)   // CCODE-1125: there's nobody to see, so their place, empty
+    : kind === "show" ? showSaid(fig, line)   // CCODE-1125: who, the look, what they wear, how their people dress, what they hold, the style, and hand-made
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
+}
+/** ⛔ CCODE-1125: a portrait's words, in Aevi's order after the pose: who, the look, what they wear, how their people dress, what they hold, the style, hand-made. Pure. */
+function showSaid(fig, line) {
+  const pose = `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}`;
+  const style = fig?.sheetStyle ? String(fig.sheetStyle).replace(/[.\s]+$/, "") : "low light from one side, plain dark ground", d = dressSaid(fig);
+  return `${pose}, ${style}. ${[whoSaid(fig), `${line}.`, d.wearing, d.dressed, d.holding].filter(Boolean).join(" ")}${fig?.sheetStyle ? "" : " A fantasy oil painting, rich brushwork."} Everything worn is hand-made.`;
+}
+/** ⛔ CCODE-1125: nobody to see, so the place they are of, with nobody in it. Pure (but for the world set at load). */
+function placeSaid(fig) {
+  const loc = _portraitWorld.locations?.[fig?.homeLocation] || null, what = String(loc?.description || loc?.appearance || loc?.look || "").trim().replace(/[.\s]+$/, "");
+  return `${loc?.name ? `${loc.name}` : "A place"}${what ? `: ${what}` : ""}. Empty, and still. A fantasy oil painting, rich brushwork`;
 }
 /** ⛔ §31.4 — WHAT A SHOWCASE IS TOLD, in this order: the craft's line, its subjects, its people's place, and the one style line. People in it are nobody in particular,
  *  of the craft's own people and in their dress, the face turned away, in shadow or small, so no picture invents a face a reference will later contradict (§31.2). Pure. */
@@ -139,21 +188,30 @@ export function likenessStands(character) {
 /** The key a moment is drawn from: the figure in use, and never for anybody who may be a child. Pure. */
 export const likenessRef = (character) => (character?.refPicture?.figure && !isMinorSubject(likenessFig(character)) ? refOf(character.refPicture.figure) : null);
 /** An approved sheet's address keeps its key behind a `#`, which no request ever carries. → the key to draw from, or the address where there is none. Pure. */
-export const refOf = (url) => String(url || "").match(/#k=([0-9a-f]{40})$/)?.[1] || String(url || "").split("#")[0];
+export const refOf = refKeyOf;   // CCODE-986: one reader of a picture's key, in art.js, which moments read too
+/** ⛔ CCODE-986 (§25c): SOMEBODY ELSE'S FIGURE, made the way the character's is: from their portrait, never from words alone. Pure. */
+export const personFig = (p) => (p?.id ? { ...p, id: `npc-${p.id}`, look: p.look || p.appearance || p.form || "a person" } : null);
 export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ? `${String(url).split("#")[0]}#k=${key}` : String(url).split("#")[0]);
 
-/** THE WORDS OF A FIGHT DRAWN FROM SHEETS: who is in which picture, and the moment. No clothes, no heights, no colours. Pure. */
-export function sheetFightWords(scene, f, { power = false } = {}) {
+const clip = (s, n) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return (t.length <= n ? t : t.slice(0, Math.max(t.lastIndexOf(" ", n), 1))).replace(/[\s.;,…]+$/, ""); };
+/** THE WORDS OF A FIGHT DRAWN FROM SHEETS: who is in which picture, and the moment. No clothes, no heights, no colours. Pure.
+ *  ⛔ CCODE-1101 (Q56, Erik 12-17 10:32 and 10:52, on two pictures of one fight: "the second one shows the fight better"): it came out on a black void, because the
+ *  power's picture is drawn on plain dark ground and the painter carried that ground into the fight; and the loser's power was gone. So a place is always said
+ *  (the record's, else `home`, else open ground), the ground and light are said to be its and not image 3's, and the other's power goes in as words. */
+export function sheetFightWords(scene, f, { power = false, home = "" } = {}) {
   const who = (x, n) => (shortLook(f.a.look) === shortLook(f.b.look) ? `the ${x.bodies > 1 ? "people" : "person"} of image ${n}` : shortLook(x.look)), a = who(f.a, 1), b = who(f.b, 2);
   const is = (x, n, w) => (w.startsWith("the p") ? "" : `${up(w)} ${x.bodies > 1 ? "are the people" : "is the person"} in image ${n}`);
   return [is(f.a, 1, a), is(f.b, 2, b), "One painting of them fighting, at the instant it is decided, close together, each with exactly the body from their own picture, and the faces, clothes and weapons from it",   // §32: never "seen whole", never "furious"
-    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), up(scene.body), up(scene.faces), up(scene.stand), f.place ? `Behind them, ${f.place}` : "", up(scene.cost)].filter(Boolean).join(". ");
+    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), scene.answer ? `The power of ${b} answers it: ${clip(scene.answer, 110)}` : "",
+    f.place ? `Behind them, ${f.place}${f.placeLook ? ` (${clip(f.placeLook, 90)})` : ""}` : home ? `Behind them, ${clip(home, 110)}` : power ? "Behind them, open ground under a real sky" : "",
+    power ? "The ground under them and the light on them are that place's, not the plain dark ground of image 3" : "",
+    up(scene.body), up(scene.faces), up(scene.stand), up(scene.cost)].filter(Boolean).join(". ");
 }
 /** The same fight, drawn from the approved sheets of the two in it. `made`: what `composeBattle` made. `filed(kind, id)`: the world's look. `floor`: the viewer's own rating, over the words.
  *  Null until both people have one. Pure. */
-export function fightFromSheets(made, filed, { key = "", floor = (w) => w } = {}) {
+export function fightFromSheets(made, filed, { key = "", floor = (w) => w, home = "" } = {}) {
   const f = made?.facts, at = (kind, x) => (x?.id ? filed(kind, x.id)?.image || null : null), a = at("sheet", f?.a), b = at("sheet", f?.b);
   if (!a || !b) return null;
-  const p = at("power", f.a), prompt = floor(sheetFightWords(made.scene, f, { power: !!p }));
+  const p = at("power", f.a), prompt = floor(sheetFightWords(made.scene, f, { power: !!p, home }));
   return { prompt, url: drawnFromURL(prompt, { width: 1024, height: 512, seedKey: `${key}#sheets`, refs: [a, b, p].filter(Boolean).map(refOf) }) };
 }

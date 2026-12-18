@@ -13,11 +13,11 @@
 export const KINDS = { wants: "wants", fears: "fears", refuses: "pushesBackWhen", hides: "keepsBack" };
 /** How many lines of each are live, how many known facts their mind is shown, and how many days a line lasts unsaid. */
 export const RUNGS = {
-  passing: { wants: 1, fears: 1, refuses: 0, hides: 1, facts: 3, days: 10 },
-  known: { wants: 2, fears: 2, refuses: 1, hides: 2, facts: 6, days: 30 },
-  significant: { wants: 3, fears: 3, refuses: 2, hides: 3, facts: 10, days: 60 },
-  close: { wants: 4, fears: 4, refuses: 3, hides: 4, facts: 16, days: 120 },
-  legend: { wants: 6, fears: 5, refuses: 4, hides: 6, facts: 24, days: Infinity },
+  passing: { wants: 1, fears: 1, refuses: 0, hides: 1, facts: 3, days: 10, readings: 0 },
+  known: { wants: 2, fears: 2, refuses: 1, hides: 2, facts: 6, days: 30, readings: 1 },
+  significant: { wants: 3, fears: 3, refuses: 2, hides: 3, facts: 10, days: 60, readings: 2 },
+  close: { wants: 4, fears: 4, refuses: 3, hides: 4, facts: 16, days: 120, readings: 3 },
+  legend: { wants: 6, fears: 5, refuses: 4, hides: 6, facts: 24, days: Infinity, readings: 4 },   // `readings`: CCODE-1112 (Q57), what they make of the character
 };
 const UNSAID = 10, KEPT = 24, LOG = 80, OLD_RULE = new Set(["shown", "twice"]), LASTS = new Set(["first", "read"]);   // CCODE-817: "read", a line the GM had to settle because a craft looked and nobody had written it
 const arr = (x) => (Array.isArray(x) ? x : []);
@@ -35,6 +35,50 @@ const plain = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " "
 const SMALL = new Set("the and who his her you not are was has had for how why out any all its our own did does may can will would could should that this with from have what when whether them they their your want wants know into about being been keep keeps but one some than then there here she him learn find".split(" "));
 const gist = (s) => new Set(plain(s).split(" ").filter(w => w.length > 2 && !SMALL.has(w)).map(w => w.replace(/(?:ing|ed|es|s)$/, "").replace(/(.)\1$/, "$1")));
 /** Two ways of saying one thing. Pure. */
+/* ═════ ⛔ CCODE-1112 (Aevi's Q57; Erik, 12-17 12:44: "every mind builds it's mental model of the world... What you actually did gets filtered through their mental model of
+ *  you") — WHAT THEY MAKE OF THE CHARACTER. A reading is theirs: what they take something the character did to mean, made in their own mind's pass from their own view and
+ *  never from the record's truth. `true` is null until something in their sight settles it, and it never goes into anybody's packet. `foundational` 0–3 is how much of who they
+ *  are leans on it (3: their love, their faith in the character, their reason to stay). Normal learning is quiet: a reading bends. One that much of them leans on BREAKS, and
+ *  that is a jolt (grief, denial, anger, clinging or leaving, by their temper); denial keeps it for now, marked, and it can break again. A broken one is kept and doesn't count. ═════ */
+export const REACTIONS = ["grief", "denial", "anger", "clinging", "leaving"];
+/** Strain a break puts on them, by how much of them leaned on it (CCODE-983's `strainBy`). */
+export const READ_STRAIN = { 2: 1, 3: 2 };
+const READ_KEPT = 12;
+/** The readings they hold, freshest last, as many as their rung keeps: the ones their mind is shown, numbered R1… in this order. Pure. */
+export function readingsHeld(entry, rung = null) {
+  const cap = RUNGS[rung || rungOf(entry)]?.readings || 0;
+  return cap ? arr(entry?.readings).filter(r => r?.reads && r.state !== "broken").slice(-cap) : [];
+}
+/** What their mind said about the character, kept: a new reading where there is room, and one shown them that held, bent or broke. A change must give the number of what
+ *  they saw that did it (CCODE-800). Changes `entry`; returns `{ made, bent, broke, jolt }`, `jolt` being `{ reading, how, strain }` when one much of them leaned on broke. */
+export function keepReading(entry, mind, { day = null, rung = null } = {}) {
+  const out = { made: null, bent: null, broke: null, jolt: null };
+  if (!entry || !mind) return out;
+  const r0 = rung || rungOf(entry), cap = RUNGS[r0]?.readings || 0; if (!cap) return out;
+  const shown = readingsHeld(entry, r0), all = entry.readings = arr(entry.readings), when = Number.isFinite(Number(day)) ? Number(day) : null;
+  const c = mind.reading, r = c?.id ? all.find(x => x?.id === c.id) : null, why = c?.because?.text || "";
+  if (r && why && c.now !== "holds") {
+    const f = Number(r.foundational) || 0, to = String(c.to || "").trim();
+    if (c.now === "bends" || (c.now === "breaks" && f <= 1 && to)) {   // normal learning: it changes, quietly, with the thing that changed it
+      if (to && !alike(to, r.reads)) { r.changes = [...arr(r.changes), { was: r.reads, day: when, because: why }].slice(-4); r.reads = to; r.true = null; r.since = when; out.bent = r; }
+    } else if (c.now === "breaks" && f <= 1) { r.state = "broken"; r.true = false; r.brokeDay = when; r.brokeBy = why; out.broke = r; }
+    else if (c.now === "breaks") {   // ⛔ much of them leaned on it: it hurts, and it isn't a quiet edit
+      const how = REACTIONS.includes(c.how) ? c.how : "grief";
+      if (how === "denial") { r.state = "denied"; r.deniedDay = when; r.denied = (Number(r.denied) || 0) + 1; r.deniedBy = why; }
+      else { r.state = "broken"; r.true = false; r.brokeDay = when; r.brokeBy = why; r.how = how; out.broke = r; }
+      out.jolt = { reading: r, how, strain: READ_STRAIN[Math.min(3, f)] || 0 };
+    }
+  }
+  const n = mind.reads;
+  if (n?.of && n?.reads && n.because?.text && readingsHeld(entry, r0).length < cap && !shown.some(x => alike(x.reads, n.reads) || (alike(x.of, n.of) && x.reads === n.reads))) {
+    const id = `rd${(Number(entry.readingsMade) || 0) + 1}`; entry.readingsMade = (Number(entry.readingsMade) || 0) + 1;
+    out.made = { id, of: n.of, reads: n.reads, true: null, foundational: Math.max(0, Math.min(3, Math.round(Number(n.foundational) || 0))), since: when, from: n.because.text };
+    all.push(out.made);
+  }
+  const live = all.filter(x => x?.state !== "broken"), gone = all.filter(x => x?.state === "broken").slice(-Math.max(0, READ_KEPT - live.length));
+  entry.readings = all.filter(x => live.includes(x) || gone.includes(x));
+  return out;
+}
 export const alike = (a, b) => { const x = gist(a), y = gist(b), both = [...x].filter(w => y.has(w)).length; return plain(a) === plain(b) || (both >= 2 && both / Math.min(x.size, y.size) >= 0.5); };
 
 /** The lines of one kind their mind still has: not replaced, not taken off, not faded; the freshest first, as many as their rung holds. `day` null fades nothing by age. Pure. */

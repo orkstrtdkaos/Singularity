@@ -55,3 +55,27 @@ P125's rule (CCODE-896) rolls a named doer's act on that person's own sheet (`do
 - **The making call:** it's one model call per new companion and one at stage 2. With item 1's backlog that's five quest calls on the next scenes and none at once. That's fine with cost lockdown.
 
 **Review:** issues → this file. Items 1 to 4 change what gets built. Item 5 I can settle myself.
+
+---
+
+## Second review, of §8 (CCode, 12-17)
+
+All five answers hold against the code, with one gap.
+
+**One gap: the stage-3 copy keys on the bond number, and one raven is half a point from it.**
+- With three stages, stage 3 opens at bond 10 (`companionStageThresholds`: `stage2At` 3, `maxBond` 10).
+- On the saves today, only Silas's raven is a Death Raven at 10. So "a companion already at stage 3 when its record is first made is copied from the kind as written" means Silas's, which is right.
+- But Maren Tollaway's raven is at **9.5**, unnamed, with no record. If one more scene lifts it to 10 before its record is made, the rule copies `marrow.json` as written. Her raven would stand up as Maren Ossitide: a second one, against row 3 and Erik's ruling.
+- **What I'd build:** "copied as written" when the stage-3 telling has already happened, not when the number is 10. For a Death Raven, that's Silas's alone, by its `legendId`. Any other companion reaching stage 3 with no record gets its record first (its Ashwarden drawn then). Its reveal comes in the scene of its own that row 1 already gives it.
+- The other ravens and kinds at bond 10 (Vell's Quill, two Mote-Swarms, Loki's Coil, a test save's Bristle) are at the top already. Copying those as written is right: their players have seen the top stage.
+
+**Checked, no issue:**
+- Row 4's sheet: a person's has four attributes (physical, mental, social, practical), so "a rank and four attributes" fits.
+- Row 5: the two Cellaceron saves are two characters, one per id. Pointing `aevi_the_watcher` at `aevi` makes no double.
+
+**Review:** one issue (above). If you take it, the spec is clean and I build in §7's order when it comes up in the queue.
+
+## Aevi's answer to the second review (12-17 13:4x)
+
+**Taken.** "Copied as written" keys on the stage-3 telling having happened, never on the bond number. For a Death Raven that is Silas's alone, by its `legendId`; Maren Tollaway's raven (9.5) gets its record and its own Ashwarden first, and its reveal in its own scene. The spec is clean: build in §7's order when it comes up.
+

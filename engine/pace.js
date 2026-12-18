@@ -50,6 +50,10 @@ export const PACE_DEFAULTS = Object.freeze({
     stepped_span: [{ from: 2, way: "air", speed: 1, others: 0, toll: 1 }],
     waygate: [{ from: 1, way: "open", others: 3, toll: 1, hours: 1 }],
   },
+  // ⛔ CCODE-988 (meet-up §3.2; Erik 12-16 16:21 "agree on the way-knowing crafts", 12-17 07:39 "those travel skills can find 'roads' that aren't the main road"):
+  // THE CRAFTS OF KNOWING A WAY, by id. They open gates you've never used (by rank, `gatesUsableBy`), and on a road leg the knower finds a lesser way (a cart path,
+  // a game trail): `each` of its days a rank, to `most`. Open country keeps `overland.crafts`; a leg is road or it's open country, so the two never meet.
+  knows: { ids: ["direct_path", "known_way", "way_sense", "wayfinding", "old_roads"], lesser: { each: 0.1, most: 0.3 } },
   guardian: { id: "grown_guardian", from: 3 },   // "Big enough and Sound enough to carry you — a mount"
   // ⛔ CCODE-833 — OFF THE ROADS (`overland.js`). `over`: a road this many times the straight line is the long way round · `worth`: a way slower than this many times the road is
   // not offered · `saves`: cutting across between the roads is offered only where it takes under this share of the road's days · `ground`: a road's day on each kind of it · `ceiling`: the most the crafts together take off what the ground adds. ⚠️ The numbers are mine, for Erik to change.
@@ -78,6 +82,7 @@ export function paceRules(rules = {}) {
   const A = rules?.journey?.pace || {};
   const O = PACE_DEFAULTS.overland, B = A.overland || {};
   return { ...PACE_DEFAULTS, ...A, hire: { ...PACE_DEFAULTS.hire, ...(A.hire || {}) }, crafts: { ...PACE_DEFAULTS.crafts, ...(A.crafts || {}) },
+    knows: { ...PACE_DEFAULTS.knows, ...(A.knows || {}), lesser: { ...PACE_DEFAULTS.knows.lesser, ...(A.knows?.lesser || {}) } },
     overland: { ...O, ...B, ground: { ...O.ground, ...(B.ground || {}) }, most: { ...O.most, ...(B.most || {}) }, crafts: { ...O.crafts, ...(B.crafts || {}) } } };
 }
 
@@ -183,6 +188,23 @@ export function guidesFor(character, { rules = {}, abilities = {}, npcs = {}, pa
   return out;
 }
 
+/** ⛔ CCODE-988: THE BEST WAY-KNOWER ON THIS ROAD: a party goes by the way its best way-knower finds, and somebody without the craft takes the main road unless
+ *  they travel with one. The character's own first at an equal rank. → { id, rank, name, by } (`by`: whose, null for the character's own), or null. Pure. */
+export function wayKnowerOf(character, { rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null, stay = null } = {}) {
+  const K = paceRules(rules).knows, who = ridersOf(character, { party, companionIds, riders, stay }), reg = character?.npcRegistry || {};
+  let best = null;
+  const take = (list, by) => { for (const a of heldBy(list)) if (K.ids.includes(a.id) && (!best || a.rank > best.rank)) best = { id: a.id, rank: a.rank, name: abilities?.[a.id]?.name || a.id.replace(/_/g, " ").replace(/\b\w/g, ch => ch.toUpperCase()), by }; };
+  take(character?.abilities, null);
+  for (const m of who.people) { const p = reg[m.npcId] || {}, c = npcs?.[m.npcId] || {}; take(p.abilities?.length ? p.abilities : p.sheet?.abilities?.length ? p.sheet.abilities : c.abilities, p.name || c.name || m.name || "someone with you"); }
+  for (const m of who.players) take(m.carry?.crafts || m.presence?.abilities, String(m.name || "another player").split(",")[0]);
+  return best;
+}
+/** How much of a road leg's days a way-knower's lesser way takes off. Pure. */
+export function lesserShare(knower, rules = {}) {
+  const L = paceRules(rules).knows.lesser;
+  return knower ? Math.min(Number(L.most) || 0, (Number(L.each) || 0) * (Number(knower.rank) || 1)) : 0;
+}
+
 /** Does this place hire out and sell horses? Where people live or pass through, and not in perilous country. Pure. */
 export function liveryAt(location, rules = {}) {
   const H = paceRules(rules).hire;
@@ -242,6 +264,30 @@ export function applyPassageOps(character, ops = [], { placeId = null, day = nul
   return said;
 }
 
+/** ⛔ CCODE-970 (Aevi's P164, F392, F402): A HORSE HIRED IN THE STORY. The telling took Maren's 13 scrip and put a grey mare's reins in her hand, and no
+ *  passageOps came, in three tellings; the card said "38.4 days on foot". With a road planned, nobody on record to carry them and no passageOps this turn,
+ *  a sentence of the act or the telling that hires or lends them something to ride is found here: `{ words, by }`, `by` a person named in it. Null
+ *  otherwise. A beast bought to keep is an item, not this ("buy", "bought", "yours to keep"). Pure. */
+const HIRE_WORDS = /\b(?:hire[sd]?|hiring|rent(?:s|ed)?|lend(?:s)?|lent|loan(?:s|ed)?|borrow(?:s|ed)?|reins|saddled for you|for the road|for the journey|bring (?:it|her|him) back)\b/i;
+const KEEP_WORDS = /\b(?:buy|buys|bought|yours to keep|to keep|sell(?:s)? you|sold you)\b/i;
+const NOT_DONE_RIDE = /\b(?:if you|would you|could you|you could|you might|no (?:horse|mount)s? (?:to|for)|none to (?:hire|spare)|won't|will not|refuses?|can't|cannot)\b/i;
+export function rideTold({ act = "", narration = "", passageOps = [], planned = false, carried = false, rules = {}, people = [] } = {}) {
+  if (!planned || carried || (Array.isArray(passageOps) && passageOps.length)) return null;
+  const R = paceRules(rules), mount = (s) => R.mountWords.some(w => norm(s).includes(norm(w)));   // in a sentence a mount word is enough: the tack beside it is the hire's
+  const sentences = (t) => String(t || "").replace(/\s+/g, " ").split(/(?<=[.!?…])\s+(?=[“"'A-Z])/).map(s => s.trim()).filter(Boolean);
+  // a sentence, or two side by side ("…points to a lean grey mare. 'Bring her back to the yard.'")
+  const pairs = (list) => list.flatMap((s, i) => [s, ...(list[i + 1] ? [`${s} ${list[i + 1]}`] : [])]);
+  const hit = [...pairs(sentences(act)), ...pairs(sentences(narration))].find(s => HIRE_WORDS.test(s) && mount(s) && !KEEP_WORDS.test(s) && !NOT_DONE_RIDE.test(s));
+  if (!hit) return null;
+  const said = new Set(norm(hit).trim().split(" "));
+  const by = (people || []).map(p => (typeof p === "string" ? p : p?.name)).filter(Boolean).find(n => said.has(norm(String(n).split(/[ ,]/)[0]).trim())) || null;
+  return { words: hit.slice(0, 200), by };
+}
+/** What the GM is told on the turn after a ride told and not sent: send it now, or say it wasn't agreed. Null with nothing waiting. Pure. */
+export function rideToldForGM(waiting) {
+  if (!waiting?.words) return null;
+  return `THE LAST TELLING HIRED OR LENT THEM SOMETHING TO RIDE, AND NOBODY IS ON RECORD TO CARRY THEM: “${waiting.words}” If that was agreed, send "passageOps": [{"op":"lend","by":"${waiting.by || "who lent or hired it"}","how":"ride"}] in this reply, and the journey card turns to it. If it wasn't agreed, tell what happened instead.`;
+}
 /** What the GM is told: an offer standing, so the story does not forget who agreed. Null with none. Pure. */
 export function passageForGM(character) {
   const p = passageHere(character);

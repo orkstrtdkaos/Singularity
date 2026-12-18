@@ -126,6 +126,49 @@ export function readLook(raw, f) {
   const want = f.a.bodies + f.b.bodies, n = Number(o.people), miss = [n < want ? `${n} of ${want} people` : "", o.touching === false ? "they don't touch" : "", o.beat === false || /^no\b/i.test(o.beat) ? "it isn't what happened" : ""].filter(Boolean);
   return { ok: !miss.length, missed: miss.length, why: miss.length ? [miss.join(", "), one(o.wrong, 160)].filter(Boolean).join(". ") : "" };
 }
+// ── LOOK AT A MOMENT (CCODE-985: §25's rule 5 for moments, Aevi's §34.3 point 8) ──
+/** The moment's own first clause, which is what the look asks about: up to the first full stop, semicolon or long dash. Pure. */
+export function momentClause(words) { return one(String(words || "").replace(/\s+/g, " ").trim().split(/(?<=[.;!?])\s|\s[—–]\s/)[0], 200); }
+/** What somebody is asked who has the moment in front of them, with the reference of the person in it after it when there is one. Pure. */
+export function momentAsk(words, { withRef = false } = {}) {
+  return `This picture was drawn for a moment in a story. What was asked for: ${momentClause(words)}.${withRef ? " The second picture is a reference of the person who should be in it." : ""}
+Look at ${withRef ? "the first picture" : "it"}, and reply with one JSON object and nothing else:
+{"shows": "yes" when it shows that, "nearly" when it is that moment with details off, "no" when it is something else${withRef ? `, "same": true when the person in the reference is in it with the same face, false when they aren't` : ""}, "wrong": what is most wrong with it, in a few words, or ""}`;
+}
+/** → { ok, missed, why } or null when there is no telling. "Nearly" is good enough, as for a fight. With no reference, nobody is asked whether it's them. Pure. */
+export function readMomentLook(raw, { withRef = false } = {}) {
+  let o = null; try { o = parseLooseJSON(String(raw || "")); } catch { return null; } if (!o || typeof o !== "object" || o.shows == null) return null;
+  const miss = [o.shows === false || /^no\b/i.test(String(o.shows)) ? "it isn't the moment" : "", withRef && o.same === false ? "it isn't the same person" : ""].filter(Boolean);
+  return { ok: !miss.length, missed: miss.length, why: miss.length ? [miss.join(", "), one(o.wrong, 160)].filter(Boolean).join(". ") : "" };
+}
+/** Looks at one moment, the reference after it when there is one. Its own task, `moment-check`, so the door can leave it out at lean and minimal.
+ *  Never throws; null is "couldn't look", or the door didn't. */
+export async function lookAtMoment(image, words, { ref = null, call = callClaude } = {}) {
+  if (!image?.data) return null;
+  const pic = x => ({ type: "image", source: { type: "base64", media_type: x.type || "image/jpeg", data: x.data } }), withRef = !!ref?.data;
+  try { return readMomentLook(await call([{ role: "user", content: [pic(image), ...(withRef ? [pic(ref)] : []), { type: "text", text: momentAsk(words, { withRef }) }] }], { task: "moment-check" }), { withRef }); }
+  catch (err) { console.warn("[moment] nobody looked at it:", err?.message); return null; }
+}
+
+// ── LOOK AT A REFERENCE (CCODE-986, §25c: the auto-kept reference is the first good one, looked at) ──
+/** What somebody is asked who has a figure made from a portrait in front of them, the portrait after it. Pure. */
+export const figureAsk = () => `The first picture should be one person, the whole body from head to feet, on a plain ground: the same person as in the second picture.
+Reply with one JSON object and nothing else:
+{"people": how many people are in the first picture, "whole": true when the whole body is in it, "same": true when it is the same person as in the second picture, with the same face}`;
+/** → { ok, why } or null when there is no telling. Pure. */
+export function readFigureLook(raw) {
+  let o = null; try { o = parseLooseJSON(String(raw || "")); } catch { return null; } if (!o || typeof o !== "object" || !Number.isFinite(Number(o.people))) return null;
+  const miss = [Number(o.people) !== 1 ? `${Number(o.people)} people` : "", o.whole === false ? "not the whole body" : "", o.same === false ? "not the same person" : ""].filter(Boolean);
+  return { ok: !miss.length, why: miss.join(", ") };
+}
+/** Looks at a figure beside the portrait it was made from. Never throws; null is "couldn't look". */
+export async function lookAtFigure(image, portrait, { call = callClaude } = {}) {
+  if (!image?.data || !portrait?.data) return null;
+  const pic = x => ({ type: "image", source: { type: "base64", media_type: x.type || "image/jpeg", data: x.data } });
+  try { return readFigureLook(await call([{ role: "user", content: [pic(image), pic(portrait), { type: "text", text: figureAsk() }] }], { task: "picture-check" })); }
+  catch (err) { console.warn("[figure] nobody looked at it:", err?.message); return null; }
+}
+
 /** Looks at one picture. `image`: { data, type }, small and in base64. Never throws; null is "couldn't look". */
 export async function lookAtBattle(image, scene, f, { call = callClaude } = {}) {
   if (!image?.data) return null;

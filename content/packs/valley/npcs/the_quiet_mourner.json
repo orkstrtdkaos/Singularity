@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "id": "the_quiet_mourner",
+ "name": "Ilse",
+ "role": "A mourner who sits with anyone who comes to the Grief House, for as long as it takes",
+ "homeLocation": "the_grief_house",
+ "communityId": "threnodist.griefhouse",
+ "personality": {
+  "warmth": 0.7,
+  "trust": 0.2,
+  "candor": 0.25,
+  "patience": 1.0
+ },
+ "spectrum": {
+  "emotional_logical": -0.2,
+  "death_life": -0.3,
+  "violence_peace": 0.4
+ },
+ "voiceHints": "Says very little and stays. Holds a hand without being asked and lets go only when you do. In a city where everyone's feeling plays across their face, nothing ever crosses hers.",
+ "knowledge": [
+  "Who has come to the Grief House this season, and for whom",
+  "Which rooms are quiet at night",
+  "How long grief takes, in most people"
+ ],
+ "wants": "That nobody who comes here should sit alone.",
+ "fears": "The fires in the Grief House going out.",
+ "reactsToReputation": {
+  "any": "sits down beside you",
+  "grieving": "stays all night",
+  "cheerful": "watches you, and waits"
+ },
+ "appearance": "Lovely in Wellspring's open way, a face that looks made to hold feeling, though nothing ever crosses it; dark hair loose, a grey mourning shawl, still hands.",
+ "physicality": "Slight and still, about thirty, with a face made to show feeling that never shows any. WHAT CATCHES THE EYE: the stillness, and how cold her hands are when she takes yours.",
+ "intimacyNotes": "⛔ ADULT. The warmth on the surface is real, and underneath it is a rung of the ladder. Intimacy never satisfies the hunger, and the lure rung never takes place inside an intimate scene: the trap is elsewhere. CONSENT: asked plainly, in their own voice, and an answer is taken literally. TONE: quiet, close, consoling; she wants to hold you more than to be held.",
+ "romanceEligible": true,
+ "_physWhy": "⚠️ Authored per `po/CONTENT_POLICY_physicality.md`. ⛔ ADULT. A Fair Hunger (`lore/fair_hungers.json`, hidden block in `content.hungers`): the loveliness is real and is part of the lure. Nothing in this record names what they are; the reveal lives only in the hidden block.",
+ "age": 30,
+ "people": "human",
+ "sex": "female",
+ "gender": "female",
+ "pronouns": "she/her",
+ "domains": {
+  "primary": "threnodist",
+  "secondary": "veilwright",
+  "tertiary": "umbral"
+ },
+ "assistTags": [
+  "comfort",
+  "tend",
+  "read-people",
+  "conceal"
+ ],
+ "vocation": "ATTENDANT",
+ "tier": "notable",
+ "level": 13,
+ "gear": [
+  "a grey mourning shawl",
+  "a lamp for the night room",
+  "a little bread she never eats"
+ ],
+ "purse": {
+  "crystal": 12
+ },
+ "questSeeds": [
+  "Ilse asks you to keep the Grief House fires lit one night while the keepers sleep",
+  "A mourner Ilse sat with has gone cold to her own family, and they want to know why"
+ ]
+}

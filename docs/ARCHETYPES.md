@@ -49,7 +49,7 @@ Harmonic Voice · Echo Memory · Names of the Lost · Worldsong
 **Survival:** Felt Wall (T2 reveal/shield) · Shared Weight · Stillness Field
 
 ### The Mourner-killer — *Death / Breaking / Dark*
-Keening · Grief Strike · Last Cold · Wither · The Lid Off · Grief That Stops (T5 lethal)
+Keening · Grief Strike · Last Cold · Wither · Dread Mantle · Grief That Stops (T5 lethal)
 **Breaking:** Read the Fight · Edge · In the Way — **Dark:** Quiet Step · Premeditate
 Pathos shares a feeling; this installs one at a weight no body holds.
 
@@ -276,7 +276,7 @@ Struck Term · Offered Price · Read Want · Read Hunger · Lever · Descent ·
 Deep Covenant · Honest Bargain · Borne Bargain · Hollow That Holds
 **Mind:** Cold-Read · Known Price — **Dark:** Ordinary Face · Borrowed Certainty
 **The Hollow King and the Bright Bargain both live here** — **and neither holds a personal harm craft.**
-**Survival:** Dread Mantle · Offered Lesser · Choir Sustains — **something else stands in front.**
+**Survival:** The Paid Price · Offered Lesser · Choir Sustains — **something else stands in front.**
 
 ### The Hungry — *Demonic / Body / Breaking*
 Appetite-Sense · Hungry Step · Appetite Strike · Consumed Wound · Offered Mouth · Collection ·

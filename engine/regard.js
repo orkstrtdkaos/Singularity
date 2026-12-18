@@ -13,11 +13,14 @@
  * ⛔ SLOW AT THE TOP. An ally and a devoted friend take days and deeds behind them. One scene moves somebody up by one, or by two when it cost you something.
  * ⛔ NOBODY IS PUT BACK. Where people stand today is where they stand (Erik: "root cause, not save edits"). What was kept before this rule counts as history, and moves nothing again.
  */
-import { callClaude, parseLooseJSON } from "./claude.js";
+import { callClaude, parseLooseJSON, seededRandom } from "./claude.js";   // CCODE-984: the draw is seeded on the two of them
 import { smartClamp, namesMatch } from "./namematch.js";
-import { drivesOf, alike } from "./npcgrown.js";
+import { drivesOf, alike, readingsHeld } from "./npcgrown.js";   // CCODE-1114: what they make of the character
 import { caseOf, behindWhat } from "./casefile.js";
 import { giverRegistryId } from "./quests.js";
+import { readClock } from "./worldtime.js";   // ⛔ CCODE-981: fear fades by the story's days
+import { postedAt, workAt } from "./holdwork.js";   // ⛔ CCODE-982: a post at a hold is a duty
+import { activeCompany, partCompany } from "./company.js";   // ⛔ CCODE-983: who travels with the character, and a leaving
 
 /** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
  *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
@@ -25,6 +28,259 @@ import { giverRegistryId } from "./quests.js";
 export const REGARD = { scene: 1, cost: 2, fall: 2, people: 4, wants: 8, told: 3600, log: 24, moves: 40, refused: 20, wait: 30000, ally: { from: 4, days: 3, helped: 2, kept: 1 }, devoted: { from: 7, days: 10, helped: 4, kept: 3 } };
 
 const arr = x => (Array.isArray(x) ? x : []), say = (x, n = 160) => smartClamp(String(x ?? "").replace(/\s+/g, " ").trim(), n).replace(/[.\s]+$/, ""), num = x => Number(x) || 0, low = x => String(x || "").trim().toLowerCase();
+
+// ── FEAR (§30b, CCODE-981) ──
+/** The numbers I proposed and Aevi took (`po/REPLY_ccode_29_30_checked.md`): +2 for violence seen, +3 if somebody died, +2 for a threat that came off; at most +3 a scene,
+ *  halved for somebody who stands at the character's tier or above. It falls 1 every 3 quiet days, 2 for mercy, 1 for a promise kept or a threat not carried out.
+ *  Above 4 it holds trust where it is. Fear never raises trust. */
+export const FEAR = { scene: 3, seen: 2, died: 3, threat: 2, quiet: 3, mercy: 2, kept: 1, holds: 4 };
+/** How afraid of the character somebody is now: what was raised, less 1 for every `quiet` days since. `day`: the story's day. Pure. */
+export function fearNow(entry, day = null) {
+  const f = entry?.regard?.fear; if (!f || !(num(f.n) > 0)) return 0;
+  const gone = day != null && f.day != null ? Math.max(0, Math.floor((num(day) - num(f.day)) / FEAR.quiet)) : 0;
+  return Math.max(0, Math.min(10, num(f.n) - gone));
+}
+const dayOf = (character) => { try { return readClock(character?.clock).day; } catch { return null; } };
+/** ⛔ CCODE-981 (§30b): FEAR MOVES. `by` > 0 raises it, at most `FEAR.scene` a scene and halved when they are `brave` (at the character's tier or above); `by` < 0 lowers it.
+ *  `of` says why, as a short noun phrase with no pronoun in it ("the fight at the ford"), so it reads the same on their page, to the GM and in their own mind. Written in the same log as trust with `kind: "fear"`, which no trust reader counts.
+ *  Changes `entry`; returns the move, or null when nothing moved. */
+export function frighten(entry, by, { of = "", day = null, scene = "", turn = null, brave = false } = {}) {
+  if (!entry || !num(by) || /^dead/i.test(entry.status || "")) return null;
+  const r = entry.regard = entry.regard || {}, log = arr(r.log), was = fearNow(entry, day);
+  let step = num(by);
+  if (step > 0) {
+    if (brave) step = Math.floor(step / 2);
+    const got = log.filter(l => l.kind === "fear" && l.scene === scene && l.by > 0).reduce((n, l) => n + l.by, 0);
+    step = Math.max(0, Math.min(step, FEAR.scene - got));
+  }
+  const now = Math.max(0, Math.min(10, was + step)); if (now === was) return null;
+  r.fear = { n: now, of: step > 0 && of ? say(of) : (r.fear?.of || ""), day };
+  r.log = [...log, { day, scene, ...(turn != null ? { turn } : {}), kind: "fear", did: step > 0 ? "feared" : "eased", by: now - was, how: say(of) }].slice(-REGARD.log);
+  return { id: entry.id, name: entry.name, kind: "fear", was, now, by: now - was, of: r.fear.of };
+}
+/** How it is said: "afraid of", "wary of", "uneasy around", or "". Pure. */
+export const fearLevel = (n) => (n >= 7 ? "afraid of" : n >= 4 ? "wary of" : n > 0 ? "uneasy around" : "");
+/** Fear as words, for their page and the GM's card: "wary of you · because of the fight at the ford". `who`: whom they fear, as the reader is told it. "" when there is none. Pure. */
+export function fearWords(entry, day = null, who = "you") {
+  const n = fearNow(entry, day), of = entry?.regard?.fear?.of;
+  return n ? `${fearLevel(n)} ${who}${of ? ` · because of ${of}` : ""}` : "";
+}
+
+// ── DUTY (§30c2, CCODE-982) ──
+/** What somebody holds they owe the character. The numbers I proposed and Aevi took: sworn 6, pledged 5, posted 4, hired 3, and ±2 from one read of their own values.
+ *  It is fed by the character keeping their half (+1 each, at most +2) and broken by not keeping it (−2 each) and by wages owed (−2 while they are). */
+export const DUTY = { sworn: 6, pledged: 5, posted: 4, hired: 3, lean: 2, kept: 2, broken: 2, owed: 2 };
+const LOYAL = /\b(?:loyal\w*|oaths?|sworn|duty|duties|honou?r\w*|serv(?:e|es|ice|ing)|faith\w*|fealty|obligations?|(?:their|his|her|my) word)\b/i;
+const COIN = /\b(?:coin|gold|silver|money|profit\w*|wealth\w*|rich\w*|fortunes?|wages?|pay|paid|crystals?|scrip)\b/i;
+/** How their own values lean on a duty: +2 for somebody whose wants speak of an oath, loyalty or service, −2 for somebody in it for the coin
+ *  (the same wage that holds an old soldier barely touches them), 0 for both or neither. Read once, when the duty begins. `authored`: their sheet. Pure. */
+export function dutyLean(character, entry, authored = null) {
+  const t = wantsOf(character, entry, { authored }).filter(w => !/^not this/.test(w.text)).map(w => w.text).join(" · ");
+  const loyal = LOYAL.test(t), coin = COIN.test(t);
+  return loyal && !coin ? DUTY.lean : coin && !loyal ? -DUTY.lean : 0;
+}
+/** What the record says somebody owes the character today, the strongest first: an oath (`sworn`), a promise they made the character and haven't kept yet
+ *  (`pledged`), a hold they keep or a watch they stand (`posted`), or work at a hold for its wages (`hired`). `null` when nothing. Pure. */
+export function dutySource(character, entry) {
+  if (!entry || /^dead/i.test(entry.status || "")) return null;
+  const id = String(entry.id || "");
+  if ([entry.bondType, entry.kin, entry.bondStage].includes("sworn")) {
+    const h = arr(entry.history).map(x => String(x).match(/^\[d(\d+)\] Your bond becomes sworn/)).find(Boolean);
+    return { kind: "sworn", ref: "oath", terms: "", since: h ? Number(h[1]) : null };
+  }
+  const pledge = id && arr(character?.toCome).find(e => e && !e.came && !e.kept && !e.broken && !e.hidden && !e.untrue && String(e.owes?.id || "") === id && e.to?.id === "you");
+  if (pledge) return { kind: "pledged", ref: `pledge:${pledge.id}`, terms: say(pledge.text, 120), since: pledge.day ?? null };
+  const h = id ? postedAt(character, id) : null;
+  if (h) {
+    const name = h.name || "a hold", steward = String(h.steward || "") === id, watch = arr(h.garrison).map(String).includes(id);
+    return steward ? { kind: "posted", ref: `keep:${h.id}`, holdId: h.id, terms: `keeping ${name}` }
+      : watch ? { kind: "posted", ref: `watch:${h.id}`, holdId: h.id, terms: `on watch at ${name}` }
+      : { kind: "hired", ref: `crew:${h.id}`, holdId: h.id, terms: `working at ${name}` };
+  }
+  const w = id ? workAt(character, id) : null;
+  if (w) return { kind: "hired", ref: `work:${w.holdId}`, holdId: w.holdId, terms: `working at ${w.holdName}` };
+  const c = id && Object.values(character?.worldState?.assignments || {}).find(a => a && String(a.npcId || "") === id && a.status !== "done" && a.status !== "failed");
+  if (c) return { kind: "posted", ref: `charge:${say(c.charge, 60)}`, holdId: c.holdId || null, terms: `charged with ${say(c.charge, 80)}` };
+  return null;
+}
+const DUTY_ENDS = { sworn: "the oath was released", pledged: "what they pledged came due", posted: "the post ended", hired: "the work ended" };
+/** ⛔ CCODE-982 (§30c2): DUTY KEPT IN STEP WITH THE RECORD. A duty begins when its source does, its strength read once from its kind and their values,
+ *  and ends cleanly when what it was for ends. `people`: the authored sheets by id. Changes them; returns what began and what ended. */
+export function refreshDuties(character, { day = null, scene = "", people = null } = {}) {
+  const out = [];
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p || typeof p !== "object") continue;
+    const src = dutySource(character, p), d = p.regard?.duty, live = d && !d.over, same = live && src && src.ref === d.ref;
+    if (same) { if (src.terms && src.terms !== d.terms) d.terms = src.terms; continue; }
+    const r = p.regard = p.regard || {}, row = (did, how) => { r.log = [...arr(r.log), { day, scene, kind: "duty", did, by: 0, how }].slice(-REGARD.log); };
+    if (live) { d.over = { day, why: src ? "it became another duty" : DUTY_ENDS[d.kind] || "what it was for ended" }; row("released", d.over.why); out.push({ id: p.id, name: p.name, ended: d.kind, why: d.over.why }); }
+    if (!src) continue;
+    const lean = dutyLean(character, p, people?.[p.id] || null);
+    r.duty = { kind: src.kind, to: "you", ref: src.ref, terms: src.terms, since: src.since ?? day, ...(src.holdId ? { holdId: src.holdId } : {}), strength: Math.max(0, Math.min(10, DUTY[src.kind] + lean)), lean, kept: 0, missed: 0 };
+    row("bound", `${src.kind}${src.terms ? `: ${src.terms}` : ""}`); out.push({ id: p.id, name: p.name, began: src.kind });
+  }
+  return out;
+}
+/** How strongly a live duty holds them now, 0 to 10, with `owed` when the wages of the hold it is at are owed. `null` when there is none. Pure. */
+export function dutyNow(character, entry) {
+  const d = entry?.regard?.duty; if (!d || d.over) return null;
+  const owed = d.holdId != null && num(arr(character?.holdings).find(h => h && String(h.id) === String(d.holdId))?.arrears) > 0;
+  return { ...d, owed, n: Math.max(0, Math.min(10, num(d.strength) + Math.min(DUTY.kept, num(d.kept)) - DUTY.broken * num(d.missed) - (owed ? DUTY.owed : 0))) };
+}
+/** What it is, said of them: "sworn to you since day 12", "keeping Cairn Hold for you", "pledged to you: to bring the salt". `who`: whom they owe, as the reader is told it. Pure. */
+export function dutyWhat(character, entry, who = "you") {
+  const d = dutyNow(character, entry); if (!d) return "";
+  const since = d.since != null ? ` since day ${d.since}` : "";
+  return d.kind === "sworn" ? `sworn to ${who}${since}` : d.kind === "pledged" ? `pledged to ${who}${d.terms ? `: ${d.terms}` : ""}` : d.kind === "hired" ? `${d.terms}, paid by ${who}` : `${d.terms} for ${who}${since}`;
+}
+/** Duty as words for their page and the GM's card: "sworn to you since day 12, and means it · their wages are owed". "" when there is none. Pure. */
+export function dutyWords(character, entry, who = "you") {
+  const d = dutyNow(character, entry); if (!d) return "";
+  const how = d.n >= 7 ? "and means it" : d.n >= 4 ? "and holds to it" : d.n >= 1 ? "though it wears thin" : "though it hardly holds them now";
+  return `${dutyWhat(character, entry, who)}, ${how}${d.owed ? " · their wages are owed" : ""}${num(d.missed) ? ` · ${who === "you" ? "you haven't" : `${who} hasn't`} kept ${who === "you" ? "your" : "their"} half` : ""}`;
+}
+
+// ── WHAT IT COMES TO: DO THEY STAY? (§30c3, CCODE-983) ──
+/** My numbers that Aevi took: what holds them is trust above 0, duty, half their attraction, and fear. Strain gains 1 a day held by fear alone and 2 for a
+ *  wage missed (each pass of 3 days) or a value crossed. It comes down 1 for a kindness and 2 when owed wages are paid. They leave when strain passes what
+ *  holds them, and only after two signs, each told in a scene of its own. */
+export const STRAIN = { fearDay: 1, wage: 2, crossed: 2, eased: 1, paid: 2, pass: 3, signs: 2, most: 20 };
+/** How they go says which thread held them last (§30c3). */
+export const LEAVES = { fear: "gone in the night, perhaps with something of the character's, perhaps to somebody who can protect them", duty: "to the character's face, with notice, the keys on the table",
+  trust: "after a quarrel, with the reasons said", attraction: "and it hurts, and it's told that way" };
+/** THE ONE OVERALL READING, made from the four and never in place of them, and never stored: `{ trust, duty, attraction, fear, holds, strain, over, last, signs, left }`.
+ *  `last`: the thread that holds them most, which is how they'd go. Pure. */
+export function holdsOf(character, entry, day = null) {
+  const trust = Math.max(0, num(entry?.relationship)), duty = dutyNow(character, entry)?.n || 0, attraction = Math.floor(pullNow(entry, day) / 2), fear = fearNow(entry, day);
+  const s = entry?.regard?.strain || {}, strain = num(s.n), holds = trust + duty + attraction + fear;
+  const top = [["fear", fear], ["duty", duty], ["trust", trust], ["attraction", attraction]].reduce((a, b) => (b[1] > a[1] ? b : a));
+  return { trust, duty, attraction, fear, holds, strain, over: strain > holds, last: top[1] > 0 ? top[0] : "trust", signs: num(s.signs), left: s.left || null };
+}
+/** Moves strain by `by`, keeping the last three reasons it rose. Changes `entry`; returns how much it moved. */
+export function strainBy(entry, by, why = "", day = null) {
+  if (!entry || !num(by)) return 0;
+  const r = entry.regard = entry.regard || {}, s = r.strain = r.strain || { n: 0, why: [], day }, was = num(s.n);
+  s.n = Math.max(0, Math.min(STRAIN.most, was + num(by))); if (by > 0 && why) s.why = [...arr(s.why), say(why, 100)].slice(-3);
+  return s.n - was;
+}
+/** Who strain is kept for: whoever travels with the character or holds a live duty to them. ⛔ Bonded companions (Marrow, Quill) have a bond of their own
+ *  and stay out of version one; another player's character is never on the registry this reads. Pure. */
+function boundTo(character, entry, company) {
+  if (!entry?.id || /^dead/i.test(entry.status || "") || arr(character?.companions).some(c => String(c?.id || c) === String(entry.id))) return false;
+  return company.has(String(entry.id)) || !!dutyNow(character, entry);
+}
+/** Takes somebody out of every post they hold at the character's holds, and out of a charge, when they leave. Changes the character. */
+function leavePosts(character, id) {
+  for (const h of arr(character?.holdings)) {
+    if (!h) continue;
+    if (String(h.steward || "") === id) h.steward = null;
+    for (const k of ["garrison", "crew"]) if (Array.isArray(h[k])) h[k] = h[k].filter(x => String(x) !== id);
+  }
+  for (const a of Object.values(character?.worldState?.assignments || {})) if (a && String(a.npcId || "") === id && a.status !== "done" && a.status !== "failed") { a.status = "failed"; a.why = "they left you"; }
+}
+/** ⛔ CCODE-983 (§30c3): STRAIN, THE SIGNS AND THE LEAVING, kept each beat for everybody bound to the character. `at`: `{ day, scene, turn }`; `here`: the names in
+ *  the beat. Fear alone adds 1 a day; wages owed add 2 each pass; paid, 2 comes off. When strain passes what holds them, their card says so from the next beat,
+ *  and a sign is counted when they were in a beat with it on their card, one a scene. After two, their card says they leave; the next beat they're in, they
+ *  have gone, out of the company and any post, and their duty ends. Below what holds them again, the signs start over. Changes them; returns what happened. */
+export function strainTick(character, { day = null, scene = "", turn = null, here = null } = {}) {
+  if (day == null) return [];
+  const out = [], company = new Set(activeCompany(character).map(m => String(m.npcId)));
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p || typeof p !== "object" || p.regard?.strain?.left) continue;
+    const bound = boundTo(character, p, company);
+    if (!bound && !p.regard?.strain) continue;
+    const r = p.regard = p.regard || {}, st = r.strain = r.strain || { n: 0, why: [], day }, d = dutyNow(character, p), h0 = holdsOf(character, p, day);
+    if (bound && day > num(st.day ?? day) && h0.fear > 0 && !h0.trust && !h0.duty && !h0.attraction) strainBy(p, STRAIN.fearDay * (day - num(st.day)), "held by fear alone", day);
+    if (d?.owed) {
+      if (st.owedSince == null) st.owedSince = day;
+      const passes = Math.floor((day - st.owedSince) / STRAIN.pass) + 1, done = num(st.owedPasses);
+      if (passes > done) { strainBy(p, STRAIN.wage * (passes - done), "their wages are owed", day); st.owedPasses = passes; }
+    } else if (st.owedSince != null) { delete st.owedSince; delete st.owedPasses; strainBy(p, -STRAIN.paid, "", day); }
+    st.day = day;
+    const h = holdsOf(character, p, day), isHere = !Array.isArray(here) || here.some(n => namesMatch(n, p.name));
+    if (!h.over || !bound) { if (st.signs || st.overTurn != null) { st.signs = 0; delete st.overTurn; delete st.signScene; delete st.leaveTurn; } continue; }
+    if (st.overTurn == null) { st.overTurn = turn ?? scene; continue; }   // their card says so from the next beat
+    if (!isHere || (turn ?? scene) === st.overTurn) continue;
+    if (num(st.signs) < STRAIN.signs) {
+      if (st.signScene === scene) continue;   // one sign a scene
+      st.signs = num(st.signs) + 1; st.signScene = scene; if (st.signs >= STRAIN.signs) st.leaveTurn = turn ?? scene;
+      out.push({ id: p.id, name: p.name, sign: st.signs });
+    } else if ((turn ?? scene) !== st.leaveTurn) {
+      const id = String(p.id), how = h.last;
+      if (company.has(id)) partCompany(character, id, { day, why: `they left: ${LEAVES[how]}` });
+      leavePosts(character, id);
+      st.left = { day, how };
+      if (r.duty && !r.duty.over) r.duty.over = { day, why: "they left" };
+      r.log = [...arr(r.log), { day, scene, ...(turn != null ? { turn } : {}), kind: "strain", did: "left", by: 0, how: LEAVES[how] }].slice(-REGARD.log);
+      out.push({ id: p.id, name: p.name, left: how });
+    }
+  }
+  return out;
+}
+/** The reading, short of leaving, for the GM's card: whether they'd stand between the character and a blade, do what's asked, or refuse an order and
+ *  hold back what they know; and the sign or the leaving when it's due. Only for somebody bound to the character. "" otherwise. Pure. */
+export function stayReading(character, entry, day = null) {
+  if (!boundTo(character, entry, new Set(activeCompany(character).map(m => String(m.npcId))))) return "";
+  const h = holdsOf(character, entry, day), you = character?.name || "the character", s = entry?.regard?.strain || {}, why = arr(s.why).join("; ");
+  if (h.over && h.signs >= STRAIN.signs) return ` ⛔ LEAVING: they have had enough, and this scene they leave ${you}, ${LEAVES[h.last].replace(/the character/g, you)}. Tell it as it happens, never as a line in a receipt.`;
+  if (h.over) return ` ⚑ WEARING THIN${why ? ` (${why})` : ""}: show a sign of it this scene, not yet a leaving: short answers, a pack half packed, a question about the pay. ${you} can mend it: pay, apologise, let them off what they won't do, or let them go well.`;
+  const m = h.holds - h.strain;
+  return m >= 6 && (h.trust >= 3 || h.duty >= 6) ? ` STAYS: they would stand between ${you} and a blade.` : m <= 2 ? ` STAYS, BARELY: they'd refuse an order that crosses them, and hold back what they know.` : "";
+}
+
+// ── ATTRACTION (§30c, CCODE-984) ──
+/** My numbers that Aevi took: the draw is the lower of two seeded d10s, so about 1 in 6 is drawn to the character (7 or more), and 2 lower for somebody
+ *  already with someone (Erik 12-17 06:52). Attraction rises 1 a scene together at a draw of 7 or more, 1 every second scene at 4 to 6, and not at all
+ *  below; it can't pass the draw, and falls 1 every 10 days apart. The character's own draw is one seeded d10, told only at 8 or more, as something
+ *  noticed. The stages need attraction 3, 5, 6 and 7 beside trust's 2, 4, 6 and 8, half again as high (to 10) for somebody already with someone. */
+export const PULL = { strong: 7, some: 4, apart: 10, noticed: 8, taken: 2, show: 3, scale: 1.5, floors: { courting: 3, together: 5, committed: 6, partner: 7 } };
+const d10 = rng => 1 + Math.floor(rng() * 10);
+/** Attraction now: what was built, less 1 for every 10 days since they were last together. Pure. */
+export function pullNow(entry, day = null) {
+  const n = num(entry?.regard?.pull), seen = entry?.regard?.draw?.seen;
+  if (!(n > 0)) return 0;
+  return Math.max(0, n - (day != null && seen != null ? Math.floor(Math.max(0, num(day) - num(seen)) / PULL.apart) : 0));
+}
+/** THE DRAW, made once and hidden, the first time the record sees them together: `{ them, you, day, seen, scenes }`, from dice seeded on the two of them,
+ *  so a reload never changes it. `taken`: they are already with somebody, and it is 2 lower. A romance the record already has keeps what it has.
+ *  Changes `entry`; returns the draw. */
+export function drawFor(character, entry, { day = null, taken = false } = {}) {
+  const r = entry.regard = entry.regard || {}; if (r.draw) return r.draw;
+  const rng = seededRandom(`draw:${character?.id || character?.name || "you"}:${entry.id || entry.name}`);
+  let them = Math.max(1, Math.min(d10(rng), d10(rng)) - (taken ? PULL.taken : 0)); const you = d10(rng);
+  const had = entry.bondType === "romantic" && entry.bondStage ? PULL.floors[entry.bondStage] || 0 : 0;   // ⛑ a romance under way keeps going
+  if (had) { them = Math.max(them, had); r.pull = Math.max(num(r.pull), had); }
+  return (r.draw = { them, you, day, seen: day, scenes: 0 });
+}
+/** ⛔ CCODE-984 (§30c): ATTRACTION, KEPT EACH BEAT for everybody `here` who can be romanced (`canRomance(person)`: the gate). `takenOf(person)`: who they are
+ *  already with, or null. Here talk counts: a scene together moves it where there's a draw and does nothing where there isn't. It never raises trust.
+ *  Changes them; returns the moves. */
+export function pullTick(character, { day = null, scene = "", here = null, canRomance = null, takenOf = null } = {}) {
+  if (day == null || !Array.isArray(here) || typeof canRomance !== "function") return [];
+  const out = [];
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p?.id || /^dead/i.test(p.status || "") || !here.some(n => namesMatch(n, p.name))) continue;
+    const open = !!canRomance(p); if (!open && !p.regard?.draw) continue;
+    const d = drawFor(character, p, { day, taken: !!takenOf?.(p) }); if (d.lastScene === scene) continue;
+    const was = pullNow(p, day); d.lastScene = scene; d.scenes = num(d.scenes) + 1; d.seen = day;
+    const step = !open ? 0 : d.them >= PULL.strong ? 1 : d.them >= PULL.some && d.scenes % 2 === 0 ? 1 : 0, now = Math.min(d.them, was + step);
+    p.regard.pull = now; if (now !== was) out.push({ id: p.id, name: p.name, was, now });
+  }
+  return out;
+}
+/** Can a romantic stage be entered on attraction? `{ ok, n, need }`; `taken`: half again as high, to 10, so it's hard and never barred. Pure. */
+export function pullFor(entry, stage, { day = null, taken = false } = {}) {
+  const base = PULL.floors[stage], n = pullNow(entry, day); if (base == null) return { ok: true, n, need: 0 };
+  const need = taken ? Math.min(10, Math.ceil(base * PULL.scale)) : base;
+  return { ok: n >= need, n, need };
+}
+/** For the GM's card, of somebody in the scene: their pull toward the character, and the character's own toward them, each told as what it is. Pure. */
+export function pullForGM(character, entry, day = null) {
+  const you = character?.name || "the character", d = entry?.regard?.draw; if (!d) return "";
+  const theirs = pullNow(entry, day) >= PULL.show ? ` ⚘ DRAWN TO ${you}: they may show it first, in their own people's way. It buys nothing: they keep their secrets, their side and their price. It changes how they look at ${you}, what they'd risk, and what it costs them to be against ${you}.` : "";
+  const mine = num(d.you) >= PULL.noticed ? ` ⚘ ${you} IS DRAWN TO THEM, the character's own feeling and not the player's choice: tell it as something ${you} notices, and it may colour one of the four choices. Never say, do or promise anything for ${you} because of it; the player can go another way, and nothing is taken from them for it.` : "";
+  return theirs + mine;
+}
 
 // ── WORDS AND DEEDS ──
 const PLEASANT = /^(?:(?:just|only|simply|openly|plainly|kindly|quietly|gently|warmly|politely|honestly|calmly|carefully|briefly|again|also|then|did|has|have|had|was|were|is|are|kept|by|for|while|in|with)\s+)*(?:talk\w*|chat\w*|convers\w*|sp[eo]a?k\w*|spoken|sa(?:y|id|ys|ying)(?! nothing)|t(?:ell|old|ells|elling)(?! (?:nobody|no one|nothing))|ask\w*|answer\w*|repl(?:y|ied|ies|ying)|listen\w*|hear(?:d|s|ing)?|thank\w*|prais\w*|compliment\w*|greet\w*|welcom\w*|nod\w*|smil\w*|laugh\w*|jok\w*|agree\w*|promis\w*|swore|swear\w*|vow\w*|explain\w*|introduc\w*|apologi\w*|assur\w*|reassur\w*|comfort\w*|encourag\w*|sympath\w*|acknowledg\w*|respect\w*|trust\w*|believ\w*|admir\w*|look\w*(?! (?:after|for|into|through))|sat|sit(?:s|ting)?|ate|eat(?:s|ing)?|dr[aiu]nk\w*|walk\w* (?:beside|with)|st(?:ood|and\w*) (?:beside|with|by)|honest\w*|friendl\w*|kind(?:ly|ness)?|polite\w*|courteous\w*|open\w* up to|patien\w*|shar(?:e|ed|es|ing) (?:a |an |the |some |her |his |their |your )?(?:meal|supper|breakfast|bread|tea|drink|cup|word|words|story|stories|joke|laugh|moment|silence|name|thought|thoughts|feeling|feelings)|offer\w*|g[ai]ve\w* (?:her|his|their|your|a|an) (?:name|word|compliment|honest answer|answer|promise|smile|nod)|treat\w* \w+ (?:with|as|kindly|fairly|well)|sh[eo]w\w* (?:\w+ )?(?:respect|interest|kindness|patience|trust|concern|sympathy))\b/i;
@@ -120,6 +376,7 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
     const side = sideOf(character, entry), got = here.reduce((n, l) => n + Math.max(0, l.by), 0), most = v.cost ? REGARD.cost : REGARD.scene;
     if (!v.face && !side && !v.carried) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
     if (side) held = `they are on the other side of “${side.title}”`;
+    else if (fearNow(entry, day) > FEAR.holds) held = "they are too afraid of you to warm to you";   // ⛔ CCODE-981 (§30b): above 4, fear holds trust where it is
     else if (got >= most) {
       held = "one scene moves them once";
       // ⛔ CCODE-960 (§30a): GOOD THAT WAS HELD ISN'T LOST. A second real service in a scene is carried, and counts the next day they meet (`carriedOver`). One is carried at a time.
@@ -130,8 +387,11 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
   }
   if (!by && here.some(same)) return null;   // it has been written down for this scene already
   entry.relationship = was + by; if (v.face) r.face = day ?? 0;
-  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
+  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(v.took ? { took: say(v.took, 120) } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
   r.log = [...all, row].slice(-REGARD.log);
+  // ⛔ CCODE-983 (§30c3): STRAIN. A value of theirs crossed adds 2; a kindness, once a scene, takes 1 off
+  if (!up && /^not this, which they won't have/.test(String(v.want || ""))) strainBy(entry, STRAIN.crossed, `you crossed what they won't have: ${say(v.want).replace(/^not this, which they won't have: /, "")}`, day);
+  else if (up && num(r.strain?.n) > 0 && r.strain.easedScene !== scene) { strainBy(entry, -STRAIN.eased, "", day); r.strain.easedScene = scene; }
   return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(carried ? { carried: true } : {}), ...(row.cost ? { cost: row.cost } : {}), ...(v.secret ? { secret: true } : {}) };
 }
 
@@ -156,17 +416,24 @@ export function byTheRule(character, entry, s, { day = null } = {}) {
 // ── WHAT THE RECORD SAYS BY ITSELF ──
 /** Every promise of the character's to somebody that has come out, and every quest brought further, since this was last looked at: `[{ entry, v }]` for `stand`. ⛔ The first look at a save counts nothing: what had happened before this rule has had its say.
  *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
-export function fromTheRecord(character, { paid = [], here = null } = {}) {
+export function fromTheRecord(character, { paid = [], here = null, at = null, people = null, canRomance = null, takenOf = null } = {}) {
+  if (at) refreshDuties(character, { ...at, people });   // ⛔ CCODE-982 (§30c2): duty begins and ends with what the record says
+  if (at) strainTick(character, { ...at, here });   // ⛔ CCODE-983 (§30c3): and strain, the signs and a leaving, with who is here
+  if (at) pullTick(character, { ...at, here, canRomance, takenOf });   // ⛔ CCODE-984 (§30c): and attraction, with who is here
   // ⛔ CCODE-895 (Aevi's P92, S48): closing a stage by hand cooled Corvane, across town. Nobody cools for what they can't know of yet: with `here`, only who is there
   const lead = s => String(s || "").toLowerCase().trim().split(/\s+/)[0], heard = p => !Array.isArray(here) || here.some(n => lead(n) && lead(n) === lead(p?.name));
   const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
   for (const e of arr(character.toCome)) {
     if (e.weighed || e.hidden || e.owes?.id !== "you" || !e.to?.id || (e.came !== "kept" && e.came !== "broken")) continue;
     e.weighed = true; const entry = of(e.to.id); if (first || !entry) continue;
-    if (e.threat) continue;   // ⛔ CCODE-960 (§30b): a threat carried out is not a word kept to them. It never warms anybody; fear will weigh it
+    // ⛔ CCODE-960 (§30b): a threat carried out is not a word kept to them. It never warms anybody.
+    // ⛔ CCODE-981 (§30b, Aevi's §34.2 point 13): fear weighs it. Carried out, +2; not carried out, fear falls 1 and trust doesn't move. A promise kept eases fear by 1.
+    if (e.threat) { if (at) frighten(entry, e.came === "kept" ? FEAR.threat : -FEAR.kept, { of: e.came === "kept" ? "a threat carried out" : "a threat not carried out", ...at }); continue; }
+    if (at && e.came === "kept") frighten(entry, -FEAR.kept, { of: "a promise kept", ...at });
+    { const d = entry.regard?.duty; if (at && d && !d.over) d[e.came === "kept" ? "kept" : "missed"] = num(d[e.came === "kept" ? "kept" : "missed"]) + 1; }   // ⛔ CCODE-982: your half of what binds them
     out.push({ entry, v: { did: e.came === "kept" ? "served" : "crossed", want: `what you promised them: ${promised(e.text, character?.name)}`, by: e.came === "kept" ? "you kept your word" : "you didn't keep your word", big: true, promise: true, from: "record" } });
   }
-  for (const id of new Set(paid)) { const entry = of(id); if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
+  for (const id of new Set(paid)) { const entry = of(id), d = entry?.regard?.duty; if (d && !d.over) d.kept = num(d.kept) + 1; if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
   const seen = k.quests || {}, now = {};
   for (const q of arr(character.quests)) {
     if (!q?.id) continue; const n = arr(q.completedStages).length, over = q.status !== "active", was = seen[q.id]; now[q.id] = { n, ...(over ? { over: true } : {}) };
@@ -208,10 +475,12 @@ export function regardAsk(character, rows, { words = "", degree = null, told = "
 - Judge each by their OWN wants, not by whether ${you} was good. Somebody who wants one of ${you}'s quests to fail is against ${you}, even while they smile, trade or help with something else: say which quest. Only when their wants, or what lies behind them, show it. Nearly nobody is.
 - "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Telling or showing what ${you} knows is no cost, nor is the time it took. Otherwise leave it empty.
 - Nearly always the answer is "neither".
+- ⛔ What ${you} did reaches each of them through what they make of ${you}, where that is written under them: the same coin is a kindness from someone who loves ${you} and a bribe from someone who doesn't. Judge served or crossed by their wants, as they took it, and say in "took" how they took it, in at most 12 words, written to ${you} ("you were buying my silence"). Where nothing they make of ${you} is written, leave "took" empty.
 "want" is the number of one of their wants in the list, or, if none fits, what they plainly need in this moment, in at most 12 words. "did" is what ${you} did, in at most 12 plain words, written to ${you}: "you carried her load down the steps", never "she" or "her own" for ${you}.
-Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": "", "fails": "", "helped": false}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. With a letter, "fails" is what they want instead, in at most 12 words, and it has to be that quest failing ("the ring left unread", "Maren gone home"): wanting a say in how, when or what is told is not against it. For somebody written down below as against one already, "against" is "turned" when they have truly given that up, and empty otherwise.`;
+Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": "", "fails": "", "helped": false, "took": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. With a letter, "fails" is what they want instead, in at most 12 words, and it has to be that quest failing ("the ring left unread", "Maren gone home"): wanting a say in how, when or what is told is not against it. For somebody written down below as against one already, "against" is "turned" when they have truly given that up, and empty otherwise.`;
   const one = ({ person: p, wants }, i) => [`${i + 1}. ${p.name}${p.role ? `, ${say(p.role, 100)}` : ""}${p.statusNote ? `. ${say(p.statusNote, 180)}` : ""}.`,
     wants.length ? `   What they want or need:\n${wants.map((w, j) => `   ${j + 1}) ${w.text}`).join("\n")}` : "   Nobody has written down what they want. Go by who they are and what they plainly need here.",
+    ...[readingsHeld(p).slice(-2)].filter(r => r.length).map(r => `   What they make of ${you} (theirs, and it may be wrong):\n${r.map(x => `   - ${x.of}: ${x.reads}`).join("\n")}`),   // ⛔ CCODE-1114 (Q57 (b)): the act is filtered through it
     ...[sideOf(character, p)].filter(Boolean).map(s => `   Against ${quests.findIndex(q => q.id === s.quest) >= 0 ? L(quests.findIndex(q => q.id === s.quest)) : `“${s.title}”`} already${s.want ? `: they want ${s.want}` : ""}.`), ...caseOf(character, p).slice(-1).map(a => `   What lies behind it all, which ${you} hasn't found out: ${say(a, 420)}.`)].join("\n");
   const user = [`THE PEOPLE:\n${rows.map(one).join("\n")}`, quests.length ? `WHAT ${you.toUpperCase()} IS ON:\n${quests.map((q, i) => `${L(i)}. ${q.title}${q.objective ? `: ${say(q.objective, 200)}` : ""}`).join("\n")}` : null,
     `WHAT ${you.toUpperCase()} DID: ${say(words, 700) || "waited"}.${WENT[degree] ? ` How that went: ${WENT[degree]}.` : ""}`, `HOW IT WAS TOLD (to ${you}, who is "you" in it):\n${smartClamp(String(told), REGARD.told)}`,
@@ -252,7 +521,8 @@ export function readRegard(raw, rows, { quests = [], you = "", character = null,
     if (did === "crossed" && !w && !sides[i] && !saidIn(want, told)) { no("the want it named isn't on their record, or in the telling"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
-    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
+    const took = say(x.took, 120);   // ⛔ CCODE-1114 (Q57 (b)): how they took it, beside what was done
+    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(took && !/^(?:none|nothing|n\/a|empty)$/i.test(took) ? { took: asYou(took, you) } : {}), ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
   }
   return { found, sides, fails, helped, dropped };
 }
@@ -310,5 +580,11 @@ export function regardShown(entry, { all = false } = {}) {
 /** For the GM's line about somebody who is in the scene: whose side they are on, and what last moved them. Pure. */
 export function regardForGM(character, entry) {
   const side = sideOf(character, entry), l = trustRows(entry?.regard?.log).filter(x => x.by).at(-1);
-  return `${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  // ⛔ CCODE-981 (§30b): what fear does. They comply, pay, talk, step aside; then they may leave, lie, warn others or wait for their chance. It is never trust.
+  const fw = fearWords(entry, dayOf(character), character?.name || "the character");
+  // ⛔ CCODE-982 (§30c2): what duty does. They do the work, stand the watch and tell the truth when they don't like you; it ends cleanly when what it was for ends
+  const you = character?.name || "the character", dn = dutyNow(character, entry), dw = dn ? dutyWords(character, entry, you) : "";
+  const stay = stayReading(character, entry, dayOf(character));   // ⛔ CCODE-983 (§30c3)
+  const pull = pullForGM(character, entry, dayOf(character));   // ⛔ CCODE-984 (§30c)
+  return `${stay}${pull}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.${l.took ? ` As they took it: ${l.took}.` : ""}` : ""}`;   // CCODE-1114
 }

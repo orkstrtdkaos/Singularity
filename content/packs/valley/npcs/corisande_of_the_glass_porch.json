@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "id": "corisande_of_the_glass_porch",
+ "name": "Corisande",
+ "role": "Greeter at the end of the Glass Porch, who writes guests' names in the visitors' roll",
+ "homeLocation": "the_hall_of_mirrors",
+ "communityId": "veilwright.hall",
+ "personality": {
+  "warmth": 0.85,
+  "trust": 0.15,
+  "candor": 0.2,
+  "patience": 0.8
+ },
+ "spectrum": {
+  "falsehood_truth": -0.7,
+  "concrete_abstract": 0.3,
+  "dark_light": -0.2
+ },
+ "voiceHints": "Says your name as if it were a gift, and asks it again a little later, warmly, as though she wanted to hear it once more. Lavish, gracious, never in a hurry.",
+ "knowledge": [
+  "Every guest the Hall has received this season, by name",
+  "Where the Roll Room is and who keeps its key",
+  "How the Veilwrights choose which truth to build for a visitor"
+ ],
+ "wants": "That no one who comes up the Porch should leave a stranger.",
+ "fears": "A guest who won't give a name.",
+ "reactsToReputation": {
+  "any": "receives you as if you were expected",
+  "famous": "knows your name already, and asks for it anyway",
+  "nameless": "goes very still, then very kind"
+ },
+ "appearance": "A beautiful woman in the Veiled Reach's made way: a face as finished as a mask and warmer than one, silver-grey gown, pale hair dressed high.",
+ "physicality": "Tall, poised, graceful in the made way the Hall prizes, about thirty-five to look at. WHAT CATCHES THE EYE: her face, finished as a mask and warmer than one, and the way she says your name.",
+ "intimacyNotes": "⛔ ADULT. The warmth on the surface is real, and underneath it is a rung of the ladder. Intimacy never satisfies the hunger, and the lure rung never takes place inside an intimate scene: the trap is elsewhere. CONSENT: asked plainly, in their own voice, and an answer is taken literally. TONE: gracious, devoted, a little ceremonial; she calls you by name, often.",
+ "romanceEligible": true,
+ "_physWhy": "⚠️ Authored per `po/CONTENT_POLICY_physicality.md`. ⛔ ADULT. A Fair Hunger (`lore/fair_hungers.json`, hidden block in `content.hungers`): the loveliness is real and is part of the lure. Nothing in this record names what they are; the reveal lives only in the hidden block.",
+ "age": 35,
+ "people": "human",
+ "sex": "female",
+ "gender": "female",
+ "pronouns": "she/her",
+ "domains": {
+  "primary": "veilwright",
+  "secondary": "seraphic",
+  "tertiary": "bargainers"
+ },
+ "assistTags": [
+  "read-people",
+  "talk",
+  "conceal",
+  "lead"
+ ],
+ "vocation": "ATTENDANT",
+ "tier": "notable",
+ "level": 16,
+ "gear": [
+  "the visitors' roll",
+  "a silver pen",
+  "a hand-mirror backed in grey glass"
+ ],
+ "purse": {
+  "crystal": 160
+ },
+ "questSeeds": [
+  "Corisande asks you to help her find a guest whose name has gone from the roll",
+  "The Hall gives a banquet for the season's guests, and Corisande wants your name read first"
+ ]
+}

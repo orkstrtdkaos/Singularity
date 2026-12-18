@@ -29,7 +29,8 @@ const bare = s => String(s || "").replace(/[.\s]+$/, "");
 /** Parts of a day, as the hours they run from and to. The ones past 24 run into the next day. The first that fits is the one meant, so "midnight" comes before "night". */
 const PARTS = [
   [/\b(?:first light|dawn|daybreak|day break|sun ?up|sunrise|cock ?crow|grey light)\b/, 6, 8, "first light"], [/\bmid ?night\b/, 24, 25, "midnight"], [/\b(?:noon|mid ?day)\b/, 12, 14, "midday"], [/\bmorning\b/, 6, 12, "morning"], [/\bafternoon\b/, 14, 18, "afternoon"],
-  [/\b(?:dusk|sun ?down|sunset|twilight|evening|supper|lamp ?lighting)\b/, 18, 21, "evening"], [/\b(?:tonight|night ?fall|night|grey ?dark|full dark|dark)\b/, 20, 29, "night"],
+  // CCODE-972 (Aevi's P167): "until the light goes" is the evening's first hour, as "first light" is the morning's
+  [/\b(?:dusk|sun ?down|sunset|twilight|evening|supper|lamp ?lighting|lamp ?light|last light|(?:the )?light (?:goes|went|is gone|s gone|fails|failed|fades|faded|going)|lose the light|loses the light|lost the light|losing the light)\b/, 18, 21, "evening"], [/\b(?:tonight|night ?fall|night|grey ?dark|full dark|dark)\b/, 20, 29, "night"],
 ];
 const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, "a couple of": 2, "a few": 3, "half an": 0.5 };
 const COUNT = "(\\d+(?:\\.\\d+)?|half an|a couple of|a few|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen)";
@@ -63,6 +64,29 @@ export function whenIs(words, now) {
   const tries = said === null ? [0, 1] : said === 0 && small && part?.[3] === "night" && !/\btomorrow\b/.test(w) ? [-1] : said < 0 ? [] : [said];
   return tries.map(on).find(x => x.till > now && (said !== null || limit || x.from > now - 0.01 || x.till - now >= 2)) || null;
 }
+/** ⛔ CCODE-977 (Aevi's P174, F411): A CHOICE THAT BREAKS THEIR WORD SAYS SO. "The rest of it is Verity's", and two lines on the first choice offered was to tell Wenna
+ *  what Verity had answered, at 95 in a hundred, unmarked, while the record held Maren's promise to carry the word "without saying what Verity answered". Offered as
+ *  that, it's fair. A choice that tells, says, shares or shows what one of the character's own open promises keeps back (its words after "without saying", "not to
+ *  tell", "in confidence"…), at least two of them, or all if fewer. Somebody else's secret nobody asked them to keep is nothing. → `{ to, line }` or null. Pure. */
+const KEEPS_BACK = /\b(?:without (?:saying|telling|naming|showing|mentioning|revealing)|(?:not|never) to (?:tell|say|speak of|mention|show|name|reveal|repeat)|keep(?:s|ing)? (?:it|this|that) (?:secret|quiet|to (?:yourself|herself|himself|themselves))|in confidence)\b/i;
+const TELLS = /\b(?:tell|tells|telling|say|says|saying|share|shares|sharing|reveal|reveals|explain|explains|let \w+ know|pass on|passes on|repeat|repeats|confess|confide|confides|admit|show|shows|give away|spill|answer for)\b/;
+const KEEP_STOP = new Set(["what", "that", "this", "where", "when", "which", "with", "from", "they", "them", "their", "will", "would", "about", "have", "been", "were", "there", "here", "herself", "himself", "themselves", "yourself"]);
+export function breaksWord(choice, character) {
+  const label = plain([choice?.label, choice?.exactWords].filter(Boolean).join(" "));
+  if (!label || !TELLS.test(label) || /\?\s*$/.test(String(choice?.label || "").trim())) return null;
+  const me = new Set(plain(character?.name).split(" ")), has = (w) => ` ${label} `.includes(` ${w} `);
+  const own = [...arr(character?.establishedFacts).filter(f => f && !f.ended && !f.changed && f.basis !== "said" && !f.saidBy).map(f => f.text),
+    ...arr(character?.toCome).filter(e => e && !e.came && !e.kept && !e.broken && e.owes?.id === "you").map(e => e.text)];
+  for (const t of own) {
+    const raw = String(t || ""), m = KEEPS_BACK.exec(raw); if (!m) continue;
+    const kept = plain(raw.slice(m.index + m[0].length).split(/[;.]/)[0]).split(" ").filter(w => w.length > 3 && !KEEP_STOP.has(w) && !me.has(w));
+    if (!kept.length || kept.filter(has).length < Math.min(2, kept.length)) continue;
+    const to = (/\b(?:promised|swore to|gave (?:her|his|their) word to|told)\s+([A-Z][\w'’-]+)/.exec(raw) || [])[1] || null;
+    return { to, line: to ? `this breaks your word to ${to}` : "this breaks your word" };
+  }
+  return null;
+}
+
 /** ⛔ CCODE-848 (Aevi's F256) — A WAIT TO A NAMED HOUR ENDS AT THAT HOUR. "Through the day until the last bell", chosen at ten, was given six hours and stopped in the afternoon, and the same wait was offered again.
  *  `words`: the act, or why the hours passed. The hour is read from the words ("until dusk"), or from a thing to come that names it ("after the last bell tonight"). Only a wait of the character's own: "ask her to stay until
  *  morning" moves no clock. → the hour it ends, on the same count as `now`, or null. Pure. */
@@ -70,10 +94,26 @@ const WAITS = /\b(?:wait|waits|waited|waiting|rest|rests|rested|resting|sit|sits
 const NOT_MINE = /\b(?:ask|asks|asked|asking|tell|tells|told|telling|beg|begs|begged|have|has|had|let|lets|get|gets|got|make|makes|made|order|orders|ordered|bid|bids|urge|urges|urged|want|wants|wanted|need|needs|needed)\s+(?:\w+\s+){0,3}?to\s+$|\b(?:let|lets|make|makes|have|has)\s+\w+\s+$/;
 // ⛔ AEVI P148 (F365): "I ask him whether we can sleep dry near him until first light" is a question; it spent the night (timeOps 0.5 h became 8) and nobody had slept
 const ASKS_IF = /\b(?:ask|asks|asked|asking|wonder|wonders|wondered|see)\s+(?:\w+\s+){0,3}?(?:whether|if)\b|\b(?:can|could|may|might|shall)\s+(?:we|i|you|they|he|she)\b/;
+/** ⛔ CCODE-972 (Aevi's P167, F394): "I copy until the light goes", chosen at dawn, left the clock at afternoon: copying isn't waiting, so the hour it named was never read.
+ *  Any act of their own runs to a part of the day it names ("until dusk", "till dark", "until the light goes"), unless it is said to or of somebody else, asked, or
+ *  remembered. A named bell or a thing to come still needs a wait. "Dark", bare, is the day's end, the evening's first hour. */
+const DAYS_END = /^(?:dark|it s dark|it is dark|it gets dark|it grows dark|darkness|nightfall|night falls)$/;
+// ⛔ CCODE-1105 (Aevi's P104, F290): "Keep the watch to first light, then walk back up the east stair" was no wait: only "until" and "till" were read. "To", "through to"
+//  and "into" are read too, but only when what follows is a part of the day and nothing else, so "watch to the far bank" moves no clock.
+const PART_SAID = /^(?:first light|dawn|daybreak|day break|sun ?up|sunrise|grey light|mid ?night|noon|mid ?day|morning|afternoon|dusk|sun ?down|sunset|twilight|evening|night ?fall|nightfall|full dark|night|dark)$/;
+const cutOf = (rest) => rest.split(/ (?:and|then|so|while|before|when|with) /)[0].trim();
+function untilIn(w) {
+  const m = /\b(?:until|till|til|up to)\s+(?:the\s+)?(.+)$/.exec(w); if (m) return m;
+  for (const t of w.matchAll(/\b(?:through to|through till|to|into)\s+(?:the\s+)?/g)) { const rest = w.slice(t.index + t[0].length); if (PART_SAID.test(cutOf(rest))) return Object.assign([t[0] + rest, rest], { index: t.index }); }
+  return null;
+}
 export function waitsUntil(words, now, coming = []) {
-  const w = plain(words), m = /\b(?:until|till|til|up to)\s+(?:the\s+)?(.+)$/.exec(w); if (!m || !Number.isFinite(now)) return null;
-  const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1); if (!verb || NOT_MINE.test(lead.slice(0, verb.index)) || ASKS_IF.test(lead.slice(0, verb.index))) return null;
-  const what = m[1].split(/ (?:and|then|so|while|before|when|with) /)[0].trim(), ok = h => h != null && h > now + 0.01 && h - now <= 24; if (!what) return null;
+  const w = plain(words), m = untilIn(w); if (!m || !Number.isFinite(now)) return null;
+  const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1);
+  const cut = cutOf(m[1]), what = DAYS_END.test(cut) ? "dusk" : cut;
+  const anyOwn = !verb && !!lead.trim() && !NOT_MINE.test(lead) && !ASKS_IF.test(lead) && !NOT_NOW.test(lead) && !/\?/.test(String(words || "")) && !!whenIs(what, now)?.part;
+  if (!anyOwn && (!verb || NOT_MINE.test(lead.slice(0, verb.index)) || ASKS_IF.test(lead.slice(0, verb.index)))) return null;
+  const ok = h => h != null && h > now + 0.01 && h - now <= 24; if (!what) return null;
   const at = whenIs(what, now); if (at && !at.by && ok(at.from)) return at.from;
   if (at && !at.by && at.part && !/\b(?:today|tonight|this)\b/.test(what) && ok(at.from + 24)) return at.from + 24;   // "until morning", said in the day, is tomorrow's
   const keys = what.split(" ").filter(x => x.length > 2 && !/^(?:the|tonight|today|tomorrow|this|that|comes|come|falls|rings|rung|sounds|again|has|have|is)$/.test(x)); if (!keys.length) return null;
@@ -97,11 +137,15 @@ export function doneAt(words, now) {
 /** …AND WHAT THE CHARACTER SAID THEY WOULD DO, THEY HAVE DONE. "◷ At first light: Maren announced she will go up the hillside" stood over both tellings after she had
  *  climbed it. Their own plan, due by now, whose own words (not names, not the hour, not the saying of it) are all in the act, is kept. Changes the character. → what was kept. */
 const SAYING = /^(?:announced|announces|announce|says|said|will|would|shall|going|plans|planned|intends|intended|means|meant|promised|promises|tomorrow|tonight|today|first|light|dawn|morning|evening|night|midday|noon|dusk|afternoon|again|back|with|from|into|onto|that|this|there|then|they|them|their|she|he|her|his)$/;
+// ⛔ CCODE-1105 (Aevi's P94, F256): "Maren announced she will go up the hillside where she came in, at first light, with the stone gap drawn right, to test whether the shut
+//  way answers it" was never kept by "Go up the hillside at first light with Sol and Marrow": every word of the why had to be in the act. Only the plan's main clause is
+//  read, up to its first "where", "with", "to see", "to test" or "so that"; a plan to MEET somebody there still needs the meeting.
+const mainClause = (text) => { const p = plain(text), i = p.search(/ (?:where|with|to see|to test|so that) /); return i > 0 ? p.slice(0, i) : p; };
 export function keptByDoing(character, words, now, { day = null } = {}) {
   const act = ` ${plain(words)} `, me = plain(character?.name).split(" ").filter(Boolean), kept = []; if (!act.trim() || !Number.isFinite(now)) return kept;
   for (const e of stillToCome(character)) {
     if (e.owes?.id !== "you" || e.fixed || e.from == null || now < e.from - 1 || now > e.till + 24) continue;
-    const own = plain(e.text).split(" ").filter(x => x.length > 3 && !SAYING.test(x) && !me.includes(x)); if (!own.length || !own.some(x => x.length > 4)) continue;
+    const own = mainClause(e.text).split(" ").filter(x => x.length > 3 && !SAYING.test(x) && !me.includes(x)); if (!own.length || !own.some(x => x.length > 4)) continue;
     if (!own.every(x => act.includes(` ${x} `))) continue;
     Object.assign(e, { came: "kept", on: { day, how: "they did it" } }); delete e.nag; kept.push(e);
   }
@@ -203,11 +247,19 @@ export function moneyPromised(character) {
 /** ⛔ CCODE-960 (§30b): A THREAT IS NOT A PROMISE. The GM marks one ("threat": true); a word that says so marks it too. A threat carried out never counts as a word kept (`fromTheRecord`). Pure. */
 const THREAT = /\b(?:threat(?:en(?:s|ed|ing)?)?|or else|or (?:I|we)(?:'ll| will) (?:kill|hurt|burn|break|end|ruin|take|come for))\b/i;
 export const isThreat = (u, text = u?.text) => u?.threat === true || /^true$/i.test(String(u?.threat ?? "")) || THREAT.test(String(text || ""));
+// ⛔ CCODE-1105 (Aevi's P106, F294): "sees one more crossing after dusk, if any" was filed as a thing the ferryman owed. What only may happen is somebody's word, owed by nobody.
+const MAYBE = /\b(?:if any|if there (?:is|are) any|may|might|maybe|perhaps|possibly)\b/i;
+/** …and "at first light tomorrow" stood under "At first light · day 5" on day 5. Once its day has come, "tomorrow" goes from the words. Pure. */
+export function onTheDay(text, d, today) {
+  const t = String(text || ""); if (d == null || today == null || today < d || !/\btomorrow\b/i.test(t)) return t;
+  const out = t.replace(/(^|[\s,;(])tomorrow(?:'s)?\b,?/gi, "$1").replace(/\s+([,.;:!?)])/g, "$1").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/^[\s,;]+/, "").trim();
+  return out ? out.charAt(0).toUpperCase() === t.trim().charAt(0) ? out : out.charAt(0).toUpperCase() + out.slice(1) : t;
+}
 export function addComing(character, u, ctx = {}) {
   const list = character.toCome || (character.toCome = []), text = say(u.text, 300), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
   const who = n => { const t = typeof n === "string" ? say(n, 80) : ""; return !t ? null : isYou(character, t) ? { id: "you", name: character.name } : (p => (p ? { id: p.id, name: p.name } : { id: null, name: t }))(reg.find(p => p.id === t) || seatOf(t, reg)); };
   if (had) return { note: `already to come: ${had.text}` };
-  const by = who(u.by), said = who(u.saidBy), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));
+  const named = who(u.by), maybe = MAYBE.test(`${text} ${due}`), by = maybe ? null : named, said = who(u.saidBy) || (maybe ? named : null), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));   // CCODE-1105: what may happen is owed by nobody
   const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
   const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && !(by && (said.id ? said.id === by.id : plain(said.name) === plain(by.name))) ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
     saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}), ...(isThreat(u, text) ? { threat: true } : {}) };
@@ -247,6 +299,9 @@ export function comingTick(character, now, { day = null } = {}) {
   const gone = [];
   for (const e of stillToCome(character)) {
     if (stateOf(e, now) !== "past") { delete e.nag; continue; }
+    // ⛔ CCODE-1105 (Aevi's P94): the character's own plan for a part of the day, promised to nobody, goes quietly once its hour is past, whatever was done. It was asked
+    //  about three turns over, and "◷ Now" stood over the tellings that followed.
+    if (e.owes?.id === "you" && e.part && !e.to && !e.fixed && !e.shows) { e.came = "gone by"; e.on = { day }; delete e.nag; gone.push(e); continue; }
     if (e.untrue) { e.came = "never"; e.on = { day, how: `what ${lastly(e)} showed was false` }; gone.push(e); continue; }   // CCODE-813
     e.nag = (Number(e.nag) || 0) + 1;
     if (e.nag > COMING.nags) { const s = e.fixed ? null : e.shows; e.came = e.fixed ? (e.empty ? "broken" : "kept") : s ? "broken" : "gone by"; e.on = { day: s ? Math.max(s.of ?? 0, e.d ?? day ?? 0) : day, ...(e.fixed ? { how: `as ${lastly(e)} showed it` } : s ? { how: s.how, read: s.words } : {}) }; delete e.nag; delete e.shows; gone.push(e); }   // CCODE-823: the GM was told what the record shows, and said nothing else

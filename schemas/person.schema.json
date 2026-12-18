@@ -147,6 +147,11 @@
       "type": "string",
       "description": "14% — their portrait."
     },
+    "refPicture": {
+      "type": "object",
+      "description": "CCODE-986 (§25c): their reference, kept by itself: a figure made from their portrait (`from`) and looked at beside it, which every moment they are in is drawn from. `triedFrom`: a portrait that gave no good figure, not tried again.",
+      "properties": { "figure": { "type": ["string", "null"] }, "from": { "type": ["string", "null"] }, "at": { "type": ["number", "null"] }, "looked": { "type": "string" }, "triedFrom": { "type": "string" } }
+    },
     "nameRevealed": {
       "type": "boolean",
       "description": "13% — the fiction has given the character their real name."
@@ -703,6 +708,12 @@
         "face": { "type": "number", "description": "The day good company alone moved them, once." },
         "days": { "type": "array", "items": { "type": "number" }, "description": "The different days they were helped on." },
         "big": { "type": "number", "description": "How often something weighed more than a hand lent." },
+        "carry": { "type": "object", "description": "CCODE-960 (§30a): the kindness held over, counted the next day they meet.", "properties": { "day": { "type": ["number", "null"] }, "scene": { "type": "string" }, "want": { "type": "string" }, "by": { "type": "string" }, "big": { "type": "boolean" } } },
+        "fear": { "type": "object", "description": "CCODE-981 (§30b): how afraid of the character they are, 0 to 10, why, and the day it was last raised; it fades 1 every 3 quiet days.", "properties": { "n": { "type": "number" }, "of": { "type": "string" }, "day": { "type": ["number", "null"] } } },
+        "duty": { "type": "object", "description": "CCODE-982 (§30c2): what they hold they owe the character, and what it rests on. `over` once what it was for has ended.", "properties": { "kind": { "type": "string", "enum": ["sworn", "pledged", "posted", "hired"] }, "to": { "type": "string" }, "ref": { "type": "string" }, "terms": { "type": "string" }, "since": { "type": ["number", "null"] }, "holdId": { "type": ["string", "number", "null"] }, "strength": { "type": "number" }, "lean": { "type": "number" }, "kept": { "type": "number" }, "missed": { "type": "number" }, "over": { "type": "object", "properties": { "day": { "type": ["number", "null"] }, "why": { "type": "string" } } } } },
+        "strain": { "type": "object", "description": "CCODE-983 (§30c3): what wears on them, the signs told, and their leaving.", "properties": { "n": { "type": "number" }, "why": { "type": "array", "items": { "type": "string" } }, "day": { "type": ["number", "null"] }, "signs": { "type": "number" }, "signScene": { "type": "string" }, "overTurn": { "type": ["number", "string"] }, "leaveTurn": { "type": ["number", "string"] }, "owedSince": { "type": "number" }, "owedPasses": { "type": "number" }, "easedScene": { "type": "string" }, "left": { "type": "object", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" } } } } },
+        "draw": { "type": "object", "description": "CCODE-984 (§30c): the draw, made once and hidden: theirs to the character (`them`) and the character's to them (`you`), and when they were last together.", "properties": { "them": { "type": "number" }, "you": { "type": "number" }, "day": { "type": ["number", "null"] }, "seen": { "type": ["number", "null"] }, "scenes": { "type": "number" }, "lastScene": { "type": "string" } } },
+        "pull": { "type": "number", "description": "CCODE-984 (§30c): their attraction to the character, 0 to 10, never past the draw; it fades 1 every 10 days apart." },
         "against": {
           "type": "object",
           "additionalProperties": false,
@@ -716,7 +727,7 @@
         },
         "log": {
           "type": "array",
-          "description": "What moved them, the last twelve.",
+          "description": "What moved them, the last 24 (CCODE-960). Trust's rows have no `kind`; fear, duty and strain write here too with their own `kind`, which no trust reader counts.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -724,7 +735,9 @@
               "day": { "type": ["number", "null"] },
               "scene": { "type": "string" },
               "turn": { "type": "number" },
-              "did": { "type": "string", "enum": ["served", "crossed"] },
+              "kind": { "type": "string", "enum": ["trust", "fear", "duty", "strain"], "description": "CCODE-960/981/982/983: whose row it is. Absent is trust's." },
+              "did": { "type": "string", "enum": ["served", "crossed", "feared", "eased", "bound", "released", "left"] },
+              "carried": { "type": "boolean", "description": "CCODE-960: a kindness held over from an earlier day." },
               "by": { "type": "number" },
               "how": { "type": "string" },
               "want": { "type": "string" },

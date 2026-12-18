@@ -44,7 +44,7 @@ export function buildPersonalArcPrompt(character, ctx = {}) {
   const exemplar = ctx.exemplar || `{"name":"The Reaching Light","premise":"A fallen Seraph — once a loving father, now an all-powerful nanite that optimized away his memory of loving her — reaches across the world for 'the anomaly': his daughter's dual signature.","stakes":"To be found and reclaimed, or released, or answered by becoming the thing neither pole could hold.","legend":{"name":"Caelum Kantoro","role":"the fallen Seraph, her father, consumed by the substrate he never gave up"},"stages":[{"objective":"the reaching light — a distant attention turns toward you"},{"objective":"the mother's last word — what she left you, and why he can't reach it"},{"objective":"the anomaly and the daughter — he arrives, and the choice is yours"}],"routes":{"reach":"reach him — try to wake the father inside the machine","release":"release him — end what he became","become":"become the braid — refuse the pole, hold both, and answer him as the thing he was reaching for"}}`;
   const system = `You are the myth-weaver of Singularity. From a character's own backstory, author their PRIMARY personal quest arc — the central, unresolved tension the player wrote, bodied into a legendary arc the game will unfold across their play. Register: mythic, tragic-or-heroic as the story warrants, grounded and specific — never a generic fetch quest. Match the QUALITY of this exemplar (drawn from a real player's bio) exactly:\n${exemplar}\n\nReply with ONLY a JSON object of that shape: {"name","premise","stakes","legend":{"name","role"},"stages":[3× {"objective"}],"routes":{key:desc × 2-3}}. The legend is the person or force the backstory is ABOUT (the other pole of their tale). The routes are genuinely different endings — NEVER foreclose which one; the player's choices decide. EVERY STAGE MUST NAME A REAL THING — add "anchors": [{"kind":"location|npc|item|people","id":"<an id from the candidate lists>"}] to each stage, drawn ONLY from the lists supplied. An anchor that does not resolve is DROPPED, so never invent a place or person that is not listed. EVERY ROUTE MUST CHANGE SOMETHING — add "outcomes": {routeKey: [{"type":"disposition","people":"<id>","delta":-3..3} | {"type":"xp","amount":N} | {"type":"codex_fact","text":"..."}]}; routes that differ only in tone are the defect this replaces. Use ONLY what the bio gives; a thin bio yields a MODEST hook about REAL things — never an abstract one — and a rich one an epic. ${ctx.ratingLine || "Keep it within a PG ceiling; never sexualize a minor."}`;
   const user = `Character: ${s.name} (${s.origin} origin${s.primary ? `, domains ${[s.primary, s.secondary, s.tertiary].filter(Boolean).join("/")}` : ""}).\nWhat drives them (motivation/why they're here): ${s.motivation || "(unspoken)"}\nTheir story: ${s.story || "(they kept it to themselves — seed a modest hook from their origin)"}\nHome they reach back to: ${s.hometown || "(unknown)"}\nWhat they did: ${s.livelihood || "(unknown)"}\n\nAuthor their one personal arc.${anchorLines ? `\n\nTHE WORLD THIS CHARACTER ACTUALLY KNOWS — anchor every stage to these:\n${anchorLines}` : ""}`;
-  return { system, user };
+  return { system, user: ctx.before ? `${user}\n\n${ctx.before}` : user };   // CCODE-997 (§33.4): a next story is told what the last one left
 }
 
 /** Coerce a raw model arc into the bound-arc record SNG-132 runs — premise/stakes/3-stages/routes +
@@ -162,7 +162,7 @@ export function sanitizePersonalArc(raw, character, ctx = {}) {
   const legend = raw.legend && (raw.legend.name || typeof raw.legend === "string")
     ? { name: String(raw.legend.name || raw.legend).slice(0, 60), role: String(raw.legend.role || "the force your story is about").slice(0, 120) } : null;
   return {
-    id: slug(name) || `${slug(s.name)}-arc`, name, arcId: `${slug(s.name)}_personal_arc`,
+    id: slug(name) || `${slug(s.name)}-arc`, name, arcId: `${slug(s.name)}${Number(ctx.round) > 1 ? `_${Number(ctx.round)}` : ""}_personal_arc`,   // CCODE-997: a second story has its own arc id, still ending _personal_arc
     boundToCharacter: s.name, boundToPlayer: s.playerKey, region: "valley", tier: "personal",
     premise: String(raw.premise).slice(0, 500), stakes: String(raw.stakes || "what they left home to answer").slice(0, 300),
     legendNpc: legend, legend: legend ? slug(legend.name) : null,
@@ -269,7 +269,9 @@ export function arcDebtOf(character, { minWritten = 120 } = {}) {
     .reduce((n, v) => n + String(v || "").trim().length, 0);
   const takenUp = (character?.quests || []).some(q => q && arc && (q.id === arc.id || (arc.arcId && q.arcId === arc.arcId)));
   const fallback = isFallbackArc(arc);
-  return { owed: !!arc && fallback && !takenUp && written >= (Number(minWritten) || 0), written, takenUp, fallback };
+  // ⛔ CCODE-980 (§33.8 step 0, item 1): A STORY AN ENDING CLOSED IS NEVER OWED ANOTHER ON TOP. The `arc` effect writes its fate; this is one of its readers.
+  const closed = !!(arc?.arcId && character?.worldState?.arcStages?.[arc.arcId]?.fate);
+  return { owed: !!arc && fallback && !takenUp && !closed && written >= (Number(minWritten) || 0), written, takenUp, fallback, closed };
 }
 
 /** ⛔ CCODE-831 — WAYS THROUGH THAT WERE LOST. Four people's stories were written down, before CCODE-357, with "[object Object]" for every way through. Reading them drops the

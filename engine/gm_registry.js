@@ -64,7 +64,7 @@ import { notSeenForGM } from "./witness.js";   // CCODE-810
 import { comingForGM, hoursAt } from "./tocome.js";   // CCODE-811
 import { casesForGM, closeForGM, closingNow, wayBack, caseNewsForGM } from "./casefile.js";   // CCODE-824
 import { waresForGM } from "./wares.js";   // CCODE-828
-import { questsForGMView, questsForGM, structuredQuestsForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
+import { questsForGMView, questsForGM, structuredQuestsForGM, ownStoryClosedForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
 import { priceLine } from "./economy.js";   // SNG-302: what a thing fetches HERE, so the GM can be honest about it
@@ -112,7 +112,8 @@ import { powersHoldingForGM, housesForGM } from "./powers.js";
 import { benchForGM } from "./coliseum.js";
 import { holderOfGate, isLatticeGate, latticeGates } from "./gatehold.js";   // ✅ SNG-663 §2c: whose arch this is, and whether it is one of the Lattice's   // SNG-634 C5: who holds the ground you are standing on
 import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agreed and not yet walked
-import { passageForGM } from "./pace.js";   // CCODE-772: who has agreed to carry them
+import { passageForGM, rideToldForGM } from "./pace.js";
+import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
 import { markForHere, markLinesFor, seatsForGM, seatClaims } from "./sovereign.js";   // ⛔ SNG-641 §2: one mark, its ordinary reading, and what the collecting supports
@@ -121,6 +122,8 @@ import { waygateBlockForGM, waygateTruthForGM } from "./waygate.js";
 import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
+import { hungersHere, hungerForGM, takenForGM } from "./hungers.js";   // takenForGM: CCODE-1124
+import { missionsAt, passingForGM, gatheringAt, feastForGM, invitedTo, serviceForGM } from "./powerminds.js";   // CCODE-1121: and service   // CCODE-1119: a gathering here   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -217,6 +220,35 @@ export const GM_CONTEXT = [
   // ⛔ SPEC_npc_sheet_architecture §2 — the person-keyed sheet is primary where a person exists, and this
   // is its first caller in play. ⚠️ DELIBERATELY A READING ONE: if the sheet is wrong the narrator says
   // something odd and no number moves.
+  // ⛔ CCODE-1115 (Aevi's Q53, session (a)) — A FAIR HUNGER IN THE SCENE: what they are, their ladder with this player, their fixed tells by number and which have shown, and
+  //  the op that records it. Only when one is here, so nobody else's prompt changes; and it is the one place their hidden block is ever read.
+  // ⛔ CCODE-1118 (Aevi's Q54 §4) — PASSING THROUGH: a power's mission on the road at the character's place today, seen and not told, and the op for what they do about it.
+  { key: "passingDetail", slot: "people", changes: "turn", builder: "powerminds.passingForGM", carries: ["a power's people passing here today"],
+    reachedBy: "a power's mission on the road where the character is, today", spec: "Q54 / SPEC_power_minds §4", views: ALL,
+    build: (env) => { const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
+      return passingForGM(missionsAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay }), { all, locations: env.CONTENT?.locations || {}, you: env.character?.name || "the character" }); } },
+  // ⛔ CCODE-1119 (Aevi's Q54 §5) — A GATHERING HERE, TODAY: the host's feast (or court day, tourney, auction), its guests seated by stance, who was left off, a secret as
+  //  overheard talk, and for a player not on the list the way in as a roll and the scale of being found out, by the host's temper.
+  { key: "feastDetail", slot: "people", changes: "turn", builder: "powerminds.feastForGM", carries: ["a power's gathering here today", "its guests", "the way in"],
+    reachedBy: "the character at a host's seat on the day of its gathering", spec: "Q54 / SPEC_power_minds §5", views: ALL,
+    build: (env) => { const c = env.character, g = gatheringAt(c?.worldState?.powerMinds, { locationId: c?.currentLocationId, worldDay: env.worldDay }); if (!g) return null;
+      const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {}), p = all.find(q => q.id === g.powerId), st = c?.powerState?.[g.powerId] || {};
+      return feastForGM(g, p, { invite: invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: c?.npcRegistry || {} }), you: c?.name || "the character", beat: c?.plotBoard?.beat || 0 }); } },
+  // ⛔ CCODE-1121 (Aevi's Q54 §5b) — SERVICE: the character's bonds with the powers here and the ones they serve, a sworn one's orders by its plan, what a power that has
+  //  noticed them could offer, and who may court one who broke an oath.
+  { key: "serviceDetail", slot: "people", changes: "turn", builder: "powerminds.serviceForGM", carries: ["the character's service to powers", "orders by the plan's step", "offers of service"],
+    reachedBy: "a power here that has noticed the character, or one they serve", spec: "Q54 / SPEC_power_minds §5b", views: ALL,
+    build: (env) => { const c = env.character, all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
+      const here = powersReaching(c?.currentLocationId, { content: env.CONTENT, character: c }), served = all.filter(p => c?.service?.[p.id] && !c.service[p.id].ended && !here.includes(p));
+      return serviceForGM(c, [...here, ...served], { minds: c?.worldState?.powerMinds || {}, all, you: c?.name || "the character" }); } },
+  // ⛔ CCODE-1124 (Aevi's Q53 §3) — WHAT THE CHARACTER HAS LOST: a memory a Fair Hunger took, and the way back, on every beat until it is found.
+  { key: "takenDetail", slot: "people", changes: "turn", builder: "hungers.takenForGM", carries: ["memories taken from the character", "the way back"],
+    reachedBy: "a memory taken at a Fair Hunger's lure, not yet found", spec: "Q53 / SPEC_fair_hungers §3", views: ALL,
+    build: (env) => takenForGM(env.character, { names: Object.fromEntries([...Object.values(env.CONTENT?.npcs || {}), ...Object.values(env.character?.npcRegistry || {})].filter(n => n?.id).map(n => [n.id, n.name])) }) },
+  { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
+    reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
+    build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, [...(env.sceneState?.npcsPresent || []).map(n => n?.name),
+      ...((gatheringAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay })?.guests) || []).map(g => g.name)]), env.character?.name || "the character") },   // CCODE-1119: a guest at the table is here
   { key: "sheetsDetail", slot: "people", changes: "turn", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
     reachedBy: "a scene with named people in it", spec: "§13 / sheet-architecture §2", views: ALL,
     build: (env) => {
@@ -305,12 +337,24 @@ export const GM_CONTEXT = [
   { key: "bearingsDetail", slot: "world", changes: "scene", builder: "worldmap.bearingsToKnown (SNG-386 §4.3)", carries: ["which way known places lie", "how many days"],
     reachedBy: "always (empty until the character knows a second placed place)", spec: "SNG-386", views: ALL,
     build: (env) => {
-      const rows = bearingsToKnown(env.location, env.CONTENT.locations, { isKnown: env.app.isPlaceKnown || null });
-      if (!rows.length) return null;
+      // ⛔ CCODE-1111 (Aevi's P156, F380): NOBODY IN A TOWN KNEW THE ROADS OUT OF IT. The block gave a direction and the straight-line days, and never said which
+      //  places a road goes to: Sol, asked which road out of Wellspring, gave an invented "Pale Reach" a day inland, and the Grief House was "not on any road… nineteen days"
+      //  while the map drew the road and the planner said 52.8. A place this one connects to is named first, by road, with the days the roads take now (`daysTo`, the
+      //  planner's own way); the rest say no road is known. Still only places the character knows.
+      const here = typeof env.location === "string" ? env.CONTENT.locations?.[env.location] : env.location;
+      const roads = new Set((Array.isArray(here?.connections) ? here.connections : []).map(c => (typeof c === "string" ? c : c?.id || c?.to)).filter(Boolean));
+      const all = bearingsToKnown(env.location, env.CONTENT.locations, { isKnown: env.app.isPlaceKnown || null, limit: 99 });
+      const byRoad = all.filter(r => roads.has(r.id)), rest = all.filter(r => !roads.has(r.id)).slice(0, Math.max(0, 8 - byRoad.length));
+      if (!byRoad.length && !rest.length) return null;
       // "1 day's walk" / "1.4 days' walk" — the possessive moves with the number, because the GM reads
       // this line out as a sentence and "about 1 days' walk" is a thing no person has ever said.
-      const walk = (d) => `${d} ${d === 1 ? "day's" : "days'"} walk`;
-      return rows.map(r => `- ${r.name}: ${r.phrase} — about ${walk(r.days)}`).join("\n");
+      const walk = (d) => `${d} ${d === 1 ? "day's" : "days'"} walk`, dayN = (d) => `${d} ${d === 1 ? "day" : "days"}`;
+      const roadDays = (id) => { try { const d = Number(env.app.daysTo?.(id)); return Number.isFinite(d) && d > 0 ? Math.round(d * 10) / 10 : null; } catch { return null; } };
+      const lines = [
+        ...byRoad.map(r => { const d = roadDays(r.id); return `- ${r.name}: ${r.phrase} — by road, ${d != null ? `about ${dayN(d)} as the roads are now` : "how long the road takes isn't known here"}`; }),
+        ...rest.map(r => `- ${r.name}: ${r.phrase} — about ${walk(r.days)} straight across, and no road you know of`),
+      ];
+      return `${byRoad.length ? "Asked which roads leave here, name the ones by road first, with their days: people who live here know them. Make up a place only for somebody who asks after one that isn't here.\n" : ""}${lines.join("\n")}`;
     } },
 
   // ⚑ R49 — WHAT IS ON THE ROAD. A caravan the world never mentions is a number in a panel; one the GM can
@@ -471,10 +515,10 @@ export const GM_CONTEXT = [
   { key: "questsDetail", slot: "so", changes: "turn", builder: "quests.questsForGM", carries: ["quest log"],
     reachedBy: "quest log screen", spec: "§14", views: ["turn", "ask", "quest"],
     build: (env) => questsForGM(env.character, env.CONTENT.quests, env.CONTENT.locations ? { locations: env.CONTENT.locations, far: env.app?.daysTo } : null) },
-  { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
+  { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM + ownStoryClosedForGM (CCODE-980)", carries: ["active structured quests", "stages", "personalArc once taken", "their own story's close, once an ending closed it"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
-    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
-      locations: env.CONTENT.locations || null, far: env.app?.daysTo }) },   // CCODE-837: where each one is, and how far off
+    build: (env) => [structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
+      locations: env.CONTENT.locations || null, far: env.app?.daysTo }), ownStoryClosedForGM(env.character)].filter(Boolean).join("\n") || null },   // CCODE-837: where each one is, and how far off · CCODE-980: a closed story
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
   { key: "traditionArcDetail", slot: "so", changes: "scene", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],
@@ -631,6 +675,15 @@ export const GM_CONTEXT = [
   { key: "worldPressureDetail", slot: "rolled", changes: "turn", builder: "app pendingPressure (SNG-080) · pressure.nextInvitation (CCODE-410)", carries: ["quiet-turn world push", "an invitation bound to this character, brought in person by its giver — once (CCODE-410)"],
     reachedBy: "always (paced) — or an invitation waiting in the queue with room this beat (pacing.roomForAnInvitation)", spec: "§19", views: ["turn"],
     build: (env) => env.ephemera?.worldPressureDetail ?? null },
+  { key: "plotPushDetail", slot: "rolled", changes: "turn", builder: "plotboard.pickPush + pushLine (CCODE-992)", carries: ["one push when the story has circled four beats with nothing on the board moving"],
+    reachedBy: "four beats in one place with the same people, nothing on the board moving, no fight live, and no push on the beat before", spec: "§33.2", views: ["turn"],
+    build: (env) => env.ephemera?.plotPushDetail ?? null },
+  { key: "finishDetail", slot: "rolled", changes: "turn", builder: "finish.finishSlot (CCODE-995)", carries: ["a finish waiting to be landed: what closed by the character's own hand, its size, what it took and paid, and that the choices after it open what's next"],
+    reachedBy: "a quest seen through, an ending taken, somebody on record beaten, a promise of theirs kept or a debt paid off, until a telling has carried it", spec: "§33.3, §33.7", views: ["turn"],
+    build: (env) => env.ephemera?.finishDetail ?? null },
+  { key: "emergencyDetail", slot: "rolled", changes: "turn", builder: "emergency.emergencySlot (CCODE-996)", carries: ["an emergency open: what is being done, by whom, what is at stake, how many turns are left, and that every choice answers it"],
+    reachedBy: "a strike told as a fight, or the storyteller's emergencyOps open, until the fight it opened ends, the storyteller says it's over, or the clock runs out", spec: "§33.3, §33.6 issue 5", views: ["turn"],
+    build: (env) => env.ephemera?.emergencyDetail ?? null },
   { key: "offerDetail", slot: "telling", changes: "turn", builder: "pacing.roomForAnOffer + npcs.npcFearsForGM (SNG-194 §4b)", carries: ["a room-computed invitation to introduce ONE unprompted thing this beat, with present people's FEARS as material"],
     reachedBy: "the ENGINE finding room this beat (a lull or arrival, no encounter/gambit/intent grip, off cooldown) — the model never judges it", spec: "SNG-194", views: ["turn"],
     build: (env) => env.ephemera?.offerDetail ?? null },
@@ -902,7 +955,7 @@ export const GM_CONTEXT = [
     build: (env) => homeForGM(env.character, env.CONTENT?.locations || {}) },
   { key: "invitationsDetail", slot: "people", changes: "turn", builder: "invitations.invitationsForGM (CCODE-360)", carries: ["an invitation from another traveler, carried by someone this character knows"],
     reachedBy: "always (empty unless an unanswered invitation's carrier is someone this character's own save knows)", spec: "CCODE-360", views: ["turn", "ask"],
-    build: (env) => invitationsForGM(env.character, env.app?.invitationsStore?.() || null) },
+    build: (env) => invitationsForGM(env.character, env.app?.invitationsStore?.() || null, { day: env.app?.ownDay?.() ?? null }) },   // CCODE-989: a letter comes on the character's own day
   { key: "bandsJoinedDetail", slot: "people", changes: "scene", builder: "invitations.bandsJoinedForGM (CCODE-360)", carries: ["bands this character chose to join, led by another traveler"],
     reachedBy: "always (empty unless the character accepted an invitation)", spec: "CCODE-360", views: ["turn", "ask"],
     build: (env) => bandsJoinedForGM(env.character) },
@@ -924,9 +977,21 @@ export const GM_CONTEXT = [
     reachedBy: "always (empty unless a journey is on the road)", spec: "CCODE-390", views: ["turn", "ask"],
     build: (env) => journeyUnderwayForGM(env.character, { rules: env.CONTENT?.rules || {} }) },
   // ⛔ CCODE-772 (Erik: "getting a skill applied on you by someone") — who has agreed to carry them on the next road, so nobody forgets they said yes.
+  // ⛔ CCODE-979 (Q18, §29 point 3): THE WORLD REACTS. A legend dead in the last three world-days, in the region the character is in or at their home: those here who
+  // knew of them react, once, in a telling that touches them.
+  { key: "deathWordDetail", slot: "world", changes: "scene", builder: "fallen.deathWordForGM (CCODE-979)", carries: ["a legend who fell nearby in the last three world-days", "what they leave unfinished", "that people here react, once"],
+    reachedBy: "a legend's death in this region or at their home, recently (empty otherwise)", spec: "§29", views: ["turn"],
+    build: (env) => {
+      const ws = env.character?.worldState || {}, L = env.CONTENT?.locations || {}, here = env.character?.currentLocationId || null;
+      if (!Object.values(ws.epicStatus || {}).some(r => r?.status === "dead")) return null;
+      const roster = worldRoster(ws, env.CONTENT || {}) || [], day = (() => { try { return env.worldDay ?? absoluteWorldDay(); } catch { return null; } })();
+      const cards = fallenOf(ws, roster, { worldDay: day, rules: env.CONTENT?.rules || {}, characterId: env.character?.id ?? null, placeName: (id) => L[id]?.name || null });
+      return deathWordForGM(cards, { here: { placeId: here, regionId: L[here]?.regionId || null }, worldDay: day, regionOf: (id) => L[id]?.regionId || null,
+        homeOf: (id) => roster.find(f => f?.id === id)?.homeLocation || null });
+    } },
   { key: "passageDetail", slot: "so", changes: "scene", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
     reachedBy: "a passageOps lend (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
-    build: (env) => passageForGM(env.character) },
+    build: (env) => [passageForGM(env.character), rideToldForGM(env.character?._rideTold)].filter(Boolean).join("\n") || null },
   { key: "powersHereDetail", slot: "world", changes: "scene", builder: "powers.powersHoldingForGM (SNG-634 C5)", carries: ["a power whose reach covers this place", "what it can field and what it holds HERE", "whether this character has already taken it"],
     reachedBy: "always (empty at the 120 of 143 places nobody holds)", spec: "SNG-634", views: ["turn", "ask"],
     build: (env) => powersHoldingForGM(env.location?.id || env.character?.currentLocationId,

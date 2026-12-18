@@ -110,7 +110,7 @@ function stepDefOf(G, kind, leg) {
 export function ensureLegsOn(plan, { locations = {}, character = null, rules = {}, abilities = {}, content = null } = {}) {
   if (!plan) return plan;
   const march = journeyCraftsOf(character, rules, abilities).march?.share || 0;
-  for (const o of plan.options || []) if (!Array.isArray(o.legs)) o.legs = legsOfWay(o, locations, { march, content });   // ✅ J1
+  for (const o of plan.options || []) if (!Array.isArray(o.legs)) o.legs = legsOfWay(o, locations, { march, content, lesser: o.lesser || 0 });   // ✅ J1 · CCODE-988
   return plan;
 }
 

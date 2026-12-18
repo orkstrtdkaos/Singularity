@@ -19,7 +19,9 @@ import { recordDeed, questDeedWords } from "./reputation.js";   // SNG-282: a re
 import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: a giver grows by the weight of what was done for them
-import { renderNamesDeep } from "./names.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
+import { renderNamesDeep } from "./names.js";
+import { movedBecause } from "./npcgrown.js";   // ⛔ CCODE-980 (§33.8 step 0): an ally and a person move through the regard door
+import { REGARD } from "./regard.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
 /** SNG-217: models often "type" \n / \t as the literal two-character escape inside their JSON strings.
  *  Valid JSON parses that as backslash-n (two chars), which then renders verbatim — literal `\n` on screen
@@ -257,7 +259,8 @@ function ownStoryPace(character, q, stage) {
   const next = (q.stages || [])[si + 1];
   let out = `\n  ⟡ THIS IS ${who.toUpperCase()}'S OWN STORY, and it is the plot of the free play. Anything you invent about the same matter belongs to THIS quest; never open a second one for it. Stage ${si + 1} of ${n}, ${on} beat(s) in; a stage runs about ${STAGE_BEATS}.`;
   // CCODE-760: the engine asks about stages already lived (below) and the player answers. This only keeps them from being staged twice.
-  const lived = (q.stages || []).slice(si).filter(s => q.lived?.[s.id]);
+  // ⛔ CCODE-1108 (Aevi's P95, F274): only what the card offers, the lived run from the open stage. A later part lived first is the player's to answer before the storyteller hears of it.
+  const lived = []; for (const s of (q.stages || []).slice(si)) { if (!q.lived?.[s.id]) break; lived.push(s); }
   if (lived.length) out += `\n  ALREADY LIVED, by the record: ${lived.map(s => `${s.id} (${q.lived[s.id]})`).join(" / ")}. Do not stage it a second time; tell what follows from it.`;
   else if (q.takenUpAt != null && beat - q.takenUpAt <= 2) {
     const told = (q.folded || []).flatMap(f => f.progress || []).slice(-6);
@@ -315,6 +318,7 @@ HOW TO JUDGE
 - Judge by what the stage is FOR, not its wording. The telling may have got there with other people, in another place, by another road.
 - It must have HAPPENED in the record. Begun, asked for, planned or promised is "no".
 - Take each stage by itself. A later one can be a yes while an earlier one is a no.
+- A stage that asks for a DECISION (to choose, decide, agree, refuse, take a side) is met only when the decision was made in the record, not when the matter came up.
 - If the record does not say, the answer is no.
 
 Return ONLY JSON, one entry for every stage above:
@@ -349,7 +353,13 @@ export function livedAhead(character) {
   if (!q || q.status !== "active" || q.awaitingResolution) return null;
   const run = [];
   for (const s of (q.stages || []).slice(q.stageIndex || 0)) { if (!q.lived?.[s.id]) break; run.push({ id: s.id, objective: s.objective || "", because: q.lived[s.id] }); }
-  return run.length ? { questId: q.id, title: q.title, stages: run, of: (q.stages || []).length, rest: (q.stages || []).length - (q.stageIndex || 0) - run.length } : null;
+  if (run.length) return { questId: q.id, title: q.title, stages: run, of: (q.stages || []).length, rest: (q.stages || []).length - (q.stageIndex || 0) - run.length };
+  // ⛔ CCODE-1108 (Aevi's P95, F274): a later part lived while the open one wasn't was told to the storyteller and never to the player. The card says they have gone past
+  //  the open part (`past`), with what they did later; "That part's behind me" closes it, and the next card offers what came after.
+  const all = (q.stages || []).slice(q.stageIndex || 0), j = all.findIndex(s => q.lived?.[s.id]);
+  if (j <= 0) return null;
+  const later = []; for (const s of all.slice(j)) { if (!q.lived?.[s.id]) break; later.push({ id: s.id, objective: s.objective || "", because: q.lived[s.id] }); }
+  return { questId: q.id, title: q.title, past: { id: all[0].id, objective: all[0].objective || "" }, stages: later, of: (q.stages || []).length, rest: all.length - 1 };
 }
 
 /** The player's answer. Yes closes them in order through the one applier; not yet drops them and never asks about the open one again. */
@@ -357,6 +367,11 @@ export function answerLivedStages(character, yes, ctx = {}) {
   const ahead = livedAhead(character), q = ownStoryQuest(character);
   if (!ahead) return { done: 0 };
   if (!yes) { q.livedNo = [...new Set([...(q.livedNo || []), ahead.stages[0].id])]; for (const s of ahead.stages) delete q.lived[s.id]; return { done: 0, title: q.title }; }
+  if (ahead.past) {   // CCODE-1108: "That part's behind me" closes the open part only; what was lived after it is offered next, on its own card
+    if (!completeQuestStage(character, q.id, ahead.past.id, ctx).ok) return { done: 0, title: q.title };
+    q.progress = [...(q.progress || []), `↳ Behind you: ${ahead.past.objective}`].slice(-12);
+    return { done: 1, title: q.title, past: true, awaitingResolution: !!q.awaitingResolution, next: (q.stages || [])[q.stageIndex || 0]?.objective || null };
+  }
   let done = 0;
   for (const s of ahead.stages) {
     if (!completeQuestStage(character, q.id, s.id, ctx).ok) break;
@@ -1169,13 +1184,32 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
       }
       case "ally": {
         if (e.npc) { const k = Object.keys(character.npcRegistry || {}).find(x => canonNpcId(x) === canonNpcId(e.npc)) || e.npc;   // CCODE-804: the person already there, as npc_state asks
-          character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null }; applied.push({ type: "ally", npc: e.npc }); } // CCODE-20: STAMP id (see npc_state)
+          character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null };
+          // ⛔ CCODE-980 (§33.8 step 0, item 2): AN ALLY IS A FACT ABOUT THE PERSON, NOT A FLAG. `ally: true` was written and nothing read it, so a person who
+          // stood with the character to a quest's end was a stranger by every reader. Now they rise through the regard door to at least an ally's rung, with
+          // the reason in their log, so the People packet, their mind and a `won` need all see the same thing.
+          const who = character.npcRegistry[k], lift = Math.max(0, REGARD.ally.from - (Number(who.relationship) || 0));
+          const moved = lift ? movedBecause(who, lift, e.note ? smartClamp(String(e.note), 160) : `they stood with you to the end of ${quest.title || "it"}`, { day: ctx.worldDay ?? null }) : 0;
+          applied.push({ type: "ally", npc: e.npc, ...(moved ? { moved } : {}) }); } // CCODE-20: STAMP id (see npc_state)
         break;
       }
       case "xp": {
         // CCODE-760: what is reported is what is paid. A personal story may have been written with 80 to 120; the ceiling on an ending is 60.
         // ✅ ERIK, 2026-12-12 (Aevi's status list): "an ending pays its written value, uncapped by the 60", for a personal story only. CCODE-794. They are written up to 120.
         const paid = Math.max(0, Math.min(quest?.tier === "personal" ? 120 : 60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
+        break;
+      }
+      // ⛔ CCODE-980 (§33.6 issue 6): ONE PERSON'S REGARD, MOVED BY AN ENDING. `standing` moves a whole people and `ally` lifts one person to a rung; this is the
+      // signed step between, `{ npc, delta, says }`, through the same door, resolved to the person already there (never a second record, the `sister_vreni` error).
+      case "person": {
+        const d = Number(e.delta);
+        if (e.npc && Number.isFinite(d) && d) {
+          character.npcRegistry = character.npcRegistry || {};
+          const k = Object.keys(character.npcRegistry).find(x => canonNpcId(x) === canonNpcId(e.npc)) || e.npc;
+          const who = character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc };
+          const moved = movedBecause(who, d, e.says ? smartClamp(String(e.says), 160) : `the end of ${quest.title || "a quest"}`, { day: ctx.worldDay ?? null });
+          applied.push({ type: "person", npc: e.npc, delta: moved, ...(e.says ? { says: String(e.says) } : {}) });
+        }
         break;
       }
       // SNG-235 §3: resolve a personal/greater arc's FATE when the quest that carries it ends.
@@ -1360,9 +1394,50 @@ export function pendingChoices(quest) {
   return out;
 }
 
+// ═══ ⛔ CCODE-993 — AN ENDING IS OFFERED ONLY IF YOUR PLAY EARNED IT (spec §33.5 rules 1 and 2, §33.6 issue 9; Q12 step 3) ═══
+// Erik 12-16 08:51: "in the quest finish options — of which you should really only get to choose between the ones your actions made viable for you". An ending
+// may carry `needs`, read from the record by the stage checker (learn, obtain, reach, speak, deliver, resolve) and four kinds more: `won` (a person's regard at
+// or above `at`, or `at: "ally"`), `clue` (a case-file clue found), `craft` (an ability held), `chose` (a stage option taken). An ending with no `needs` is the
+// plain one anybody can reach; every quest keeps one (a content test holds it). What wasn't earned shows, shut, with the reason in plain words.
+const NEEDS_SAID = { learn: (w) => `you never learned ${w}`, obtain: (w) => `you don't have ${w}`, reach: (w) => `you never reached ${w}`, speak: (w) => `you never met ${w}`,
+  deliver: (w, r) => `${r?.item || w} never reached ${r?.to || "them"}`, resolve: (w) => `you never won through ${w}` };
+/** What an ending needs and the character hasn't got, in plain words. `missing` empty is earned. No character to read is no reading: the ending stands. Pure. */
+export function endingNeedsMet(character, quest, outcome) {
+  const needs = Array.isArray(outcome?.needs) ? outcome.needs.filter(Boolean) : [];
+  if (!needs.length || !character) return { met: true, missing: [] };
+  const norm = (v) => String(v || "").toLowerCase().trim(), missing = [];
+  const person = (who) => { const reg = character.npcRegistry || {}; return reg[who] || Object.values(reg).find((n) => norm(n?.name) === norm(who) || norm(n?.id) === norm(who)) || null; };
+  for (const r of needs) {
+    const kind = norm(r.kind), what = r.what ?? r.id ?? r.name ?? r.npc;
+    let ok = true, said = null;
+    if (kind === "won") {
+      const p = person(r.npc || what), name = p?.name || r.name || r.npc || what, rel = Number(p?.relationship) || 0, ally = norm(r.at) === "ally" || r.at == null;
+      ok = !!p && (ally ? (p.ally === true || rel >= REGARD.ally.from) : rel >= Number(r.at));
+      said = ally ? `you never won ${name} over` : `you never won ${name}'s trust`;
+    } else if (kind === "clue") {
+      ok = (character.caseFiles || []).some((f) => (!r.case || f?.id === r.case) && (f?.clues || []).some((c) => c?.found && (!what || norm(c.what).includes(norm(what)))));
+      said = `you never found ${what || "what it needed"}`;
+    } else if (kind === "craft") {
+      ok = (character.abilities || []).some((a) => norm(a?.abilityId || a?.id) === norm(what));
+      said = `you never learned ${r.name || what}`;
+    } else if (kind === "chose") {
+      const took = quest?.decisions?.[r.stage]?.option || null;
+      ok = !!took && took === (r.option ?? what);
+      const st = (quest?.stages || []).find((s) => s?.id === r.stage), o = (st?.choices?.options || []).find((x) => x?.id === (r.option ?? what));
+      said = `you didn't choose ${o?.name || r.option || what}`;
+    } else if (NEEDS_SAID[kind]) {
+      ok = stageRequirementsMet(character, { requires: [r] }).met;
+      said = NEEDS_SAID[kind](what, r);
+    }
+    if (!ok) missing.push(r.hint || said || `${kind}: ${what}`);
+  }
+  return { met: !missing.length, missing };
+}
+
 /** ⛔ WHICH ENDINGS ARE STILL REACHABLE, AND WHY THE OTHERS ARE NOT — derived from the decisions actually
- *  taken, so the reason is always nameable rather than a door that is silently missing. PURE. */
-export function outcomeAvailability(quest) {
+ *  taken, so the reason is always nameable rather than a door that is silently missing. PURE.
+ *  ⛔ CCODE-993: and, given the character, from what their play earned (`needs`). A closed ending carries `why` and `shut` ("chose" or "needs"). */
+export function outcomeAvailability(quest, character = null) {
   const outcomes = quest?.outcomes || [];
   const decisions = quest?.decisions || {};
   const closed = new Map();      // outcomeId → why
@@ -1387,9 +1462,15 @@ export function outcomeAvailability(quest) {
       }
     }
   }
+  const how = new Map([...closed.keys()].map(id => [id, "chose"]));
+  for (const o of outcomes) {
+    if (closed.has(o.id)) continue;
+    const n = endingNeedsMet(character, quest, o);
+    if (!n.met) { closed.set(o.id, n.missing[0]); how.set(o.id, "needs"); }
+  }
   return {
     open: outcomes.filter(o => !closed.has(o.id)),
-    closed: outcomes.filter(o => closed.has(o.id)).map(o => ({ ...o, why: closed.get(o.id) })),
+    closed: outcomes.filter(o => closed.has(o.id)).map(o => ({ ...o, why: closed.get(o.id), shut: how.get(o.id) })),
   };
 }
 
@@ -1413,7 +1494,7 @@ export function chooseAtStage(character, questId, stageId, optionId, ctx = {}) {
   // the decision is visible beside the stage's own note — the player must be able to see what they chose
   const line = `↳ ${opt.name || opt.id}${opt.summary ? ` — ${opt.summary}` : ""}`;
   if (!(q.progress || []).includes(line)) q.progress = [...(q.progress || []), line].slice(-12);
-  return { ok: true, questId: q.id, stageId, option: opt.id, name: opt.name || opt.id, applied, xp, availability: outcomeAvailability(view ? { ...view, decisions: q.decisions } : q) };
+  return { ok: true, questId: q.id, stageId, option: opt.id, name: opt.name || opt.id, applied, xp, availability: outcomeAvailability(view ? { ...view, decisions: q.decisions } : q, character) };
 }
 
 /** ⛔ NO DEADLINE AT ALL. The sentinel a crisis stage already uses for "never again" (`days: 999`), kept so a
@@ -1501,7 +1582,7 @@ export function resolveStructuredQuest(character, questId, outcomeId, ctx = {}) 
   // ⚠️ AND A DECISION THAT SHUT THIS DOOR SHUTS IT HERE TOO. The screen offers only what is open, but the
   // screen is not the gate — the SNG-244 decision strip and author mode reach this same function.
   {
-    const avail = outcomeAvailability({ ...(view || q), decisions: q.decisions });
+    const avail = outcomeAvailability({ ...(view || q), decisions: q.decisions }, character);   // CCODE-993: and what their play earned
     const shut = avail.closed.find(o => o.id === outcome.id);
     if (shut) { q.status = "active"; q.failed = undefined; return { ok: false, why: "that ending is closed", because: shut.why }; }
   }
@@ -1656,6 +1737,17 @@ export function stageThingsGone(character, quest, stage) {
 /** The same as the player reads it, under the stage: "" when nothing is missing. Pure. */
 export function thingsGoneSaid(gone) {
   return (gone || []).map(g => (g.with ? `${g.with} has the ${g.name} now.` : `You no longer have the ${g.name}: get it back, or find another way to do this.`)).join(" ");
+}
+
+/** ⛔ CCODE-980 (§33.8 step 0, item 1): HOW AN ARC CLOSED, if an ending closed it (the `arc` effect). Written since SNG-235 and read by nobody. Null while open. Pure. */
+export function arcFateOf(character, arcId) {
+  const st = arcId ? character?.worldState?.arcStages?.[arcId] : null;
+  return st?.fate ? { fate: String(st.fate), note: st.note || null, byQuest: st.resolvedByQuest || null, day: st.sinceDay ?? null } : null;
+}
+/** …and the storyteller's line when the character's own story has closed, so it is told as settled and never reopened. Null while it is open. Pure. */
+export function ownStoryClosedForGM(character) {
+  const pa = character?.personalArc, f = pa ? arcFateOf(character, pa.arcId) : null;
+  return f ? `THEIR OWN STORY HAS CLOSED: "${pa.name || "their story"}" ended ${f.fate}${f.note ? ` (${f.note})` : ""}. It is settled. Play what follows as its aftermath, and never reopen it as unfinished.` : null;
 }
 
 export function structuredQuestsForGM(character, opts = {}) {

@@ -452,7 +452,8 @@ export function jobPersonFor(character, id, ctx = {}) {
     sheet: { attributes: sheet.attributes || {}, subAttributes: sheet.subAttributes || {} }, skills,
     wits: num(sheet.subAttributes?.wits, 2), regionsKnown: {},
     abilities: skills.map(s => ({ abilityId: s.id, level: Math.max(1, num(s.rank, 1)) })).filter((a, i, all) => all.findIndex(b => b.abilityId === a.abilityId) === i),
-    loyalty: Number.isFinite(bond) ? bond : num(reg?.relationship, 0), locationId: null,
+    // ⛔ CCODE-982 (§30c2): a hireling's loyalty was read off trust alone, so a paid stranger had none. What they hold they owe you counts too
+    loyalty: Number.isFinite(bond) ? bond : Math.max(num(reg?.relationship, 0), reg?.regard?.duty && !reg.regard.duty.over ? num(reg.regard.duty.strength) : 0), locationId: null,
     // ⛔ CCODE-922 (Erik: "make sure the active skills and worn gear are accounted for in the opposed rolls"): the fight sheet this is built from
     // carries what they wear and carry (`npcGear`, Erik's 09-11 "they should and can use weapons and items"), and this dropped it on the way.
     inventory: Array.isArray(sheet?.inventory) ? sheet.inventory : [],

@@ -88,9 +88,33 @@ export function bringsFrom(sections, names) {
 
 /** ⛔ ONE OF THEM, AS THEIR OWN GAME KNOWS THEM, posted at their seat and again when it has changed: the sheet and what they bring here. `short` is the sheet
  *  their choices carry (`round.sheetPart`), kept so what changes after the copy can be told against it. Pure. */
-export function seatPost(sections, { name = "", names = [], at = null, build = null, where = null, short = "" } = {}) {
+export function seatPost(sections, { name = "", names = [], at = null, build = null, where = null, short = "", round = null } = {}) {
   const sheet = byPlan(sections, SEAT_PLAN, TABLE_CAPS.seat);
-  return { v: HELD_V, name, at, build, where, by: "filter", sheet, brings: bringsFrom(sections, names), short: String(short || "") };
+  return { v: HELD_V, name, at, build, where, by: "filter", sheet, brings: bringsFrom(sections, names), short: String(short || ""), slow: slowOf(sections), ...(round != null ? { round } : {}) };
+}
+/** The parts of a seat that change no more than once a scene (what they carry, their money, companions, crafts, debts), as one short fingerprint: a
+ *  change in it is a change a copy should have. "" when the sections don't say how often they change. Pure. */
+export function slowOf(sections) {
+  const keys = [...SEAT_KEYS, ...BRINGS_KEYS], text = arr(sections).filter(s => keys.includes(s.key) && s.changes && s.changes !== "turn").map(s => `${s.key}\n${s.text}`).join("\n\n");
+  if (!text) return "";
+  let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+/** ⛔ CCODE-987 (Q49: Aevi counted 12 writes to the held file in three rounds of three): A SEAT IS POSTED AGAIN WHEN A COPY WOULD READ IT DIFFERENTLY.
+ *  Seven of its parts change every turn (the sheet, both quest lists, this place's memory, the people, facts, claims, the codex), so "only when it changed"
+ *  was every choice. A seat is read only when a copy is taken, so it goes again when they move, when their build or Recall's lines change, when a slow
+ *  part changes, and otherwise once every `SEAT.every` rounds: a copy retaken for drift has them at most that many rounds behind, and the teller's own
+ *  seat is always its fresh one. → why it is due, or null. Pure. */
+export const SEAT = { every: 4 };
+export function seatDue(posted, seat, { round = 0 } = {}) {
+  if (!seat) return null;
+  if (!posted) return "new";
+  if (posted.where !== seat.where) return "moved";
+  if (posted.build !== seat.build) return "build";
+  if (posted.by !== seat.by || (seat.by === "recall" && posted.brings !== seat.brings)) return "recall";
+  if ((posted.slow || "") !== (seat.slow || "")) return "changed";
+  if (sameSeat(posted, seat)) return null;
+  return Number(round) - Number(posted.round ?? -Infinity) >= SEAT.every ? "behind" : null;
 }
 /** The same seat, as far as anybody reading it could tell. */
 export const sameSeat = (a, b) => !!a && !!b && a.where === b.where && a.sheet === b.sheet && a.brings === b.brings && a.short === b.short;

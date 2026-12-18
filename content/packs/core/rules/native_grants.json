@@ -456,5 +456,22 @@
     ]
    }
   }
+ },
+ "_senseByDomain_R3": "⛔ CCODE-1104 (R3, Erik 2026-08-31, po/RULING_creation_session_20260831.md; the one list's D1): at creation the player chooses one Tier-1 sense craft from any sect in their primary domain. Free to obtain, not free to use. This is the ruling's own table, checked: every domain has one, and every craft named is Tier 1 in its domain. A people's own sense (its anchor) is chosen unless the player takes another; syllogist, threnodist and verist have no sense of their own, so theirs is the domain's first unless they choose.",
+ "senseByDomain": {
+  "Mind": ["mind_read_folk", "pattern_sense", "the_true_figure"],
+  "Body": ["body_read", "sound_read", "stone_read"],
+  "Light": ["read_burn", "lightsense", "the_plain_seeing"],
+  "Dark": ["darksight", "felt_room", "known_in_the_dark", "see_the_made_thing"],
+  "Life": ["lifesense"],
+  "Death": ["deathsense"],
+  "Angelic": ["the_measuring_eye"],
+  "Demonic": ["appetite_sense", "the_read_hunger"],
+  "Breaking": ["fault_sense", "read_field", "read_the_fight"],
+  "Building": ["makers_eye", "read_the_room"],
+  "Chaos": ["loose_thread", "chaos_sense"],
+  "Order": ["ordered_record", "order_sense", "mech_sense"],
+  "Span": ["long_watch", "kept_count", "hour_sense", "known_way", "way_sense"],
+  "Spirit": ["numen_sense"]
  }
 }

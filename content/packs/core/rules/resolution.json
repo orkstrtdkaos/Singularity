@@ -213,7 +213,12 @@
    "committed": 6,
    "partner": 8
   },
-  "partyAdjacentStage": "partner"
+  "partyAdjacentStage": "partner",
+  "withSomeone": {
+   "floorScale": 1.5,
+   "_floorScale": "✅ CCODE-968 (Erik, 12-17: \"People in play ate open to be romanced. It would be difficult for many that are already married or with someone though.\"). For somebody already married or with someone (`withSomeone`: what play recorded, the content's `with`, or an authored tie naming a spouse or partner), each romantic stage's floor is this many times as high, to the top of the scale (10): courting 3, together 6, committed 9, partner 10. Aevi's first number. Reaching a stage anyway is recorded as strain on their duty to the one they are with (`dutyStrain`).",
+   "_drawLess": "Aevi's other first number, the draw toward the character 2 lower, waits for the draw itself (§30c): nothing makes a draw yet, so it has no dial here until something reads it."
+  }
  },
  "promotion": {
   "tertiaryToSecondary": {
@@ -1561,6 +1566,8 @@
   }
  },
  "death": {
+  "lastGiftWound": 0.1,
+  "_lastGiftWound": "✅ CCODE-967 (Erik, 12-17: \"Starting healing draught can work too... if it can heal enough vs how much you are damaged\"). How badly the dead were hurt, when their record keeps no blow (none does yet): this share of their full health (npcStanding healthBase + healthPerLevel × level). A draught put into their hand by Last Gift saves them only if it heals at least that much. At 0.1 the ordinary kit's draught (8) turns back a death up to level 10 and falls short above it. First number: Aevi's and Erik's to turn.",
   "retrieval": {
    "byDepth": [
     70,

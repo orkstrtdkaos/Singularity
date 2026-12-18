@@ -880,7 +880,8 @@
   },
   {
    "id": "dread_mantle",
-   "name": "Dread Mantle",
+   "name": "The Paid Price",
+   "_renamed_20261217": "⛔ ERIK 2026-12-17 15:43 (Q59, \"1. yes\"): The Paid Price, so the Ashwardens' `dread` can be Dread Mantle again; its people already have The Offered Price and Known Price. ⚠️ The id stays `dread_mantle` and now reads oddly: it is kept so no save or reference breaks (CCODE-1123).",
    "levelReq": 2,
    "tier": 2,
    "energyCost": 4,
@@ -1015,7 +1016,7 @@
     "ward"
    ],
    "_controlReview": "⛔ SNG-456: control tag reviewed per rank. Kept where restricting the target is the point; stripped where the restriction is a consequence of damage.",
-   "_nameWas": "The Dread Mantle",
+   "_nameWas": "Dread Mantle; before it, The Dread Mantle",
    "_idWas": "the_dread_mantle",
    "_wardTypes": "⛔ SNG-512. ⛔ What you have been through as armour. It deters WANT and FEELING; it stops nothing with an edge.\n⚠️ `wardTypes` WAS ZERO ACROSS THE CORPUS — 26 crafts carried a `damageType` and nothing answered any of them. `answers(l)` already matches a layer to a kind; this is the missing half.",
    "_powerSystemWas": "attribute",

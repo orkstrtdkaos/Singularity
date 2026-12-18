@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "id": "oren_of_the_stacks",
+ "name": "Oren",
+ "role": "Under-archivist on the night shift at the Lost Archive",
+ "homeLocation": "archive_hollow",
+ "communityId": "valley.millbrook",
+ "personality": {
+  "warmth": 0.75,
+  "trust": 0.2,
+  "candor": 0.3,
+  "patience": 0.9
+ },
+ "spectrum": {
+  "concrete_abstract": 0.5,
+  "dark_light": -0.4,
+  "falsehood_truth": -0.3,
+  "emotional_logical": 0.2
+ },
+ "voiceHints": "A soft voice made for reading aloud in the dark. Remembers what you told him last time, kindly and exactly. Asks about your family, and listens as if he were writing it down.",
+ "knowledge": [
+  "Which stacks hold what, and which doors only open from outside",
+  "The Archive Guardian's hours",
+  "Old letters nobody else has read"
+ ],
+ "wants": "To be trusted with the things people remember.",
+ "fears": "The day-shift archivists going through the night logs.",
+ "reactsToReputation": {
+  "any": "delighted to meet you, and wants to know everyone you love",
+  "scholar": "brings you a letter no one else has read",
+  "grieving": "offers to keep the memory safe for you"
+ },
+ "appearance": "A slim man who looks about thirty, dark-eyed and soft-spoken, dark hair tied back, ink on long fingers. The kind of handsome you'd trust with your letters.",
+ "physicality": "Slim, long-handed, about thirty to look at, with dark eyes that hold yours a breath longer than polite. WHAT CATCHES THE EYE: the hands turning pages without a sound, and the way he says your name as though he were filing it.",
+ "intimacyNotes": "⛔ ADULT. The warmth on the surface is real, and underneath it is a rung of the ladder. Intimacy never satisfies the hunger, and the lure rung never takes place inside an intimate scene: the trap is elsewhere. CONSENT: asked plainly, in their own voice, and an answer is taken literally. TONE: tender, attentive, a listener; he wants to hear about everyone you've ever loved.",
+ "romanceEligible": true,
+ "_physWhy": "⚠️ Authored per `po/CONTENT_POLICY_physicality.md`. ⛔ ADULT. A Fair Hunger (`lore/fair_hungers.json`, hidden block in `content.hungers`): the loveliness is real and is part of the lure. Nothing in this record names what they are; the reveal lives only in the hidden block.",
+ "age": 30,
+ "people": "human",
+ "sex": "male",
+ "gender": "male",
+ "pronouns": "he/him",
+ "domains": {
+  "primary": "cogitant",
+  "secondary": "veilwright",
+  "tertiary": "hourkeeper"
+ },
+ "assistTags": [
+  "recall",
+  "study",
+  "read-people",
+  "conceal"
+ ],
+ "vocation": "KEEPER",
+ "tier": "notable",
+ "level": 14,
+ "gear": [
+  "a night-lamp with a shutter",
+  "a ring of stack keys",
+  "an inkwell that never seems to need filling"
+ ],
+ "purse": {
+  "crystal": 40
+ },
+ "questSeeds": [
+  "Oren needs someone to sit the night shift with him while the Guardian is away",
+  "A letter in the stacks names someone you love, and Oren offers to read it to you after the bell"
+ ]
+}

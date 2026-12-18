@@ -2103,6 +2103,11 @@ console.log("\n── §171 · the repair note measures the state ──");
       "passageOps",
       "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
       "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
+      "hungerOps",   // CCODE-1115 (Q53): a Fair Hunger's rung and the tells shown, written to `character.hungerSeen`; never from a question
+      "missionOps",   // CCODE-1118 (Q54): what the character did about a power's people passing, written on the shared mission and their standing; never from a question
+      "feastOps",   // CCODE-1119 (Q54): what the character did at a power's gathering, written on the shared gathering and their standing; never from a question
+      "serviceOps",   // CCODE-1121 (Q54 §5b): the character's service to a power, on their own sheet, their standing and what is still to come; never from a question
+      "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
 
@@ -14464,7 +14469,7 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
     !/reason === "sync-off"/.test(A190) && /if \(!_syncTarget \|\| !syncEnabled\(\)\) return;/.test(A190)
     && /on this device only — sync is not set up here/.test(A190));
   check("§190: …and the ROSTER says what this device is doing with each character, which is where a stale phone shows itself before a session is played on it",
-    /nothing sent up from this device yet/.test(A190) && /last sent up \$\{esc\(agoWords\(info\.at\)\)\}/.test(A190));
+    /nothing sent up from this device yet/.test(A190) && /last sent up \$\{esc\(agoWords\((?:info\.ok \? )?info\.at(?: : info\.lastOkAt)?\)\)\}/.test(A190));   // CCODE-1106: an overtaken refusal shows the last that went up
 
   /* ---- 3 · THE GUARD IS UNTOUCHED (§117 must not regress under a busier push) ---- */
   const stale = { id: "x", playerKey: "p", rev: 1794, updatedAt: 9_000, syncedAt: 1_000 };
@@ -17505,8 +17510,11 @@ console.log("\n── §222 · a deferral that was recorded as an advance ──
     `push is now ${c222.worldState.arcStages.arc_what_wakes_beneath.push}`);
   // ⛑ AND A PUSH THAT WAS RIGHT IS LEFT ALONE — Aevi called `the_second_manifestation` "correct by luck"; it is
   // correct by VERIFICATION now, re-derived from its own authored outcome and found to be +1 already.
-  check("§222: ⛑ …and a push that was already right is untouched, because it was re-derived and agreed",
-    c222.worldState.arcStages.the_second_manifestation.push === 1);
+  // ⛔ CCODE-980 (§33.8): `the_second_manifestation` is an id no arc has (the arc is `arc_manifestation_storm`), so the ladder's step 105 now moves the +1
+  // to the arc it meant and leaves the old id at 0. Version 62 still agreed with it and left it untouched; the +1 is kept, under its real id.
+  check("§222: ⛑ …and a push that was already right is untouched, because it was re-derived and agreed (and step 105 then moves it to its real arc, +1 kept)",
+    c222.worldState.arcStages.the_second_manifestation.push === 1
+    || (c222.worldState.arcStages.the_second_manifestation.movedTo === "arc_manifestation_storm" && c222.worldState.arcStages.arc_manifestation_storm?.push === 1));
   check("§222: …and the player is told which ending the world re-read, not that a number changed",
     (r222.notes || []).some(n => /re-read one of your endings/.test(n)));
   // ⚠️ IDEMPOTENT BY RECORD, not only by the version gate — a second load must not re-announce it.
@@ -19637,7 +19645,14 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   // two travelers can find each other. It is only ever what `whereOf` derives — never coordinates, a route, a pack or a bond.
   // ⚠️ CCODE-909 (§593): for a place only their game made, `where.place` is that place's own record, where it lies included — the place's, never theirs.
   // ⚠️ CCODE-763 added `background`, their trade: who they are, so another player's GM can tell them from somebody it makes up.
-  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where"]);
+  // ⚠️ CCODE-963 added `rating`, the one their profile allows (spec §29); CCODE-966 (P168) told this list, and holds it to the ratings there are.
+  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where", "rating"]);
+  const { RATING_ORDER: RO245 } = await import("../engine/playerprofile.js");
+  const rated245 = T245.travelerCard(full245, { playerKey: "pk", now: 1, rating: "PG-13" });
+  check("§245: ⛔ P168: a card made with a rating carries it, and only a rating there is: the check sees every field a card can have",
+    rated245.rating === "PG-13" && Object.keys(rated245).every(k => allowed245.has(k))
+    && T245.travelerCard(full245, { playerKey: "pk", now: 1, rating: "X-treme" }).rating === undefined,
+    Object.keys(rated245).join(","));
   check("§245: ⛔ the card carries nothing from the save but who they are (and, with CCODE-359, which town) — no pack, no bonds",
     Object.keys(card245).every(k => allowed245.has(k)) && !("currentLocationId" in card245) && !("pronouns" in card245),
     Object.keys(card245).join(","));
@@ -19744,7 +19759,8 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   const seeded245 = rj("world/travelers.json");
   const cards245 = Object.entries(seeded245.travelers || {});
   check("§245: ⬜ the seeded index holds cards only — each keyed by its own id, nothing else from any save",
-    cards245.length >= 2 && cards245.every(([k, c]) => c.id === k && typeof c.name === "string" && Object.keys(c).every(f => allowed245.has(f))),
+    cards245.length >= 2 && cards245.every(([k, c]) => c.id === k && typeof c.name === "string" && Object.keys(c).every(f => allowed245.has(f))
+      && (c.rating === undefined || RO245.includes(c.rating))),
     `${cards245.length} cards`);
 }
 
@@ -20186,7 +20202,7 @@ console.log("\n── §249 · an invitation comes to the door, and a painting i
     /"imageMedium": "ONLY when that picture IS something the character made/.test(GM249) && /set "imageMedium" to its medium/.test(GM249)
     && GMM249.SALVAGEABLE_OPS.includes("imageMedium") && !GMM249.ASK_OPS.includes("imageMedium"));
   check("§249: …and the game mints it in that medium and keeps it in her gallery as HER artwork",
-    /promptOpts: medium357 \? \{ medium: medium357 \} : \{\}/.test(APP249) && /kind: medium357 \? "artwork" : "moment"/.test(APP249)
+    /promptOpts: medium357 \? \{ medium: medium357 \} : \{(?: person: [^}]*)?\}/.test(APP249)   // CCODE-1102: and, when it isn't one, whether somebody is in it && /kind: medium357 \? "artwork" : "moment"/.test(APP249)
     && /medium: promptOpts\.medium \|\| null/.test(rd("engine/art.js")));
 
   /* ---- 3 · ⛔ THE ROUTES THAT WERE SAVED AS [object Object] ---- */
@@ -20430,7 +20446,7 @@ console.log("\n── §252 · an invitation carried by someone you both know �
     && /## BANDS THIS CHARACTER CHOSE TO JOIN/.test(p252) && p252.includes(bj252));
   const A252 = rd("app.js").replace(/\r\n/g, "\n");
   check("§252: ⛔ the play screen offers the choice in one tap; her answer reaches the shared file BEFORE her save records a yes; the tick reads the file",
-    /incomingInvitations\(sharedInvites, character\)\.slice\(0, 2\)/.test(A252) && /data-invite-yes="/.test(A252) && /data-invite-no="/.test(A252)
+    /incomingInvitations\(sharedInvites, character(?:, \{ day: readClock\(character\.clock\)\.day \})?\)\.slice\(0, 2\)/.test(A252) && /data-invite-yes="/.test(A252)   // CCODE-989: and on her own day, for a letter && /data-invite-no="/.test(A252)
     && /sharedInvites = await answerInvitation\(id, answer, character\) \|\| sharedInvites; \}\n\s+catch \(err\) \{ alert\(syncErrorMessage\("Your answer did not go"\)\); b\.disabled = false; return; \}\n\s+if \(answer === "accepted"\) joinBandLocally\(/.test(A252)
     && /const iv = await syncInvitations\(\{ character \}\)/.test(A252) && /invitationsStore: \(\) => sharedInvites/.test(A252));
   // ⛔ CCODE-366 — Erik meant Edvar Crane: he works beside Silas, Adelheid knows him, and he is not on the Fellowship's roster.
@@ -20651,7 +20667,7 @@ console.log("\n── §255 · near news stands out, and a community is not a to
     // (CCODE-771: both doors go through `lookForParty` now, and it asks with the same whereOf)
     && /settlementId: whereOf\(character, CONTENT\.locations \|\| \{\}\)\?\.settlementId \|\| null, record: made \};/.test(A255)
     && /const here = partyPlaceNow\(\);\n  const scenes = await listScenesAt\(character\.currentLocationId, \{ communityId: here\.communityId, settlementId: here\.settlementId \}\);/.test(A255)
-    && (A255.match(/\blistScenesAt\(character/g) || []).length === 1 && (A255.match(/\blookForParty\(/g) || []).length === 3
+    && (A255.match(/\blistScenesAt\(character/g) || []).length === 1 && (A255.match(/\blookForParty\(/g) || []).length === 4   // CCODE-990: and "Meet them" at a meeting place opens the same join
     && /\(settlementId && e\.settlementId && e\.settlementId === settlementId\)\s*\|\| \(communityId && !e\.settlementId && e\.communityId === communityId\)/.test(P255));
 
   /* ---- 4 · ⛔ THE SCREEN ---- */
@@ -21768,7 +21784,7 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   const A272 = rd("app.js").replace(/\r\n/g, "\n");
   const GM272 = rd("engine/gm.js").replace(/\r\n/g, "\n");
   check("§272: ⛔ EVERY DOOR THAT MOVED A TRAVELER NOW PLANS A JOURNEY — the GM's move, the departure question, the one-tap arrival, the map",
-    /const plan387 = journeyPlanFor\(destId, null, asksOffRoad\([^\n]*\) \? "country" : null\);[\s\S]{0,200}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)
+    /const plan387 = journeyPlanFor\(destId, null, asksOffRoad\([^\n]*\) \? "country" : null\);[\s\S]{0,900}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)   // CCODE-971: the kept road sits between
     && /depGate\.options = \[\{ id: "plan", label: `Plan the journey to \$\{plan387\.destName\}` \}, \{ id: "go", label: across833 \? "Set out now by road" : "Set out now" \},\n\s+\.\.\.\(across833 \? \[\{ id: "go-country", label: "Set out now across open country" \}\] : \[\]\), \{ id: "stay", label: "Stay here" \}\];/.test(A272)
     && /if \(g\.kind === "departure" && g\.journeyDestId && optionId === "plan"\)/.test(A272)
     && /if \(planJourneyTo\(destId\)\) return;/.test(A272)
@@ -21776,7 +21792,7 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   // ⛑ CCODE-390: the road is walked LEG BY LEG now — the rations go out of the pack in the engine as each leg is walked, and the road asks what
   // it held after every leg, the arrival after that (§274 proves the legs; this still holds the door to them)
   check("§272: ⛔ …and setting out walks the ROAD'S hours, eats the rations, completes the quest, and asks what the road held — never a step's three hours",
-    /advanceClock\(character\.clock, hours\);/.test(A272) && /const out = walkLegOn\(character, plan, /.test(A272) && /removeItem\(character, it\.name, k\);/.test(rd("engine/journeyplan.js"))
+    /advanceClock\(character\.clock, hours\);/.test(A272) && /const out = walkLegOn\(character, plan, /.test(A272) && /removeItem\(character, it\.name, k\);|removeItem\(character, it\.customName \|\| it\.name, qty - keep\);/.test(rd("engine/journeyplan.js"))   // CCODE-969: whole items taken, an opened one kept
     && /completeJourneyOn\(character, plan, `Set out from/.test(A272) && /if \(await maybeRandomEncounter\("onTravel", news, \{ onFire: [^\n]*\}\)\) \{/.test(A272)
     && /if \(await maybeRandomEncounter\("onEnterLocation", news\)\) return;[\s\S]{0,120}startScene\(prompt, news\);/.test(A272));
   check("§272: the card says it and holds the door; the GM is told the character is still here, readying it, and never to walk the road for them",
@@ -25565,8 +25581,8 @@ console.log("\n── §323 · the vault, and the switch — a kept well works a
     && H323.vaultOf(hold).length === 1 && /SWITCHED OFF at the character's word/.test(gmPack), JSON.stringify({ full, back }));
   const A323 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§323: ⛑ THE SCREEN AND THE ROLL — both ground readers hand the catalogue to the hold's field; the receipt names a hold's wells, sinks and kept charges; the vault, the item switch and the aura switch are wired",
-    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 2
-    && /verdict\.carriedBy = \[\.\.\.carriedSubstrateSources\(character, CONTENT\.items, comps\), \.\.\.holdingFieldSources\(/.test(A323)
+    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 2   // CCODE-998: the aura advice asks what the roll asks · CCODE-999: both rolls now take it through `carriedNow999`
+    && /verdict\.carriedBy = \[\.\.\.carriedSubstrateSources\(character, CONTENT\.items, comps\), (?:\.\.\.cn\.others\.map\([^\n]*?\), )?\.\.\.holdingFieldSources\(/.test(A323)   // CCODE-999: and the others' auras on me
     && /\[data-hold-vault\]"\)\) btn\.onclick = \(\) => showVaultDeposit\(/.test(A323) && /\[data-vault-take\]/.test(A323) && /\[data-vault-charge\]/.test(A323)
     && /\[data-item-charge\]"\)\) b\.onclick/.test(A323) && /\[data-aura-toggle\]"\)\) btn\.onclick/.test(A323));
 }
@@ -26088,7 +26104,7 @@ console.log("\n── §333 · the picture service — one host, an old address 
   const old1 = `${OLD}/prompt/Pell%3A%20a%20smith%2C%20soot%20on%20her%20forearms?width=1024&height=320&seed=94371&nologo=true`;
   const healed = `${OLD}/prompt/x?width=512&height=512&seed=7&nologo=true&_cb=1758300000000_1`;
   check("§333: ⛔ ONE HOST, AND THE SHAPE OF THE ADDRESS UNCHANGED — a mint is our service's `/prompt/<encoded>` with the same width, height, seed and `nologo`, which is what makes moving an old address a REWRITE rather than a re-mint",
-    minted.startsWith(`${S}/prompt/`) && /\?width=\d+&height=\d+&seed=\d+&nologo=true$/.test(minted) && decodeURIComponent(minted).includes("grey-haired smith")
+    minted.startsWith(`${S}/prompt/`) && /\?width=\d+&height=\d+&seed=\d+&nologo=true(?:&with=flux-2-klein-4b)?$/.test(minted)   // CCODE-1102: a person's is drawn by FLUX.2, the same shape with the painter named && decodeURIComponent(minted).includes("grey-haired smith")
     && !minted.includes("pollinations"), minted.slice(0, 120));
   check("§333: ⛑ AN OLD ADDRESS IS POINTED AT THE SERVICE, EXACTLY — path and whole query carried over, `_cb` INCLUDED (a healed record's good bytes live under its busted address); an address already ours, an authored path, and prose that merely names the old host are returned untouched",
     ART.servicedURL(old1) === `${S}${old1.slice(OLD.length)}` && ART.servicedURL(healed).endsWith("&_cb=1758300000000_1") && ART.servicedURL(healed).startsWith(`${S}/prompt/`)
@@ -39105,10 +39121,10 @@ console.log("\n── §448 · the stages already lived, and a name the story ne
   Q.noteLivedStages(v, own.id, { stages: [yes("s1"), { id: "s2", met: false, because: "" }, yes("s3"), yes("s9"), { id: "s2", met: "true", because: "She read the tallies there." }] });
   check("§448: only a plain yes, with its reason, for a stage that is there; and nothing is marked by it", JSON.stringify(Object.keys(own.lived)) === '["s1","s3"]' && own.stageIndex === 0 && !own.completedStages?.length && Q.livedStagesOwed(v) === null, JSON.stringify(own.lived));
   check("§448: ⛔ THE CARD OFFERS ONLY WHAT IS NEXT — a yes beyond a no waits its turn (Halvard: first and third played, second not)", Q.livedAhead(v).stages.map(s => s.id).join() === "s1" && Q.livedAhead(v).rest === 2);
-  check("§448: …and meanwhile the GM is told not to stage them again", /ALREADY LIVED, by the record: s1 \(Vell did exactly this in the registry\.\) \/ s3/.test(Q.structuredQuestsForGM(v, {})));
+  check("§448: …and meanwhile the GM is told not to stage them again", /ALREADY LIVED, by the record: s1 \(Vell did exactly this in the registry\.\)(?: \/ s3)?\. /.test(Q.structuredQuestsForGM(v, {})));   // CCODE-1108 (P95): only the run the card offers
   const a1 = Q.answerLivedStages(v, true);
   check("§448: yes closes it through the one applier, with the reason in the log", a1.done === 1 && own.completedStages.join() === "s1" && own.stageIndex === 1 && own.progress.some(p => /↳ Vell did exactly/.test(p)) && !a1.awaitingResolution && /tallies/.test(a1.next), JSON.stringify(a1));
-  check("§448: …the third is offered when the second closes, and the last yes opens the endings without choosing one", Q.livedAhead(v) === null && Q.completeQuestStage(v, own.id, "s2").ok && Q.livedAhead(v).stages[0].id === "s3" && Q.answerLivedStages(v, true).awaitingResolution === true && own.status === "active");
+  check("§448: …the third is offered when the second closes, and the last yes opens the endings without choosing one", (Q.livedAhead(v) === null || Q.livedAhead(v)?.past?.id === "s2") && Q.completeQuestStage(v, own.id, "s2").ok && Q.livedAhead(v).stages[0].id === "s3" && Q.answerLivedStages(v, true).awaitingResolution === true && own.status === "active");
   const h = who({ name: "Halvard" }); Q.takeUpPersonalArc(h, {}); const hq = Q.ownStoryQuest(h); Q.noteLivedStages(h, hq.id, { stages: [yes("s1"), yes("s2")] });
   const no = Q.answerLivedStages(h, false); h.actionCount += 50;
   check("§448: ⛔ 'NOT YET' IS AN ANSWER — nothing is marked, and that stage is never asked about again", no.done === 0 && hq.stageIndex === 0 && Q.livedAhead(h) === null && Q.livedStagesOwed(h) === null);
@@ -39818,7 +39834,7 @@ console.log("\n── §459 · the party's one hour and one place, what joining 
     && /team\.some\(p => p\.isYou\) && await leaderDecides/.test(A) && /=== h\.locationId && await leaderDecides/.test(A));
   check("§459: ⛔ a telling of someone who follows neither walks them out of the party nor passes a night",
     /if \(hours > FOLLOWER_HOURS && iFollow\(\)\) hours = FOLLOWER_HOURS;/.test(A) && /if \(moveRef && iFollow\(\)\) \{/.test(A));
-  check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat(")) && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
+  check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => (?:alarmOn996\()?setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat("))   /* CCODE-996: the alarm rides the same write */ && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
   check("§459: leaving the party leaves its clock behind, and the save field is declared", /delete character\.partyTime/.test(fn("async function leavePartyScene(")) && !!JSON.parse(rd("schemas/character.schema.json")).properties?.partyTime);
 }
 
@@ -39887,7 +39903,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   const vell = scene.party.find(m => m.characterId === "v");
   check("§460: ⛔ …and so does another player's: Vell's wings carry the party, and all her game tells the scene is which crafts carry and how many mounts",
     JSON.stringify(vell.carry) === JSON.stringify({ crafts: [{ id: "lucky_fall", rank: 3 }, { id: "direct_path", rank: 1 }], mounts: 1 }) && /^Fly by Vell Saumblau's Fae Wings$/.test(way(plan(who(), { party: scene.party }), "air")?.choice) && plan(who(), { party: scene.party }).riders === 2
-    && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4));
+    && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4 * 0.9));   // CCODE-988: and Vell's Direct Path finds the party a lesser way, 10% at rank 1
 
   // ── an offer made in play ──
   const opts = (c, o = {}) => ({ placeId: c.currentLocationId, day: 1, rules: C.rules, npcs: C.npcs, abilities: C.abilities, riders: 1, ...o });
@@ -39960,7 +39976,7 @@ console.log("\n── §461 · who the others are, what a telling gave them, and
 
   // ── whose people are whose ──
   check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
-    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)\)/.test(rd("app.js")));
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)(?:, myAuras999\(\)(?:, mySheet1100\(\))?)?\)/.test(rd("app.js")));   // CCODE-999: and what the seat gives off · CCODE-1100: and its sheet
   check("§461: F123, U38 — another player's telling says whose story the \"you\" belongs to, and the party list names you", /As \$\{esc\(shortName\(r\.name\) \|\| r\.name\)\}'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
 
   // ── an idle tab ──
@@ -40710,7 +40726,7 @@ console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, 
   // P43, U40
   const road = { companions: ["quill", "marrow"], npcRegistry: {}, company: [] }, people = Object.values(C.companions).filter(c => c.person).map(c => c.id);
   check("§478: a companion who is a person needs a horse; a bird, a hound and the motes keep up", people.sort().join() === "quill,tal" && P.ridersOf(road, { companionIds: Object.keys(C.companions), riders: people }).count === 2 && P.ridersOf({ ...road, companions: ["marrow", "aevi", "bristle"] }, { riders: people }).count === 1 && P.ridersOf({ ...road, companions: ["quill"], company: [{ npcId: "quill" }] }, { riders: people }).count === 2);
-  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 2 && /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
+  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 3 &&   /* CCODE-970: and the hire the telling made */ /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
 
   // P53
   const pic = (kind, ratingLevel, text = "Vell, a copyist, at her desk", o = {}) => ART.sanitizeImagePrompt(text, { kind, ratingLevel, ...o });
@@ -42869,7 +42885,7 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: the player's own words change the moment, and who the two are stays", /beat: describe \|\| ""/.test(redraw) && /beat: inLooks\(beat, made\.facts\)/.test(fn("drawFight")));
   check("§514: ⛔ the first picture is never taken away (CCODE-198): the second goes in beside it, and one the player kept is nobody's to judge", /keepsFor\(\{ kind: "battle", subjectId: key \}\)\.length\) return;/.test(over) && /rec\.other = better \? \{ url: rec\.url, prompt: rec\.prompt \}/.test(over) && !/forgetImageUrl|swapImageUrl|discard/.test(over));
   check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
-  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: (?:ratingLevel \?\? )?viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
+  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: (?:ratingLevel \?\? )?viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor(?:, home)? \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn · CCODE-1101: with a home for ground
   check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
 }
 
@@ -42887,7 +42903,7 @@ console.log("\n── §515 · the small ones (CCODE-830) ──");
   check("§515: ⛔ one that can't be turned whole stays as the record has it: a “she” that might be somebody else, a namesake, a line they aren't in", left.every(t => say(t) === t));
   check("§515: …and with no pronouns on their sheet, any “he” or “she” left over keeps it as it was", say("Vell owes Berrin her coat.", { name: "Vell" }) === "Vell owes Berrin her coat." && say("Vell swore to Berrin that she would be back by dusk.", { name: "Vell" }) === "You swore to Berrin that you would be back by dusk.");
   check("§515: …or their own words for themselves say it", say("Maren owes Pell Anselm two scrip for his lesson.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "You owe Pell Anselm two scrip for his lesson." && say("Maren owes Carol two scrip for her lamp.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "Maren owes Carol two scrip for her lamp.");
-  check("§515: the list and the line over the scene are both said to them; the record itself isn't changed", (A.match(/playerText\(saidToYou\(\w\.text, character\)\)/g) || []).length === 2 && !/saidToYou/.test(gm));
+  check("§515: the list and the line over the scene are both said to them; the record itself isn't changed", (A.match(/playerText\(saidToYou\((?:onTheDay\()?\w\.text(?:, \w\.d, storyDay\(\)\))?, character\)\)/g) || []).length === 2 && !/saidToYou/.test(gm));   // CCODE-1105: as of today ("tomorrow" goes on the day)
 
   // 2 · a craft in their hands
   const vell = { attributes: { physical: 3, mental: 6, social: 5, practical: 5 }, subAttributes: { strength: 2, agility: 3, reason: 6, insight: 6, presence: 4, rapport: 6, craft: 3, wits: 6 }, abilities: [], tendencies: { cerebral: 9, physical: 8 } };
@@ -43057,7 +43073,10 @@ console.log("\n── §518 · a road to Waystone, and the way off the roads (CC
   const far = plan(who("choirheight"), "the_unplanned_room"), wayOff = JP.countryWay(far), road = far.options.find(o => o.kind === "road");
   check("§518: ⛔ where the road goes the long way round, the plan offers the way across open country beside it, and leaves the choosing to the player", !!wayOff && wayOff.days < road.days / 5 && JP.chosenWay(far).kind === "road" && /cross open country/.test(JP.openCountryLine(far)) && /long way round/.test(road.choice), `${road.days} / ${wayOff?.days}`);
   check("§518: …somebody who said they would leave the road has the plan set that way, and so does a plan laid again", JP.chosenWay(plan(who("choirheight"), "the_unplanned_room", { prefer: "country" })).kind === "country" && A.includes('chosenWay(character.journey)?.kind === "country" ? "country" : null'));
-  check("§518: …and where the road is no long way round, it is offered to somebody with a craft for it and to nobody else", !JP.countryWay(plan(who("millbrook"), "waystone")) && !!JP.countryWay(plan(who("millbrook", [["wayfinding", 3]]), "waystone")));
+  // ⛑ CCODE-988: the crafts that ease open country are the crafts of knowing a way, and on a road they now find a lesser way too (Erik 12-17 07:39). Wayfinding 3
+  // takes the road from 2.3 days to 1.6, and open country (2.3) no longer saves anything, so it isn't offered. The claim here is about open country, so lesser ways are set to nothing.
+  const noLesser988 = { ...C.rules, journey: { ...(C.rules.journey || {}), pace: { ...(C.rules.journey?.pace || {}), knows: { lesser: { each: 0 } } } } };
+  check("§518: …and where the road is no long way round, it is offered to somebody with a craft for it and to nobody else", !JP.countryWay(plan(who("millbrook"), "waystone")) && !!JP.countryWay(plan(who("millbrook", [["wayfinding", 3]]), "waystone", { rules: noLesser988 })));
   { // a craft never makes the way longer, and never better than a road over the same ground
     const pairs = [["choirheight", "the_unplanned_room"], ["greywater_stilts", "harmonic_heights_terrace"], ["highmere", "the_saltmarch"], ["waystone", "the_axis_gate"], ["cairn_and_scour", "longshore"], ["echo_river_crossing", "the_saltmarch"]], crafts = Object.keys(P.PACE_DEFAULTS.overland.crafts), bad = [], under = [];
     const go = (x, y, ab) => O.acrossCountry(L[x], L[y], { ground: C.openGround, rules: C.rules, guides: P.guidesFor(who(x, ab), { rules: C.rules, abilities: C.abilities }) });
@@ -43150,8 +43169,8 @@ console.log("\n── §519 · reference pictures: a look kept, approved, and dr
     const n = asked.length, bad = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-dev&width=512&height=512&seed=1`), lost = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${"0".repeat(40)}`);
     delete env.IMAGES; kept.set("f".repeat(40), { bytes: jpg(9, 1024, 1024), type: "image/jpeg" }); const large = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${"f".repeat(40)}`), far = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${encodeURIComponent("https://example.com/a.jpg")}`);
     check("§519: ⛔ it draws with the two it knows, from its own pictures only, and none of them too big, and a refusal costs nothing", [bad, lost, large, far].every(r => r.status === 400) && /smaller than 512/.test(await large.text()) && asked.length === n, [bad, lost, large, far].map(r => r.status).join());
-    const plain = ART.imageURLFor("npc", "a smith at an anvil", "pell"), r3 = await get(plain), byAddress = await get(ART.drawnFromURL("the smith again", { width: 384, height: 496, refs: [one] }));
-    check("§519: every other picture is drawn as it was, and a sheet can be named by its address too", r3.status === 200 && asked.at(-2).model === "@cf/black-forest-labs/flux-1-schnell" && !("seed" in asked.at(-2)) && byAddress.status === 200 && asked.at(-1).input_image_0);
+    const plain = ART.imageURLFor("item", "a smith's anvil", "pell"), r3 = await get(plain), byAddress = await get(ART.drawnFromURL("the smith again", { width: 384, height: 496, refs: [one] }));   // CCODE-1102: a person is FLUX.2 from the first picture now; a thing is drawn as it was
+    check("§519: every other picture is drawn as it was, and a sheet can be named by its address too", r3.status === 200 && asked.at(-2).model === "@cf/black-forest-labs/flux-1-schnell" && !("seed" in asked.at(-2)) && byAddress.status === 200 && asked.at(-1).input_image_0, JSON.stringify([r3.status, asked.at(-2)?.model, Object.keys(asked.at(-2) || {}), byAddress.status]));
   } finally { globalThis.fetch = was; }
   // ── a yes is the world's ──
   const hall = S.withKey(S.sheetURL("show", king), "b".repeat(40)), url = S.withKey(S.sheetURL("sheet", king, 1, hall), "a".repeat(40)), made = (b) => ART.canonLookRecord(b, { url, by: "erik", worldDay: 20 }), store = { entities: { [king.id]: { id: king.id, name: king.name, image: "face.png" } } }, put = K.applyCanonLook(store, { entityId: king.id, kind: "sheet", authored: true }, made);
@@ -43874,7 +43893,7 @@ console.log("\n── §533 · hours said, a not yet, a walk, a side, a craft na
   const fresh = { id: "sol", name: "Sol", regard: {} }, w2 = { name: "Maren", quests: [q], npcRegistry: { sol: fresh } };
   check("§533: …a promise of theirs for the quest, kept since, takes it off; and nothing marks anybody without a want that it fail", R.sideOf(kept, kept.npcRegistry.motet) === null && R.setSide(w2, fresh, "door", { want: "to set the pace of what Maren learns", day: 3 }) === null && !fresh.regard.against && !!R.setSide(w2, fresh, "door", { want: "Maren gone home", day: 3 }));
   const rr = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "neither", against: "A", fails: "the ring never read" }] }), [{ person: fresh, wants: [] }], { quests: [q] }), ask = R.regardAsk(w2, [{ person: fresh, wants: [] }], { quests: [q] }).system;
-  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": "", "helped": false\}\]\}/.test(ask));   // CCODE-895 adds "helped"
+  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": "", "helped": false(?:, "took": "")?\}\]\}/.test(ask));   // CCODE-895 adds "helped"; CCODE-1114 (Q57 (b)) adds "took"
   // F255
   const maren = { name: "Maren", abilities: ["pattern_sense", "named_exclusion"].map(abilityId => ({ abilityId, level: 1 })) };
   const pick = (words, id = "named_exclusion") => G.craftsSaid({ abilityId: id, comboAbilities: [], novelUse: true, noveltyHint: "x" }, words, maren, CT.abilities);
@@ -45403,8 +45422,8 @@ console.log("\n── §580 · Who helped you do it isn't crossed by it (CCODE-8
     far.join() === "Sol Tidewell" && all.join() === "Corvane Esk");
   const sys = R.regardAsk(s, rows.map(r => ({ ...r, wants: r.wants })), { words: "went in", told: "Sol counted at the sill." }).system;
   check("§580: …the judge is told that what they said and did here outranks what they were thought to want, and asked who helped",
-    /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false\}\]\}/.test(sys)
-    && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)/.test(A));
+    /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false(?:, "took": "")?\}\]\}/.test(sys)   // CCODE-1114 adds "took"
+    && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here(?:, [^}]*)? \}\)/.test(A));   // CCODE-981/982: and the day, for fear and duty
 }
 
 /* ═════ §581 — WHOSE HANDS: AN ASKING IS THEIRS, AN INVITATION IS YOURS (CCODE-896) ═════ */
@@ -46620,7 +46639,7 @@ console.log("\n── §610 · a companion's running is a stage; only somebody w
     S610.resolveSaveConflict(local, mine, { ownPush: [150, 200] }).conflict === false && S610.resolveSaveConflict(local, mine, { ownPush: 200 }).conflict === false
     && S610.resolveSaveConflict(local, theirs, { ownPush: [150, 200] }).conflict === true
     && /_syncInFlight = true; noteTrying\(id, sent\);/.test(A610) && /noteTrying\(id, sent\);   \/\/ AEVI P111: written down before it goes/.test(A610)
-    && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, p\?\.trying\]/.test(A610));
+    && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, (?:p\?\.trying|\.\.\.\[\]\.concat\(p\?\.trying \?\? \[\]\))\]/.test(A610));   // CCODE-1106: the last four stamps, not one
 }
 
 /* ═════ §611 — THE CASE FILE IS TOLD WHICH TWO TO WRITE, AND HAS ROOM FOR THEM (CCODE-927, Aevi's P79 again) ═════
@@ -46944,8 +46963,9 @@ console.log("\n── §618 · a partial partly succeeds, and no two crafts shar
   }
   const shared = Object.entries(byName).filter(([, ids]) => ids.length > 1), id = (x) => Object.entries(byName).find(([, ids]) => ids.includes(x))?.[0];
   check(`§618: ⛔ NO TWO CRAFTS IN THE CATALOGUE SHARE A NAME (${Object.keys(byName).length} names)`, shared.length === 0, shared.map(([n, ids]) => `${n}: ${ids.join(", ")}`).join("; "));
-  check("§618: …The Long Watch, Hush's Dark and The Lid Off by Erik's ruling, their ids unchanged, and Hush's bond grant carries the same name",
-    id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "the lid off" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "dread mantle"
+  // ⛔ CCODE-1123 (Erik, 12-17 15:43, Q59): `dread` is Dread Mantle again and the Abyssal `dread_mantle` is The Paid Price; The Long Watch and Hush's Dark wait on his word
+  check("§618: …The Long Watch and Hush's Dark by Erik's ruling, Dread Mantle and The Paid Price by his 12-17 one, their ids unchanged, and Hush's bond grant carries the same name",
+    id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "dread mantle" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "the paid price"
     && JSON.parse(rd("content/packs/valley/companions/hush.json")).bondGrants?.name === "Hush's Dark");
 }
 
@@ -47003,7 +47023,7 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
     plain(b) < plain(cheapTwo), JSON.stringify([plain(b), plain(cheapTwo)]));
   const freshAgain = G.sceneBlocks(second, { fresh: true, hold }), elsewhere = G.sceneBlocks(ctxOf(who(), { beat: 3, place: "the-crossing" }), { hold });
   check("§619: a new scene takes a new copy, at its first beat, with nothing to tell since; so does another place, though nobody said the scene was new",
-    freshAgain.taken.join() === "2,3,4" && !freshAgain.now.includes("SINCE THIS SCENE") && freshAgain.scene.includes("You carry 14.5") && elsewhere.taken.join() === "2,3,4");
+    freshAgain.taken.join() === "3,4" && !freshAgain.now.includes("SINCE THIS SCENE") && freshAgain.scene.includes("You carry 14.5") && elsewhere.taken.join() === "3,4");   // CCODE-1103 (Q55 ask 1): the same character keeps their own tier; the place and the scene are copied again
   const h2 = new Map(); G.sceneBlocks(first, { fresh: true, hold: h2 });
   const many = Array.from({ length: 60 }, (_, i) => `- Stranger ${i} (a face in the crowd) — new (0). Watching the yard from the wall, with nothing yet said.`);
   const grown = G.sceneBlocks(ctxOf(who(), { beat: 5, people: many }), { hold: h2 });
@@ -47022,7 +47042,7 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
   check("§619: every row the tiers name is a row of the registry, and none is named twice", named.every(k => keys.has(k)) && new Set(named).size === named.length, JSON.stringify(named.filter(k => !keys.has(k))));
   check("§619: the changes are told line by line: a line that changed once, as it now reads; one gone with nothing in its place as gone; a section new since then whole, one gone named",
     JSON.stringify(S.sectionChanges("## X\n- Ana — warm (2). Here.\n- Bo — cold. There.\n- Cy", "## X\n- Ana — warm (3). Here.\n- Cy")) === JSON.stringify(["- Ana — warm (3). Here.", "no longer: Bo — cold. There."])
-    && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since the scene began)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since the scene began, and what it said no longer holds");
+    && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since it was copied)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since it was copied, and what it said no longer holds");   // CCODE-1103: the character's part may be from before the scene
 }
 
 /* ═════ §620 — THE THIRD TRY READS THE SAME CACHE, AND PICTURES OFF ASKS FOR NO PICTURE (CCODE-936, Aevi's prompt diet §6) ═════
@@ -47517,7 +47537,8 @@ console.log("\n── §632 · Last Gift: any act, and a healing craft of their 
     !!sk && odds.chance > 0 && odds.chance < 100, healer ? `${healer.name}: ${sk?.name} ${odds?.chance}` : "no healer found");
   // ── the kit ──
   const hasDraught = (k) => k.some(i => D.savesTheDying(i));
-  check("§632: ⛔ the ordinary kit given to everybody unwritten holds a healing draught, so it is not what they carried: only what is written on them is",
+  // ⚑ CCODE-967: Erik overturned the second half on 12-17 ("Starting healing draught can work too... if it can heal enough"): the kit counts, and the wound decides (§652)
+  check("§632: ⛔ the ordinary kit given to everybody unwritten holds a healing draught, and what is written on them holds theirs",
     hasDraught(NS.npcGear({}, { items: C.items, cfg: C.rules.npcStanding || {} })) && !hasDraught(NS.npcGear({}, { items: C.items, cfg: {} }))
     && hasDraught(NS.npcGear({ inventory: ["healing_draught"] }, { items: C.items, cfg: {} })));
   // ── the wiring ──
@@ -47525,12 +47546,12 @@ console.log("\n── §632 · Last Gift: any act, and a healing craft of their 
   check("§632: ⛔ the op takes a craft beside the item: only one that heals, from the dead one's own sheet, rolled on `craftOdds` against a death of their own level",
     /const sheet = opposerFor\(who\), heals = \(sheet\?\.skills \|\| \[\]\)\.filter\(s => healsTheDying\(s, can\.verbs\)\);/.test(arm)
     && /craftOdds\(sheet\.sheet, s, \{ rules: CONTENT\.rules, opposed: jobOpposition\(sheet\.level, CONTENT\.rules\), source: "their own death" \}\)\.chance/.test(arm)
-    && /roll: Math\.floor\(Math\.random\(\) \* 100\) \+ 1/.test(arm) && /giveLastGift\(ent, \{ currentDay: day, rules: CONTENT\.rules, by: character\.name \|\| "you", act: op\.act \|\| null, item: item \|\| paid, craft \}\)/.test(arm));
+    && /roll: Math\.floor\(Math\.random\(\) \* 100\) \+ 1/.test(arm) && /giveLastGift\(ent, \{ currentDay: day, rules: CONTENT\.rules, by: character\.name \|\| "you", act: op\.act \|\| null, item: item \|\| paid, craft(?:, wound: item \? hurt\.wound : null)? \}\)/.test(arm));
   check("§632: ⛔ …and only once what was put into their hand pays its cost (`effectiveEnergyCost`, their own level and rank); what was taken is spent whether the craft holds or not",
     /effectiveEnergyCost\(fullCatalog\(\)\[sk\.id\] \|\| \{\}, \{ level: sheet\.level, abilities: sheet\.abilities \}, CONTENT\.rules\)/.test(arm) && /else if \(!paysForCraft\(given, cost\)\) noCraft = /.test(arm)
     && /const used = item \|\| paid;/.test(arm) && /if \(used\) \{ if \(used === held\) removeItem\(character, held\.customName \|\| held\.name, 1\); else spendFromKit\(ent, own\); \}/.test(arm));
-  check("§632: ⛔ their own draught comes from what is written on them (`cfg: {}`, no ordinary kit), and is gone from their record once drunk",
-    /function kitOfTheDead\(who, ent\) \{[\s\S]{0,400}\{ items: CONTENT\.items \|\| null, cfg: \{\} \}\)/.test(A) && /function spendFromKit\(ent, item\)/.test(A) && /else spendFromKit\(ent, own\);/.test(arm));
+  check("§632: ⛔ their own draught comes from what they carry, the ordinary kit included since CCODE-967, and is gone from their record once drunk where it is written there",
+    /function kitOfTheDead\(who, ent\) \{[\s\S]{0,400}\{ items: CONTENT\.items \|\| null, cfg: CONTENT\.rules\?\.npcStanding \|\| \{\} \}\)/.test(A) && /function spendFromKit\(ent, item\)/.test(A) && /else spendFromKit\(ent, own\);/.test(arm));
   check("§632: the storyteller may name a craft, is told the act is theirs to choose and that a craft is rolled and can fail; the schema takes the list",
     /one action, whatever they choose/.test(G) && /The dead have no energy, so a craft also needs "item"/.test(G) && /Somebody else's healing saves nobody\./.test(G) && /"craft": "last_gift only: a healing craft of the dead one's own, turned on their death"/.test(G) && /a craft is rolled, and can fail/.test(G)
     && JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction.properties.saves.type === "array" && /healing craft of their own/.test(gift.plainly));
@@ -47773,7 +47794,7 @@ console.log("\n── §645 · trust, fear, love and duty: what comes first (CCO
   check("§645: without the character (the floors' own tests), advanceBond is as it was",
     N.advanceBond({ id: "x", name: "X", relationship: 3 }, { bondType: "romantic", bondStage: "courting" }, null, 1).changed === true);
   check("§645: ⛔ the game calls it: the bond change in play hands over the character and the content's record, and a flirt at somebody who can't pass tells the GM it is a kind no",
-    /advanceBond\(n, \{ bondType: u\.bondType, bondStage: u\.bondStage \}, ctx\.rules, ctx\.day, \{ character: ctx\.character \|\| character, authored: ctx\.authoredNpc\?\.\(n\.id\) \|\| null \}\);/.test(NJ)
+    /advanceBond\(n, \{ bondType: u\.bondType, bondStage: u\.bondStage \}, ctx\.rules, ctx\.day, \{ character: ctx\.character \|\| character, authored: ctx\.authoredNpc\?\.\(n\.id\) \|\| null(?:, pullOf: ctx\.pullOf \|\| null)? \}\);/.test(NJ)   // CCODE-984: and attraction
     && /authoredNpc: id => CONTENT\.npcs\?\.\[id\] \|\| null,/.test(A) && /\? `\$\{CONTENT\.romanceGuidance\.text\}\$\{romanceGateLine\(resolution\)\}` : null;/.test(A)
     && /IS NOT OPEN TO ROMANCE WITH \$\{character\.name\}: \$\{g\.why\}\. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them\./.test(A));
 
@@ -47804,7 +47825,7 @@ console.log("\n── §645 · trust, fear, love and duty: what comes first (CCO
   t1.came = "kept"; t3.came = "kept";
   const moved = RG.fromTheRecord(c4, { here: ["Sela"] });
   check("§645: ⛔ …and a threat carried out is never a word kept to them: it warms nobody", moved.length === 1 && /what you promised them/.test(moved[0].v.want) && /millstone/.test(moved[0].v.want) && t1.weighed === true, moved.map(x => x.v.want));
-  check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
+  check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here(?:, [^}]*)? \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
 }
 
 /* ═════ §646 — A DEATH IS AN EVENT: HOW THEY FELL IS ON THE RECORD, AND A KILLER NOBODY SAW IS NAMED NOWHERE (CCODE-961; spec §29, §34.1) ═════
@@ -47956,17 +47977,17 @@ console.log("\n── §648 · one death, one scene, for everyone (CCODE-963) �
     && ART.canonLookRecord({ id: "x", rating: "R" }, { url: "https://example.test/q.png" }).rating === undefined
     && /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place, rating \}\)/.test(W));
 
-  check("§648: ⛔ a death opens onto its one shared scene: kept, it is shown (or told in words to a profile below its rating); else drawn once from both approved sheets, at the floor, and kept",
+  // ⚑ CCODE-966: Erik overturned the floor on 12-17 (§34.4): the first to draw it draws at their own rating, and anybody can redraw at theirs (§651)
+  check("§648: ⛔ a death opens onto its one shared scene: kept, it is shown (or told in words to a profile below its rating); else drawn once from both approved sheets, and kept",
     /if \(item\.kind === "death"\) return sharedDeathScene\(item\);/.test(A)
-    && /if \(at != null && at > viewerRatingLevel\(\)\) return \{ why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it\." \};/.test(A)
-    && /const floorName = sharedRatingFloor\(sharedTravelers\?\.index\?\.travelers \|\| \{\}, ratingCeilingNow\(\)\);/.test(A)
-    && /await drawFight\(fight, s\.key, \{ sheets: true, ratingLevel: RATING_LEVEL\[floorName\] \}\);/.test(A)
-    && /pushCanonLook\(\{ entityId: s\.key, kind: "deathScene", authored: true, url: drawn\.url, by: character\.name \|\| null,\n\s*worldDay: absoluteWorldDay\(\), drawnFrom: drawn\.prompt \|\| null, rating: floorName \}\);/.test(A)
+    && /if \(s\.above\) return \{ why: "This death's picture was drawn for everyone at a rating above yours/.test(A)
+    && /const drawn = await drawFight\(fight, s\.key, \{ sheets: true \}\);/.test(A)
+    && /pushCanonLook\(\{ entityId: s\.key, kind: "deathScene", authored: true, url: drawn\.url, by: character\.name \|\| null,\n\s*worldDay: absoluteWorldDay\(\), drawnFrom: drawn\.prompt \|\| null, rating: mine \}\);/.test(A)
     && /ratingLevel: ratingLevel \?\? viewerRatingLevel\(\)/.test(A));
   check("§648: ⛔ §34.1 point 2: no picture from a guess: drawable only when both fighters have approved sheets (likeness on); an unseen killer or a character's own hand is words, for now",
     /const ready = !!legendKiller && imagesEnabled\(\) && hasFeature\(profile, "likeness"\) && !!filedSheet\("sheet", victimId\)\?\.image && !!filedSheet\("sheet", legendKiller\.id\)\?\.image;/.test(A)
     && /const legendKiller = !unseen && !fell\?\.byCharacter && killerId \?/.test(A) && /\(n\?\.kind === "death" && known\(n\.victimId\) && !!deathSceneOf\(n\)\?\.state\)/.test(A));
-  check("§648: ⛔ …and it is one picture: no redraw, no second try, never kept as somebody's look",
+  check("§648: ⛔ …and it is one picture: no second try, never kept as somebody's look (a player's own drawing at their setting is §651's)",
     /regen: img\.shared \? null : \{/.test(A) && /\.\.\.\(img\.shared \? \{ lookOnly: true \} : \{\}\)/.test(A) && /if \(killer && !img\.shared\) lookOverFight\(/.test(A)
     && /if \(!img\?\.url\) \{ b\.title = img\?\.why \|\|/.test(A));
 }
@@ -48062,7 +48083,7 @@ console.log("\n── §650 · a place is painted the way its people paint (CCOD
     && /regionHomeTradition\(loc\?\.regionId \|\| loc\?\.region \|\| null, CONTENT\.traditionIndex, CONTENT\.regions, CONTENT\.substrateModel\?\.regionHomeTradition\)/.test(A)
     && /"location", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ aesthetic: placeAesthetic\(loc\), place: true \} \}\);/.test(A)
     && /promptOpts: rec => \(\{ aesthetic: rec \? placeAesthetic\(rec\) : null, place: true \}\),/.test(A)
-    && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place \}\);/.test(S)
+    && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place(?:, person: kind === "moment" && !!promptOpts\.person)? \}\);/.test(S)   // CCODE-1102
     && /aesthetic: promptOpts\.aesthetic \|\| null, place: kind === "location" && !!promptOpts\.place \}\), seedKey: nextKey/.test(S));
   check("§650: ⛔ a beat's banner may have somebody in it: it keeps the house medium in its people's palette; only the place's own picture takes the manner",
     /seed: sceneState\.setting, ratingLevel, aesthetic \}\);/.test(S) && /return locationImage\(location, \{ ratingLevel, aesthetic \}\);/.test(S)
@@ -48079,6 +48100,2119 @@ console.log("\n── §650 · a place is painted the way its people paint (CCOD
     && SH.sheetLine("powerShow", SH.craftPowerFig(ab, { backdrop: "a white room", manner: "a quiet interior painting" })).where === "a white room"
     && !/manner/.test(JSON.stringify(SH.sheetLine("powerShow", SH.craftPowerFig(ab, { manner: "a quiet interior painting" }))))
     && /manner: t \? mannerOf\(CONTENT\.visualAesthetics\?\.traditions\?\.\[t\], "showcases"\) \|\| null : null \}\);/.test(A));
+}
+
+/* ═════ §651 — A DEATH'S PICTURE AT EACH PLAYER'S OWN SETTING, AND A CARD THAT CARRIES ONLY A RATING THERE IS (CCODE-966; P168, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "Don't have death pictures made at the lowest setting. Each player has a option to redraw at their settling." So the one
+ * scene everybody keeps is drawn at the rating of the player whose game draws it first, kept with that rating; every player can draw their own
+ * at their own setting, from the same two approved sheets, and theirs is what their card shows from then on. Nobody is shown a picture drawn
+ * above their own rating: their card shows the words, and the button says "draw it at my setting". And P168: the traveller card's `rating`
+ * (CCODE-963) was never told to §245's list of what a card may carry, so main went red the first time a player published one. */
+console.log("\n── §651 · a death's picture at each player's own setting (CCODE-966) ──");
+{
+  const TR = await import("../engine/travelers.js"), PP = await import("../engine/playerprofile.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const me = { id: "ch-1", name: "Ash", level: 3 };
+
+  check("§651: ⛔ P168: a card carries a rating only when it is one there is; the published world holds no other",
+    PP.RATING_ORDER.every(r => TR.travelerCard(me, { rating: r }).rating === r)
+    && TR.travelerCard(me, { rating: "NC-17" }).rating === undefined && TR.travelerCard(me, { rating: "" }).rating === undefined
+    && Object.values(rj("world/travelers.json").travelers || {}).every(c => c.rating === undefined || PP.RATING_ORDER.includes(c.rating)));
+
+  check("§651: ⛔ the first to draw it draws at their own rating, and the world keeps that rating with it; the floor is gone",
+    /const mine = ratingCeilingNow\(\);\n\s*const drawn = await drawFight\(fight, s\.key, \{ sheets: true \}\);/.test(A)
+    && /drawnFrom: drawn\.prompt \|\| null, rating: mine \}\);/.test(A)
+    && !/sharedRatingFloor\(/.test(A));
+
+  check("§651: ⛔ nobody is shown a picture drawn above their own rating: theirs is words, and the redraw (an unrated one counts as the lowest)",
+    /const mine = viewerRatingLevel\(\), at = \(r\) => RATING_LEVEL\[r\?\.rating\] \?\? 0;/.test(A)
+    && /const above = !!kept && at\(kept\) > mine;/.test(A)
+    && /if \(s\.above\) return \{ why: "This death's picture was drawn for everyone at a rating above yours: the card tells it, and you can draw it at your own setting\.", redraw: s\.ready \};/.test(A)
+    && /redraw966 = !!\(s966\?\.above && !s966\.own && s966\.ready\)/.test(A) && /const cue = redraw966 \? "↻ draw it at my setting"/.test(A)
+    && /if \(img\?\.redraw\) img = await ownDeathScene\(item\) \|\| img;/.test(A));
+
+  check("§651: ⛔ a player's own drawing is theirs: at their rating, from the same two approved sheets, kept in their save and never pushed to the world",
+    /async function ownDeathScene\(item\) \{\n\s*const s = deathSceneOf\(item\);\n\s*if \(!s\?\.ready \|\| !s\.key\) return null;/.test(A)
+    && /const drawn = await drawFight\(fight, s\.key, \{ sheets: true, attempt: tries \}\);/.test(A)
+    && /const rec = \{ url: drawn\.url, prompt: drawn\.prompt \|\| "", kind: "battle", own: true, rating: ratingCeilingNow\(\), tries \};/.test(A)
+    && !/async function ownDeathScene[\s\S]{0,1200}pushCanonLook/.test(A));
+
+  check("§651: ⛔ …and what their card shows from then on, while it is within their rating; the one everybody has is an arrow away",
+    /const drew = key \? character\?\.battleImages\?\.\[key\] : null, own = drew\?\.own && drew\.url && at\(drew\) <= mine \? drew : null;/.test(A)
+    && /if \(s\.own\) return \{ url: s\.own\.url, prompt: s\.own\.prompt \|\| "", kind: "battle", key: s\.key, shared: true, own: true, everyone, ready: s\.ready \};/.test(A)
+    && /const everyone = s\.kept && !s\.above \? \{ url: s\.kept\.image, prompt: s\.kept\.drawnFrom \|\| "" \} : null;/.test(A)
+    && /\.\.\.\(img\.everyone\?\.url \? \[page\(img\.everyone, "the one everybody has"\)\] : \[\]\)/.test(A));
+
+  check("§651: the picture itself offers \"Draw at my setting\" whenever both sheets are there, and what it draws goes in beside it, as a redraw does",
+    /\.\.\.\(img\.shared && img\.ready \? \{ extra: \{ label: "↻ Draw at my setting"/.test(A)
+    && /\$\{it\.extra\?\.run && imagesEnabled\(\) \? `<button class="lightbox-regen" data-lbextra/.test(A)
+    && /if \(drawn\?\.url\) \{ list\.splice\(i \+ 1, 0, drawn\); i = i \+ 1; render\(\); return; \}/.test(A));
+}
+
+/* ═════ §652 — LAST GIFT'S DRAUGHT SAVES THEM IF IT HEALS ENOUGH, WHEREVER IT CAME FROM (CCODE-967; Q51 point 1, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "Starting healing draught can work too... if it can heal enough vs how much you are damaged." CCODE-948 counted only a draught
+ * written on the dead one's record, because the ordinary kit gives everybody one and would turn back every death of the first day. Now the kit counts,
+ * and what decides is the size of the wound: the blow that killed them when the record keeps one, otherwise a share of their full health
+ * (`rules.death.lastGiftWound`, 0.1). A draught that falls short is drunk, their hour is spent, and the death stands. */
+console.log("\n── §652 · Last Gift's draught, if it heals enough (CCODE-967) ──");
+{
+  const D = await import("../engine/death.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js");
+  const R = rj("content/packs/core/rules/resolution.json");
+  const draught = { name: "Healing Draught", consumable: true, effects: { health: 8 } };
+
+  check("§652: the rule is in the content, a share of full health, and full health is the sheet's own sum (healthBase + healthPerLevel × level)",
+    R.death.lastGiftWound === 0.1 && D.woundOfTheDead({}, { level: 10, rules: R }).wound === Math.round((R.npcStanding.healthBase + 10 * R.npcStanding.healthPerLevel) * 0.1)
+    && D.woundOfTheDead({}, { level: 10, rules: R }).by === "a share of their full health");
+  check("§652: ⛔ the blow that killed them wins when the record keeps one; no level to read is no wound to measure",
+    D.woundOfTheDead({ deathState: { wound: 21 } }, { level: 2, rules: R }).wound === 21 && D.woundOfTheDead({ deathState: { wound: 21 } }, { rules: R }).by === "the blow that killed them"
+    && D.woundOfTheDead({}, { rules: R }).wound === null);
+  const w = (lv) => D.woundOfTheDead({}, { level: lv, rules: R }).wound;
+  check("§652: ⛔ the ordinary draught (8) turns back a death of somebody low, and falls short on somebody high: not everybody walks back",
+    D.healsEnough(draught, w(1)).ok && D.healsEnough(draught, w(10)).ok && !D.healsEnough(draught, w(11)).ok && !D.healsEnough(draught, w(30)).ok
+    && D.healsEnough(draught, null).ok && !D.healsEnough({ name: "Bread", consumable: true, effects: { energy: 5 } }, 1).ok,
+    [1, 10, 11, 30].map(w).join(","));
+
+  const dead = () => ({ name: "Sera", status: "dead", deathState: { diedDay: 5, cause: "a blade" } });
+  const short = dead(), saved = dead();
+  const rs = D.giveLastGift(short, { currentDay: 5, rules: R, item: draught, wound: 13 }), ok = D.giveLastGift(saved, { currentDay: 5, rules: R, item: draught, wound: 8 });
+  check("§652: ⛔ a draught that falls short is drunk and the hour is spent: the death stands, and the record says by how much",
+    rs.ok && !rs.averted && short.status === "dead" && rs.gift.short?.heals === 8 && rs.gift.short?.wound === 13 && short.deathState.lastGift?.item === "Healing Draught"
+    && !D.giveLastGift(short, { currentDay: 5, rules: R, item: draught, wound: 1 }).ok);
+  check("§652: …and one that heals enough turns it back, as before",
+    ok.averted && saved.status === "active" && !ok.gift.short && !saved.deathState);
+  check("§652: ⛔ a draught that falls short is not a craft's payment: nothing is rolled on top of the drink",
+    !D.giveLastGift(dead(), { currentDay: 5, rules: R, item: draught, wound: 20, craft: { name: "Mend", chance: 100, roll: 1 } }).averted);
+
+  const arm = A.slice(A.indexOf('} else if (kind === "last_gift") {'), A.indexOf('} else if (kind === "retrieve") {'));
+  check("§652: ⛔ the wiring: the dead one's kit now includes the ordinary one, the wound is theirs, and the line says what it healed against what it wanted",
+    /cfg: CONTENT\.rules\?\.npcStanding \|\| \{\} \}\)/.test(A)
+    && /const hurt = woundOfTheDead\(ent, \{ level: opposerFor\(who\)\?\.level \?\? null, rules: CONTENT\.rules \}\);/.test(arm)
+    && /wound: item \? hurt\.wound : null \}\);/.test(arm)
+    && /why = short \? ` \(they drink the \$\{res\.gift\.item\}: it heals \$\{short\.heals\}, and the wound wants \$\{short\.wound\}\)`/.test(arm)
+    && /a draught saves them only if it heals enough for how badly they were hurt\./.test(G));
+}
+
+/* ═════ §653 — OPEN TO ROMANCE, AND HARD WITH SOMEBODY ALREADY WITH SOMEONE (CCODE-968; Q51 point 3, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "People in play ate open to be romanced. It would be difficult for many that are already married or with someone though."
+ * The first half is CCODE-960's default and stands. The second is new: who somebody is already with is read from the record (what play said, the
+ * content's `with`, or an authored tie naming a spouse or partner), never guessed. For them each romantic stage's floor is half again as high, to
+ * the top of the scale, so it is hard and never barred; a stage reached anyway is recorded as strain on their duty to the one they are with. The
+ * storyteller can say who somebody is with (`npcUpdates.with`), and at a flirt it is told what it costs them. The draw (2 lower) waits for §30c. */
+console.log("\n── §653 · open to romance, and hard with somebody already with someone (CCODE-968) ──");
+{
+  const N = await import("../engine/npcs.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js");
+  const R = rj("content/packs/core/rules/resolution.json");
+
+  check("§653: ⛔ who they are with is what the record says: play first (\"\" says nobody), then the content's `with`, then an authored tie naming a spouse or partner",
+    N.withSomeone({ with: "Ilse" })?.with === "Ilse" && N.withSomeone({ with: "Ilse" }).by === "the story"
+    && N.withSomeone({ with: "" }, { authored: { with: "Tom" } }) === null
+    && N.withSomeone({}, { authored: { with: "Tom" } })?.with === "Tom"
+    && N.withSomeone({}, { authored: { kin: [{ line: "her husband, who keeps the ferry" }] } })?.by === "the record"
+    && N.withSomeone({}, { authored: { relationships: { brann: "betrothed since the thaw" } } }) !== null);
+  check("§653: ⛔ …never a tie that is over, a partner in work, or a word that only sounds like one",
+    N.withSomeone({}, { authored: { kin: [{ line: "her late husband" }, { line: "widowed in the flood, his wife never found" }] } }) === null
+    && N.withSomeone({}, { authored: { relationships: { a: "his trading partner in the salt run" } } }) === null
+    && N.withSomeone({}, { authored: { relationships: { a: "party-member; shared the Silent Door" } } }) === null
+    && N.withSomeone({ name: "Sol" }) === null && N.withSomeone(null) === null);
+
+  check("§653: ⛔ the floors are half again as high, to the top of the scale: hard, never barred; free, they are as they were",
+    R.bond.withSomeone.floorScale === 1.5
+    && ["courting", "together", "committed", "partner"].map(s => N.stageFloor(s, { rules: R, taken: true })).join(",") === "3,6,9,10"
+    && ["courting", "together", "committed", "partner"].map(s => N.stageFloor(s, { rules: R })).join(",") === "2,4,6,8");
+
+  const ch = { name: "Vell", sex: "female" };
+  const tam = () => ({ id: "tam", name: "Tam", sex: "male", age: 30, relationship: 4, bondType: "romantic", bondStage: "courting", with: "Ilse", history: [] });
+  const t1 = tam(), r1 = N.advanceBond(t1, { bondStage: "together" }, R, 7, { character: ch });
+  const t2 = { ...tam(), relationship: 6 }, r2 = N.advanceBond(t2, { bondStage: "together" }, R, 8, { character: ch });
+  const free = { ...tam(), with: "" }, r3 = N.advanceBond(free, { bondStage: "together" }, R, 9, { character: ch });
+  check("§653: ⛔ in play the stage waits for the higher floor and says why; it goes ahead once the bond is there, and that is strain on their duty to the one they're with",
+    !r1.changed && t1.bondStage === "courting" && /they are with Ilse, and it is harder/.test(t1.history.at(-1))
+    && r2.changed && t2.bondStage === "together" && t2.dutyStrain?.[0]?.to === "Ilse" && t2.dutyStrain[0].stage === "together" && t2.dutyStrain[0].day === 8
+    && r3.changed && free.bondStage === "together" && !free.dutyStrain);
+  check("§653: …and it is open: somebody with someone still passes the gate",
+    N.romanceable(tam(), ch).ok);
+
+  const reg = { tam: { id: "tam", name: "Tam", history: [], knownFacts: [], skillsObserved: [], relationship: 0 } };
+  const said = (u) => { try { N.applyNpcUpdates({ npcRegistry: reg }, [{ op: "update", npcId: "tam", ...u }], { day: 4 }); } catch { /* the reader below says */ } return reg.tam; };
+  const w1 = said({ with: "Ilse" }).with, h1 = reg.tam.history.at(-1), w2 = said({ with: "" }).with, h2 = reg.tam.history.at(-1);
+  check("§653: the storyteller may say who somebody is with, and that they no longer are; the schema asks for it by name",
+    w1 === "Ilse" && h1 === "[d4] With Ilse." && w2 === "" && h2 === "[d4] No longer with Ilse." && N.withSomeone(reg.tam) === null
+    && /"with": "who THEY are married to or with \(somebody other than the character\), by name, once the story has said so; \\"\\" when they no longer are\. It makes a romance with the character hard, never impossible"/.test(G)
+    && /if \(typeof u\.with === "string"\) \{/.test(rd("engine/npcs.js")));
+  check("§653: ⛔ at a flirt the storyteller is told they are with someone, and that it is hard, not barred",
+    /const taken = g\.ok \? withSomeone\(p, \{ authored: CONTENT\.npcs\?\.\[p\.id\] \|\| null \}\) : null;/.test(A)
+    && /A romance with \$\{character\.name\} is not barred, and it is hard: they hesitate, it costs them, and each step takes more than it would with somebody free\./.test(A));
+}
+
+/* ═════ §654 — TEN DAYS' FOOD IS TEN DAYS, AND A MEAL EATS A MEAL (CCODE-969; Aevi's P170, F400) ═════
+ * Maren carried "Ten Days' Provisions" and the card said one ration, nineteen short: only figures were read, so the words were worth the two days of
+ * any ration. And one ration eaten took one whole item, so the first meal ate the bag; the pack's own Consume did the same in one tap. Now number
+ * words count, from the name and from what the description says it feeds; eating takes days off what a stack holds, and an opened bag keeps the
+ * rest; Consume on a bag of several days eats one of them; and the card says what a ration is. */
+console.log("\n── §654 · ten days' food is ten days, and a meal eats a meal (CCODE-969) ──");
+{
+  const J = await import("../engine/journeyplan.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const R = rj("content/packs/core/rules/resolution.json");
+  const per = J.journeyRules(R).daysPerProvision || 2;
+  const d = (name, description) => J.provisionDays({ name, description }, R);
+
+  check("§654: ⛔ number words count as figures do: ten days', a week's, a fortnight's, two weeks'",
+    d("Ten Days' Provisions") === 10 && d("A Week's Rations") === 7 && d("a fortnight's biscuit") === 14 && d("Two Weeks' Hardtack") === 14
+    && d("Road Rations (10 days)") === 10 && d("Trail Provisions") === per,
+    [d("Ten Days' Provisions"), d("A Week's Rations"), d("a fortnight's biscuit"), d("Two Weeks' Hardtack")].join(","));
+  check("§654: ⛔ the description counts only for what it says it feeds, never for how long it keeps",
+    d("Biscuit Sack", "enough for twelve days on the road") === 12 && d("Dried Fish", "keeps for a month in the salt") === per
+    && d("Oat Bag", "feeds a rider and a horse for five days") === 5);
+
+  const bag = () => ({ inventory: [{ name: "Ten Days' Provisions", qty: 1 }] });
+  const b1 = bag(), before = J.provisionsCarried(b1, R), ate = J.eatProvisionsOn(b1, 1, R);
+  check("§654: ⛔ Maren's bag reads 5 rations, and after one is eaten (a two-day leg) it reads 4, with the rest still in it",
+    before === 10 / per && ate === 1 && J.provisionsCarried(b1, R) === 10 / per - 1 && b1.inventory.length === 1 && b1.inventory[0].daysLeft === 10 - per,
+    JSON.stringify(b1.inventory));
+  const st = { inventory: [{ name: "Road Rations (10 days)", qty: 2 }, { name: "Trail Provisions", qty: 1 }] };
+  J.eatProvisionsOn(st, 3, R);
+  check("§654: ⛔ a stack keeps its whole ones and one opened one; it goes when it is empty, and then the next stack is eaten",
+    st.inventory[0].qty === 2 && st.inventory[0].daysLeft === 20 - 3 * per - 10 && J.eatProvisionsOn(st, 100, R) === Math.round((20 - 3 * per + per) / per) && st.inventory.length === 0,
+    JSON.stringify(st.inventory));
+
+  const me = { health: 5, maxHealth: 10, energy: 0, maxEnergy: 50, inventory: [{ name: "Ten Days' Provisions", qty: 1, consumable: true, effects: { energy: 15 } }, { name: "Salt Fish and Bread", qty: 1, consumable: true, effects: { energy: 15 } }] };
+  const ate1 = J.eatADayFrom(me, me.inventory[0], R);
+  check("§654: ⛔ the pack's Consume on a bag of several days eats one day, has the meal once, and says what is left; a single meal is used whole, as before",
+    ate1?.daysLeft === 9 && me.energy === 15 && me.inventory[0].daysLeft === 9 && J.eatADayFrom(me, me.inventory[1], R) === null
+    && /const day = eatADayFrom\(character, item, CONTENT\.rules, CONTENT\.items \|\| \{\}\);\n\s*const fx = day \? day\.fx : consumeItem\(character, name\);/.test(A)
+    && /You eat a day's worth of the \$\{name\}/.test(A));
+  check("§654: the card says what a ration is",
+    J.rationWords(R) === `a ration is ${per === 1 ? "a day's" : `${per} days'`} food`
+    && / — you carry \$\{have\}\$\{have < need \? ` \(\$\{need - have\} short\)` : ""\}; \$\{rationWords\(rules\)\}/.test(rd("engine/journeyplan.js")));
+}
+
+/* ═════ §655 — A HORSE HIRED IN THE STORY IS ON THE ROAD (CCODE-970; Aevi's P164, F392, F402) ═════
+ * Maren paid 13 scrip at the yard and the telling put a grey mare's reins in her hand; no passageOps came, in three tellings, and the card said "38.4
+ * days on foot". Asked out of character, the GM said the hire was "already on your record", which it wasn't, and that it couldn't change the card from
+ * there, which it could. And on Day 11 the fact of the hire was ended with the words "the hire is now in force". Now, with a road planned and nobody on
+ * record to carry them: a ride hired or lent in the act or the telling, with money paid this turn, is put on the road by the engine and said so;
+ * without money the storyteller is asked on the next turn. The ask is told it can, and that a hire is on record only when the context says so. And
+ * an agreement that comes into force isn't ended. */
+console.log("\n── §655 · a horse hired in the story is on the road (CCODE-970) ──");
+{
+  const P = await import("../engine/pace.js"), F = await import("../engine/facts.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js"), REG = rd("engine/gm_registry.js");
+  const yard = "She sweeps the row of coin into her palm, marks a slate, and points to a lean grey mare. \"Bring her back to Hesper Dunn at the Grief House yard.\"";
+
+  check("§655: ⛔ Maren's yard, read back: the mare is hired, and the one named in it lends her",
+    P.rideTold({ planned: true, narration: yard, people: [{ name: "Hesper Dunn" }] })?.by === "Hesper Dunn"
+    && P.rideTold({ planned: true, narration: "Hesper puts the reins of the grey mare in your hand.", people: ["Hesper Dunn"] })?.words === "Hesper puts the reins of the grey mare in your hand."
+    && !!P.rideTold({ planned: true, act: "I pay the yard-keeper for the hire of the grey mare" }));
+  check("§655: ⛔ …and never a horse bought to keep, an offer not taken, no road planned, somebody already on record, or a turn that sent passageOps",
+    P.rideTold({ planned: true, narration: "You buy a grey riding horse to keep." }) === null
+    && P.rideTold({ planned: true, narration: "\"If you want a horse, I could hire you one,\" she says." }) === null
+    && P.rideTold({ planned: false, narration: yard }) === null && P.rideTold({ planned: true, carried: true, narration: yard }) === null
+    && P.rideTold({ planned: true, narration: yard, passageOps: [{ op: "lend", by: "Hesper Dunn", how: "ride" }] }) === null
+    && P.rideTold({ planned: true, narration: "The road runs on toward the hills." }) === null);
+  check("§655: ⛔ with money paid this turn the engine puts it on the road and says so; without, the storyteller is asked next turn",
+    /const paidNow = \(character\._exchangeReceipts \|\| \[\]\)\.some\(x => x\?\.settled && \/\^\(\?:pay\|buy\)\$\/\.test\(x\.op \|\| ""\)\);/.test(A)
+    && /if \(!paidNow\) \{ character\._rideTold = \{ words: r\.words, by: r\.by \|\| payee \}; return; \}/.test(A)
+    && /applyPassageOps\(character, \[\{ op: "lend", by: r\.by \|\| payee \|\| "the one you hired it from", how: "ride" \}\]/.test(A)
+    && A.indexOf("character._exchangeReceipts = rec.filter(") < A.indexOf("const paidNow = (character._exchangeReceipts")
+    && /rideToldForGM\(env\.character\?\._rideTold\)/.test(REG)
+    && /send "passageOps": \[\{"op":"lend","by":"Hesper Dunn","how":"ride"\}\] in this reply/.test(P.rideToldForGM({ words: yard, by: "Hesper Dunn" })) && P.rideToldForGM(null) === null);
+  check("§655: ⛔ the ask can put it on the road, and is never to say a hire is on record when the context doesn't",
+    /And WHO CARRIES THEM \(passageOps\): somebody has agreed to carry\nthem, or hired or lent them something to ride/.test(G.replace(/\r\n/g, "\n"))
+    && /A hire is on their\nrecord ONLY when the context says somebody "has agreed to carry them"; if it doesn't say so, nothing is, and never tell them it is\./.test(G.replace(/\r\n/g, "\n")));
+
+  const c = { establishedFacts: [{ id: "f207", text: "Hesper Dunn hired Maren Tollaway a grey mare", day: 10 }] };
+  const n1 = F.applyFactUpdates(c, [{ op: "resolve", text: "Hesper Dunn hired Maren Tollaway a grey mare", how: "the hire is now in force" }], { day: 11 });
+  const kept = !c.establishedFacts[0].ended;
+  F.applyFactUpdates(c, [{ op: "resolve", text: "Hesper Dunn hired Maren Tollaway a grey mare", how: "the mare was brought back to the yard" }], { day: 12 });
+  check("§655: ⛔ an agreement that comes into force isn't over: that end is refused and said why; the day it stops, it ends",
+    kept && JSON.stringify(n1).includes("hasn't ended") && c.establishedFacts[0].ended?.day === 12
+    && /An agreement that comes into force, is kept or is being acted on has NOT ended: a hire in force is still a hire\./.test(G));
+}
+
+/* ═════ §656 — A ROOM OF THIS TOWN IS THIS TOWN'S, AND A ROOM ELSEWHERE IS A MOVE (CCODE-971; Aevi's P173, F409, and P109's F410) ═════
+ * Wellspring, Day 11: the telling put "The Net-Lofts" in "the far landing". That name found the ghost town `gen-the-far-landing-of-the-chain-ferry`, a day
+ * and a half off, before the room of Wellspring called The Far Landing, so the lofts were filed in the ghost; then a move to the lofts, a known sub-place,
+ * skipped both questions (did they ask, is it a road) and carried Maren there with no card, and the road home wrote over her plan for the Grief House.
+ * Now: a named parent is looked for among the rooms of the place they are in first; a room is found here first; "a sub-place is never a move" holds for a
+ * sub-place of here only; and a road nobody asked for doesn't write over the one they planned. And P109: far words in what is said aloud, or in another
+ * part of the sentence, don't make a step a journey. */
+console.log("\n── §656 · a room of this town is this town's (CCODE-971) ──");
+{
+  const PL = await import("../engine/places.js"), I = await import("../engine/intent.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const ghost = "gen-the-far-landing-of-the-chain-ferry";
+  const save = () => ({ placeMemory: { wellspring: { visits: 3, notes: [], flags: {}, subPlaces: { "the-far-landing": { name: "The Far Landing", parentId: "wellspring" } } }, [ghost]: { visits: 1, notes: [], flags: {} } } });
+  const resolve = (n) => (/far landing/i.test(n) ? ghost : null);
+  const c = save();
+  PL.applyPlaceUpdates(c, "wellspring", [{ subPlace: { name: "The Net-Lofts", parent: "The Far Landing" } }], { day: 11, resolveLocationId: resolve, locations: {} });
+  check("§656: ⛔ Maren's two ops, replayed: the lofts are Wellspring's, inside its Far Landing, and nothing is filed in the ghost",
+    c.placeMemory.wellspring.subPlaces["the-net-lofts"]?.parentId === "wellspring" && c.placeMemory.wellspring.subPlaces["the-net-lofts"].within === "The Far Landing"
+    && !c.placeMemory[ghost].subPlaces && !c.placeMemory.wellspring._containmentNotes
+    && PL.findSubPlaceParent(c, "The Net-Lofts", { here: "wellspring" })?.parentId === "wellspring");
+  const d = save();
+  PL.applyPlaceUpdates(d, "wellspring", [{ subPlace: { name: "The Back Room", parent: "The Far Landing Of The Chain Ferry Inn" } }], { day: 11, resolveLocationId: () => "elsewhere", locations: {} });
+  check("§656: …a parent that is no room here still goes where the fiction named it, and says so",
+    d.placeMemory.elsewhere?.subPlaces?.["the-back-room"]?.parentId === "elsewhere" && /was placed in elsewhere/.test(d.placeMemory.wellspring._containmentNotes?.[0] || ""));
+  const both = { placeMemory: { [ghost]: { subPlaces: { "the-net-lofts": { name: "The Net-Lofts", parentId: ghost } } }, wellspring: { subPlaces: { "the-net-lofts": { name: "The Net-Lofts", parentId: "wellspring" } } } } };
+  check("§656: ⛔ a room is found in the place they stand in first, whichever other place holds one of that name",
+    PL.findSubPlaceParent(both, "The Net-Lofts").parentId === ghost && PL.findSubPlaceParent(both, "The Net-Lofts", { here: "wellspring" }).parentId === "wellspring"
+    && /const subParent = findSubPlaceParent\(character, moveRef, \{ here: character\.currentLocationId \}\);/.test(A));
+
+  check("§656: ⛔ a sub-place is never a move only when it is a sub-place of here: one under another place is asked about, and may be a road",
+    /const subHere = !!subParentId && subParentId === character\.currentLocationId;/.test(A)
+    && /!askedToTravel\n\s*&& !subHere && !wgRoute && isConsequentialMove\(/.test(A)
+    && /if \(destId && destId !== character\.currentLocationId && !subHere && !wgRoute\) \{/.test(A));
+  check("§656: ⛔ a road nobody asked for doesn't write over the one they planned: it is said, and the plan stays",
+    /const keeps971 = plan387 && !askedToTravel && character\.journey && !character\.journey\.underway && character\.journey\.destId && character\.journey\.destId !== destId;/.test(A)
+    && /Your road to \$\{character\.journey\.destName \|\| "where you planned"\} is still the one planned\./.test(A));
+
+  check("§656: ⛔ P109: what is said aloud is not where they go, and only the part naming the place says how far it is",
+    I.isNearStep("the ferry landing", "I lead the mare down to the ferry landing. \"One more crossing before my road.\"") === true
+    && I.isNearStep("the ferry landing", "I lead the mare down to the ferry landing, then on to the road south") === true
+    && I.isNearStep("Millbrook", "take the road to Millbrook") === false && I.isNearStep("the ferry landing", "I take the road to the ferry landing") === false);
+}
+
+/* ═════ §657 — "UNTIL THE LIGHT GOES" IS EVENING (CCODE-972; Aevi's P167, F394) ═════
+ * Dawn, "I copy until the light goes", told to lamplight: the header said hour 16, afternoon, and the next beat, with the evening bells in it, was afternoon
+ * too. Copying isn't waiting, so the hour the act named was never read, and "the light goes" wasn't an hour at all. Now any act of their own runs to a part
+ * of the day it names, unless it is said to or of somebody else, asked or remembered; "the light goes", "last light" and bare "dark" are the evening's first
+ * hour. A named bell or a thing to come still needs a wait. */
+console.log("\n── §657 · until the light goes is evening (CCODE-972) ──");
+{
+  const T = await import("../engine/tocome.js");
+  const dawn = 4 * 24 + 6, at = (s, n = dawn) => { const h = T.waitsUntil(s, n); return h == null ? null : h - Math.floor(n / 24) * 24; };
+  check("§657: ⛔ Maren's act, replayed at dawn, ends at the evening's first hour; so do \"till dark\", \"until dusk\" and \"until last light\"",
+    at("I copy until the light goes") === 18 && at("I copy till dark") === 18 && at("Work on the map until dusk") === 18 && at("I mend the nets until last light") === 18
+    && T.whenIs("until the light goes", dawn)?.part === "evening");
+  check("§657: …and any act of theirs to a named part of the day, never one asked of somebody else, a question, a promise or a memory",
+    at("I copy the map until noon") === 12 && at("I ask her to stay until dusk") === null && at("Can I copy until the light goes?") === null
+    && at("I promise to guard it until dawn", 10) === null && at("I remember copying until dusk") === null);
+  check("§657: …while the waits already read are read as before",
+    T.waitsUntil("Sleep until first light", 22.75) === 30 && T.waitsUntil("Wait until dusk", 10) === 18 && T.waitsUntil("Let her sleep until dawn", 82) === null
+    && T.waitsUntil("I hold her hand until she sleeps", 82) === null && T.waitsUntil("Ask Aubade if we may stay until dawn", 22.75) === null);
+}
+
+/* ═════ §658 — FOOD EATEN IN THE STORY LEAVES THE PACK (CCODE-973; Aevi's P166, F393) ═════
+ * Maren shared out her Salt Fish and Bread and ate; it was told as eaten, and the item and its +15 energy stayed in the pack. Now a consumable the act says
+ * THEY eat, drink or share out, by name, when the telling has somebody eating, and the storyteller took none away, is taken (a bag of several days gives one
+ * day) and does what eating it does; the beat says "Salt Fish and Bread: eaten". Not a draught given to somebody else, a question, "later", or a telling
+ * where nobody eats. And Ask GM hires no horse. */
+console.log("\n── §658 · food eaten in the story leaves the pack (CCODE-973) ──");
+{
+  const I = await import("../engine/inventory.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const inv = [{ name: "Salt Fish and Bread", consumable: true, effects: { energy: 15 } }, { name: "Healing Draught", consumable: true }, { name: "Ten Days' Provisions", consumable: true }, { name: "Rope" }];
+  const told = "You break the bread and pass the fish round, and everyone eats.";
+  const eaten = (act, narration = told, removed = []) => I.eatenInStory({ act, narration, inventory: inv, removed }).map(i => i.name).join("|");
+  check("§658: ⛔ Maren's act, replayed: the Salt Fish and Bread is eaten, by its name or most of it",
+    eaten("I share out the salt fish and bread and eat with them.") === "Salt Fish and Bread" && eaten("I share the fish and bread with Wenna") === "Salt Fish and Bread"
+    && eaten("We eat from the provisions", "You eat by the fire.") === "Ten Days' Provisions" && eaten("I drink the healing draught", "You drink it down.") === "Healing Draught");
+  check("§658: …and never a draught put to somebody else's lips, a question, food kept for later, a telling where nobody eats, or what the storyteller already took",
+    eaten("I press the healing draught to her lips and she drinks.") === "" && eaten("Should I eat the salt fish and bread?") === "" && eaten("I save the salt fish and bread for later") === ""
+    && eaten("I eat the salt fish and bread", "You reach for it, but Wenna stops you.") === "" && eaten("I eat the salt fish and bread", told, ["Salt Fish and Bread"]) === "" && eaten("I eat some bread") === "");
+  check("§658: ⛔ the turn takes it, a day of a bag or the whole thing, does what eating it does, and says so; never in Ask GM",
+    /if \(!ask\) for \(const it of eatenInStory\(\{ act: playerWords \|\| "", narration: turn\.narration \|\| "", inventory: character\.inventory \|\| \[\], removed: d\.inventoryRemove \|\| \[\] \}\)\) \{/.test(A)
+    && /day = eatADayFrom\(character, it, CONTENT\.rules, CONTENT\.items \|\| \{\}\), fx = day \? day\.fx : consumeItem\(character, it\.name\);/.test(A)
+    && /_invNotes\.push\(`\$\{nm\}: eaten/.test(A) && A.indexOf("eatenInStory({ act: playerWords") < A.indexOf("if (_invNotes.length) turn.narration ="));
+  check("§658: …and a question out of character hires no horse (CCODE-970's net)", /applyStep\("passageOps", \(\) => \{\n\s*if \(ask\) return;/.test(A));
+}
+
+/* ═════ §659 — AN ORDINARY DEAL DOESN'T REACH BEYOND YOU (CCODE-974; Aevi's P171) ═════
+ * Leaving a name at a door as surety for a horse came with "🌍 This would reach beyond you". The card is for what somebody else would notice. Now the
+ * storyteller is told to say which place, power or person another player could meet is changed, and never to mark an ordinary promise, hire, purchase,
+ * loan, debt or surety; and the engine holds back only what still reads as a change: a broken bridge still reaches. */
+console.log("\n── §659 · an ordinary deal doesn't reach beyond you (CCODE-974) ──");
+{
+  const I = await import("../engine/intent.js");
+  const A = rd("app.js"), G = rd("engine/gm.js");
+  check("§659: ⛔ the surety for the mare, replayed, raises no card; a broken bridge, a warband on the march and an unmarked row as before",
+    I.reachesBeyond({ what: "Maren Tollaway left her name at the Grief House door as surety for a hired grey mare", impactsLocal: true }) === false
+    && I.reachesBeyond({ what: "Maren broke the rope bridge over the Chain Ferry gorge", impactsLocal: true }) === true
+    && I.reachesBeyond({ what: "a warband was paid to march on Wellspring", impactsLocal: true }) === true
+    && I.reachesBeyond({ what: "x", impactsLocal: "false" }) === false && I.reachesBeyond({ what: "x" }) === false
+    && I.splitLedgerEvents([{ what: "a", impactsLocal: true }, { what: "b" }, { what: "paid the ferryman his fare", impactsLocal: true }]).hold.length === 1);
+  check("§659: …where the row is written and where it is held, by the same reader, and the storyteller is told",
+    /impactsLocal: reachesBeyond\(e\),/.test(A) && /\(reachesBeyond\(e\) \? hold : pass\)\.push\(e\)/.test(rd("engine/intent.js"))
+    && /Never for an ordinary promise, hire, purchase, loan, debt or a name left as surety/.test(G) && /materially reach ANOTHER character's immediate area/.test(G));
+}
+
+/* ═════ §660 — THE CHARACTER'S OWN NAME, IN THEIR OWN MOUTH (CCODE-975; Aevi's P169, F399, S70) ═════
+ * Typed "Maren Tollaway, a mapmaker", told "Marren Tollaway, a mapmaker", and "I'm Marren" the turn after, three times. The registry's repair couldn't: the same
+ * reply named Ilsabet Marren Quay, so "Marren" was a name being minted. Now a word one letter off their first name, with the same first letter, is set right
+ * where it is theirs (before their surname, after "I'm", "my name is", "call me"), and never when it is the first name of somebody they know or are meeting. */
+console.log("\n── §660 · the character's own name in their own mouth (CCODE-975) ──");
+{
+  const N = await import("../engine/npcs.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const ch = { name: "Maren Tollaway", npcRegistry: { w: { name: "Wenna Holt" }, m: { name: "Maron Pell" } } };
+  const told = "\"Marren Tollaway, a mapmaker,\" you say. Ilsabet Marren Quay nods. \"I'm Marren,\" you tell Wenna. Maron Pell laughs. \"I'm Maron.\" Karen Tollaway waves.";
+  const r = N.correctOwnName(told, ch, { others: ["Ilsabet Marren Quay"] });
+  check("§660: ⛔ the two tellings, replayed, say Maren; Ilsabet Marren Quay, Maron and Karen keep their names",
+    r.text === "\"Maren Tollaway, a mapmaker,\" you say. Ilsabet Marren Quay nods. \"I'm Maren,\" you tell Wenna. Maron Pell laughs. \"I'm Maron.\" Karen Tollaway waves." && r.fixed.length === 2);
+  check("§660: …a one-word name is set right only after \"I'm\", and a short one never",
+    N.correctOwnName("My name is Vel, and I'm Velll", { name: "Vell" }).text === "My name is Vell, and I'm Vell" && N.correctOwnName("I'm Ana", { name: "Ann" }).fixed.length === 0);
+  check("§660: ⛔ the telling and its summary, before they are stored or shown, beside the registry's repair",
+    /for \(const k of \["narration", "summary"\]\) \{\n\s*const own = typeof turn\[k\] === "string" \? correctOwnName\(turn\[k\], character, \{ others: others975 \}\) : null;/.test(A)
+    && A.indexOf("const nameFix = correctKnownNames(") < A.indexOf("correctOwnName(turn[k]"));
+}
+
+/* ═════ §661 — A CRAFT IS IN THEIR HANDS VERB BY VERB (CCODE-976; Aevi's P172, F408) ═════
+ * Steady the Soul empowers and resists on Presence and heals on Rapport. Level Up's pool gave the model the better hand ("rolls Rapport 7, strong for them"),
+ * and the suggestion was sold on a gap its Presence verbs fill, at Presence 4. Now a craft whose verbs roll on different hands says each, first verb first
+ * (what a choice rolls when nothing names another), and the chance its first verb lands here. */
+console.log("\n── §661 · a craft's hand, verb by verb (CCODE-976) ──");
+{
+  const F = await import("../engine/functions.js"), P = await import("../engine/progression.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), R = rj("content/packs/core/rules/resolution.json");
+  const sheet = rj("content/packs/core/abilities/reach_mechanical_spiritual.json"), ab = (Array.isArray(sheet) ? sheet : sheet.abilities || Object.values(sheet)).find(a => a?.id === "steady_soul");
+  const maren = { subAttributes: { presence: 4, rapport: 7, strength: 5, agility: 5, reason: 5, insight: 5, craft: 5, wits: 5 } };
+  const hands = F.handsFor(maren, P.craftRolls(ab, R.craftSubAttributes));
+  check("§661: ⛔ Steady the Soul, for Presence 4 and Rapport 7: empower and resist on Presence, WEAK, named first; heal on Rapport",
+    !!ab && hands.length === 2 && hands[0].sub === "presence" && hands[0].verbs.join(",") === "empower,resist" && hands[0].side === "weak" && hands[1].sub === "rapport" && hands[1].verbs.join(",") === "heal",
+    JSON.stringify(hands));
+  check("§661: …nothing to say without the hands to say it of",
+    F.handsFor({}, P.craftRolls(ab, R.craftSubAttributes)).length === 0 && F.handsFor(maren, null).length === 0);
+  check("§661: ⛔ the pool line says it verb by verb when the hands differ, the one hand otherwise, and the chance here",
+    /const rolls = \(hands\.length > 1 \? `rolls \$\{hands\.map\(h => `\$\{h\.verbs\.length \? `\$\{h\.verbs\.map\(plainId\)\.join\(", "\)\}: ` : ""\}\$\{said\(h\)\}`\)\.join\("; "\)\}` : hand \? `rolls \$\{said\(hand\)\}` : "rolls —"\) \+ \(Number\.isFinite\(here\) \? ` · \$\{here\}% here` : ""\);/.test(A)
+    && /here = \(\(\) => \{ try \{ return craftChanceHere\(ab, null\)\?\.chance; \} catch \{ return null; \} \}\)\(\)/.test(A));
+}
+
+/* ═════ §662 — A CHOICE THAT BREAKS THEIR WORD SAYS SO (CCODE-977; Aevi's P174, F411) ═════
+ * Two lines after "The rest of it is Verity's", the first choice offered was to tell Wenna what Verity had answered, at 95 in a hundred, unmarked, while the
+ * record held Maren's promise to carry the word "without saying what Verity answered". Offered as that, it's fair. Now the storyteller may mark a choice
+ * "breaks", and a choice that tells what one of the character's own open promises keeps back carries the line either way. Somebody else's secret carries nothing. */
+console.log("\n── §662 · a choice that breaks their word says so (CCODE-977) ──");
+{
+  const T = await import("../engine/tocome.js"), G = await import("../engine/gm.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), GS = rd("engine/gm.js");
+  const maren = { name: "Maren Tollaway", establishedFacts: [{ id: "f215", text: "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered, without saying what Verity answered; Verity will tell Wenna that part herself." }] };
+  check("§662: ⛔ that turn, replayed: telling Wenna what Verity answered breaks her word to Verity",
+    T.breaksWord({ label: "Tell Wenna what Verity answered" }, maren)?.line === "this breaks your word to Verity" && !!T.breaksWord({ label: "Tell Wenna what Verity had answered Dellan" }, maren));
+  check("§662: …and carrying the word she promised, a question, another's answer, a promise kept or ended, and a secret nobody asked her to keep carry nothing",
+    T.breaksWord({ label: "Tell Wenna that Dellan asked after the boat" }, maren) === null && T.breaksWord({ label: "Ask Wenna what Verity answered?" }, maren) === null
+    && T.breaksWord({ label: "Tell Wenna what Brannoc answered" }, maren) === null
+    && T.breaksWord({ label: "Tell Wenna what Verity answered" }, { name: "Maren", establishedFacts: [{ ...maren.establishedFacts[0], ended: { day: 12 } }] }) === null
+    && T.breaksWord({ label: "Tell Wenna what Verity answered" }, { name: "Maren", establishedFacts: [{ text: "Verity answered that the boat had gone out." }] }) === null);
+  check("§662: ⛔ the storyteller may mark it, and the button says it, by that mark or by the record",
+    /"breaks": "when this goes against the character's own word/.test(GS) && /Breaking their word is a fair thing to offer, if it is offered as that/.test(GS)
+    && /breaks: raw\?\.breaks && !\/\^\(\?:null\|none\|nothing\|no\|false\)\$\/i\.test/.test(GS)
+    && /const bw = c\.breaks \? \{ line: `this breaks \$\{c\.breaks\}` \} : breaksWord\(c, character\); if \(bw\) abilityHtml \+= `<span class="spend-tag breaks-tag"/.test(A));
+}
+
+/* ═════ §663 — WHERE A LEGEND FELL IS MARKED ON THE REGION MAP TOO (CCODE-978; Aevi's P165, F397's other half) ═════
+ * A legend dead at Wellspring was marked ☠ on the globe (CCODE-962) and on nothing else: the Map button opens the region, which had no mark, and the place's
+ * card didn't say who fell there. Now one reader (`fallenAtPlaces`) feeds the globe's mark, the region map's, and a line on the place card. */
+console.log("\n── §663 · where a legend fell, on the region map (CCODE-978) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n"), Fa = await import("../engine/fallen.js");
+  const marks = Fa.fallenMarks([{ name: "Sister Alder", where: { real: true, id: "wellspring" } }, { name: "Orrin", where: { real: true, id: "wellspring" } }, { name: "Nobody", where: { real: false, id: "x" } }]);
+  check("§663: the marks are by place, and only where the place is real", marks.get("wellspring")?.join(",") === "Sister Alder,Orrin" && !marks.has("x"));
+  check("§663: ⛔ the region map marks it, beside the other marks a place carries",
+    /const fallen978 = fallenAtPlaces\(\);/.test(A) && /if \(m\.heard && fallen978\.has\(m\.id\)\) \{ ctx\.save\(\);[^\n]*ctx\.fillText\("☠"/.test(A)
+    && A.indexOf("const fallen978 = fallenAtPlaces()") > A.indexOf("function paintRegionMap(") && A.indexOf("const fallen978 = fallenAtPlaces()") < A.indexOf("function wireRegionGroundMap("));
+  check("§663: ⛔ and the place's card says who fell there, for a place they know of",
+    /const fell = known \? fallenAtPlaces\(\)\.get\(l\.id\) \|\| \[\] : \[\]; return fell\.length \? `<span class="rep-band" title="A legend died here">☠/.test(A)
+    && /function fallenAtPlaces\(\) \{\n\s*try \{ return fallenMarks\(fallenOf\(/.test(A));
+}
+
+/* ═════ §664 — WHAT'S LEFT OF A DEATH AS AN EVENT (CCODE-979; Q18, spec §29 points 1, 3 and 5) ═════
+ * CCODE-961 to 963 gave a death its card, the Fallen list, the marker and the one shared scene. Still missing: what they leave unfinished, the name the killer
+ * earns, the road back with who would walk it, the world reacting in the next tellings, and a return told with the weight of a death (it never even said
+ * who came back). Each from the record: the legend's own `wants`, the killer's hardest kill (`career.bestFoe`), `retrievalWanted` and the odds table. */
+console.log("\n── §664 · what's left of a death as an event (CCODE-979) ──");
+{
+  const F = await import("../engine/fallen.js");
+  const A = rd("app.js"), W = rd("engine/worldtick.js"), REG = rd("engine/gm_registry.js");
+  const roster = [{ id: "neth", name: "Neth, Who Has Buried More Than She Has Known", wants: "That no one dies unattended in her reach.", homeLocation: "ashfall" }, { id: "morv", name: "Morvane the Harvest" }];
+  const ws = { epicStatus: { neth: { status: "dead", diedWorldDay: 200, fell: { killerId: "morv", placeId: "wellspring", day: 200 }, deathState: { diedDay: 200 } } },
+    figureCareer: { morv: { bestFoe: { name: "Neth, Who Has Buried More Than She Has Known", band: 5 } } }, retrievalWanted: [{ deadId: "neth", byName: "Sister Alder", depth: 1 }] };
+  const R = { death: { retrieval: { byDepth: [70, 45, 20] } } };
+  const [card] = F.fallenOf(ws, roster, { worldDay: 202, rules: R, placeName: id => ({ wellspring: "Wellspring" })[id] || null });
+  check("§664: ⛔ the card says what they leave unfinished, the name the killer earns, and who wants them back at what odds",
+    card.unfinished === "That no one dies unattended in her reach." && card.epithet === "Morvane the Harvest is called Neth's End"
+    && card.wantedBack === "Sister Alder wants them back: 45 in 100 at the near dark, before craft or bond"
+    && /left unfinished: That no one dies unattended/.test(F.deathCardHtml(card)) && /is called Neth&#39;s End|is called Neth's End/.test(F.deathCardHtml(card)), JSON.stringify(card));
+  const ws2 = { ...ws, figureCareer: { morv: { bestFoe: { name: "Somebody Harder", band: 6 } } }, retrievalWanted: [] };
+  const [card2] = F.fallenOf(ws2, roster, { worldDay: 202, rules: R, placeName: () => "Wellspring" });
+  check("§664: …and nothing it can't read: no epithet when this wasn't their hardest kill, nobody wanting them back when nobody does",
+    card2.epithet === null && card2.wantedBack === null && card2.unfinished !== null);
+  const word = (here, day = 202) => F.deathWordForGM([card], { here, worldDay: day, regionOf: id => (id === "wellspring" ? "r1" : null), homeOf: () => "ashfall" });
+  check("§664: ⛔ the world reacts: the storyteller is told, once a telling touches them, in the region where they fell or at their home, for three days",
+    /^WORD OF A DEATH: Neth, Who Has Buried More Than She Has Known fell to Morvane the Harvest at Wellspring, 2 day\(s\) ago\. They leave unfinished:/.test(word({ regionId: "r1" }) || "")
+    && !!word({ placeId: "ashfall", regionId: "r9" }) && word({ placeId: "x", regionId: "r2" }) === null && word({ regionId: "r1" }, 206) === null
+    && /key: "deathWordDetail"[\s\S]{0,1400}deathWordForGM\(cards, \{ here: \{ placeId: here, regionId: L\[here\]\?\.regionId \|\| null \}/.test(REG));
+  check("§664: ⛔ a return says who came back, and is read first, like a death",
+    /came back with \$\{back979 \|\| "them"\}\. The valley has one of its own again — changed, but back\.`, worldDay: currentWorldDay, tier: "event", kind: "return", returnedId: r\.deadId/.test(W)
+    && F.deathsFirst([{ kind: "x" }, { kind: "return" }, { kind: "death" }]).map(n => n.kind).join(",") === "return,death,x"
+    && /wanted: ws\.retrievalWanted \|\| \[\], careers: ws\.figureCareer \|\| \{\},   \/\/ CCODE-979/.test(A));
+  check("§664: …and the storyteller reads it: the row has its reader in gm.js, in the world block",
+    /passageDetail, deathWordDetail,/.test(rd("engine/gm.js")) && /if \(deathWordDetail\) world\.push\(`## WORD OF A DEATH NEARBY\\n\$\{deathWordDetail\}`\);/.test(rd("engine/gm.js")));
+}
+
+/* ═════ §665 — AN ENDING'S EFFECTS ARE READ (CCODE-980; Q12 step 0, spec §33.8) ═════
+ * Aevi traced each effect an ending can carry to whoever reads it: `arc` (a fate) and `ally` were written and never read, `npc_state`'s word went nowhere,
+ * and two ids pointed at no arc. Step 0 gives each a reader, adds the one new kind (`person`), moves the stranded pushes, and tests each kind by asking its reader. */
+console.log("\n── §665 · an ending's effects are read (CCODE-980) ──");
+{
+  const Q = await import("../engine/quests.js"), N = await import("../engine/npcs.js"), M = await import("../engine/npcmind.js");
+  const PA = await import("../engine/personalArc.js"), CH = await import("../engine/chronicle.js"), RC = await import("../engine/reconcile.js");
+  const A = rd("app.js"), REG = rd("engine/gm_registry.js");
+  const def = (effects) => ({ id: "fx_fixture", name: "Fixture", axis: "death_life", premise: "p", stakes: "s", stages: [{ id: "s1", title: "t", objective: "o", condition: "c" }],
+    outcomes: [{ id: "won", name: "Won", summary: "s", effects }] });
+  const run = (effects, c = {}) => {
+    const ch = { name: "Vell", quests: [], actionCount: 0, npcRegistry: { "keeper-ilma": { id: "keeper-ilma", name: "Keeper Ilma", relationship: 1, met: 3 } }, ...c };
+    Q.startStructuredQuest(ch, def(effects)); ch.quests[0].stageIndex = 1; ch.quests[0].awaitingResolution = true;
+    const r = Q.resolveStructuredQuest(ch, "fx_fixture", "won", { defs: [def(effects)], worldDay: 50 });
+    return { ch, r };
+  };
+  const card = (ch) => N.npcRegistryForGM(ch, { sceneNpcNames: ["Keeper Ilma"] }) || "";
+  // ally
+  const al = run([{ type: "ally", npc: "keeper_ilma", note: "she kept the archive door for you" }]);
+  const ilma = al.ch.npcRegistry["keeper-ilma"];
+  check("§665: ⛔ an ally rises through the regard door to an ally's rung, with the reason in their log, and on the same person (no second record)",
+    ilma.relationship >= 4 && Object.keys(al.ch.npcRegistry).length === 1 && (ilma.regard?.log || []).some(l => /kept the archive door/.test(l.how) && l.by === 3), JSON.stringify(ilma.regard?.log));
+  check("§665: …and its readers see it: the People card and the person's own mind",
+    /STOOD WITH VELL TO A QUEST'S END: she kept the archive door for you\./.test(card(al.ch)) && /You stood with/.test(rd("engine/npcmind.js")), card(al.ch).slice(0, 400));
+  // person
+  const pe = run([{ type: "person", npc: "keeper_ilma", delta: -2, says: "Ilma loses the sill" }]);
+  const ilma2 = pe.ch.npcRegistry["keeper-ilma"];
+  check("§665: ⛔ the new `person` kind moves one person's regard by its signed step, says why, and reports what it moved",
+    ilma2.relationship === -1 && (ilma2.regard?.log || []).some(l => l.how === "Ilma loses the sill" && l.did === "crossed") && (pe.r.applied || []).some(a => a.type === "person" && a.delta === -2)
+    && Object.keys(pe.ch.npcRegistry).length === 1, JSON.stringify(pe.r.applied));
+  // npc_state
+  const ns = run([{ type: "npc_state", npc: "keeper_ilma", state: "keeper of the open archive", note: "the door stays open by day" }]);
+  check("§665: ⛔ `npc_state`'s word reaches the People card the GM gets, and the person's mind",
+    /WHERE A QUEST LEFT THEM: keeper of the open archive \(the door stays open by day\)\./.test(card(ns.ch)) && /Where the end of a quest left you:/.test(rd("engine/npcmind.js")));
+  // arc
+  const pa = { id: "the-name-that-travels", name: "The Name That Travels", arcId: "saehara_prestige_arc", premise: "p", stakes: "s", stages: [{ objective: "o" }], source: "authored" };
+  const ar = run([{ type: "arc", arcId: "saehara_prestige_arc", fate: "resolved", note: "the name came home" }], { personalArc: pa, bio: { story: "x".repeat(200) } });
+  const fate = Q.arcFateOf(ar.ch, "saehara_prestige_arc");
+  check("§665: ⛔ an arc's fate is read: the storyteller is told their own story closed, it is owed no second one, and the Chronicle re-tells it",
+    fate?.fate === "resolved" && fate.note === "the name came home"
+    && /^THEIR OWN STORY HAS CLOSED: "The Name That Travels" ended resolved \(the name came home\)\./.test(Q.ownStoryClosedForGM(ar.ch) || "")
+    && PA.arcDebtOf(ar.ch).closed === true && PA.arcDebtOf(ar.ch).owed === false && /\|aresolved$/.test(CH.majorStateHash(ar.ch)) && Q.ownStoryClosedForGM({ personalArc: pa }) === null
+    && /ownStoryClosedForGM\(env\.character\)\]\.filter\(Boolean\)\.join/.test(REG) && /Closed: \$\{esc\(closed980\.fate\)\}/.test(A) && /closed: \$\{f980\.fate\}/.test(A));
+  // the stranded pushes
+  const step = RC.CHARACTER_STEPS.find(s => s.id === "a-push-under-a-name-no-arc-has");
+  const c5 = { worldState: { arcStages: { the_second_manifestation: { push: 1, byQuest: "the-reaching-light" }, the_poles_pull: { push: -1 }, saehara_prestige_arc: { push: 1 }, arc_the_poles_pull: { push: 2 } } } };
+  const out5 = step.apply(c5, { content: { greaterArcs: [{ id: "arc_manifestation_storm", name: "The Second Manifestation" }, { id: "arc_the_poles_pull", name: "The Poles Pull" }] } });
+  const S = c5.worldState.arcStages;
+  check("§665: ⛔ a push under an id no arc has moves to the arc it meant, the old entry is left at 0 so the shared store mends, and a personal arc is left alone",
+    S.arc_manifestation_storm.push === 1 && S.arc_manifestation_storm.byQuest === "the-reaching-light" && S.arc_the_poles_pull.push === 1
+    && S.the_second_manifestation.push === 0 && S.the_second_manifestation.movedTo === "arc_manifestation_storm" && S.saehara_prestige_arc.push === 1 && (out5.applied || []).length === 2, JSON.stringify(S));
+  // every arc id on an effect is an arc
+  const arcsDoc = rj("content/packs/valley/lore/greater_arcs.json"), arcIds = new Set((Array.isArray(arcsDoc) ? arcsDoc : arcsDoc.arcs || arcsDoc.greaterArcs || []).map(a => a.id));
+  const bad = [];
+  const fs = await import("node:fs"), path = await import("node:path");
+  const walk = (o, f, own) => { if (Array.isArray(o)) o.forEach(x => walk(x, f, own)); else if (o && typeof o === "object") {
+      const mine = o.arcId && o.stages ? o.arcId : own;
+      const id = o.type === "arc_stage" || o.type === "arc" ? o.arcId : o.type === "world_arc" ? o.arc : null;
+      if (id && !arcIds.has(id) && id !== mine && !/_arc$/.test(id)) bad.push(`${f}: ${o.type} ${id}`);
+      for (const v of Object.values(o)) walk(v, f, mine); } };
+  for (const f of fs.readdirSync("content/packs", { recursive: true }).filter(x => x.endsWith(".json") && /quest|ashwarden|reaching|thread|travels/i.test(x))) {
+    try { walk(JSON.parse(fs.readFileSync(path.join("content/packs", f), "utf8")), f, null); } catch {} }
+  // ⚑ Two creature sagas in valley/quests.json push `arc_stage` under the creature's own id (`the_unmoored_choir`, `the_ashen_wyrm`). No arc has those ids and
+  // nothing reads them. That is content, and Aevi's to decide (a real arc, or no push). They are named here so a new one fails and these stay in view.
+  const creatures = new Set((rj("content/packs/valley/bestiary.json")?.roster || []).map(b => b?.id).filter(Boolean));
+  const sagas = [...new Set(bad.filter(b => creatures.has(b.split(" ").pop())).map(b => b.split(" ").pop()))].sort();
+  check("§665: ⛔ every arc id an ending pushes or closes is a defined arc, or the quest's own personal arc (the two creature sagas aside, named below)",
+    bad.filter(b => !creatures.has(b.split(" ").pop())).length === 0 && arcIds.size > 5, bad.slice(0, 5).join(" · "));
+  check("§665: ⚑ known, for Aevi: two creature sagas push an id no arc has (the_ashen_wyrm, the_unmoored_choir); a new one fails here", sagas.join(",") === "the_ashen_wyrm,the_unmoored_choir", sagas.join(","));
+}
+
+/* ═════ §666 — FEAR (CCODE-981; Q17, spec §30b, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * Fear is its own measure on the person, beside trust, in the same log with `kind: "fear"`. It rises for violence seen (+2, +3 for a death) and a threat carried out
+ * (+2), at most +3 a scene, halved for somebody at the character's tier or above. It falls 1 every 3 quiet days, and 1 for a promise kept or a threat not carried
+ * out. Above 4 it holds trust where it is. It never raises trust. It shows on their page, to the storyteller and in their own mind. */
+console.log("\n── §666 · fear (CCODE-981) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const p = { id: "dren", name: "Dren Marr", relationship: 2 };
+  const a = R.frighten(p, 2, { of: "the fight at the ford", day: 10, scene: "s1" }), b = R.frighten(p, 2, { of: "the fight at the ford", day: 10, scene: "s1" });
+  check("§666: ⛔ fear rises for what they saw, at most 3 a scene, and is logged as fear, which no trust reader counts",
+    a.by === 2 && b.by === 1 && R.fearNow(p, 10) === 3 && p.regard.log.every(l => l.kind === "fear") && R.regardShown(p, { all: true }).length === 0 && p.relationship === 2, JSON.stringify(p.regard));
+  const q = { id: "lord", name: "The Lord", tier: "epic" };
+  check("§666: …halved for somebody who stands at the character's tier or above, and fading 1 every 3 quiet days",
+    R.frighten(q, 3, { of: "a death", day: 1, scene: "x", brave: true }).by === 1 && R.fearNow(p, 13) === 2 && R.fearNow(p, 19) === 0 && R.fearWords(p, 10) === "uneasy around you · because of the fight at the ford");
+  const s = { id: "s", name: "Sela", relationship: 1, regard: { fear: { n: 5, of: "a death at the mill", day: 20 }, log: [] } };
+  const m = R.stand({ name: "Vell", npcRegistry: { s } }, s, { did: "served", want: "help", by: "you carried her water" }, { day: 21, scene: "k" });
+  check("§666: ⛔ above 4, fear holds trust where it is: a kindness is written, and moves them nothing",
+    (!m || m.by === 0) && s.relationship === 1 && (!m || /too afraid of you/.test(m.held)), JSON.stringify(m));
+  const t = { id: "t", name: "Tam", relationship: 0 };
+  const ch = { name: "Vell", npcRegistry: { t }, _regard: { quests: {} }, quests: [],
+    toCome: [{ owes: { id: "you" }, to: { id: "t" }, came: "kept", threat: true, text: "burn the barn" }, { owes: { id: "you" }, to: { id: "t" }, came: "kept", text: "bring the salt" }] };
+  const rec = R.fromTheRecord(ch, { at: { day: 5, scene: "r" } });
+  check("§666: ⛔ a threat carried out raises fear by 2 and never trust; a promise kept eases fear by 1",
+    R.fearNow(t, 5) === 1 && t.relationship === 0 && rec.length === 1 && rec[0].v.by === "you kept your word" && t.regard.log.map(l => l.by).join() === "2,-1", JSON.stringify(t.regard));
+  const gm = R.regardForGM({ name: "Vell", clock: null }, s);
+  check("§666: ⛔ it reaches the storyteller, the person's own mind and their page",
+    /FEAR: wary of Vell · because of a death at the mill\. They comply, pay, talk or step aside/.test(gm)
+    && /You are \$\{fearLevel\(fearNow\(person, day\)\)\} \$\{you\}/.test(MIND) && /const fear981 = rec \? fearWords\(rec,/.test(A) && /if \(!rows\.length && !side && !fear981[^)]*\) return "";/.test(A), gm.slice(0, 300));
+  check("§666: ⛔ violence seen is weighed once, when a fight the character won ends, for those on record who were there (companions aside)",
+    /const WON981 = new Set\(\["opponent_fell", "opponent_yielded"\]\);/.test(A) && /enc\?\.def\?\.type !== "duel"/.test(A)
+    && /try \{ fearAfterFight\(enc, outcome\); \} catch/.test(A) && /if \(mine\.some\(m => namesMatch\(m, nm\)\)\) continue;/.test(A)
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\)[^}]*\}\)/.test(A));
+}
+
+/* ═════ §667 — DUTY (CCODE-982; Q17, spec §30c2, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * Duty is what somebody holds they owe the character: an oath (6), a promise they made the character (5), a post at a hold (4), work there for its wages (3),
+ * ±2 from one read of their own values. It begins and ends with the record, is fed by the character keeping their half and broken by not keeping it and by
+ * wages owed. It shows on their page, to the storyteller and in their own mind, and a hireling's loyalty counts it. */
+console.log("\n── §667 · duty (CCODE-982) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js"), J = rd("engine/jobs.js");
+  const oath = { id: "maren", name: "Maren", bondType: "sworn", kin: "sworn", relationship: -2, history: ["[d12] Your bond becomes sworn."] };
+  const keeper = { id: "brann", name: "Brann", relationship: 0, mind: { wants: "to serve the hold faithfully" } };
+  const hand = { id: "tov", name: "Tov", relationship: 0, mind: { wants: "enough coin to buy a boat" } };
+  const giver = { id: "sel", name: "Sel", relationship: 1 };
+  const ch = { name: "Vell", npcRegistry: { maren: oath, brann: keeper, tov: hand, sel: giver }, _regard: { quests: {} }, quests: [],
+    holdings: [{ id: "h1", name: "Cairn Hold", steward: "brann", crew: ["tov"], arrears: 0 }],
+    toCome: [{ id: "due-1", owes: { id: "sel", name: "Sel" }, to: { id: "you" }, text: "Sel will bring the salt by the new moon", day: 14 }] };
+  const began = R.refreshDuties(ch, { day: 20, scene: "a" });
+  check("§667: ⛔ duty begins with what the record says: an oath 6, a pledge 5, a hold kept 4 (+2 for somebody who lives to serve), work for wages 3 (−2 for somebody in it for the coin)",
+    began.length === 4 && oath.regard.duty.kind === "sworn" && oath.regard.duty.since === 12 && oath.regard.duty.strength === 6
+    && giver.regard.duty.kind === "pledged" && giver.regard.duty.strength === 5 && keeper.regard.duty.kind === "posted" && keeper.regard.duty.strength === 6
+    && hand.regard.duty.kind === "hired" && hand.regard.duty.strength === 1 && R.trustRows(oath.regard.log).length === 0, JSON.stringify(began));
+  check("§667: ⛔ it holds whatever they think of the character: sworn and disliking them, Maren still holds to it",
+    R.dutyWords(ch, oath) === "sworn to you since day 12, and holds to it" && oath.relationship === -2, R.dutyWords(ch, oath));
+  ch.holdings[0].arrears = 6;
+  check("§667: ⛔ wages owed at the hold they keep wear on it, and are said", R.dutyNow(ch, keeper).n === 4 && /their wages are owed/.test(R.dutyWords(ch, keeper)), R.dutyWords(ch, keeper));
+  ch.toCome.push({ id: "due-2", owes: { id: "you" }, to: { id: "maren", name: "Maren" }, text: "Vell will pay Maren her share", came: "broken" });
+  ch.toCome[0].came = "kept";
+  R.fromTheRecord(ch, { at: { day: 22, scene: "b" } });
+  check("§667: ⛔ a promise to them broken breaks 2 of it; a duty ends cleanly when what it was for ends (Sel's pledge kept)",
+    oath.regard.duty.missed === 1 && R.dutyNow(ch, oath).n === 4 && /you haven't kept your half/.test(R.dutyWords(ch, oath))
+    && giver.regard.duty.over?.why === "what they pledged came due" && R.dutyNow(ch, giver) === null && giver.regard.log.at(-1).did === "released", JSON.stringify(giver.regard));
+  const gm = R.regardForGM({ ...ch, clock: null }, oath);
+  check("§667: ⛔ it reaches the storyteller, their own mind and their page, and a hireling's loyalty counts it",
+    /DUTY: sworn to Vell since day 12, and holds to it · Vell hasn't kept their half\. They do the work, stand the watch and tell Vell the truth even when they don't like it\. It ends cleanly/.test(gm)
+    && /You are \$\{dutyWhat\(character, person, you\)\}/.test(MIND) && /const duty982 = rec \? dutyWords\(character, rec\) : "";/.test(A)
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\), people: CONTENT\.npcs \|\| null[^}]*\}\)/.test(A)
+    && /Math\.max\(num\(reg\?\.relationship, 0\), reg\?\.regard\?\.duty && !reg\.regard\.duty\.over \? num\(reg\.regard\.duty\.strength\) : 0\)/.test(J), gm.slice(0, 400));
+}
+
+/* ═════ §668 — DO THEY STAY? (CCODE-983; Q17, spec §30c3, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * One overall reading from trust, duty, attraction and fear, never stored and never in place of them. Strain is kept for whoever travels with the character
+ * or holds a duty to them: fear alone adds 1 a day, wages owed 2 a pass, a value crossed 2; a kindness takes 1 off and wages paid 2. When strain passes what
+ * holds them their card says so, a sign is counted once a scene they're in with it shown, and after two their card says they leave; the next beat they're in,
+ * they have gone, out of the company and their posts, and their duty ends. Below what holds them again, the signs start over. */
+console.log("\n── §668 · do they stay? (CCODE-983) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const brann = { id: "brann", name: "Brann", relationship: 0 };
+  const ch = { name: "Vell", npcRegistry: { brann }, company: [], quests: [], toCome: [], holdings: [{ id: "h1", name: "Cairn Hold", steward: "brann", arrears: 0 }] };
+  R.refreshDuties(ch, { day: 1, scene: "s0" });
+  ch.holdings[0].arrears = 9;
+  const T = (day, scene, turn, here = ["Brann"]) => R.strainTick(ch, { day, scene, turn, here });
+  T(1, "s1", 1);
+  const h1 = R.holdsOf(ch, brann, 1);
+  check("§668: ⛔ wages owed wear duty down and add strain each pass: 2 against what holds them, 2 (a post 4, less 2 for the wages)",
+    h1.duty === 2 && h1.strain === 2 && !h1.over && h1.last === "duty" && R.trustRows(brann.regard.log).length === 0, JSON.stringify(h1));
+  T(4, "s2", 2); const a = T(4, "s2", 3), b = T(4, "s2", 4), c = T(5, "s3", 5);
+  check("§668: ⛔ past what holds them, the card says so from the next beat, and a sign is counted once a scene they're in (two scenes, two signs)",
+    R.holdsOf(ch, brann, 4).over && a[0]?.sign === 1 && b.length === 0 && c[0]?.sign === 2 && /WEARING THIN|LEAVING/.test(R.stayReading(ch, brann, 5)), JSON.stringify([a, b, c]));
+  const gm = R.regardForGM({ ...ch, clock: null }, brann);
+  check("§668: ⛔ after two signs the storyteller is told they leave this scene, and how: duty held them last, so to Vell's face, with notice, the keys on the table",
+    /⛔ LEAVING: they have had enough, and this scene they leave Vell, to Vell's face, with notice, the keys on the table\. Tell it as it happens/.test(gm), gm.slice(0, 300));
+  const d = T(5, "s3", 6);
+  check("§668: ⛔ the next beat they're in, they have gone: out of the post, their duty over, and it's on their record",
+    d[0]?.left === "duty" && ch.holdings[0].steward === null && brann.regard.duty.over?.why === "they left" && brann.regard.strain.left?.how === "duty" && R.stayReading(ch, brann, 5) === "", JSON.stringify(d));
+  const sel = { id: "sel", name: "Sel", relationship: 0, regard: { fear: { n: 5, of: "the fight at the ford", day: 10 } } };
+  const ch2 = { name: "Vell", npcRegistry: { sel }, company: [{ npcId: "sel", roles: ["ally"] }], quests: [], toCome: [], holdings: [] };
+  R.strainTick(ch2, { day: 10, scene: "x", turn: 1 }); R.strainTick(ch2, { day: 13, scene: "y", turn: 2 });
+  const s2 = R.holdsOf(ch2, sel, 13);
+  check("§668: ⛔ held by fear alone, strain rises a day at a time, and fear is how they'd go: in the night",
+    s2.strain === 3 && s2.fear === 4 && s2.last === "fear" && (sel.regard.strain.why || []).includes("held by fear alone"), JSON.stringify(s2));
+  R.stand(ch2, sel, { did: "crossed", want: "not this, which they won't have: harm to children", by: "you struck the boy" }, { day: 13, scene: "y" });
+  check("§668: ⛔ a value of theirs crossed adds 2, and the reading now passes what holds them",
+    R.holdsOf(ch2, sel, 13).strain === 5 && R.holdsOf(ch2, sel, 13).over && /you crossed what they won't have: harm to children/.test(sel.regard.strain.why.join()), JSON.stringify(sel.regard.strain));
+  sel.relationship = 4; R.strainTick(ch2, { day: 13, scene: "y", turn: 3 });
+  check("§668: ⛔ mended below what holds them, the signs start over; the reading reaches their mind and their page in words, numbers only for Machine",
+    !R.holdsOf(ch2, sel, 13).over && !sel.regard.strain.signs && sel.regard.strain.overTurn == null
+    && /You are wearing thin with \$\{you\}/.test(MIND) && /const thin983 = h983\?\.left \? "They have left you\." : h983\?\.over \? "Wearing thin\." : ""/.test(A) && /nums983 = dev && h983/.test(A));
+}
+
+/* ═════ §669 — ATTRACTION (CCODE-984; Q17 step 4, spec §30c, my numbers in `po/REPLY_ccode_29_30_checked.md`, Erik's 12-17 06:52 ruling) ═════
+ * The draw is made once, hidden, from dice seeded on the two of them: the lower of two d10s, so about 1 in 6 is drawn to the character, 2 lower for somebody
+ * already with someone. Attraction rises 1 a scene together at 7 or more, every second scene at 4 to 6, never past the draw, and falls 1 every 10 days apart.
+ * The stages read attraction beside trust. Their pull and the character's own are told to the storyteller as what they are; it never raises trust. */
+console.log("\n── §669 · attraction (CCODE-984) ──");
+{
+  const R = await import("../engine/regard.js"), N = await import("../engine/npcs.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const ch = { id: "char-1", name: "Vell" };
+  let drawn = 0; for (let i = 0; i < 1200; i++) if (R.drawFor(ch, { id: `p${i}`, name: `P ${i}` }).them >= 7) drawn++;
+  const once = R.drawFor(ch, { id: "x", name: "X" }).them, again = R.drawFor(ch, { id: "x", name: "X" }).them, takenDraw = R.drawFor(ch, { id: "x", name: "X" }, { taken: true }).them;
+  check("§669: ⛔ the draw is seeded on the two of them (a reload never changes it), about 1 in 6 is drawn, and 2 lower for somebody already with someone",
+    once === again && drawn / 1200 > 0.11 && drawn / 1200 < 0.21 && takenDraw === Math.max(1, once - 2), `${drawn}/1200, ${once}/${takenDraw}`);
+  const strong = { id: "s", name: "Sela", regard: { draw: { them: 8, you: 3, day: 1, seen: 1, scenes: 0 } } }, some = { id: "m", name: "Mott", regard: { draw: { them: 5, you: 9, day: 1, seen: 1, scenes: 0 } } }, none = { id: "n", name: "Nim", regard: { draw: { them: 2, you: 1, day: 1, seen: 1, scenes: 0 } } };
+  const c2 = { ...ch, npcRegistry: { s: strong, m: some, n: none } }, open = () => true, T = (day, scene) => R.pullTick(c2, { day, scene, here: ["Sela", "Mott", "Nim"], canRomance: open });
+  T(1, "a"); T(1, "a"); T(2, "b"); T(3, "c"); T(4, "d");
+  check("§669: ⛔ a scene together moves it where there's a draw: 1 a scene at 7 or more, every second scene at 4 to 6, nothing below, once a scene",
+    R.pullNow(strong, 4) === 4 && R.pullNow(some, 4) === 2 && R.pullNow(none, 4) === 0, JSON.stringify([strong.regard, some.regard]));
+  for (const [d, s] of [[5, "e"], [6, "f"], [7, "g"], [8, "h"], [9, "i"]]) T(d, s);
+  check("§669: ⛔ it never passes the draw, falls 1 every 10 days apart, and never raises trust",
+    R.pullNow(strong, 9) === 8 && R.pullNow(strong, 29) === 6 && strong.relationship == null && R.holdsOf(c2, strong, 9).attraction === 4, String(R.pullNow(strong, 9)));
+  const shut = { id: "q", name: "Quill" }; R.pullTick({ ...ch, npcRegistry: { q: shut } }, { day: 1, scene: "a", here: ["Quill"], canRomance: () => false });
+  const court = { id: "c", name: "Cora", bondType: "romantic", bondStage: "together", relationship: 5 }; R.drawFor(ch, court);
+  check("§669: ⛔ nobody the gate refuses is drawn; a romance the record already has keeps what it has",
+    !shut.regard?.draw && court.regard.draw.them >= 5 && R.pullNow(court, 0) === 5, JSON.stringify(court.regard));
+  check("§669: ⛔ the stages read attraction beside trust: 3, 5, 6, 7, half again as high to 10 for somebody already with someone",
+    R.pullFor(strong, "courting", { day: 9 }).ok && !R.pullFor(some, "together", { day: 9 }).ok && R.pullFor(some, "partner", { taken: true }).need === 10 && R.pullFor(some, "courting", { taken: true }).need === 5);
+  const p = { id: "z", name: "Zan", age: 30, sex: "female", relationship: 5, bondType: "romantic", regard: { pull: 1, draw: { them: 6, you: 2, day: 1, seen: 1, scenes: 2 } } };
+  const r = N.advanceBond(p, { bondStage: "courting" }, null, 3, { character: { name: "Vell", sex: "male" }, pullOf: (x, st, tk) => R.pullFor(x, st, { day: 3, taken: tk }) });
+  check("§669: ⛔ in play, a stage isn't entered when the pull isn't there on their side, and the record says so",
+    !r.changed && !p.bondStage && /not yet courting: the pull isn't there on their side/.test((p.history || []).join(" ")), JSON.stringify(p.history));
+  const gm = R.regardForGM({ ...c2, clock: null }, strong) + R.regardForGM({ ...c2, clock: null }, some);
+  check("§669: ⛔ their pull and the character's own reach the storyteller as what they are, and the mind and the gates are wired",
+    /⚘ DRAWN TO Vell: they may show it first, in their own people's way\. It buys nothing/.test(gm) && /⚘ Vell IS DRAWN TO THEM, the character's own feeling and not the player's choice/.test(gm)
+    && /You are drawn to \$\{you\}\. It changes how you look at them/.test(MIND) && /people: CONTENT\.npcs \|\| null, \.\.\.romanceOf\(mine\) \}\)/.test(A)
+    && /pullOf: \(p, stage, taken\) => pullFor\(p, stage, \{ day: readClock\(character\.clock\)\.day, taken \}\)/.test(A) && /pullOf: ctx\.pullOf \|\| null \}\)/.test(rd("engine/npcs.js")), gm.slice(0, 500));
+}
+
+/* ═════ §670 — A MOMENT IS LOOKED AT (CCODE-985; Q9, §25's rule 5 for moments, Aevi's §34.3 point 8) ═════
+ * (a) The reference is sent when the moment was drawn from one, and the question is "is this the same person"; with none, it isn't asked. (b) The look asks
+ * whether the picture shows the moment's own first clause. (c) On a miss, one more try; both are kept, and the one the look preferred is shown. (d) Its own
+ * task, `moment-check`, so the door can leave it out at lean and minimal: the game can't know the cost level, the door can. */
+console.log("\n── §670 · a moment is looked at (CCODE-985) ──");
+{
+  const B = await import("../engine/battlescene.js");
+  const A = rd("app.js"), C = rd("engine/claude.js"), W = rd("engine/atwork.js");
+  check("§670: the look asks about the moment's own first clause, and only asks whether it's the same person when a reference goes with it",
+    B.momentClause("Vell kneels at the ford, hands in the water. Behind her the mill burns.") === "Vell kneels at the ford, hands in the water"
+    && /What was asked for: Vell kneels at the ford/.test(B.momentAsk("Vell kneels at the ford. x")) && !/"same"/.test(B.momentAsk("x")) && /"same": true when the person in the reference/.test(B.momentAsk("x", { withRef: true })));
+  const r1 = B.readMomentLook('{"shows":"nearly","wrong":"the river is a lake"}'), r2 = B.readMomentLook('{"shows":"yes","same":false,"wrong":"older face"}', { withRef: true }), r3 = B.readMomentLook('{"shows":"yes","same":false}'), r4 = B.readMomentLook('{"shows":"no","wrong":"a market"}'), r5 = B.readMomentLook("I can't see it");
+  check("§670: ⛔ nearly is good enough; another face is a miss only when a reference was sent; something else is a miss; no answer is no judgement",
+    r1.ok && !r2.ok && /it isn't the same person\. older face/.test(r2.why) && r3.ok && !r4.ok && r4.missed === 1 && r5 === null, JSON.stringify([r1, r2, r3, r4]));
+  let seen = null; const saw = await B.lookAtMoment({ data: "AAA" }, "Vell kneels.", { ref: { data: "BBB" }, call: async (m, o) => { seen = { m, o }; return '{"shows":"yes","same":true}'; } });
+  check("§670: ⛔ the moment and then its reference go with the question, under its own task, and with no picture there is no look",
+    saw.ok && seen.o.task === "moment-check" && seen.m[0].content.length === 3 && seen.m[0].content[1].source.data === "BBB" && (await B.lookAtMoment(null, "x")) === null);
+  check("§670: ⛔ it has its own place in the list of calls and on the at-work line",
+    /"moment-check": "claude-haiku-5-5"/.test(C) && /"moment-check": 220/.test(C) && /"moment-check": \{ icon: "🔎", name: "Looking at a moment's picture" \}/.test(W));
+  check("§670: ⛔ in play: looked at once, not waited for, never a thing the character made; one more try on a miss, both kept, the preferred one shown",
+    /if \(!medium357\) lookOverMoment\(result\.turn, \{ url, words: said845 \|\| moment\.prompt, likeness: drawn845\?\.refs\?\.some\(r => r\.who === "you"\) \? ref845 : null, faces: !!drawn845\?\.url, moment,/.test(A)   // CCODE-986: from everybody's references
+    && /const better = !then \|\| then\.missed < saw\.missed;/.test(A) && /addGalleryImage\(me, \{ kind: "moment", prompt: moment\.prompt, url: two,/.test(A)
+    && /if \(better\) \{ turn\.momentArt = two;/.test(A) && /seedKey: `\$\{moment\.id\}:2`/.test(A));
+}
+
+/* ═════ §671 — EVERYBODY DRAWN TWICE HAS A REFERENCE (CCODE-986; Q9, spec §25c, Erik 12-14 17:28) ═════
+ * Companions, allies and recurring people get a figure the way the player does, from their portrait and never from words alone, kept by itself: the first
+ * good one, looked at beside the portrait. A moment is drawn from at most four references: the character's, then the people the words name in the order they
+ * name them. Anybody without a slot or a figure is said from their record. Nobody who may be a child. */
+console.log("\n── §671 · everybody drawn twice has a reference (CCODE-986) ──");
+{
+  const ART = await import("../engine/art.js"), SH = await import("../engine/sheets.js"), B = await import("../engine/battlescene.js");
+  const A = rd("app.js"), K = i => `${String(i).repeat(40)}`.slice(0, 40), fig = k => `https://singularity-art.orkstrtdkaos.workers.dev/prompt/x?width=384&height=496#k=${k}`;
+  const reg = {
+    ilse: { id: "ilse", name: "Ilse Marrow", age: 40, appearance: "a small woman in a sea-green shawl", refPicture: { figure: fig(K(1)) } },
+    bran: { id: "bran", name: "Bran Holt", age: 50, appearance: "a broad man with a burn scar", refPicture: { figure: fig(K(2)) } },
+    tam: { id: "tam", name: "Tam Reed", age: 12, appearance: "a thin boy", refPicture: { figure: fig(K(3)) } },
+    oda: { id: "oda", name: "Oda Fenn", age: 33, appearance: "a tall woman with a hooked nose", refPicture: { figure: fig(K(4)) } },
+    sef: { id: "sef", name: "Sef Lark", age: 29, appearance: "a wiry man in a blue cap", refPicture: { figure: fig(K(5)) } },
+    rue: { id: "rue", name: "Rue Pell", age: 60, appearance: "an old woman with a cane" },
+  };
+  const vell = { id: "vell1", name: "Vell Ashgrove", age: 34, appearance: "a tall woman with cropped grey hair", npcRegistry: reg };
+  const o = ART.refsForMoment("Bran hands the lamp to Vell while Ilse, Tam, Oda, Sef and Rue watch", vell, { mine: K(9) });
+  check("§671: ⛔ four at most, in Aevi's order: the character, then the people named in the order the words name them; a child and anybody without a figure are said in words",
+    o.refs.map(r => r.who).join() === "you,bran,ilse,oda" && o.others.map(p => p.id).join() === "tam,sef,rue", JSON.stringify(o.refs.map(r => r.who)));
+  const m = ART.momentFromRefs("Bran hands the lamp to Vell while Ilse watches from the door. Rue sleeps.", vell, { mine: K(9), seedKey: "moment-1" });
+  check("§671: ⛔ a moment is drawn from them: the character is the person in image 1, the others say which image is theirs, and their faces aren't put in words",
+    /hands the lamp to the person in image 1/.test(m.prompt) && /Bran is the person in image 2 and keeps exactly the same face/.test(m.prompt) && /Ilse is the person in image 3/.test(m.prompt)
+    && !/burn scar|sea-green/.test(m.prompt) && /Rue Pell: an old woman with a cane/.test(m.prompt) && m.url.includes(`&ref=${K(9)}&ref=${K(2)}&ref=${K(1)}`), m.prompt);
+  const n = ART.momentFromRefs("Ilse lights the lamp alone", vell, { seedKey: "m2" }), none = ART.momentFromRefs("Rue sleeps by the fire", vell, { seedKey: "m3" });
+  check("§671: ⛔ a moment without the character is drawn from the others' references too; nobody in it with one is drawn from words as before",
+    /Ilse is the person in image 1/.test(n.prompt) && n.url.includes(`&ref=${K(1)}`) && none === null, n?.prompt);
+  const pf = SH.personFig({ id: "rue", name: "Rue Pell", age: 60, appearance: "an old woman with a cane" }), url = SH.sheetURL("sheet", pf, 1, "https://singularity-art.orkstrtdkaos.workers.dev/prompt/rue?width=512&height=640");
+  check("§671: ⛔ somebody else's figure is made the way the character's is, from their portrait; never for a child; one reader of a picture's key",
+    !!url && /^The same figure as in image 1/.test(decodeURIComponent(url.split("/prompt/")[1])) && SH.sheetURL("sheet", SH.personFig({ id: "t", name: "Tam", age: 12, appearance: "a thin boy" }), 1, "https://x/p") === null
+    && SH.refOf === ART.refKeyOf && ART.refKeyOf(fig(K(7))) === K(7), url);
+  const f1 = B.readFigureLook('{"people":1,"whole":true,"same":true}'), f2 = B.readFigureLook('{"people":2,"whole":true,"same":false}'), f3 = B.readFigureLook("no");
+  check("§671: the figure is looked at beside the portrait: one person, the whole body, the same face", f1.ok && !f2.ok && f2.why === "2 people, not the same person" && f3 === null);
+  check("§671: ⛔ in play: a reference keeps itself on first need, two tries, nobody looking keeps the first, a portrait that gave none isn't tried again; moments use them",
+    /if \(faces986\) for \(const p of whoIsInIt\(said845 \|\| moment\.prompt, character\)\) keepFigureOf\(p\);/.test(A) && /for \(const go of \[1, 2\]\)/.test(A)
+    && /if \(!saw \|\| saw\.ok\) \{ person\.refPicture = \{ figure: withKey\(url, got\.key\), from: person\.image,/.test(A) && /l\.triedFrom === person\.image\) return;/.test(A)
+    && /drawn845 = faces986 \? momentFromRefs\(said845 \|\| moment\.prompt, character, \{ mine: ref845,/.test(A));
+}
+
+/* ═════ §672 — A SEAT IS POSTED WHEN A COPY WOULD READ IT DIFFERENTLY (CCODE-987; Q49, Aevi's 12 writes in three rounds) ═════
+ * Seven of a seat's parts change every turn, so "only when it changed" was every choice: 12 writes to the held file in three rounds of three. A seat is
+ * read only when a copy is taken, so it goes again when they move, when their build or Recall's lines change, when a slow part changes, and otherwise once
+ * every four rounds. The teller's own seat is always its fresh one. The simulator can turn minds on for a scenario and close a seat. */
+console.log("\n── §672 · a seat is posted when a copy would read it differently (CCODE-987) ──");
+{
+  const SC = await import("../engine/scenecopy.js"), A = rd("app.js"), G = rd("engine/gm.js"), R = rd("tests/sim/run.py");
+  const secs = (inv, mem) => [{ key: "character", changes: "turn", text: "## CHARACTER\nAsh, a medic. HP 9/12. Evening." }, { key: "inventoryDetail", changes: "scene", text: `## INVENTORY\n- ${inv}` }, { key: "placeMemoryDetail", changes: "turn", text: `## THIS PLACE\n- ${mem}` }];
+  const s0 = SC.seatPost(secs("rope", "the weir leaks"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 1 });
+  const s1 = SC.seatPost(secs("rope", "the weir leaks; Ash bailed it"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 2 });
+  const s2 = SC.seatPost(secs("rope, a lamp", "the weir leaks"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 2 });
+  check("§672: ⛔ a seat carries a fingerprint of its slow parts: what changes every turn leaves it alone, what they carry changes it",
+    s0.slow && s0.slow === s1.slow && s0.slow !== s2.slow && SC.slowOf([{ key: "factsDetail", text: "x" }]) === "", [s0.slow, s1.slow, s2.slow]);
+  const due = (p, s, r) => SC.seatDue(p, s, { round: r });
+  check("§672: ⛔ posted again when it is new, moved, from another build, given Recall's lines, or a slow part changed; a turn's changes wait",
+    due(null, s0, 1) === "new" && due(s0, { ...s1, where: "the weir" }, 2) === "moved" && due(s0, { ...s1, build: "2.42.1" }, 2) === "build"
+    && due(s0, { ...s1, by: "recall", brings: "Ash owes Corvin" }, 2) === "recall" && due(s0, s2, 2) === "changed" && due(s0, s1, 2) === null && due(s0, s1, 4) === null, [due(s0, s1, 2), due(s0, s1, 4)]);
+  check("§672: …and once every four rounds, so a copy retaken for drift has them at most that far behind; the same seat never",
+    SC.SEAT.every === 4 && due(s0, s1, 5) === "behind" && due(s0, s0, 9) === null && due({ ...s0, round: undefined }, s1, 2) === "behind");
+  check("§672: ⛔ in play: the post asks seatDue, says why in the commit, and the teller's copy is taken from its own fresh seat",
+    /const due = seatDue\(seatPosted\.get\(id\), seat, \{ round: round987 \}\);/.test(A) && /`seat: \$\{me\.name\} at \$\{id\} \(\$\{due\}\)`/.test(A)
+    && /seats = \{ \.\.\.\(file\?\.seats \|\| \{\}\), \.\.\.\(mine987 \? \{ \[character\.id\]: mine987 \} : \{\}\) \};/.test(A) && !/sameSeat\(seatPosted/.test(A)
+    && /changes: head === "CHARACTER" \? "turn" : row\?\.changes \?\? null/.test(G));
+  const tel = rj("tests/sim/scenarios/party_teller.json"), rec = rj("tests/sim/scenarios/party_recall.json");
+  check("§672: the simulator can turn minds on for a scenario and close a seat; the two scenarios §7 still lacked are there",
+    /mind=\{s\.get\('mind', 0\)\}/.test(R) && /elif kind == "close":/.test(R) && rec.mind === 1 && tel.acts.some(a => a.do === "close" && a.seat === "vell")
+    && tel.acts.slice(tel.acts.findIndex(a => a.do === "close") + 1).every(a => a.seat !== "vell"));
+}
+
+/* ═════ §673 — KNOWING THE WAY (CCODE-988; meet-up §3.2, Erik 12-16 16:21 and 12-17 07:39) ═════
+ * Direct Path, Known Way, Way-Sense, Wayfinding and Old Roads are the crafts of knowing a way. They open gates you've never used (rank 1 your region's, rank 2
+ * any in a region you know, rank 3 any, a gate's demand one easier), and on a road leg the knower finds a lesser way: 10% of its days a rank, to 30%. A party
+ * goes by its best way-knower's way. The card says why, for each. */
+console.log("\n── §673 · knowing the way (CCODE-988) ──");
+{
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const J = await import("../engine/journey.js"), JP = await import("../engine/journeyplan.js"), P = await import("../engine/pace.js");
+  const locs = C.locations, rules = C.rules || {}, abilities = C.abilities || {};
+  const base = { id: "t988", name: "Tess", currentLocationId: "millbrook", knownPlaces: ["millbrook"], abilities: [], subAttributes: { wits: 6 }, attributes: { practical: 6 } };
+  const withCraft = (rank, id = "direct_path") => ({ ...base, abilities: [{ abilityId: id, level: rank }] });
+  const plan = (ch, dest, o = {}) => JP.planJourney({ character: ch, destId: dest, content: C, locations: locs, rules, abilities, ...o });
+  // a destination reached by road only from millbrook, for the lesser way
+  const near = Object.keys(locs).find(id => { const p = plan(base, id); return p && p.options.length && p.options[0].kind === "road" && p.options[0].days >= 4 && p.options[0].days <= 30; });
+  const p0 = plan(base, near), p2 = plan(withCraft(2), near), p5 = plan(withCraft(5), near);
+  const r0 = p0?.options.find(o => o.kind === "road"), r2 = p2?.options.find(o => o.kind === "road"), r5 = p5?.options.find(o => o.kind === "road");
+  check("§673: ⛔ a road leg is shorter by the knower's lesser way: 10% a rank, never past 30%",
+    !!near && Math.abs(r2.days - Math.round(r0.days * 0.8 * 10) / 10) <= 0.11 && Math.abs(r5.days - Math.round(r0.days * 0.7 * 10) / 10) <= 0.11 && r2.lesser === 0.2 && r5.lesser === 0.3 && !r0.lesser, [near, r0?.days, r2?.days, r5?.days]);
+  const sum = o => o.legs.reduce((n, l) => n + l.days, 0);
+  check("§673: …and its legs add up to the shorter road, so the card, the food and the clock agree", Math.abs(sum(r2) - r2.days) <= 0.1, [sum(r2), r2?.days]);
+  check("§673: ⛔ the card says why: by cart paths and game trails, not the main road, and whose craft",
+    /by cart paths and game trails, not the main road: Direct Path/.test(JP.journeyLine({ ...p2, chosenKey: r2.key })) && !/cart paths/.test(JP.journeyLine({ ...p0, chosenKey: r0.key })), JP.journeyLine({ ...p2, chosenKey: r2.key }));
+  // gates: a greenhorn finds only the hub; rank 1 their region's; rank 3 any
+  const regionOf = id => locs[id]?.regionId || locs[id]?.region;
+  const g0 = J.gatesUsableBy(base, locs), g1 = J.gatesUsableBy(base, locs, { knows: 1 }), g3 = J.gatesUsableBy(base, locs, { knows: 3 }), all = J.gatesUsableBy(null, locs);
+  const hub = Object.values(locs).find(l => l.waygateHub && l.waygate)?.id || "the_crossing";
+  check("§673: ⛔ gates you've never used: rank 1 opens your own region's, rank 3 any you can aim at, and a greenhorn still only the hub",
+    g0.every(id => id === hub) && g1.length >= g0.length && g1.filter(id => id !== hub).every(id => regionOf(id) === regionOf("millbrook")) && g3.length > g1.length && g3.length <= all.length, [g0.length, g1.length, g3.length, all.length]);
+  const known2 = { ...base, knownPlaces: ["millbrook", g3.find(id => id !== hub && regionOf(id) !== regionOf("millbrook"))].filter(Boolean) };
+  const g2 = J.gatesUsableBy(known2, locs, { knows: 2 });
+  check("§673: …rank 2 any gate in a region you know", g2.filter(id => id !== hub && !(known2.knownPlaces.includes(id))).every(id => [regionOf("millbrook"), ...known2.knownPlaces.map(regionOf)].includes(regionOf(id))) && g2.length >= g1.length, g2.length);
+  const far = JP.planJourney({ character: withCraft(3), destId: "the_gearlands_verge", content: C, locations: locs, rules, abilities }), farG = far?.options.find(o => o.kind === "gate");
+  check("§673: ⛔ a plan uses a gate never used where that's shorter, and says so", !!farG?.unknownGate && /through a gate you've never used: Direct Path/.test(JP.journeyLine({ ...far, chosenKey: farG.key })), far?.options.map(o => `${o.kind}:${o.days}`));
+  const who = { ...base, npcRegistry: { dray: { id: "dray", name: "Dray Coller", abilities: [{ abilityId: "old_roads", level: 3 }] } }, companions: [], company: [{ npcId: "dray", name: "Dray Coller" }] };
+  const k = P.wayKnowerOf(who, { rules, abilities }), mine = P.wayKnowerOf(withCraft(1), { rules, abilities });
+  check("§673: ⛔ the party goes by its best way-knower, and the card names whose it is; nobody without one gets nothing",
+    k?.rank === 3 && k.by === "Dray Coller" && k.name === "Old Roads" && mine.rank === 1 && mine.by === null && mine.name === "Direct Path" && P.wayKnowerOf(base, { rules }) === null && P.lesserShare(null) === 0, [k, mine]);
+}
+
+/* ═════ §674 — MEET UP: ASK, CARRY, ANSWER (CCODE-989; P39, po/SPEC_meet_up.md §2 steps 1 to 3 and §2.1) ═════
+ * Erik 12-12: "If they want to meet up player to player that should be a feature the game makes easy to do." A `meet` invitation carries places and the sender's
+ * days, never their route. It comes by somebody both know, or as a letter after the addressee's own days. Their game adds its own days and shows three, where the
+ * slower of the two arrives soonest; their answer carries their days back, and both saves have the meeting and a line in Still to come. */
+console.log("\n── §674 · meet up: ask, carry, answer (CCODE-989) ──");
+{
+  const I = await import("../engine/invitations.js"), A = rd("app.js"), W = rd("engine/worldtick.js");
+  const locs = { hub: { id: "hub", name: "The Crossing" }, mill: { id: "mill", name: "Millbrook", communityId: "c1" }, ford: { id: "ford", name: "Ford", communityId: "c2" }, bog: { id: "bog", name: "The Bog" },
+    axis: { id: "axis", name: "The Axis Gate" }, far: { id: "far", name: "Far Hall", communityId: "c3" } };
+  const myDays = { hub: 9, mill: 0, ford: 4, bog: 6, axis: 7, far: 31 };
+  const places = I.meetPlaces({ hereId: "mill", thereId: "far", gates: ["axis", "nowhere"], between: ["ford", "bog"], hubId: "hub", locations: locs, daysTo: id => myDays[id] ?? null });
+  check("§674: ⛔ a place with no way there is left out, never offered at 0 days", I.meetPlaces({ hereId: "mill", hubId: "hub", locations: locs, daysTo: id => (id === "hub" ? null : 0) }).map(p => p.id).join() === "mill");
+  check("§674: ⛔ the places worth meeting, in §2.1's order: the hub, where each is, the gate towns known, the towns between on the road (a place with no people is not one)",
+    places.map(p => p.id).join() === "hub,mill,far,axis,ford" && places.find(p => p.id === "far").days === 31 && places.every(p => p.name), places.map(p => `${p.id}:${p.days}`).join(" "));
+  const vell = { id: "v1", name: "Vell" }, spl = { id: "s1", name: "Splarf", npcRegistry: { mara: { name: "Mara Wells" } }, knownPlaces: ["ford"], clock: { day: 20 } };
+  const inv = I.makeMeet({ from: vell, to: spl, carrier: { id: "x", name: "Dray" }, places, hereId: "mill", townDays: 0, worldDay: 5, line: "Bring the map" });
+  check("§674: ⛔ asking carries the places and the sender's days, never the route; asking again is the same meet",
+    inv.kind === "meet" && inv.id === I.meetId("v1", "s1") && inv.places.length === 5 && !("path" in inv) && !JSON.stringify(inv).includes("legs") && I.makeMeet({ from: vell, to: vell, places }) === null && I.makeMeet({ from: vell, to: spl, places: [] }) === null);
+  const store = { invitations: { [inv.id]: inv } };
+  check("§674: ⛔ carried by somebody they don't know, it doesn't arrive by that person: it comes as a letter, on their own days",
+    I.incomingInvitations(store, spl, { day: 20 }).length === 0 && I.noteLetters(spl, store, { day: 20, townDays: 3 }) === 1 && spl.meetLetters[inv.id].at === 20 + 1
+    && I.incomingInvitations(store, spl, { day: 20 }).length === 0 && I.incomingInvitations(store, spl, { day: 21 }).length === 1 && I.noteLetters(spl, store, { day: 22 }) === 0, spl.meetLetters);
+  check("§674: …the letter takes as many days as the nearer of the two is from a town, one at least and ten at most",
+    I.letterDays({ townDays: 0 }, 6) === 1 && I.letterDays({ townDays: 4 }, 6) === 4 && I.letterDays({ townDays: 40 }, null) === 10 && I.letterDays({}, null) === 10);
+  const byMara = I.makeMeet({ from: vell, to: spl, carrier: { name: "Mara Wells" }, places, worldDay: 5 });
+  check("§674: …and carried by somebody both know, it arrives by them at once", I.incomingInvitations({ invitations: { [byMara.id]: byMara } }, { ...spl, meetLetters: {} }, { day: 20 }).length === 1);
+  const theirDays = { hub: 8, mill: 30, far: 0, axis: 2, ford: 3 };
+  const ch = I.meetChoices(inv, { daysTo: id => theirDays[id] ?? null, known: spl.knownPlaces, hubId: "hub" });
+  check("§674: ⛔ the answer shows three, with both day counts, where the slower of the two arrives soonest; places only the sender knows aren't offered",
+    ch.length === 3 && ch.map(c => c.id).join() === "ford,hub,mill" && ch[0].mine === 3 && ch[0].theirs === 4 && ch[0].wait === 4 && ch[1].wait === 9 && !ch.some(c => c.id === "axis"), ch.map(c => `${c.id}:${c.mine}/${c.theirs}`).join(" "));
+  const answered = I.answerMeetInto(store, inv.id, ch[0], { byCharacterId: "s1" }), notThem = I.answerMeetInto(store, inv.id, ch[0], { byCharacterId: "v1" });
+  check("§674: ⛔ only the addressee answers, once; their days go back with the place",
+    answered.invitations[inv.id].answer === "accepted" && answered.invitations[inv.id].meetAt.id === "ford" && answered.invitations[inv.id].meetAt.days === 3 && !notThem.invitations[inv.id].answer
+    && I.answerMeetInto(answered, inv.id, null, { byCharacterId: "s1" }).invitations[inv.id].answer === "accepted" && I.answerMeetInto(store, inv.id, null, { byCharacterId: "s1" }).invitations[inv.id].answer === "declined");
+  const me = { id: "v1", name: "Vell" }, news = I.applyAnswers(me, answered, { worldDay: 6 });
+  check("§674: ⛔ the sender hears it, and both sides have the meeting on the save: who, where, and both days",
+    /Splarf will meet you at Ford\. That's about 4 days for you and about 3 days for them/.test(news[0]) && me.meetups[0].place.id === "ford" && me.meetups[0].myDays === 4 && me.meetups[0].theirDays === 3 && me.meetups[0].state === "agreed"
+    && I.applyAnswers(me, answered, { worldDay: 7 }).length === 0, news);
+  const g = I.invitationsForGM({ ...spl, meetLetters: { [inv.id]: { sent: inv.sentAt, seen: 1, at: 1 } } }, store);
+  check("§674: the storyteller delivers it as a letter or in the carrier's voice, and never chooses the place", /A letter has come for Splarf from Vell/.test(g) && /Bring the map/.test(g) && /don't choose it for them/.test(g), g);
+  check("§674: ⛔ in play: \"meet\" on another player's row asks; the arrival asks where; the answer and the line in Still to come are kept; a letter is noted on each read",
+    /data-meetup="\$\{esc\(c\.id\)\}"/.test(A) && /askToMeetUp\(b\.dataset\.meetup\)/.test(A) && /data-meet-answer="\$\{esc\(inv\.id\)\}"/.test(A) && /await answerMeet\(id, c, character\)/.test(A)
+    && /text: `Meet \$\{m\.with\?\.name \|\| "them"\} at \$\{m\.place\?\.name/.test(A) && /if \(iv\.synced\) \{ sharedInvites = iv\.store; meetTick989\(\); \}/.test(A) && /export async function answerMeet\(id, choice, character\)/.test(W));
+  check("§674: the save declares the meeting and the letters", !!rj("schemas/character.schema.json").properties.meetups && !!rj("schemas/character.schema.json").properties.meetLetters && JSON.stringify(rj("docs/ontology.json")).includes('"meetLetters"'));
+}
+
+/* ═════ §675 — MEET UP: ARRIVING, WAITING, LEAVING, MEETING (CCODE-990; meet-up §2 steps 5 and 6, §2.2) ═════
+ * Nothing is reconciled. The first one there plays on; who is where is read from each one's card; leaving before the other comes goes on the shared record, so the
+ * other's game can say how long they waited and which way they went; both there, each is offered the shared scene that exists; met, the line is kept. */
+console.log("\n── §675 · meet up: arriving, waiting, leaving, meeting (CCODE-990) ──");
+{
+  const I = await import("../engine/invitations.js"), A = rd("app.js"), W = rd("engine/worldtick.js");
+  const agreed = () => ({ id: "meet-v1-s1", with: { characterId: "s1", name: "Splarf" }, place: { id: "ford", name: "Ford" }, myDays: 4, theirDays: 3, state: "agreed" });
+  let at = "mill", them = false, met = false, gone = null;
+  const ctx = (day) => ({ day, atPlace: id => at === id, theyAt: () => them, metWith: () => met, left: () => gone, toward: "Millbrook" });
+  const v = { id: "v1", name: "Vell", meetups: [agreed()] };
+  check("§675: nothing changes on the road; arriving first is noted, and the first one there isn't held", I.meetWatch(v, ctx(3)).length === 0 && (at = "ford", I.meetWatch(v, ctx(4))[0].now === "here") && v.meetups[0].arrived === 4);
+  check("§675: ⛔ the storyteller hears the one there is waiting, and that nothing is held", /Vell is at Ford, waiting for Splarf .* nothing is held/.test(I.invitationsForGM(v, {})));
+  at = "mill";
+  const l = I.meetWatch(v, ctx(7));
+  check("§675: ⛔ leaving before the other came: how long they waited and which way they went", l[0].now === "left" && v.meetups[0].left.waited === 3 && v.meetups[0].left.toward === "Millbrook" && v.meetups[0].state === "left");
+  const store = { invitations: { "meet-v1-s1": { id: "meet-v1-s1", kind: "meet", fromCharacterId: "v1", toCharacterId: "s1" } } };
+  const after = I.leftMeetInto(store, "meet-v1-s1", "v1", { waited: 3, toward: "Millbrook" }), nobody = I.leftMeetInto(store, "meet-v1-s1", "x9", { waited: 3 });
+  check("§675: ⛔ the leaving goes on the shared record, by one of the two only", after.invitations["meet-v1-s1"].left.v1.waited === 3 && !nobody.invitations["meet-v1-s1"].left);
+  const s = { id: "s1", name: "Splarf", meetups: [{ ...agreed(), id: "meet-v1-s1", with: { characterId: "v1", name: "Vell" } }] };
+  const said = I.meetWatch(s, { day: 9, atPlace: () => false, theyAt: () => false, left: m => I.theirLeaving(after, m) });
+  check("§675: ⛔ the other's game reads it and says so: waited 3 days and went on toward Millbrook; the meeting isn't broken",
+    said[0].now === "they-left" && s.meetups[0].theyLeft.waited === 3 && /Vell .* waited 3 days at Ford for Splarf and went on toward Millbrook\. The meeting isn't broken/.test(I.invitationsForGM(s, {}))
+    && I.meetWatch(s, { day: 10, atPlace: () => false, theyAt: () => false, left: m => I.theirLeaving(after, m) }).length === 0);
+  at = "ford"; them = true;
+  const back = I.meetWatch(v, ctx(12));
+  check("§675: coming back counts again, and both there each is told so (the players choose the scene)", back[0].now === "back" && v.meetups[0].theyHere === true && /Splarf .* is here at Ford, as Vell and Splarf agreed\. Their players choose/.test(I.invitationsForGM(v, {})));
+  met = true;
+  check("§675: ⛔ in a shared scene together, the meeting is met", I.meetWatch(v, ctx(12))[0].now === "met" && v.meetups[0].state === "met" && I.meetWatch(v, ctx(13)).length === 0 && I.invitationsForGM(v, {}) === null);
+  check("§675: ⛔ in play: each tick after the cards are read; leaving goes up; met keeps the line in Still to come; both there offers the join that exists; let go stops it",
+    /meetWatch990\(\);   \/\/ ⛔ CCODE-990/.test(A) && /noteMeetLeft\(m\.id, me,/.test(A) && /settleComing\(me, \{ op: "came", id: m\.coming, kept: "kept" \}/.test(A)
+    && /data-meet-them=/.test(A) && /lookForParty\(`No shared scene is open here yet/.test(A) && /m\.state = "off"; if \(m\.coming\) settleComing\(character, \{ op: "resolve"/.test(A)
+    && /export async function noteMeetLeft\(id, character/.test(W));
+}
+
+/* ═════ §676 — THE PLOT AGENT'S BOARD (CCODE-991; spec §33.1 and §33.6 issue 3, Q12 step 1) ═════
+ * Erik 12-16 08:33: "something that keeps tabs on the story, the arcs, the big powers, the area". For each character, what's in play, built in code from records:
+ * the arcs in reach and the plot points, each with where it stands and beats since it moved. A small point names the larger one it feeds, or says local. Links
+ * come from records only. Read-only in this step. */
+console.log("\n── §676 · the Plot agent's board (CCODE-991) ──");
+{
+  const PB = await import("../engine/plotboard.js"), A = rd("app.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"); const C = await loadContentHeadless();
+  const WT = await import("../engine/worldtick.js");
+  const arcId = (C.greaterArcs || [])[0]?.id, arcName = (C.greaterArcs || [])[0]?.name;
+  const clue = (found) => ({ what: "x", found });
+  const ch = { id: "b1", name: "Tester", currentLocationId: "millbrook", npcRegistry: {}, worldState: {},
+    quests: [{ id: "q1", title: "The Door", status: "active", arcId, stages: [{ name: "Find it" }, { name: "Open it" }], stageIndex: 0, completedStages: [] },
+             { id: "q2", title: "The Errand", status: "active" }, { id: "q3", title: "Done", status: "resolved", arcId: "arc_the_glare" }],
+    caseFiles: [
+      { id: "c1", is: "mystery", ask: "Who cut the rope?", by: ["Ysenkar"], clues: [clue(false), clue(true)], beats: 2 },
+      { id: "c2", is: "mystery", ask: "Why the wall?", by: ["Ysenkar"], clues: [clue(false)], beats: 1 },
+      { id: "c3", is: "mystery", ask: "Where the key went", by: ["Ysenkar", "Motet"], clues: [clue(false)], beats: 0 },
+      { id: "c4", is: "mystery", ask: "What the door holds", by: ["Motet"], back: { kind: "quest", id: "q1", name: "The Door" }, clues: [clue(true), clue(false)], beats: 3 },
+      { id: "c5", is: "mystery", ask: "Over", by: ["Ysenkar"], over: { by: "found" }, clues: [] } ] };
+  const ctx = { content: C, regionId: "valley", stageOf: (id) => WT.arcStageNow(C, ch, id) };
+  const e = PB.boardEntries(ch, ctx), key = (k) => e.find(x => x.key === k);
+  check("§676: ⛔ an arc is in reach when a record ties it to the character (a quest feeds it); the other unscoped arcs are not on every board",
+    !!key(`arc:${arcId}`) && key(`arc:${arcId}`).name === arcName && /^stage \d+ of \d+/.test(key(`arc:${arcId}`).stands) && !key("arc:arc_the_glare") && e.filter(x => x.kind === "arc").length === 1, e.map(x => x.key));
+  check("§676: ⛔ open quests stand by their stage and name the arc they feed, or say local; an ended quest isn't on the board",
+    key("quest:q1").stands === "stage 1 of 2, Find it" && key("quest:q1").feeds === `arc:${arcId}` && key("quest:q2").feeds === null && !key("quest:q3"));
+  check("§676: ⛔ three or more local threads that share a person show as one entry (\"Ysenkar: 3 open questions, local\"); one fed by a quest names it; an ended one is gone",
+    key("group:ysenkar")?.stands === "3 open questions, local" && key("group:ysenkar").ids.join() === "c1,c2,c3" && !key("thread:c1")
+    && key("thread:c4").feeds === "quest:q1" && /^1 of 2 clues, \d+ beats left$/.test(key("thread:c4").stands) && !key("thread:c5"), e.map(x => `${x.key}=${x.stands}`));
+  const ours = { ...ch, plotBoard: undefined };
+  PB.nextBeat(ours); const t1 = PB.trackBoard(ours, PB.boardEntries(ours, ctx));
+  PB.nextBeat(ours); PB.nextBeat(ours); const t3 = PB.trackBoard(ours, PB.boardEntries(ours, ctx));
+  check("§676: ⛔ beats since each moved: unchanged, it counts up", t1.every(x => x.since === 0) && t3.every(x => x.since === 2) && ours.plotBoard.beat === 3);
+  ours.caseFiles[3].clues[1].found = true; ours.quests[0].stageIndex = 1; PB.nextBeat(ours);
+  const t4 = PB.trackBoard(ours, PB.boardEntries(ours, ctx)), s4 = (k) => t4.find(x => x.key === k).since;
+  check("§676: ⛔ a clue found or a stage taken is movement: that entry reads 0, the rest go on counting", s4("thread:c4") === 0 && s4("quest:q1") === 0 && s4("group:ysenkar") === 3 && s4("quest:q2") === 3);
+  check("§676: …and a reader that only looks changes nothing", JSON.stringify(PB.boardNow(ours, PB.boardEntries(ours, ctx)).map(x => x.since)) === JSON.stringify(t4.map(x => x.since)) && ours.plotBoard.beat === 4);
+  const lines = PB.boardLines(t4);
+  check("§676: the board in plain lines: what it is, where it stands, what it feeds, beats since it moved",
+    lines.some(l => /^· The Errand: active; local; 3 beats since it moved$/.test(l)) && lines.some(l => /^· The Door: stage 2 of 2, Open it; feeds .+; moved this beat$/.test(l)) && lines.some(l => /^◇ Ysenkar: 3 open questions, local; 3 beats since it moved$/.test(l)), lines);
+  // CCODE-992: the beat now hands the board its turn (movement is read from it), and keeps what it tracked
+  check("§676: ⛔ in play: each telling is a beat and the board is kept; the Machine tab shows it (done-when 1)",
+    /if \(!ask\) boardTick991\((?:turn)?\);/.test(A) && /nextBeat\(character\);\s+(?:const after = )?trackBoard\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A) && /🧭 The board/.test(A) && /boardNow\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A)
+    && !!rj("schemas/character.schema.json").properties.plotBoard);
+}
+
+/* ═════ §677 — MOVEMENT AND SWIRL (CCODE-992; spec §33.2, §33.6 issues 1, 2 and 7; Q12 step 2) ═════
+ * Erik ruled 08:51: swirl is 4 beats. Movement is read from records on the beat; four beats in one place with the same people and nothing moving bring ONE push,
+ * in the world, never in the character's place. Not while a fight is live, and never on the beat after a push of either kind. Done-when 2. */
+console.log("\n── §677 · movement and swirl (CCODE-992) ──");
+{
+  const PB = await import("../engine/plotboard.js"), A = rd("app.js"), G = rd("engine/gm.js"), R = rd("engine/gm_registry.js");
+  const clue = (found) => ({ what: "x", found });
+  const mk = () => ({ id: "s1", name: "Tester", currentLocationId: "stall", npcRegistry: {}, worldState: {},
+    quests: [{ id: "q1", title: "The Door", status: "active", stages: [{ name: "Find it" }, { name: "Open it" }], stageIndex: 0, completedStages: [] }],
+    caseFiles: ["a", "b", "c"].map((id, i) => ({ id, is: "mystery", ask: `Question ${id}`, by: ["Ysenkar"], clues: [clue(false), clue(false)], beats: i })) });
+  const ctx = { content: {}, regionId: null, stageOf: () => 1 };
+  // the app's beat, as boardTick991 runs it
+  const beat = (ch, turn = {}, { people = ["Motet"], held = false, pushedLast = false, sheet = [] } = {}) => {
+    const before = Object.entries(ch.plotBoard?.seen || {}).map(([key, v]) => ({ key, sig: v.sig }));
+    PB.nextBeat(ch); const after = PB.trackBoard(ch, PB.boardEntries(ch, ctx));
+    const moved = PB.movedOn(turn, { before, after, sheet });
+    const sw = PB.swirlStep(ch, { moved: moved.length > 0, place: ch.currentLocationId, people, held, pushedLast });
+    let push = null; if (sw.due) { const p = PB.pickPush(after, { last: ch.plotBoard.push || null }); if (p) { push = PB.pushLine(p, sw.n); ch.plotBoard.push = { ...p, beat: ch.plotBoard.beat }; ch.plotBoard.swirl.n = 0; } }
+    return { moved, sw, push };
+  };
+  const a = mk(); const first = beat(a);
+  const still = [1, 2, 3, 4].map(() => beat(a));
+  check("§677: ⛔ done-when 2: four eventful beats that move nothing bring exactly one push, on the fourth; the first beat (the board opening) is movement",
+    first.moved.length > 0 && still.map(r => r.sw.n).join() === "1,2,3,4" && still.filter(r => r.push).length === 1 && !!still[3].push && /circled here 4 beats/.test(still[3].push), still.map(r => r.sw.n));
+  const b = mk(); beat(b); let pushes = 0;
+  for (let i = 0; i < 6; i++) { b.caseFiles[i % 3].clues[i < 3 ? 0 : 1].found = true; if (beat(b).push) pushes++; }
+  check("§677: ⛔ …and a clue landing each beat brings none", pushes === 0 && b.plotBoard.swirl.n === 0);
+  const c = mk(); beat(c); beat(c); beat(c);
+  check("§677: ⛔ moving resets it, and so do another place or other company", beat(c, {}, { people: ["Motet", "Sol"] }).sw.n === 0 && beat(c).sw.n === 0 && (c.currentLocationId = "wall", beat(c).sw.n === 0));
+  const d = mk(); beat(d); beat(d); beat(d);
+  check("§677: ⛔ a live fight holds the count (edge 1); the beat after a push gets none (edge 2)", beat(d, {}, { held: true }).sw.n === 2 && beat(d).sw.n === 3 && beat(d, {}, { pushedLast: true }).sw.due === false);
+  const e0 = PB.boardEntries(mk(), ctx), turnWith = (t) => PB.movedOn(t, { before: e0, after: e0 });
+  check("§677: ⛔ movement from the records: a cost paid, a promise come, a fact naming something on the board, a want written for someone on the board; plain talk is texture",
+    turnWith({ debtOps: [{}] }).includes("a cost paid") && turnWith({ factUpdates: [{ op: "came", id: "due-3" }] }).length === 1 && turnWith({ factUpdates: [{ op: "add", text: "Ysenkar was at the wall that night" }] }).length === 1
+    && PB.movedOn({}, { before: e0, after: e0, sheet: [{ kind: "wants", who: "Ysenkar" }] }).length === 1 && PB.movedOn({}, { before: e0, after: e0, sheet: [{ kind: "wants", who: "Somebody Else" }] }).length === 0
+    && turnWith({ factUpdates: [{ op: "add", text: "The bread was warm" }] }).length === 0 && turnWith({}).length === 0);
+  const arcE = [{ key: "arc:x", kind: "arc", name: "The Long Sleep", stands: "stage 2 of 4", since: 9 }, { key: "quest:q1", kind: "quest", name: "The Door", stands: "stage 1 of 2", since: 1 }, { key: "group:ysenkar", kind: "group", name: "Ysenkar", stands: "3 open questions, local", since: 5 }];
+  const p1 = PB.pickPush(arcE), p2 = PB.pickPush(arcE, { last: p1 }), p3 = PB.pickPush(arcE.filter(e => e.kind !== "arc"), { last: p2 }), p4 = PB.pickPush(arcE, { last: p2 });
+  check("§677: ⛔ the pushes in order of fit, never the same kind or point twice running: the arc longest unmoved acts, then a step toward what's moving, then a small thing closes (or the arc again, which isn't the same kind running)",
+    p1.kind === "clock" && p1.key === "arc:x" && p2.kind === "way" && p2.key === "quest:q1" && p3.kind === "close" && p3.key === "group:ysenkar" && p4.kind === "clock"
+    && /The Long Sleep acts on its own clock/.test(PB.pushLine(p1)) && /offer one clear step toward The Door/.test(PB.pushLine(p2)) && /never in the character's place/.test(PB.pushLine(p3)), [p1, p2, p3].map(p => p?.kind));
+  check("§677: ⛔ in play: the push rides the next telling in its own slot in the uncached tail, wins the beat over pacing's, and pacing waits the beat after a push",
+    /const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!\(pushed \|\| plotPushDetail\);/.test(A) && /ephemera: \{ plotPushDetail,/.test(A)
+    && /pendingPlotPush = pushLine\(p, sw\.n\); pendingPressure = null; quietTurns = 0; pressureStreak = 0;/.test(A) && /quietTurns\+\+;\n  if \(pushedThisBeat991\) return;/.test(A.replace(/\r\n/g, "\n"))
+    && /key: "plotPushDetail", slot: "rolled", changes: "turn"/.test(R) && /if \(plotPushDetail\) scene\.push\(`## THE STORY MOVES/.test(G) && /if \(!ask\) boardTick991\(turn\);/.test(A));
+}
+
+/* ═════ §678 — AN ENDING IS OFFERED ONLY IF YOUR PLAY EARNED IT (CCODE-993; spec §33.5 rules 1 and 2, §33.6 issue 9; Q12 step 3) ═════
+ * Erik 12-16 08:51: "of which you should really only get to choose between the ones your actions made viable for you". `needs` on an ending, read from the record;
+ * the plain ending is always there; what wasn't earned shows, shut, with the reason in plain words. Done-when 6. */
+console.log("\n── §678 · endings your play earned (CCODE-993) ──");
+{
+  const Q = await import("../engine/quests.js"), R = await import("../engine/regard.js"), A = rd("app.js");
+  const quest = { id: "door", title: "The Door", status: "active", decisions: { s1: { option: "burn" } },
+    stages: [{ id: "s1", choices: { options: [{ id: "burn", name: "Burn the map" }, { id: "keep", name: "Keep the map" }] } }],
+    outcomes: [
+      { id: "plain", name: "Walk away" },
+      { id: "dray", name: "Dray opens it", needs: [{ kind: "won", npc: "dray", at: "ally" }] },
+      { id: "trust", name: "Sol lends the key", needs: [{ kind: "won", npc: "Sol", at: 3 }] },
+      { id: "clue", name: "Read the seal", needs: [{ kind: "clue", what: "seal stone" }] },
+      { id: "craft", name: "Ward it shut", needs: [{ kind: "craft", what: "warding" }] },
+      { id: "kept", name: "Follow the map", needs: [{ kind: "chose", stage: "s1", option: "keep" }] },
+      { id: "stone", name: "Set the stone", needs: [{ kind: "obtain", what: "Seal Stone", hint: "the seal stone stayed in the hut" }] } ] };
+  const ch = { id: "c1", name: "Vell", npcRegistry: { dray: { id: "dray", name: "Dray", relationship: 1 }, sol: { id: "sol", name: "Sol", relationship: 2 } }, abilities: [], inventory: [],
+    caseFiles: [{ id: "k1", is: "mystery", clues: [{ what: "a seal stone in the hut wall", found: false }] }] };
+  const av = Q.outcomeAvailability(quest, ch), why = (id) => av.closed.find(o => o.id === id)?.why;
+  check("§678: ⛔ done-when 6: an ending that needs a person won over isn't offered until the record shows them won; the plain ending always is",
+    av.open.map(o => o.id).join() === "plain" && why("dray") === "you never won Dray over" && why("trust") === "you never won Sol's trust", av.open.map(o => o.id));
+  check("§678: ⛔ each shut ending says why in plain words: a clue never found, a craft never learned, an option not chosen, the author's own words where there are some",
+    why("clue") === "you never found seal stone" && why("craft") === "you never learned warding" && why("kept") === "you didn't choose Keep the map" && why("stone") === "the seal stone stayed in the hut"
+    && av.closed.find(o => o.id === "kept").shut === "needs", av.closed.map(o => `${o.id}: ${o.why}`));
+  ch.npcRegistry.dray.relationship = R.REGARD.ally.from; ch.npcRegistry.sol.relationship = 3; ch.caseFiles[0].clues[0].found = true; ch.abilities.push({ abilityId: "warding" }); ch.inventory.push({ name: "Seal Stone" });
+  const av2 = Q.outcomeAvailability(quest, ch);
+  check("§678: ⛔ …and once the record shows it, each is offered", av2.open.map(o => o.id).join() === "plain,dray,trust,clue,craft,stone" && av2.closed.map(o => o.id).join() === "kept", av2.open.map(o => o.id));
+  ch.npcRegistry.dray.relationship = 0; ch.npcRegistry.dray.ally = true;
+  check("§678: an ally by the quest's own effect counts as won over", Q.outcomeAvailability(quest, ch).open.some(o => o.id === "dray"));
+  check("§678: with no character to read, nothing is shut by needs (old callers see what they saw)", Q.outcomeAvailability(quest).open.length === 7);
+  const sv = { ...ch, npcRegistry: { dray: { id: "dray", name: "Dray", relationship: 1 } }, quests: [{ ...quest, stages: quest.stages, outcomes: quest.outcomes, structured: true, awaitingResolution: true }] };
+  const r = Q.resolveStructuredQuest(sv, "door", "dray", { worldDay: 3 });
+  check("§678: ⛔ the gate refuses an unearned ending too, with the reason; the screen is the courtesy", r.ok === false && /you never won Dray over/.test(String(r.because)), r);
+  const C = await (await import("./headless_content.mjs")).loadContentHeadless();
+  const noPlain = Object.values(C.quests || {}).filter(q => (q.outcomes || []).length && !(q.outcomes || []).some(o => !(o.needs || []).length)).map(q => q.id);
+  check("§678: ⛔ every quest keeps an ending with no needs, so a finish is never locked", noPlain.length === 0, noPlain);
+  check("§678: ⛔ in play: the quest and the decision strip offer what was earned, then show the rest shut with why",
+    /outcomeAvailability\(q, character\)\.open\.map\(o => \{ const oimg/.test(A) && /outcomeAvailability\(q, character\)\.closed\.map\(o => `<div class="opt quest-outcome-shut"/.test(A)
+    && /const av993 = outcomeAvailability\(q, character\);/.test(A) && /av993\.closed\.map\(o => `<span class="dec-road dec-road-shut"/.test(A));
+}
+
+/* ═════ §679 — WHAT AN ENDING DOES, AS THE CHARACTER UNDERSTANDS IT (CCODE-994; spec §33.5 rule 3, §33.6 issue 6; Q12 step 4) ═════
+ * Erik 12-16 08:51: "you should have some understanding of the effects of the action you're taking on your allies, on the arcs etc." Up to three lines under each
+ * ending, written only from the effects it carries; one line, one more at Insight 6 (a people line), one more at Reason 6 (an arc or world line); a craft that
+ * sees what is to come shows them all. A secret makes no line and isn't counted. Done-when 7 and 8. */
+console.log("\n── §679 · what an ending does (CCODE-994) ──");
+{
+  const EL = await import("../engine/endinglines.js"), A = rd("app.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"); const C = await loadContentHeadless();
+  const arcId = (C.greaterArcs || [])[0]?.id, arcName = (C.greaterArcs || [])[0]?.name;
+  const ending = { id: "e", name: "Open it", effects: [
+    { type: "world_fact", text: "The door stands open." },
+    { type: "xp", amount: 30 },
+    { type: "disposition", people: "rootkin", delta: 2 },
+    { type: "arc_stage", arcId, push: -1 },
+    { type: "person", npc: "motet", delta: -2, says: "Motet loses the sill" },
+    { type: "world_fact", text: "What was behind it.", secret: true } ] };
+  const who = (insight, reason, more = {}) => ({ id: "x", name: "X", subAttributes: { insight, reason }, abilities: [], npcRegistry: {}, ...more });
+  const halvard = EL.endingLines(ending, who(4, 4), { content: C }), vell = EL.endingLines(ending, who(6, 6), { content: C }), maren = EL.endingLines(ending, who(8, 6), { content: C });
+  check("§679: ⛔ done-when 8: Halvard (Insight 4, Reason 4) sees one line; Vell (6, 6) and Maren (8, 6) see three; what isn't shown is said to be there",
+    halvard.lines.length === 1 && halvard.more === true && vell.lines.length === 3 && maren.lines.length === 3 && vell.more === true, [halvard, vell].map(r => r.lines.map(l => l.text)));
+  const onlyInsight = EL.endingLines(ending, who(6, 4), { content: C }), onlyReason = EL.endingLines(ending, who(4, 6), { content: C });
+  check("§679: ⛔ Insight's line is a people line, Reason's an arc or world line",
+    onlyInsight.lines.map(l => l.kind).join() === "world,people" && onlyInsight.lines[1].text === "the Rootkin think better of you"
+    && onlyReason.lines.map(l => l.kind).join() === "world,arc" && onlyReason.lines[1].text === `${arcName} recedes`, [onlyInsight, onlyReason].map(r => r.lines.map(l => l.text)));
+  const seer = EL.endingLines(ending, who(1, 1, { abilities: [{ abilityId: "seer", rank: 9 }] }), { content: C, catalog: { seer: { canon: { reads: { will: { 1: "what" } } } } } });
+  check("§679: ⛔ a craft that sees what is to come shows every line; the secret is never one of them, and the reward isn't a consequence",
+    seer.lines.length === 4 && seer.more === false && !seer.lines.some(l => /behind it/.test(l.text)) && seer.lines.some(l => l.text === "Motet loses the sill"), seer.lines.map(l => l.text));
+  const lone = EL.endingLines({ effects: [{ type: "world_fact", text: "A." }, { type: "world_fact", text: "B.", secret: true }] }, who(1, 1), { content: C });
+  check("§679: ⛔ …and a secret isn't counted in \"something else\", or the count would give it away", lone.lines.length === 1 && lone.more === false);
+  // done-when 7: every line answers to an effect the ending carries
+  let lines = 0, bad = [];
+  for (const q of Object.values(C.quests || {})) for (const o of q.outcomes || []) {
+    const r = EL.endingLines(o, who(9, 9, { abilities: [{ abilityId: "seer" }] }), { content: C, catalog: { seer: { canon: { reads: { will: { 1: "w" } } } } }, quest: q });
+    for (const l of r.lines) { lines++; const e = (o.effects || [])[l.from], again = EL.effectLine(e, { content: C, quest: q }); if (!e || e.secret || !again || again.text !== l.text) bad.push(`${q.id}/${o.id}: ${l.text}`); }
+  }
+  check("§679: ⛔ done-when 7: over every authored ending, every line comes from an effect that ending carries", lines > 50 && bad.length === 0, { lines, bad: bad.slice(0, 3) });
+  const L = (e) => EL.effectLine(e, { content: C })?.text;
+  check("§679: each kind in plain words: a people, a person, an ally, a person's state, an arc closing, a place changing, a new waygate",
+    L({ type: "standing", people: "stillhold", delta: -1 }) === "the Stillhold think less of you" && L({ type: "ally", npc: "keeper_ilma" }) === `${C.npcs?.keeper_ilma?.name || "Keeper Ilma"} stands with you after this`
+    && L({ type: "npc_state", npc: "grael", state: "fallen" }) === `${C.npcs?.grael?.name || "Grael"}: fallen` && L({ type: "arc", arcId, fate: "resolved" }) === `${arcName} closes (resolved)`
+    && /: water crisis worsens$/.test(L({ type: "location_state", location: "radiant_plateau_edge", change: "water_crisis_worsens" })) && L({ type: "create_waygate", name: "Madegate" }) === "a new waygate: Madegate"
+    && L({ type: "xp", amount: 5 }) === undefined && L({ type: "teach", ability: "x" }) === undefined);
+  check("§679: ⛔ in play: the quest screen and the decision strip carry the lines under each ending the character can take",
+    /\$\{esc\(endingHint\(q, o\)\)\}<\/div>\$\{linesHtml994\(q, o\)\}<\/button>/.test(A) && /<span class="dec-road-hint">\$\{esc\(endingHint\(q, o\)\)\}<\/span>` : ""\}\$\{linesHtml994\(q, o\)\}<\/button>/.test(A)
+    && /endingLines\(o, character, \{ content: CONTENT, catalog: CONTENT\.abilities \|\| \{\}, quest: q \}\)/.test(A));
+}
+
+/* ═════ §680 — A FINISH LANDS, SIZED FROM THE RECORD (CCODE-995; spec §33.3, §33.7, §33.6's rulings; Q12 step 5) ═════
+ * Erik 12-16 12:45: "if you finish something, maybe we set a medium impact threshold, it should show you a picture and indicate things the journey took and
+ * the payoff. I agree completely on not needing one for every question answered." Small: one good sentence and one changed thing. Medium and up: the full
+ * telling, a Chronicle line, a picture, the finish card. Done-when 3, and 1's "each beat's weight". */
+console.log("\n── §680 · a finish lands, sized from the record (CCODE-995) ──");
+{
+  const F = await import("../engine/finish.js"), B = await import("../engine/battle_turn.js"), Q = await import("../engine/quests.js"), A = rd("app.js"), G = rd("engine/gm.js");
+  const door = { id: "door", title: "The Thin Door", structured: true, status: "completed", startedAt: new Date(2000).toISOString(), startedWorldDay: 3, decisions: { s1: { option: "burn" } },
+    stages: [{ id: "s1", objective: "Find the seal stone in the hut", choices: { options: [{ id: "burn", name: "Burn the map", forecloses: ["follow"] }, { id: "keep", name: "Keep the map" }] } },
+      { id: "s2", objective: "Open the thin door at the ford" }],
+    outcomes: [{ id: "open", name: "Open it", effects: [{ type: "disposition", people: "rootkin", delta: 2 }, { type: "arc_stage", arcId: "arc_x", push: 1 }, { type: "world_fact", text: "What waits.", secret: true }, { type: "xp", amount: 30 }] },
+      { id: "follow", name: "Follow the map" }] };
+  const mill = { id: "mill", title: "The Mill Fire", stakes: "the mill burns with the grain in it", stages: [{ id: "a", objective: "Talk to the miller" }], outcomes: [{ id: "x", name: "Saved" }] };
+  check("§680: ⛔ done-when 3: sized from what closed: an ending that turned an arc, or a structured decision, is large; a real quest medium; an errand small; a question answered is no finish",
+    F.finishSize({ quest: door, applied: [{ type: "arc_stage" }] }) === "large" && F.finishSize({ quest: door }) === "large" && F.finishSize({ quest: mill }) === "medium"
+    && F.finishSize({ quest: { id: "w", title: "Fetch water" } }) === "small" && F.finishSize({ kind: "thread" }) === null && F.finishSize({ kind: "promise" }) === "small" && F.finishSize({ kind: "debt" }) === "small");
+  check("§680: somebody on record beaten is medium, a great figure large, a nameless fight no finish",
+    F.finishSize({ kind: "foe", named: true }) === "medium" && F.finishSize({ kind: "foe", great: true, named: true }) === "large" && F.finishSize({ kind: "foe" }) === null);
+  const ch = { id: "c", name: "Vell", health: 30, npcRegistry: { dray: { name: "Dray", regard: { log: [{ did: "crossed", by: -1, day: 5 }] } }, sol: { name: "Sol", regard: { log: [{ did: "crossed", by: -1, day: 1 }] } } },
+    plotBoard: { beat: 10, seen: { "quest:door": { sig: "s2", at: 8, from: 4 } }, ledger: [{ at: 3, t: 1000, coin: { shards: 5 } }] } };
+  F.noteCost(ch, { exchangeOps: [{ op: "pay", amount: 40 }, { op: "buy", price: 12, item: "rope" }], characterDeltas: { inventoryRemove: ["the brass key"] } }, { beat: 9, now: 3000 });
+  const first = ch.plotBoard.ledger.at(-1); ch.health = 24; F.noteCost(ch, {}, { beat: 10, now: 4000 });
+  check("§680: ⛔ each beat's cost goes on the board's ledger from its own records: coin paid, goods gone, and health that fell since the beat before",
+    first.coin.shards === 52 && first.goods[0] === "the brass key" && ch.plotBoard.ledger.at(-1).hurt === 6 && ch.plotBoard.hp === 24, ch.plotBoard.ledger);
+  const card = F.finishCard(ch, door, { outcome: door.outcomes[0], applied: [{ type: "disposition", people: "rootkin", delta: 2 }, { type: "arc_stage", arcId: "arc_x", push: 1 }, { type: "world_fact", text: "What waits." }], day: 7, content: {} });
+  check("§680: ⛔ the card's \"what it took\" is read from records: days and beats since it was taken up, coin and goods paid since, health lost, who was crossed on the way, what a choice gave up",
+    card.took.days === 4 && card.took.beats === 6 && card.took.coin.shards === 52 && card.took.goods.join() === "the brass key" && card.took.hurt === 6
+    && card.took.crossed.join() === "Dray" && /Follow the map \(you chose Burn the map\)/.test(card.took.gaveUp.join()), card.took);
+  check("§680: ⛔ …and \"what it paid\" is the ending's effects as applied, in the decision's words, every one but a secret, and no reward",
+    card.paid.join(" | ") === "the Rootkin think better of you | Arc X advances", card.paid);
+  const said = F.tookSaid(card.took).join("; ");
+  check("§680: the card reads plainly", /4 days, 6 beats/.test(said) && /52 shards paid/.test(said) && /gone: the brass key/.test(said) && /6 health lost/.test(said) && /crossed: Dray/.test(said), said);
+  const brief = F.finishBrief(card, { who: "Vell", title: "The Thin Door", ending: "Open it" });
+  check("§680: ⛔ the picture's brief is the same two halves: the cost in the body, the payoff in the scene", /^Vell, hurt and tired, without the brass key, at the end of The Thin Door, as Open it\. Around them: the Rootkin think better of you; Arc X advances\.$/.test(brief), brief);
+  const big = { key: "quest:door", kind: "quest", size: "large", what: "Vell ended \"The Thin Door\": Open it", quest: "The Thin Door", card, brief, def: { title: door.title, stages: door.stages } };
+  const small = { key: "promise:p1", kind: "promise", size: "small", what: "Vell kept their word: back by dark" };
+  const slotBig = F.finishSlot(big), slotSmall = F.finishSlot(small);
+  check("§680: ⛔ done-when 3: a large finish is told whole, with what it took and paid, and the world answers; a small one gets one sentence and one changed thing",
+    /tell it whole/.test(slotBig) && /52 shards paid/.test(slotBig) && /the Rootkin think better of you/.test(slotBig) && /The world answers within a beat/.test(slotBig) && /None of them is more of "The Thin Door"/.test(slotBig)
+    && /one good sentence and one changed thing/.test(slotSmall) && !/tell it whole|world answers/.test(slotSmall), [slotBig, slotSmall]);
+  const c2 = { name: "Vell", chronicle: [], plotBoard: {} };
+  const s1 = F.landFinish(c2, small), s2 = F.landFinish(c2, { ...small }), m = F.landFinish(c2, { key: "quest:mill", kind: "quest", size: "medium", what: "Vell saw \"The Mill Fire\" through", card: { took: {}, paid: ["the miller stands with you"] } });
+  check("§680: ⛔ a finish lands once; a medium one is written in the Chronicle, a small one isn't", !!s1 && s2 === null && !!m && c2.chronicle.length === 1 && /The Mill Fire" through\. the miller stands with you\./.test(c2.chronicle[0]), c2.chronicle);
+  F.landFinish(c2, { key: "promise:p2", kind: "promise", size: "small", what: "Vell kept their word again" });
+  check("§680: …and a bigger finish still waiting to be shown and told isn't pushed aside by a smaller one", c2.plotBoard.finish.key === "quest:mill" && c2.plotBoard.landed.includes("promise:p2"));
+  const choices = [{ label: "Search the hut for the seal stone again" }, { label: "Open the thin door a second time" }, { label: "Ask Dray what the Rootkin will do now" }, { label: "Walk back to the market" }];
+  const after = F.notMoreOfIt(choices, big.def), few = F.notMoreOfIt(choices.slice(0, 3), big.def);
+  check("§680: ⛔ done-when 3: the choices after a finish open what's next, never more of the quest's own steps; two are always left",
+    after.map(c => c.label).join(" | ") === "Ask Dray what the Rootkin will do now | Walk back to the market" && few.length === 2 && few.some(c => /Dray/.test(c.label)), [after, few]);
+  const c3 = { name: "Vell", xp: 0, health: 20, energy: 20 };
+  B.endBattle(c3, { outcome: "opponent_fell", def: { id: "duel_ford", name: "The Duel at the Ford", type: "duel" }, rules: {}, content: { companions: {} }, worldDay: 9 });
+  const needs = { id: "q", structured: true, stages: [], outcomes: [{ id: "a", name: "plain" }, { id: "b", name: "won it", needs: [{ kind: "resolve", what: "duel_ford" }] }] };
+  check("§680: ⛔ a fight's end goes on record (`encounterLog`), so a quest's `resolve` stage and an ending's `resolve` need can pass at last",
+    c3.encounterLog?.[0]?.won === true && c3.encounterLog[0].day === 9 && Q.outcomeAvailability(needs, c3).open.some(o => o.id === "b"), c3.encounterLog);
+  check("§680: a quest's resolution kept as a record reaches the storyteller's Chronicle as words, not \"[object Object]\"",
+    F.chronicleText({ kind: "quest_resolved", title: "The Edge District Ledger", outcome: "Grael Exposed", summary: "The pattern is made public." }) === "The Edge District Ledger: Grael Exposed. The pattern is made public."
+    && /character\.chronicle\.slice\(-TOLD\.story\)\.map\(chronicleText\)/.test(G));
+  const c4 = { plotBoard: {} }; for (let i = 0; i < 14; i++) F.noteWeight(c4, i === 13 ? "finish (large)" : "ordinary", { beat: i });
+  check("§680: each beat's weight is kept for the Machine tab, the last twelve (done-when 1)", c4.plotBoard.weights.length === 12 && c4.plotBoard.weights.at(-1).w === "finish (large)");
+  check("§680: ⛔ in play: an ending taken, a quest seen through, a promise kept, a debt paid off and somebody on record beaten all land a finish; the telling carries its slot, its picture and its card; the Machine shows the weights",
+    /try \{ landQuestFinish995\(q, o, r\); \}/.test(A) && /noteCost\(character, turn, \{ beat: character\.plotBoard\.beat \}\);[\s\S]{0,700}?const fin = finishesNow995\(turn, since\)/.test(A)   /* CCODE-996: the emergency's clock runs between them */
+    && /if \(top\?\.def && turn\) turn\.choices = notMoreOfIt\(turn\.choices, top\.def\);/.test(A) && /finishDetail = f995 && !f995\.told \? finishSlot\(f995\) : null/.test(A) && /ephemera: \{ plotPushDetail, finishDetail, /.test(A)
+    && /if \(pictured\(f995\.size\)\) \{ if \(f995\.brief\) \{ result\.turn\.imagePrompt = f995\.brief;/.test(A) && /\(sceneArtCount < 1 \|\| result\.turn\.finish995\)/.test(A)
+    && /if \(turn\.finish995\) main \+= finishCardHtml995\(turn\.finish995\);/.test(A) && /if \(who && FOE_WON995\.has\(outcome\)\) \{ try \{ foeFinish995\(who\); \}/.test(A)
+    && /Weight of the last tellings: /.test(A) && /if \(finishDetail\) scene\.push\(`## A FINISH/.test(G) && /character\.plotBoard\?\.cards\?\.\[`quest:\$\{q\.id\}`\]/.test(A) && /keepCard995\(f\.key, cardSaid995\(f, card\)\)/.test(A));
+}
+
+/* ═════ §681 — AN EMERGENCY IS A RECORD, AND IT STAYS OPEN (CCODE-996; spec §33.3, §33.6 issue 5; Q12 step 5's second half) ═════
+ * §33.3: "The telling goes short and fast and breaks into whatever they were doing. The choices are all responses, with a clock the player can see. The free-
+ * text box stays. The emergency stays open until it's handled or lost... At a party table, every member's screen gets the alarm." Issue 5: "The record names
+ * what's at stake when it opens. 'Lost' then applies that stake through its own op." Done-when 4. */
+console.log("\n── §681 · an emergency stays open (CCODE-996) ──");
+{
+  const E = await import("../engine/emergency.js"), F = await import("../engine/finish.js"), A = rd("app.js"), G = rd("engine/gm.js"), GM = await import("../engine/gm.js");
+  const who = () => ({ id: "c", name: "Vell", health: 40, maxHealth: 40, inventory: [{ name: "Brass Key" }, { name: "Rope" }], npcRegistry: { sol: { id: "sol", name: "Sol" }, ash: { id: "ash", name: "Ash", status: "dead" } },
+    holdings: [{ id: "h1", name: "The Mill", condition: "holding", history: [] }], plotBoard: { beat: 5 } });
+  const c = who();
+  const bad = [E.openEmergency(c, { what: "a thief", stake: { kind: "item", name: "Silver Bell" } }), E.openEmergency(c, { what: "taken", stake: { kind: "person", name: "Ash" } }),
+    E.openEmergency(c, { what: "fire", stake: { kind: "holding", name: "The Tower" } }), E.openEmergency(c, { what: "a curse", stake: { kind: "luck" } })];
+  check("§681: ⛔ what opens one names a stake the record has: a thing they carry, a person they know and who lives, a holding they hold, or their health; anything else is refused",
+    bad.every(r => r.refused) && !c.plotBoard.emergency, bad.map(r => r.refused));
+  const e = E.openEmergency(c, { what: "A cutpurse has the brass key and is running for the gate", by: "a cutpurse", stake: { kind: "item", name: "brass key" }, turns: 2 });
+  check("§681: …and one opens, with its clock, one at a time", e.stake.name === "Brass Key" && e.left === 2 && E.openEmergency(c, { what: "another", stake: { kind: "health" } }).refused?.startsWith("one is already open"));
+  E.emergencyTick(c, {});
+  check("§681: ⛔ done-when 4: still open on the next turn when it wasn't handled; the telling that opened it doesn't count, a live fight holds the clock",
+    c.plotBoard.emergency?.left === 2 && E.emergencyTick(c, { fightLive: true }) === null && c.plotBoard.emergency.left === 2 && E.emergencyTick(c, {}) === null && c.plotBoard.emergency.left === 1);
+  const lost = E.emergencyTick(c, { day: 9 });
+  check("§681: ⛔ when the clock runs out it is lost, and losing changes the record: the brass key is gone",
+    lost?.how === "lost" && /Brass Key is gone, taken by a cutpurse/.test(lost.lost) && !c.inventory.some(i => i.name === "Brass Key") && !c.plotBoard.emergency && c.plotBoard.emergencies.at(-1).how === "lost", lost);
+  const p = who(); E.openEmergency(p, { what: "Sol is dragged into a cart", by: "the Hollow Men", stake: { kind: "person", name: "Sol" } }); const lp = E.closeEmergency(p, "lost");
+  const h = who(); E.openEmergency(h, { what: "raiders fire the mill", stake: { kind: "holding", name: "the mill" } }); const lh = E.closeEmergency(h, "lost", { day: 4 });
+  const hp = who(); E.openEmergency(hp, { what: "a blade in the dark", stake: { kind: "health" } }); const lhp = E.closeEmergency(hp, "lost");
+  check("§681: …a person is taken, a holding drops a rung with the strike in its history, health falls but never to nothing",
+    p.npcRegistry.sol.questState === "taken" && /Hollow Men/.test(p.npcRegistry.sol.questNote) && lp.lost === "Sol was taken"
+    && h.holdings[0].condition === "strained" && /struck: raiders fire the mill/.test(h.holdings[0].history.at(-1).what) && hp.health === 30 && lhp.lost === "10 health lost");
+  const ok = who(); E.openEmergency(ok, { what: "a knife at the door", stake: { kind: "health" } }); const hd = E.closeEmergency(ok, "handled");
+  const fl = who(); E.openEmergency(fl, { what: "an ambush", stake: { kind: "health" }, fight: true }); E.closeEmergency(fl, "lost", { paid: true });
+  check("§681: handled changes nothing it staked; a fight that was lost has already cost what it cost, so nothing more is taken; handled is a medium finish",
+    hd.how === "handled" && !hd.lost && ok.health === 40 && fl.health === 40 && F.finishSize({ kind: "emergency" }) === "medium");
+  const s = who(), r = E.applyEmergencyOps(s, [{ op: "open", what: "The Hollow Men take Sol", by: "the Hollow Men", stake: { kind: "person", name: "Sol" }, turns: 9 }, { op: "shout" }]);
+  const r2 = E.applyEmergencyOps(s, [{ op: "over", how: "handled" }]), r3 = E.applyEmergencyOps(s, [{ op: "over", how: "handled" }]);
+  check("§681: the storyteller opens one and says it's over; turns are kept to six; what isn't an op, or an over with nothing open, is refused",
+    r.opened?.left === 6 && r.refused.length === 1 && r2.closed?.how === "handled" && r3.refused[0] === "no emergency is open");
+  const slot = E.emergencySlot({ what: "The Hollow Men take Sol", by: "the Hollow Men", stake: { kind: "person", name: "Sol" }, left: 2 }), alarm = E.alarmSaid({ what: "The Hollow Men take Sol", stake: { kind: "person", name: "Sol" }, left: 1 }, "Maren");
+  check("§681: ⛔ done-when 4: the storyteller is told it breaks in, short and fast, and every choice answers it; the alarm shows the clock",
+    /At stake: Sol\. 2 more turns to act before it is lost/.test(slot) && /short and fast/.test(slot) && /Every choice is a response to it/.test(slot) && /^⚠ Maren: The Hollow Men take Sol\. At stake: Sol\. 1 more turn to act\.$/.test(alarm), [slot, alarm]);
+  check("§681: a question never opens or ends one", GM.ASK_FORBIDDEN.includes("emergencyOps"));
+  check("§681: ⛔ in play: a strike told as a fight opens one; the storyteller's op opens and ends it; each telling runs its clock, the fight it opened closes it; every telling while it's open carries its slot; the alarm sits above the telling; at a table it rides the beat's own write, and every member's screen reads it",
+    /if \(nd\?\.strike && !ask\) applyStep\("emergencyOps", \(\) => openEmergency\(character, /.test(A) && /if \(!ask && turn\.emergencyOps\) applyStep\("emergencyOps"/.test(A)
+    && /emergencyTick\(character, \{ fightLive: !!activeEnc\(\)/.test(A) && /try \{ emergencyFightEnded996\(outcome\); \}/.test(A) && /emergencyDetail = character\?\.plotBoard\?\.emergency \? emergencySlot\(/.test(A)
+    && /ephemera: \{ plotPushDetail, finishDetail, emergencyDetail, /.test(A) && /main = alarmHtml996\(\) \+ main;/.test(A) && /withMyHours\(s => alarmOn996\(setEncounterState\(mergeBeat\(s, beat\)/.test(A)
+    && /wholeParty\(\)\?\.alarm \|\| sharedScene\?\.alarm/.test(A) && /held: !!activeEnc\(\) \|\| !!character\.plotBoard\?\.emergency/.test(A)
+    && /if \(emergencyDetail\) scene\.push\(`## AN EMERGENCY/.test(G) && /^ALARM\. WHEN SOMEBODY ACTS AGAINST THEM/m.test(G) && /"emergencyOps": \[\{"op": "open\|over"/.test(G)
+    && !!rj("schemas/shared_scene.schema.json").properties.alarm);
+}
+
+/* ═════ §682 — THE SLOW HALF: THE PLOT AGENT LOOKS WIDER (CCODE-997; spec §33.4, §33.6 issue 4; Q12 step 6) ═════
+ * §33.4: "An arc that hasn't moved in a long while gets a nudge from the arc steward, or is closed. When an arc closes, the next one rises from its wake, not
+ * from a list." Issue 4: "The slow half moves only the character's own... A shared arc is nudged by the world tick alone... when a shared arc in reach has
+ * gone long unmoved for this character, the arc isn't moved; it's brought to them." */
+console.log("\n── §682 · the slow half (CCODE-997) ──");
+{
+  const S = await import("../engine/slowhalf.js"), PA = await import("../engine/personalArc.js"), A = rd("app.js");
+  const c = { name: "Vell", personalArc: { id: "the-salt-debt", arcId: "vell_personal_arc", name: "The Salt Debt", premise: "Vell owes the salt-wives a life." }, plotBoard: { beat: 50 } };
+  const own = S.ownKey(c);
+  const board = [{ key: "arc:vell_personal_arc", kind: "arc", name: "The Salt Debt", stands: "their own arc, stage 2 of 3", since: 22 },
+    { key: "quest:ferry", kind: "quest", name: "The Ferry Toll", stands: "stage 1 of 2", since: 30 }, { key: "tradition:ember", kind: "arc", name: "The Ember Way", stands: "kindled", since: 5 },
+    { key: "arc:drowned_bell", kind: "arc", name: "The Drowned Bell", stands: "stage 2 of 4", since: 60 }, { key: "thread:who", kind: "thread", name: "Who rang it?", stands: "open", since: 90 }];
+  check("§682: their own are their quests, their tradition's arc and their own arc; a shared arc and a question are not",
+    own("quest:ferry") && own("tradition:ember") && own("arc:vell_personal_arc") && !own("arc:drowned_bell") && !own("thread:who"));
+  const p1 = S.longStill(board, { own, beat: 50 });
+  check("§682: ⛔ their own, still longest past twenty turns, comes first, as a way back offered among the choices, never taken for them",
+    p1?.key === "quest:ferry" && p1.kind === "way" && p1.n === 1 && /offer one clear step toward The Ferry Toll/.test(S.slowLine(p1)) && /don't take it for them/.test(S.slowLine(p1)), p1);
+  S.noteNudge(c, p1, 50); const p2 = S.longStill(board, { own, nudged: c.plotBoard.nudged, beat: 51 });
+  check("§682: …one matter is pushed at most once in twenty turns, so the next still one comes up instead", p2?.key === "arc:vell_personal_arc" && S.longStill(board, { own, nudged: c.plotBoard.nudged, beat: 70 })?.key === "quest:ferry");
+  const shared = S.longStill(board.filter(e => !own(e.key)), { own, beat: 50 });
+  check("§682: ⛔ issue 4: a shared arc isn't moved for one player; it is brought to them, after thirty still turns; a question is never the slow half's",
+    shared?.kind === "clock" && shared.key === "arc:drowned_bell" && /isn't moved for them; it is brought to them/.test(S.slowLine(shared)) && !S.longStill([{ ...board[3], since: 29 }], { own, beat: 50 }));
+  const third = S.slowLine({ ...p1, n: 3 });
+  check("§682: ⛔ it doesn't decide outcomes: after two pushes that moved nothing, the storyteller is told the world may close it, through its own ops, never while they're on it",
+    /offered 2 times and nothing came of it/.test(third) && /questUpdates/.test(third) && /never close it for them while they are on it/.test(third) && !/nothing came of it/.test(S.slowLine({ ...p1, n: 2 })));
+  const q = { id: "the-salt-debt", status: "active" };
+  const done = S.arcEnded(c, { ...q, status: "completed", outcomeName: "Paid in full" }), fated = S.arcEnded(c, q, { fate: "closed", note: "the salt-wives forgave it" });
+  check("§682: their own story is over when an ending closed its arc or its quest is done, never while it is being lived",
+    !S.arcEnded(c, q) && done?.ending === "Paid in full" && fated?.ending === "closed" && /forgave it/.test(fated.said) && done.id === "vell_personal_arc");
+  const before = S.beforeLines(done), round = S.arcRound(c);
+  const prompt = PA.buildPersonalArcPrompt({ ...c, bio: { motivation: "pay what is owed" } }, { before });
+  check("§682: ⛔ the next story rises from what the last one left: the ask carries its name and ending, and says it is not the same story again",
+    round === 2 && prompt.user.endsWith(before) && /"The Salt Debt", which ended: Paid in full/.test(before) && /not the same story again/.test(before));
+  const raw = { name: "The Widow's Ledger", premise: "The salt-wives' debt was paid; their widow's was not.", stages: [{ name: "a", objective: "find her" }, { name: "b", objective: "hear her" }, { name: "c", objective: "settle it" }] };
+  const next = PA.sanitizePersonalArc(raw, { name: "Vell", bio: {} }, { round: 2 }), first = PA.sanitizePersonalArc(raw, { name: "Vell", bio: {} }, {});
+  S.keepArcPast(c, done, { day: 40 });
+  check("§682: …a second story has its own arc id, still ending _personal_arc, so the old quest isn't mistaken for it; the last is kept with the ones before, and isn't asked for twice",
+    next.arcId === "vell_2_personal_arc" && first.arcId === "vell_personal_arc" && c.personalArcsPast.length === 1 && S.arcRound(c) === 3 && !S.arcEnded(c, { ...q, status: "completed" }));
+  check("§682: ⛔ in play: the board tick runs the slow half on a beat with no other push, never in a fight or an emergency; the next story is asked for with what the last one left, twice at most, and a fallback is never taken; the Machine shows a slow push",
+    /if \(!pendingPlotPush && !pendingPressure && !pushedThisBeat991 && !activeEnc\(\) && !character\.plotBoard\.emergency\) \{/.test(A) && /longStill\(after, \{ own: ownKey\(character\), nudged: character\.plotBoard\.nudged/.test(A)
+    && /nextArc997\(\);/.test(A) && /before: beforeLines\(left\)/.test(A) && /sanitizePersonalArc\(raw, c, \{ locations: CONTENT\.locations, round \}\)/.test(A) && /!isFallbackArc\(arc\)/.test(A) && /if \(ask\.tries >= SLOW\.tries \|\| \(ask\.at && Date\.now\(\) - ask\.at < 180000\)\) return;/.test(A) && /if \(!c \|\| !pb \|\| _fireTestDry \|\| !getApiKey\(\)\) return;/.test(A)
+    && /last push: \$\{character\.plotBoard\.push\.slow \? "slow half, " : ""\}/.test(A) && !!rj("schemas/character.schema.json").properties.personalArcsPast);
+}
+
+/* ═════ §683 — AN AURA SAYS WHAT IT'S DOING TO THIS CRAFT, AND ONE TAP STILLS OR WAKES IT (CCODE-998; Q52, `po/SPEC_aura_advice.md` §3.1, §5, §6.1, §6.2, §7.1, §7.3) ═════
+ * Erik 12-17 07:39: "I don't have a good idea of when I should turn the aura off or back on for the skill i'm trying to use, so we need something that let's
+ * the player know that." 08:00: "A tap required. And don't make it too many places." 08:20: "not all auras can be suppressed by action or direction." */
+console.log("\n── §683 · an aura says what it does, and a tap stills it (CCODE-998) ──");
+{
+  const AU = await import("../engine/aura.js"), SU = await import("../engine/substrate.js"), CO = await import("../engine/companions.js"), RC = await import("../engine/reconcile.js"), GE = await import("../engine/generate.js");
+  const { loadContentHeadless: lch683 } = await import("./headless_content.mjs");
+  const C = await lch683(), A = rd("app.js"), dials = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json");
+  const ground = (at) => ({ schools: C.schools, substrate: C.substrateModel, location: C.locations[at], locations: C.locations, powerSources: C.powerSources, foothills: C.foothills });
+  const srcOf = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), dials);
+  const crafts = (c) => (c.abilities || []).map(a => C.abilities[a?.abilityId || a?.id]).filter(Boolean);
+  const advise = (c, abId, at) => AU.auraAdvice(C.abilities[abId], c, srcOf(c), { ground: ground(at), dials });
+  // §7.1: what can be stilled
+  const aevi = srcOf(usnea).find(s => s.kind === "companion"), marrow = srcOf(silas).find(s => s.kind === "companion");
+  check("§683: ⛔ §7.1: a strong companion's aura can't be stilled (Aevi +0.2); a weaker one can (Marrow −0.05); an item has a switch when it says so, else when it's valuable or precious",
+    aevi?.name === "Aevi" && !aevi.stills && marrow?.stills && !marrow.on
+    && AU.canStill({ kind: "item", def: { worth: "valuable" } }) && !AU.canStill({ kind: "item", def: { worth: "common" } }) && AU.canStill({ kind: "item", def: { worth: "common", switch: true } })
+    && !AU.canStill({ kind: "companion", delta: 0.2, def: { auraStills: false } }) && AU.canStill({ kind: "companion", delta: 0.2, def: { auraStills: true } }), [aevi, marrow].map(s => s && `${s.name} ${s.stills} ${s.on}`));
+  // done-when: the line's number is the difference between the two rolls' ground terms, every craft, many places
+  const places = Object.keys(C.locations).filter((_, i) => i % 9 === 0);
+  let checked = 0, wrong = [];
+  for (const c of [usnea, silas]) for (const at of places) for (const ab of crafts(c)) {
+    const s = srcOf(c), adv = AU.auraAdvice(ab, c, s, { ground: ground(at), dials }); if (!adv) continue;
+    for (const f of adv.flips) { const flipped = s.map(x => x.id === f.id ? { ...x, on: !x.on } : x);
+      const a = SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(s) }).chancePenalty, b = SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(flipped) }).chancePenalty;
+      checked++; if (a - b !== f.gain) wrong.push(`${c.name} ${ab.id} ${at} ${f.gain} vs ${a - b}`); }
+    for (const x of adv.stuck) { checked++; const off = s.map(y => y.id === x.id ? { ...y, on: false } : y);
+      if (SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(s) }).chancePenalty - SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(off) }).chancePenalty !== x.cost) wrong.push(`${ab.id} stuck`); }
+  }
+  check("§683: ⛔ done-when: the line's number is the difference between the two rolls' ground terms, for every craft of both saves, at every ninth written place",
+    checked > 20 && !wrong.length, `${checked} checked; ${wrong.slice(0, 3).join("; ")}`);
+  // Usnea: Aevi's can't be stilled, so the line says so, with no tap on it
+  let us = null; for (const at of ["echo_river_crossing", ...places]) { for (const ab of crafts(usnea)) { const adv = advise(usnea, ab.id, at); if (adv?.stuck?.length) { us = { at, ab: ab.name, adv, line: AU.auraLine(adv) }; break; } } if (us) break; }
+  check("§683: ⛔ §7.1, §7.3: where Aevi's aura costs one of Usnea's crafts, the line says how much and that it can't be stilled, and offers no tap on it",
+    !!us && /^Aevi's aura is costing this \d+ and can't be stilled\.$/.test(us.line.text) && !us.line.tap, us && `${us.ab} at ${us.at}: ${us.line.text}`);
+  // Silas: Marrow stilled, wake it for some crafts
+  const sil = crafts(silas).map(ab => ({ ab: ab.name, adv: advise(silas, ab.id, "millbrook") })).filter(x => x.adv), wake = sil.filter(x => x.adv.flips[0]?.to === "wake");
+  check("§683: §5: for Silas at Millbrook, with Marrow's aura stilled, a line offers to wake it only where it gains, and names it by the name Silas gave it (Huginn) and the number",
+    marrow?.name === "Huginn" && sil.length >= 1 && wake.length === sil.length && wake.every(x => /^Huginn's aura would give this \+\d+\. Wake it\?$/.test(AU.auraLine(x.adv).text)) && AU.auraLine(wake[0].adv).tap?.to === "wake",
+    sil.map(x => `${x.ab}: ${AU.auraLine(x.adv).text}`));
+  const none = { ...silas, inventory: [], companions: [] };
+  check("§683: with nothing carried there's nothing to say", AU.auraSources(none, C.items, [], dials).length === 0 && AU.auraAdvice(C.abilities[crafts(silas)[0].id], none, [], { ground: ground("millbrook") }) === null);
+  const item = (n, on = true) => ({ id: `item:${n}`, at: n, name: `Thing ${n}`, kind: "item", delta: 0.1, on, stills: true });
+  check("§683: the lines read in the player's words: a companion's aura or your thing, stilled or woken, and a stuck aura with what would help",
+    AU.auraLine({ flips: [{ id: "x", name: "Coil", kind: "companion", to: "still", gain: 8 }], stuck: [] }).text === "Coil's aura is costing this 8. Still it?"
+    && AU.auraLine({ flips: [{ id: "x", name: "Stillhold Veil", kind: "item", to: "wake", gain: 4 }], stuck: [{ id: "y", name: "Aevi", kind: "companion", cost: 8 }] }).text === "Aevi's aura is costing this 8 and can't be stilled. Your Stillhold Veil would take 4 off that. Wake it?");
+  const sv = { ...silas, aurasOff: { marrow: true }, inventory: [{ name: "Thing", substrateCharge: 0.1, worth: "valuable" }] }, ss = srcOf(sv);
+  AU.flipAura(sv, { id: "companion:marrow" }, ss); AU.flipAura(sv, { id: "item:0" }, ss);
+  check("§683: ⛔ §3.3: a tap writes the record the switches already write (`aurasOff`, an item's `active`), and nothing new", !sv.aurasOff.marrow && sv.inventory[0].active === false
+    && !AU.flipAura(sv, { id: "companion:aevi" }, [{ ...aevi }]));
+  const h = AU.auraHere(marrow, crafts(silas), silas, srcOf(silas), { ground: ground("millbrook"), dials });
+  check("§683: ⛔ §6.2: on the switch, what it does to their crafts here, in one line", /^Here: (helps \d+ of your crafts, hurts \d+|it moves none of your crafts)/.test(AU.hereSaid(h)), AU.hereSaid(h));
+  // §7.1's reconcile
+  const stilled = JSON.parse(JSON.stringify(usnea)); stilled.aurasOff = { aevi: true }; delete stilled.reconcileVersion; stilled.reconcileVersion = 105;
+  const r = RC.reconcile(stilled, "character", { content: C });
+  check("§683: ⛔ §7.3: a save with Aevi's aura stilled reads as working after one load, with one line saying so by name",
+    !stilled.aurasOff.aevi && r.notes.some(n => /^Aevi can't be stilled, so it works again\.$/.test(n)) && r.playerFacing, r.notes);
+  // a place made in a pocket realm
+  const ch = { id: "c", currentLocationId: "anvilhall", generated: {} }, locs = { ...C.locations }, rec = { name: "A Side Gallery", regionId: "pocket_anvilhall", connections: ["anvilhall"] };
+  GE.commitPlace(ch, locs, "gen-side-gallery", rec, { content: C });
+  check("§683: ⛔ review point 1: a place made in a pocket realm, whose region has no ground, takes the ground of the place it was made from", rec.substrateDensity === C.locations.anvilhall.substrateDensity && SU.locationDensity(rec, C.substrateModel) === 0.6);
+  check("§683: ⛔ in play: the line sits beside a choice that uses a craft and under a fight's craft row, with its tap; the company row has no switch on an aura that can't be stilled, the pack none on a thing with no switch, and each says what it does here",
+    /\$\{askedOf\}<\/button>\$\{!helper && \(c\.abilityId \|\| \(c\.comboAbilities \|\| \[\]\)\[0\]\) \? auraLineHtml998\(/.test(A) && /\n\s+\$\{auraLineHtml998\(s\.id\)\}\s+<\/div>`;/.test(A)
+    && /aura always<\/span>/.test(A) && /auraHereHtml998\(`companion:\$\{id\}`\)/.test(A) && /It has no switch: put it down to be rid of it\./.test(A) && /auraHereHtml998\(`item:\$\{\(character\.inventory \|\| \[\]\)\.indexOf\(it\)\}`\)/.test(A)
+    && /wireAuraTaps998\(app\);/.test(A) && /holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\),(?: others: othersSum\(othersOnMe999\(\)\),)?\s+ground: \{/.test(A));
+}
+
+/* ═════ §684 — AN AURA REACHES THE PEOPLE NEAR YOU, BY HOW STRONG IT IS (CCODE-999; Q52, `po/SPEC_aura_advice.md` §6.3, §6.4's chip, §6.6, §7.4) ═════
+ * Erik 12-17 08:00: "The auras affect people near you depending on how powerful the aura. This includes party play for sure. So you might want it on but
+ * others skills might be hurt by it." Under 0.05 its carrier's alone; to 0.15 the party in the scene; from 0.15 everybody in it, a foe included. */
+console.log("\n── §684 · an aura reaches the people near you (CCODE-999) ──");
+{
+  const AU = await import("../engine/aura.js"), CO = await import("../engine/companions.js"), PA = await import("../engine/party.js");
+  const { loadContentHeadless: lch684 } = await import("./headless_content.mjs");
+  const C = await lch684(), A = rd("app.js"), E = rd("engine/encounters.js"), d = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json");
+  const src = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), d);
+  check("§684: §6.3: the reach goes by size whichever its sign: under 0.05 its carrier's, to 0.15 the party, from 0.15 the whole scene; `rules.ground.auraReach` moves the lines",
+    AU.auraReach(0.03, d) === "self" && AU.auraReach(0.05, d) === "near" && AU.auraReach(-0.05, d) === "near" && AU.auraReach(0.149, d) === "near" && AU.auraReach(0.15, d) === "scene" && AU.auraReach(-0.2, d) === "scene"
+    && AU.auraReach(0.1, AU.auraDials({ ground: { auraReach: { scene: 0.1 } } })) === "scene");
+  const uSeat = AU.givenOff(usnea, src(usnea), d), sSeat = AU.givenOff(silas, src(silas), d);
+  check("§684: ⛔ §6.3: each seat says what it gives off, `{ name, of, delta, on }`: Usnea's Aevi working at +0.2; Silas's Huginn at −0.05, stilled",
+    uSeat.length === 1 && uSeat[0].name === "Aevi" && uSeat[0].of === "Usnea Beard" && uSeat[0].delta === 0.2 && uSeat[0].on === true
+    && sSeat.length === 1 && sSeat[0].name === "Huginn" && sSeat[0].delta === -0.05 && sSeat[0].on === false, [uSeat, sSeat]);
+  const vell = { characterId: "vell", name: "Vell" };
+  const party = [{ characterId: usnea.id, name: usnea.name, auras: uSeat }, vell];
+  const onVell = AU.othersOn(party, "vell", d);
+  check("§684: ⛔ done-when: with Usnea and Vell in one scene and Aevi's aura working, Vell's ground carries +0.2 and names \"Usnea's Aevi\"; stilled, it doesn't",
+    onVell.length === 1 && AU.othersSum(onVell) === 0.2 && AU.whoseOn(onVell[0]) === "Usnea's Aevi"
+    && AU.othersOn([{ ...party[0], auras: uSeat.map(x => ({ ...x, on: false })) }, vell], "vell", d).length === 0
+    && AU.carriedOf([], 0, AU.othersSum(onVell)) === 0.2 && AU.carriedOf([{ on: true, delta: 0.9 }], 0.1, 0.2) === 1.1, onVell);
+  const marrowOn = [{ characterId: silas.id, name: silas.name, auras: sSeat.map(x => ({ ...x, on: true })) }, vell];
+  check("§684: ⛔ done-when: Marrow's −0.05 reaches a party member and not a foe; Aevi's +0.2 reaches both; a strong aura of my own reaches my foe when I'm alone",
+    AU.othersSum(AU.othersOn(marrowOn, "vell", d)) === -0.05 && AU.onFoe([], marrowOn, "vell", d) === 0
+    && AU.onFoe([], party, "vell", d) === 0.2 && AU.onFoe(src(usnea), [], usnea.id, d) === 0.2 && AU.onFoe(src(silas), [], silas.id, d) === 0);
+  const ash = [{ characterId: "x", name: "Ash Carrier", auras: [{ name: "Warden's Ash", of: "Ash Carrier", delta: 0.03, on: true }] }, vell];
+  check("§684: ⛔ done-when: an aura under 0.05 moves nobody's ground but its carrier's: it isn't given off, and one listed anyway isn't felt",
+    AU.givenOff({ name: "Ash Carrier" }, [{ name: "Warden's Ash", delta: 0.03, on: true }], d).length === 0 && AU.othersOn(ash, "vell", d).length === 0 && AU.onFoe([], ash, "vell", d) === 0);
+  const two = [party[0], { characterId: silas.id, name: silas.name, auras: sSeat.map(x => ({ ...x, on: true })) }, vell], twoCopy = JSON.parse(JSON.stringify([...two].reverse()));
+  check("§684: ⛔ done-when: two games in one party get the same ground for the same character: it is read from the scene alone, in any order",
+    Math.abs(AU.othersSum(AU.othersOn(two, "vell", d)) - AU.othersSum(AU.othersOn(twoCopy, "vell", d))) < 1e-9 && Math.abs(AU.othersSum(AU.othersOn(two, "vell", d)) - 0.15) < 1e-9);
+  check("§684: ⛔ §7.4: a carrier the character doesn't know for what it is shows as \"something here\", with no name; my own isn't counted on me",
+    AU.whoseOn({ name: "a lovely stranger's pall", of: "Someone", delta: -0.2, hidden: true }) === "something here" && AU.othersOn(party, usnea.id, d).length === 0
+    && AU.whoseOn({ name: "Coil", of: "The Kestrel", delta: 0.1 }) === "The Kestrel's Coil");
+  const scene = { sceneId: "s", party: [{ characterId: usnea.id, name: usnea.name }] }, fresh = PA.freshenMember(scene, usnea, [], null, uSeat);
+  check("§684: the seat is written with the member's own beat (`freshenMember`), from every place the app writes it", fresh.party[0].auras?.[0]?.name === "Aevi"
+    && PA.freshenMember(scene, usnea, [], null).party[0].auras === undefined && (A.match(/whatIDo\(\), myAuras999\(\)(?:, mySheet1100\(\))?\)\)/g) || []).length === 3);   // CCODE-1100: and the sheet
+  check("§684: ⛔ in play: the free roll and the fight read the others' auras into the carried term (inside ±1), the foe's ground takes what reaches the whole scene, the receipt and the fight chip name whose it is",
+    /const cn = carriedNow999\(location\), carried = cn\.carried;/.test(A) && /\.\.\.cn\.others\.map\(x => \(\{ name: whoseOn\(x\), delta: x\.delta, kind: "theirs" \}\)\)/.test(A)
+    && /carried: cn\.carried, carriedAlone: cn\.alone, others: cn\.others,/.test(A) && /foeCarried: onFoe\(auraSources\(/.test(A) && /gv\.others = where\.others\.map\(whoseOn\)/.test(A)
+    && /const by = g\?\.others\?\.length \? `: \$\{g\.others\.join\(", "\)\}` : "";/.test(A) && /carried: where\.foeCarried \|\| 0/.test(E)
+    && /return \{ carried: Math\.max\(-1, Math\.min\(1, own \+ othersSum\(others\)\)\) \+ hold, alone: own \+ hold, others \};/.test(A));
+}
+
+/* ═════ §735 — THE LINE SAYS WHO ELSE IT TOUCHES (CCODE-1100; Q52, `po/SPEC_aura_advice.md` §6.4, §6.6) ═════
+ * Erik 12-17 08:00: "So you might want it on but others skills might be hurt by it." In a party, the line beside a choice and the switch name the others whose
+ * crafts the aura moves, worked out from what each seat writes: its crafts and ranks, its schools, what it carries, a hold's field. */
+console.log("\n── §735 · the line says who else it touches (CCODE-1100) ──");
+{
+  const AU = await import("../engine/aura.js"), SU = await import("../engine/substrate.js"), CO = await import("../engine/companions.js"), PA = await import("../engine/party.js");
+  const { loadContentHeadless: lch735 } = await import("./headless_content.mjs");
+  const C = await lch735(), A = rd("app.js"), d = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json"), loki = save("player-s9z9u1__char-mrum8y4d.json");
+  const src = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), d), own = (c) => SU.carriedSubstrate(c, C.items, CO.activeCompanions(c, C.companions));
+  const seat = (c) => ({ characterId: c.id, name: c.name, auras: AU.givenOff(c, src(c), d), sheet: AU.seatSheet(c, own(c), 0, C.abilities) });
+  const party = [seat(usnea), seat(silas), seat(loki), { characterId: "cell", name: "Cellaceron", sheet: { crafts: [], schools: {}, own: 0, hold: 0 } }];
+  const ground = (at) => ({ schools: C.schools, substrate: C.substrateModel, location: C.locations[at], locations: C.locations, powerSources: C.powerSources, foothills: C.foothills });
+  const aevi = src(usnea).find(s => s.kind === "company" || s.kind === "companion");
+  const sh = AU.seatSheet(silas, own(silas), 0.1, C.abilities);
+  check("§735: ⛔ §6.4: a seat writes what the others need for its crafts' ground: crafts with a tradition and their ranks (24 at most), its schools, what it carries and a hold's field",
+    sh.crafts.length > 0 && sh.crafts.length <= 24 && sh.crafts.every(c => C.abilities[c.id]?.tradition && c.level >= 1) && sh.hold === 0.1 && typeof sh.own === "number"
+    && JSON.stringify(sh.schools) === JSON.stringify(silas.schools || {}), sh.crafts.length);
+  // find places where Aevi moves somebody's craft
+  let hit = null, seen = 0, wrong = [];
+  for (const at of Object.keys(C.locations)) {
+    const moved = AU.othersMoved(aevi, src(usnea), party, usnea.id, C.abilities, { ground: ground(at), dials: d }); if (!moved.length) continue;
+    seen++; hit = hit || { at, moved };
+    for (const m of moved) {   // the number is what the member's own game would get, from the member's own save
+      const who = m.id === silas.id ? silas : m.id === loki.id ? loki : null; if (!who) { wrong.push(`named ${m.id}`); continue; }
+      const rest = AU.othersSum(AU.othersOn(party.filter(x => x.characterId !== usnea.id), who.id, d)), base = own(who) + rest;
+      for (const x of [...m.helps.map(h => ({ ...h, up: 1 })), ...m.hurts.map(h => ({ ...h, up: -1 }))]) {
+        const ab = Object.values(C.abilities).find(a => a.name === x.name && (who.abilities || []).some(y => (y.abilityId || y.id) === a.id)); if (!ab) continue;
+        const a = SU.groundCardFor(ab, who, { ...ground(at), carried: Math.max(-1, Math.min(1, base + 0.2)) }).chancePenalty, b = SU.groundCardFor(ab, who, { ...ground(at), carried: Math.max(-1, Math.min(1, base)) }).chancePenalty;
+        if ((b - a) * x.up !== x.by) wrong.push(`${who.name} ${x.name} at ${at}: ${x.by} vs ${(b - a) * x.up}`);
+      }
+    }
+  }
+  check("§735: ⛔ done-when: the advice in a party names every other member whose craft the flip moves by 2 or more, and nobody else; each number is what that member's own game gets from their own save",
+    !!hit && !wrong.length && !hit.moved.some(m => m.id === usnea.id || m.id === "cell") && hit.moved.every(m => m.helps.concat(m.hurts).every(x => x.by >= d.adviceAt)), `${seen} places; ${wrong.slice(0, 3).join("; ")}`);
+  const said = hit ? AU.othersSaid(hit.moved, true) : "";
+  check("§735: §6.4: beside a choice the line ends with who else it touches, each by the craft it moves most", /^\(It's (?:giving|costing) (?:Silas|Loki)'s [^)]+ (?:\+)?\d+(?: and | , )?.*\.\)$/.test(said)
+    && AU.othersSaid([{ first: "Vell", helps: [{ name: "Direct Path", by: 5 }], hurts: [] }], true) === "(It's giving Vell's Direct Path +5.)"
+    && AU.othersSaid([{ first: "Vell", helps: [], hurts: [{ name: "Direct Path", by: 4 }] }], false) === "(It would cost Vell's Direct Path 4.)" && AU.othersSaid([], true) === "", said);
+  check("§735: §6.4: on the switch, \"Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's\"; alone, the line is as it was",
+    AU.hereSaidWith({ helps: [1, 2, 3, 4, 5], hurts: [1, 2] }, [{ first: "Silas", helps: [1, 2], hurts: [] }, { first: "Vell", helps: [], hurts: [1, 2, 3] }]) === "Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's."
+    && AU.hereSaidWith({ helps: [1], hurts: [] }, []) === AU.hereSaid({ helps: [1], hurts: [] }));
+  check("§735: an aura that reaches nobody but its carrier touches nobody else", AU.othersMoved({ id: "x", delta: 0.03, on: true }, [], party, usnea.id, C.abilities, { ground: ground(hit?.at || "millbrook"), dials: d }).length === 0);
+  const scene = { party: [{ characterId: usnea.id, name: usnea.name }] };
+  check("§735: ⛔ in play: the seat writes its sheet with every beat; the line beside a choice and the switch say who else it touches, only in a party",
+    PA.freshenMember(scene, usnea, [], null, [], sh).party[0].sheet?.crafts?.length === sh.crafts.length && (A.match(/whatIDo\(\), myAuras999\(\), mySheet1100\(\)\)\)/g) || []).length === 3
+    && /const said = about && party\.length > 1 \? othersSaid\(othersMoved\(about, x\.sources, party, character\.id, fullCatalog\(\)/.test(A) && /\$\{said \? ` \$\{esc\(said\)\}` : ""\}/.test(A)
+    && /esc\(hereSaidWith\(auraHere\(src, crafts, character, x\.sources, x\), moved\)\)/.test(A));
+}
+
+/* ═════ §736 — A FIGHT DRAWN FROM SHEETS KEEPS ITS PLACE AND BOTH POWERS (CCODE-1101; Q56, Erik 12-17 10:32 and 10:52) ═════
+ * Erik, on two pictures of one fight: "the second one shows the fight better. still... this is getting better!" The sheet-drawn one came out on a black void
+ * (the power's picture is drawn on plain dark ground, and the painter carried it in) and the loser's power was gone. */
+console.log("\n── §736 · a sheet-drawn fight keeps its place and both powers (CCODE-1101) ──");
+{
+  const S = await import("../engine/sheets.js"), B = await import("../engine/battlescene.js"), A = rd("app.js");
+  const king = { id: "hk", name: "The Hollow King", look: "a tall narrow man in a cracked crown" }, sae = { id: "sae", name: "Saehara", look: "a strong woman with a round shield" };
+  const scene = { beat: "the tall narrow man drives his blade at her chest", stand: "close", power: "shadow rushing in", answer: "white smoke pouring from her hair", cost: "the ground cracked" };
+  const at = B.battleFacts({ victim: sae, killer: king, outcome: "wounded", place: "The Great Coliseum", placeLook: "a vast sand floor ringed by stone tiers under a hot white sky" });
+  const nowhere = B.battleFacts({ victim: sae, killer: king, outcome: "wounded" });
+  const w1 = S.sheetFightWords(scene, at, { power: true }), w2 = S.sheetFightWords(scene, nowhere, { power: true, home: "a mossy terrace of hanging gardens above the clouds" }), w3 = S.sheetFightWords(scene, nowhere, { power: true });
+  check("§736: ⛔ the place is always said: the record's, with how it looks; else the ground the app hands over; else open ground under a real sky",
+    /Behind them, The Great Coliseum \(a vast sand floor ringed by stone tiers under a hot white sky\)/.test(w1) && /Behind them, a mossy terrace of hanging gardens above the clouds/.test(w2) && /Behind them, open ground under a real sky/.test(w3), [w1, w2, w3]);
+  check("§736: ⛔ with the power's picture in, the ground and light are said to be the place's, not image 3's dark ground; without it, nothing is said of image 3",
+    [w1, w2, w3].every(w => /The ground under them and the light on them are that place's, not the plain dark ground of image 3/.test(w)) && !/image 3/.test(S.sheetFightWords(scene, at, { power: false })));
+  check("§736: ⛔ the loser's power goes in as a short line of words, and the references stay at three (two figures, the winner's power)",
+    /The power of the strong woman answers it: white smoke pouring from her hair/i.test(w1) && !/answers it/.test(S.sheetFightWords({ ...scene, answer: "" }, at, { power: true }))
+    && (u => (u.match(/[?&]ref=/g) || []).length <= 3)(S.fightFromSheets({ scene, facts: at }, (k, id) => ({ image: `https://x/${k}/${id}#k=${"a".repeat(40)}` }), { key: "t" })?.url || ""), w1);
+  check("§736: ⛔ in play: with no place on the record the painter gets the loser's home, the winner's after it, in words only (the caption is never told a place it guessed)",
+    /const hl = made\.facts\?\.place \? null : \[fight\.victim, fight\.killer\]\.map\(x => CONTENT\.locations\?\.\[x\?\.homeLocation\]\)\.find\(Boolean\), home = hl \? hl\.appearance \|\| hl\.descriptionSeed \|\| "" : "";/.test(A)
+    && /return fightFromSheets\(\{ \.\.\.made, scene \}, filedSheet, \{ key: attempt \? `\$\{key\}#r\$\{attempt\}` : key, floor, home \}\);/.test(A));
+}
+
+/* ═════ §737 — A PERSON IS DRAWN BY FLUX.2 FROM THE FIRST PICTURE ON (CCODE-1102; Q56, `po/REPLY_ccode_people_pictures.md` points 1, 3, 4, 6) ═════
+ * Erik 12-17: people are never drawn from words alone, and there's no plain first picture for a face. The portrait under every later picture was the weakest. */
+console.log("\n── §737 · a person is drawn by FLUX.2 from the first picture on (CCODE-1102) ──");
+{
+  const ART = await import("../engine/art.js"), A = rd("app.js"), W = rd("worker/src/index.js");
+  const flux = (u) => /&with=flux-2-klein-4b(?:&|$)/.test(u) && !/[?&]ref=/.test(u);
+  const u = (k, o) => ART.imageURLFor(k, "a tall woman with a grey braid", "seed-1", o || {});
+  check("§737: ⛔ point 1: a portrait (the player's and anybody's), a fight and a death are drawn by FLUX.2 from words; a place, a thing, a creature and a moment with nobody in it are not",
+    ["character", "npc", "battle", "death"].every(k => flux(u(k))) && ["location", "item", "beast", "moment", "ability"].every(k => !/with=/.test(u(k))), u("npc"));
+  const plain = (k) => String(u(k)).replace("&with=flux-2-klein-4b", "");
+  check("§737: ⛔ only the painter changes: the words with their style, the size and the seed are what the old address had",
+    ["character", "npc", "battle", "death"].every(k => { const was = plain(k), now = new URL(u(k)), at = new URL(was);
+      return now.pathname === at.pathname && ["width", "height", "seed", "nologo"].every(p => now.searchParams.get(p) === at.searchParams.get(p)); })
+    && new URL(u("npc")).searchParams.get("width") === "512" && new URL(u("npc")).searchParams.get("height") === "640");
+  check("§737: ⛔ point 3: a moment the app has found somebody in is drawn by FLUX.2; with nobody in it, the plain way stays", flux(u("moment", { person: true })) && !/with=/.test(u("moment", { person: false })) && !/with=/.test(u("location", { person: true })));
+  const rec = { id: "npc-x", name: "Ilse", appearance: "a tall woman with a grey braid" };
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {}; return { getItem: k => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: k => { delete d[k]; } }; })();
+  const was737 = localStorage.getItem("singularity.artMode"); ART.setArtMode("generate");
+  const kept = { id: "npc-y", name: "Bram", image: "https://example.test/kept.jpg" };
+  check("§737: ⛔ point 6: a face already kept doesn't change; a first one is minted through the floors and kept on the record",
+    ART.ensureImage(kept, "npc") === "https://example.test/kept.jpg" && flux(ART.ensureImage(rec, "npc", { ratingLevel: 2 })) && flux(rec.image) && /[?&]seed=/.test(rec.image));
+  if (was737 == null) localStorage.removeItem("singularity.artMode"); else localStorage.setItem("singularity.artMode", was737);
+  check("§737: no service change is needed: an address with a painter and no references is drawn from words, and never asked of the old cache",
+    /if \(flux\) \{[\s\S]{0,300}?drawFlux2\(env, store, key, flux, \{ prompt, width, height, seed \}\)/.test(W) && W.indexOf("if (flux) {") < W.indexOf("// ── 3 · preserve first"));
+  check("§737: ⛔ in play: a moment, its second go and a quest's picture say whether somebody is in them, from the words, and a thing a character made is left as it was",
+    /promptOpts: medium357 \? \{ medium: medium357 \} : \{ person: whoIsInIt\(said845 \|\| moment\.prompt, character\)\.length > 0 \} \}\);/.test(A)
+    && /"moment", \{ ratingLevel, isMinor, field: "image", promptOpts: \{ person: whoIsInIt\(words, me\)\.length > 0 \} \}\);/.test(A)
+    && /"moment", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ person: whoIsInIt\(String\(promptStr\), character\)\.length > 0 \} \}\);/.test(A));
+}
+
+/* ═════ §738 — A MOVE OR A NEW SCENE KEEPS THE CHARACTER'S TIER (CCODE-1103; Q55 ask 1, `po/REPLY_ccode_scene_order.md`) ═════
+ * Aevi's scene-order cache asks: the scene order took the character's tier again whenever the character moved or a scene began, so the biggest cached part of
+ * the telling was written again on every walk. The same character now keeps it, and what changed in it is told since. */
+console.log("\n── §738 · a move or a new scene keeps the character's tier (CCODE-1103) ──");
+{
+  const S = await import("../engine/slots.js");
+  const parts = (place, extra = "") => ({ system: [`## CHARACTER\nVell, a ferry-hand of the Echo River${extra}`], world: [`## LORE\nWhat is known of ${place}.`], scene: [`## MONEY\n- 4 coin`], player: ["I look around."] });
+  const a = S.sceneTiers(parts("the crossing"), {}, [], null, { fresh: true, key: "vell", where: "crossing" });
+  const moved = S.sceneTiers(parts("the mill"), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: ⛔ a move keeps the character's tier as it was copied and takes the place and the scene again", a.taken.join() === "2,3,4" && moved.taken.join() === "3,4" && moved.character === a.character
+    && moved.place.join().includes("the mill") && !moved.now.some(t => t.includes("SINCE THIS SCENE")), JSON.stringify(moved.taken));
+  const fresh = S.sceneTiers(parts("the crossing"), {}, [], a.held, { fresh: true, key: "vell", where: "crossing" });
+  check("§738: ⛔ so does a new scene for the same character; somebody else's takes all three", fresh.taken.join() === "3,4" && fresh.character === a.character
+    && S.sceneTiers(parts("the crossing"), {}, [], a.held, { fresh: true, key: "ro", where: "crossing" }).taken.join() === "2,3,4");
+  const hurt = S.sceneTiers(parts("the mill", "\n- wounded in the arm"), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: ⛔ what changed in the kept tier is told in SINCE, as it now reads, and the head says the character's part may be from before the scene",
+    hurt.taken.join() === "3,4" && hurt.character === a.character && hurt.now[0].startsWith(S.SINCE_HEAD) && /- wounded in the arm/.test(hurt.now[0]) && /or before it for the character/.test(S.SINCE_HEAD), hurt.now[0]);
+  const big = S.sceneTiers(parts("the mill", "\n" + Array.from({ length: 150 }, (_, i) => `- a new thing ${i} that they now carry and know`).join("\n")), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: changes that outgrow the kept tier take it again, by the rule any beat goes by", big.taken.join() === "2,3,4" && big.character !== a.character && !big.now.some(t => t.includes("SINCE THIS SCENE")));
+  check("§738: in one place in one scene nothing is taken again, as before", S.sceneTiers(parts("the crossing"), {}, [], a.held, { key: "vell", where: "crossing" }).taken.length === 0);
+}
+
+/* ═════ §739 — THE SENSE IS CHOSEN AT CREATION (CCODE-1104; R3, Erik 2026-08-31; the one list's D1) ═════
+ * HOW_IT_WORKS §1b promised a forced pick of one Tier-1 sense craft from any sect in the primary domain, and creation had no such step: each people
+ * was handed its own. The ruling's table is `rules.senseByDomain`; the people's own sense is chosen unless the player takes another, and a save with
+ * no choice is granted what it always was. */
+console.log("\n── §739 · the sense is chosen at creation (CCODE-1104) ──");
+{
+  const { loadContentHeadless: lch739 } = await import("./headless_content.mjs");
+  const C739 = await lch739(), P739 = await import("../engine/progression.js"), T739 = await import("../engine/traditions.js");
+  const rules = C739.rules, idx = C739.traditionIndex, cat = C739.abilities, rd739 = rd;
+  const v2 = JSON.parse(rd739("content/packs/core/rules/traditions_v2.json")).traditions;
+  const doms = Object.keys(v2), sb = rules.senseByDomain || {};
+  check("§739: ⛔ every domain offers at least one sense, and every sense named is a Tier-1 craft of that domain",
+    doms.length === 14 && doms.every(d => Array.isArray(sb[d]) && sb[d].length) && doms.every(d => sb[d].every(id => cat[id]?.tier === 1 && T739.domainOfTradition(cat[id].tradition, idx) === d)),
+    JSON.stringify(doms.filter(d => !(sb[d] || []).every(id => cat[id]?.tier === 1 && T739.domainOfTradition(cat[id]?.tradition, idx) === d))));
+  const um = { domains: { primary: "umbral" }, attributes: { mental: 3 } }, slot = P739.senseSlotFor(um, rules, idx);
+  check("§739: an umbral's sense is one of the Dark's four, and their people's own is darksight", slot.domain === "Dark" && slot.own === "darksight" && slot.pool.length === 4 && slot.pool.includes("see_the_made_thing"), JSON.stringify(slot));
+  const before = P739.nativeGrantIdsFor(um, rules, idx), took = P739.nativeGrantIdsFor({ ...um, senseChoice: "see_the_made_thing" }, rules, idx);
+  check("§739: ⛔ a sense taken in place of their people's own is granted by right in its place, and the kit is no bigger",
+    before.includes("darksight") && took.includes("see_the_made_thing") && !took.includes("darksight") && took.length === before.length, JSON.stringify([before, took]));
+  check("§739: ⛔ a save with no choice, or a choice from another domain, is granted what it always was",
+    JSON.stringify(P739.nativeGrantIdsFor({ ...um, senseChoice: "lifesense" }, rules, idx)) === JSON.stringify(before) && JSON.stringify(P739.nativeGrantIdsFor({ ...um, senseChoice: "lifesense" }, rules)) === JSON.stringify(before));
+  const ve = { domains: { primary: "verist" }, attributes: { mental: 3 } }, vslot = P739.senseSlotFor(ve, rules, idx), vNo = P739.nativeGrantIdsFor(ve, rules, idx), vYes = P739.nativeGrantIdsFor({ ...ve, senseChoice: "the_plain_seeing" }, rules, idx);
+  check("§739: a people with no sense of its own (the verists) takes the one chosen first, within the cap; without a choice, nothing changes",
+    vslot.own === null && vslot.domain === "Light" && vYes[0] === "the_plain_seeing" && vYes.length <= rules.grantCap && !vNo.includes("the_plain_seeing") && !P739.nativeGrantIdsFor({ ...ve, senseChoice: "darksight" }, rules, idx).includes("darksight"), JSON.stringify([vNo, vYes]));
+  const c = { domains: { primary: "umbral" }, attributes: { mental: 3 }, senseChoice: "felt_room", abilities: [] };
+  P739.applyNativeGrants(c, rules, idx);
+  check("§739: what is granted at creation reads the choice", c.abilities.some(a => a.abilityId === "felt_room" && a.native) && !c.abilities.some(a => a.abilityId === "darksight"), JSON.stringify(c.abilities.map(a => a.abilityId)));
+  const A = rd739("app.js");
+  check("§739: ⛔ the craft step shows the sense as a choice, the people's own chosen, and the character keeps what was chosen; the opening gives their people's",
+    /const sense1104 = senseSlotFor\(/.test(A) && /data-sense="\$\{esc\(id\)\}"/.test(A) && /state\.senseChoice = b\.dataset\.sense; renderAbilityStep\(\);/.test(A)
+    && /senseChoice: state\.senseChoice \|\| undefined,/.test(A) && (A.match(/origin: state\.origin, senseChoice: state\.senseChoice \}/g) || []).length === 2
+    && /if \(!s\.pool\.includes\(state\.senseChoice\)\) state\.senseChoice = s\.own \|\| s\.pool\[0\] \|\| null;/.test(A)
+    && /"senseChoice": \{ "type": \["string", "null"\]/.test(rd739("schemas/character.schema.json")));
+}
+
+/* ═════ §740 — A WATCH TO FIRST LIGHT IS A WAIT, AND A PLAN IS KEPT BY ITS MAIN CLAUSE (CCODE-1105; Aevi's P104 and P94) ═════
+ * P104 (F290): "Keep the watch to first light" moved no clock; only "until" and "till" were read. P94 (F256): a plan was kept only when every word of its why was in
+ * the act, so "◷ Now" stood over the tellings inside the hill; and the character's own plan for a part of the day was asked about for three turns after its hour. */
+console.log("\n── §740 · a watch to first light is a wait, and a plan is kept by its main clause (CCODE-1105) ──");
+{
+  const TC = await import("../engine/tocome.js");
+  const said = "Keep the watch to first light, then walk back up the east stair to the sill", withUntil = said.replace(" to first light", " until first light");
+  check("§740: ⛔ a watch \"to first light\" waits until first light, as \"until\" does", TC.waitsUntil(said, 20, []) != null && TC.waitsUntil(said, 20, []) === TC.waitsUntil(withUntil, 20, []), String(TC.waitsUntil(said, 20, [])));
+  check("§740: …and only a part of the day: a watch to the far bank, or a walk to the morning market, moves no clock",
+    TC.waitsUntil("Keep watch to the far bank", 20, []) === null && TC.waitsUntil("Walk to the morning market", 20, []) === null && TC.waitsUntil("Ride through to dawn", 20, []) != null
+    && TC.waitsUntil("Ask Sol to wait to dawn", 20, []) === null);
+  const plan = (text, extra = {}) => ({ id: "c1", name: "Maren", toCome: [{ id: "due-7", text, due: "at first light", owes: { id: "you" }, from: 101, till: 104, part: "first light", d: 4, ...extra }] });
+  const climb = "Go up the hillside at first light with Sol and Marrow, drawing the stone gap right as you climb";
+  const a = plan("Maren announced she will go up the hillside where she came in, at first light, with the stone gap drawn right, to test whether the shut way answers it");
+  const kept = TC.keptByDoing(a, climb, 102, { day: 4 });
+  check("§740: ⛔ a plan is kept by doing its main clause: her climb keeps \"go up the hillside\", whatever it was meant to test", kept.length === 1 && a.toCome[0].came === "kept", JSON.stringify(kept.map(e => e.id)));
+  const b = plan("Maren will meet Sol on the hillside");
+  check("§740: …and a plan to meet somebody there is not kept by climbing it alone", TC.keptByDoing(b, "Climb the hillside alone", 102, { day: 4 }).length === 0 && !b.toCome[0].came);
+  const c = plan("Maren will walk the east stair"), d = plan("Maren will walk the east stair for Sol", { to: { id: "npc-sol" } });
+  TC.comingTick(c, 110, { day: 4 }); TC.comingTick(d, 110, { day: 4 });
+  check("§740: ⛔ their own plan for a part of the day goes quietly once its hour is past; one promised to somebody is still asked about",
+    c.toCome[0].came === "gone by" && !c.toCome[0].nag && !d.toCome[0].came && d.toCome[0].nag === 1, JSON.stringify([c.toCome[0], d.toCome[0]]));
+}
+{
+  const TC = await import("../engine/tocome.js");
+  check("§740: ⛔ once its day has come, \"tomorrow\" goes from a line of Still to come; before it, it stays (P106)",
+    TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 5) === "Sol will be at the counter alone at first light" && TC.onTheDay("Tomorrow at first light, Sol opens the gate", 5, 5) === "At first light, Sol opens the gate"
+    && TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 4) === "Sol will be at the counter alone at first light tomorrow" && TC.onTheDay("no word of it", 5, 6) === "no word of it",
+    JSON.stringify([TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 5), TC.onTheDay("Tomorrow at first light, Sol opens the gate", 5, 5)]));
+  const ch = { id: "c2", name: "Maren", toCome: [], npcRegistry: {} };
+  TC.addComing(ch, { text: "The ferryman sees one more crossing after dusk, if any", due: "after dusk", by: "the ferryman" }, { day: 9, now: 9 * 24 + 15 });
+  TC.addComing(ch, { text: "The ferryman takes the last crossing at dusk", due: "at dusk", by: "the ferryman" }, { day: 9, now: 9 * 24 + 15 });
+  check("§740: ⛔ what only may happen is the ferryman's word, owed by nobody; what he will do, he owes (P106)",
+    !ch.toCome[0].owes && ch.toCome[0].said?.name === "the ferryman" && ch.toCome[1].owes?.name === "the ferryman", JSON.stringify(ch.toCome.map(e => [e.owes, e.said])));
+  check("§740: the list and the line over the scene both show the words as of today", (rd("app.js").match(/saidToYou\(onTheDay\((\w)\.text, \1\.d, storyDay\(\)\), character\)/g) || []).length === 2);
+}
+
+/* ═════ §741 — NO FALSE "ANOTHER DEVICE" (CCODE-1106; Aevi's P111, F299, F373) ═════
+ * The stamp of a save on its way up was one slot; a second save wrote over it before the first one's answer came, and the copy that landed was taken for another
+ * device's. A late refusal for an older copy showed over the newest, and after an update the old tab's waiting turns were called another device's copy. */
+console.log("\n── §741 · no false \"another device\" (CCODE-1106) ──");
+{
+  const SY = await import("../engine/sync.js");
+  let p = {}; for (const s of [101, 102, 103, 104, 105]) p = { ...p, trying: SY.tryingWith(p, s) };
+  check("§741: ⛔ the stamps on their way up are a list of the last four, and a stamp said again is said once", JSON.stringify(p.trying) === "[102,103,104,105]" && JSON.stringify(SY.tryingWith(p, 105)) === "[102,103,104,105]" && JSON.stringify(SY.tryingWith({ trying: 99 }, 100)) === "[99,100]", JSON.stringify(p.trying));
+  check("§741: …a good note clears its own stamp and every one before it; a failure clears none",
+    JSON.stringify(SY.tryingAfter(p, { ok: true, sent: 103 })) === "[104,105]" && JSON.stringify(SY.tryingAfter(p, { ok: false, sent: 105 })) === "[102,103,104,105]");
+  const local = { id: "c", updatedAt: 200, syncedAt: 100, rev: 9 }, remote = { id: "c", updatedAt: 150, rev: 8 };
+  check("§741: ⛔ a copy that landed while a later one was on its way is still this device's own", SY.resolveSaveConflict(local, remote, { ownPush: [100, ...SY.tryingWith({ trying: [150] }, 175)] }).conflict !== true
+    && SY.resolveSaveConflict(local, remote, { ownPush: [100, 175] }).conflict === true);
+  check("§741: ⛔ a refusal for a copy no newer than one that went up says nothing; a refusal for a newer one does",
+    SY.refusalOvertaken({ ok: false, rev: 572 }, { lastOkRev: 573 }) && SY.refusalOvertaken({ ok: false, rev: 573, lastOkRev: 573 }) && !SY.refusalOvertaken({ ok: false, rev: 574 }, { lastOkRev: 573 }) && !SY.refusalOvertaken({ ok: true, rev: 1 }, { lastOkRev: 5 }));
+  const A = rd("app.js");
+  check("§741: the app keeps the list, reads all of it, drops an overtaken refusal, and says the waiting turns go up",
+    /trying: tryingWith\(prev, sent\)/.test(A) && /trying: tryingAfter\(prev, info\)/.test(A) && /\[p\?\.lastOkSent, \.\.\.\[\]\.concat\(p\?\.trying \?\? \[\]\)\]/.test(A)
+    && /if \(refusalOvertaken\(info, \{ lastOkRev:/.test(A) && /return info\.ok \|\| refusalOvertaken\(info\)/.test(A) && /GH_STALE_BUILD\/\.test\(String\(was\.reason \|\| ""\)\) \? "Your last turns were waiting on this device for the new version\. They go up as you play\."/.test(A));
+}
+
+/* ═════ §742 — A FRIEND'S ANSWER ISN'T AGAINST YOU, AND THE ONE RUNNING IS OFFERED A RUN (CCODE-1107; Aevi's P159 and P158) ═════
+ * P159 (F383): "Ask Motet what she would need to know about a road… · Motet against you": a friend answering a question she invited was rolled against. P158 (F382):
+ * a chase where you are the one running still said "Commit to the chase" and "Give up the pursuit", The telling is already told who runs (F338). */
+console.log("\n── §742 · a friend's answer isn't against you, and the one running is offered a run (CCODE-1107) ──");
+{
+  const CH = await import("../engine/choosing.js");
+  const motet = { id: "npc-motet", name: "Motet", relationship: 3 }, egan = { id: "npc-egan", name: "Egan", relationship: 2 };
+  check("§742: ⛔ a friend asked a plain question is left off the dice; one with a reason to stop it still isn't (P159)",
+    CH.answersAsFriend("Ask Motet what she would need to know about a road before she'd walk it", motet) && !CH.answersAsFriend("Take the club out of Egan's hands", egan)
+    && !CH.answersAsFriend("Ask Motet what she would need to know about a road", { ...motet, relationship: 0 }) && !CH.answersAsFriend("Ask Motet what she is keeping from you", { ...motet, readIn: [{ of: "hides", text: "the key" }] }));
+  const A = rd("app.js"), G = rd("engine/gm.js");
+  check("§742: …the app asks it before anybody rolls against an act, and the storyteller is told what \"against\" is for",
+    /if \(answersAsFriend\(c\?\.label, character\?\.npcRegistry\?\.\[who\.id\]\)\) return \{\};/.test(A) && /a friend answering what the character asks them among them: it is for somebody with a reason to stop it, hide it or refuse it/.test(G)
+    && /never a friend answering a question/.test(G));
+  const RE = await import("../engine/random_encounters.js"), FR = await import("../engine/encounterFrame.js");
+  const flee = { id: "re_x", flavor: "chase", direction: "fleeing", seed: "Someone is on your trail.", routing: "challenge" }, hunt = { ...flee, direction: "pursuing" };
+  const labels = (e) => { try { return (RE.buildOffer(e, { abilities: [] }, {}, {}, {})?.choices || []).map(c => c.label); } catch (err) { return [String(err.message)]; } };
+  check("§742: ⛔ the offer to the one running says run, or stand and see who it is; the one chasing still commits to the chase (P158)",
+    labels(flee).includes("Run for it") && labels(flee).includes("Stand, and see who it is") && labels(hunt).includes("Commit to the chase") && labels(hunt).includes("Turn back — find another way"), JSON.stringify([labels(flee), labels(hunt)]));
+  const exitOf = (def) => (FR.frameModel(def, {}, null)?.exits || []).find(x => x.role === "flee");
+  const fl = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "fleeing", opponent: { name: "the riders" } }), pu = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "pursuing", opponent: { name: "the thief" } });
+  check("§742: …and the panel's way out for the one running is to stop running, not to give up a pursuit", fl?.label === "Stop running" && /Stop running/.test(fl.means) && pu?.label === "Give up the pursuit", JSON.stringify([fl, pu]));
+}
+
+/* ═════ §743 — YOU'VE GONE PAST THIS PART (CCODE-1108; Aevi's P95, F274) ═════
+ * A later part of the player's own story, lived while the open one wasn't, was told to the storyteller ("ALREADY LIVED… do not stage it a second time") and never to
+ * the player: the card offered only a run from the open stage. Now the card says they have gone past the open part, and the storyteller hears of the later one only
+ * once it is the run the card offers. */
+console.log("\n── §743 · you've gone past this part (CCODE-1108) ──");
+{
+  const Q = await import("../engine/quests.js"), st = (id, objective) => ({ id, objective });
+  const m = { name: "Maren", actionCount: 30, quests: [], npcRegistry: {}, chronicle: [], deeds: [],
+    personalArc: { id: "the-shut-way", arcId: "a9", name: "The Shut Way", premise: "A way was shut behind her.", stakes: "Home.", stages: [st("s1", "Reach the hill"), st("s2", "Find the lost stone"), st("s3", "Test the shut way")],
+      outcomes: [{ id: "open", name: "Open", summary: "Open it." }, { id: "leave", name: "Leave", summary: "Leave it." }] } };
+  Q.takeUpPersonalArc(m, {}); const q = Q.ownStoryQuest(m);
+  Q.completeQuestStage(m, q.id, "s1");
+  Q.noteLivedStages(m, q.id, { stages: [{ id: "s2", met: false, because: "" }, { id: "s3", met: true, because: "You tested the shut way with the stone gap drawn right." }] });
+  const a = Q.livedAhead(m), gm = Q.structuredQuestsForGM(m, {});
+  check("§743: ⛔ a later part lived first makes a card: they have gone past the open part, with what they did after it", a?.past?.id === "s2" && a.stages.map(s => s.id).join() === "s3" && /tested the shut way/.test(a.stages[0].because), JSON.stringify(a));
+  check("§743: ⛔ …and the storyteller hears nothing of it till it is answered", !/ALREADY LIVED/.test(gm) && !/s3 \(/.test(gm), gm.slice(0, 400));
+  const r = Q.answerLivedStages(m, true);
+  check("§743: \"That part's behind me\" closes the open part only, and the next card offers what came after", r.done === 1 && r.past === true && q.stageIndex === 2 && q.completedStages.includes("s2") && !q.completedStages.includes("s3")
+    && Q.livedAhead(m)?.stages?.[0]?.id === "s3" && !Q.livedAhead(m).past && /ALREADY LIVED, by the record: s3/.test(Q.structuredQuestsForGM(m, {})), JSON.stringify([r, q.completedStages]));
+  const h = JSON.parse(JSON.stringify(m)); const hq = Q.ownStoryQuest(h); hq.stageIndex = 1; hq.completedStages = ["s1"]; hq.lived = { s3: "You tested it." };
+  const no = Q.answerLivedStages(h, false);
+  check("§743: \"Not yet\" leaves both open and isn't asked again", no.done === 0 && hq.stageIndex === 1 && Q.livedAhead(h) === null && (hq.livedNo || []).includes("s3"));
+  check("§743: the judge is told a decision is met only when it was made, and the card has its words", /met only when the decision was made in the record/.test(Q.buildLivedStagesPrompt(m, q))
+    && /You've gone past this part of it:/.test(rd("app.js")) && /That part's behind me/.test(rd("app.js")));
+}
+
+/* ═════ §744 — A SUITE THAT RAN OUT OF MEMORY SAYS SO (CCODE-1109; Aevi's P9) ═════
+ * CCODE-919 gave every suite a 12 GB ceiling. On a smaller machine how_it_works still dies at Node's heap limit, or the system kills it without a word, and the run
+ * read "FAIL" like a suite with a broken check. The runner names it now, with what it needs. */
+console.log("\n── §744 · a suite that ran out of memory says so (CCODE-1109) ──");
+{
+  const R = rd("scripts/run_tests.mjs"), src = /const OUT_OF_MEMORY = \/(.+)\/;/.exec(R)?.[1], re = src ? new RegExp(src) : null;
+  check("§744: ⛔ the runner knows Node's own out-of-memory words, and a suite the system killed", !!re && re.test("FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory") && !re.test("FAIL  §1: a real check")
+    && /signal === "SIGKILL"/.test(R) && /p\.on\("close", \(status, signal\) => \{ killedBy = signal \|\| null;/.test(R));
+  check("§744: …and says so in both ways of running, plainly, with what it needs", (R.match(/process\.stdout\.write\(memoryLine\(name\)\)/g) || []).length === 2 && /RAN OUT OF MEMORY \(its ceiling here is \$\{HEAP_MB\} MB\)\. Nothing in it failed; it couldn't finish\./.test(R));
+}
+
+/* ═════ §745 — THE POWERS TAKE ONE PASS A DAY (CCODE-1110; Aevi's P55) ═════
+ * The world tick runs on every screen the play draws, an open with no turn among them, and the powers' pass ran each time: the same day's verbs credited again,
+ * so a power's wins moved on an unchanged day. It was the day re-run, not the world moving on. */
+console.log("\n── §745 · the powers take one pass a day (CCODE-1110) ──");
+{
+  const { loadContentHeadless: lch745 } = await import("./headless_content.mjs");
+  const C745 = await lch745(), WT745 = await import("../engine/worldtick.js");
+  const c = { id: "c745", name: "Ro", actionCount: 1, currentLocationId: C745.startingLocation || "millbrook", npcRegistry: {}, quests: [], abilities: [], inventory: [] };
+  const tick = (day) => WT745.runWorldTick({ character: c, content: C745, currentDay: day, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
+  await tick(5); const once = JSON.stringify(c.powerState || {});
+  await tick(5); await tick(5); const thrice = JSON.stringify(c.powerState || {});
+  check("§745: ⛔ the same day's tick, drawn again and again, leaves the powers as the first one did", once !== "{}" && once === thrice && c.worldState.powersPassDay === 5, `${once.length} vs ${thrice.length}`);
+  await tick(6);
+  check("§745: …and the next day takes its own pass", c.worldState.powersPassDay === 6 && Object.values(c.powerState).some(s => s?.lastVerbDay === 6));
+}
+
+/* ═════ §746 — THE ROADS OUT OF A TOWN ARE KNOWN THERE (CCODE-1111; Aevi's P156, F380) ═════
+ * The compass block gave a direction and the straight-line days, and never said which places a road goes to: asked which road out of Wellspring, Sol invented a
+ * "Pale Reach", and the Grief House was "not on any road… nineteen days" while the map drew the road and the planner said 52.8. */
+console.log("\n── §746 · the roads out of a town are known there (CCODE-1111) ──");
+{
+  const GR = await import("../engine/gm_registry.js"), row = GR.GM_CONTEXT.find(r => r.key === "bearingsDetail");
+  const L = {
+    well: { id: "well", name: "Wellspring", worldPos: { colatitude: 80, longitude: 340, depth: 0 }, connections: ["grief", "gate"] },
+    grief: { id: "grief", name: "The Grief House", worldPos: { colatitude: 60, longitude: 352, depth: 0 } },
+    gate: { id: "gate", name: "The Gate Yard", worldPos: { colatitude: 80.3, longitude: 340.2, depth: 0 } },
+    mill: { id: "mill", name: "Millbrook", worldPos: { colatitude: 76, longitude: 337, depth: 0 } },
+    secret: { id: "secret", name: "The Hidden Hall", worldPos: { colatitude: 78, longitude: 342, depth: 0 } },
+  };
+  const env = (daysTo) => ({ location: L.well, CONTENT: { locations: L }, app: { isPlaceKnown: (id) => id !== "secret", daysTo } });
+  const out = row.build(env((id) => (id === "grief" ? 52.8 : id === "gate" ? 0.1 : null))) || "";
+  const lines = out.split("\n");
+  check("§746: ⛔ a place a road goes to is named first, by road, with the days the roads take now; the rest say no road is known",
+    /^Asked which roads leave here/.test(lines[0]) && /^- The Grief House: .+ — by road, about 52\.8 days as the roads are now$/.test(lines.find(l => l.includes("Grief House")) || "")
+    && lines.findIndex(l => l.includes("Grief House")) < lines.findIndex(l => l.includes("Millbrook")) && /^- Millbrook: .+ straight across, and no road you know of$/.test(lines.find(l => l.includes("Millbrook")) || ""), out);
+  check("§746: …a place the character doesn't know is still never named, and a road the planner can't price still says it is a road", !/Hidden Hall/.test(out)
+    && /The Grief House: .+ — by road, how long the road takes isn't known here/.test(row.build(env(() => null)) || ""));
+  check("§746: a place with no roads gets the compass as it was, without the line about roads", !/Asked which roads/.test(row.build({ ...env(() => 1), location: L.mill }) || "x"));
+}
+
+/* ═════ §747 — WHAT THEY MAKE OF YOU (CCODE-1112; Aevi's Q57, session (a); Erik, 12-17 12:44) ═════
+ * "Every mind builds it's mental model of the world... What you actually did gets filtered through their mental model of you." A person from rung `known` up keeps readings
+ * of the character, made in their own mind's pass from their own view. One can be wrong while the record is right, and the packet never says which. A light one bends quietly
+ * with the thing that changed it; one much of them leans on breaks, and that is a jolt told in this very beat, with strain. */
+console.log("\n── §747 · what they make of you (CCODE-1112) ──");
+{
+  const M = await import("../engine/npcmind.js"), G = await import("../engine/npcgrown.js"), R = await import("../engine/regard.js");
+  const c = { id: "c747", name: "Vell", npcRegistry: {}, establishedFacts: [] };
+  const sol = { id: "sol-tidewell", name: "Sol Tidewell", met: 2, relationship: 3, role: "a ferry hand" };
+  const turns = [{ narration: "You pay the ferryman double, and Sol Tidewell sees the second coin go over.", player: "I pay him twice what he asks." }];
+  const ask = M.mindAsk(c, sol, { words: "I nod to Sol.", turns, rung: "known" });
+  const pass = M.mindAsk(c, { ...sol, met: 1 }, { words: "I nod to Sol.", turns, rung: "passing" });
+  check("§747: a person from rung known up is asked for a reading of the character, outside the cached rules; somebody passing is not asked, and nobody's rules change",
+    /"reads": null or \{"of": "what Vell did"/.test(ask.user) && /you hold no reading of them yet/.test(ask.user) && !/"reads"/.test(pass.user) && !/WHAT YOU MAKE OF|"reads"/.test(ask.system) && ask.system === M.mindAsk(c, sol, { words: "x", turns, rung: "known" }).system);
+  const coin = ask.things.find(t => /second coin|twice what he asks/.test(t.text));
+  const raw = { wants: "to see what Vell is", does: "watches", reads: { of: "you paid the ferryman double", reads: "you were showing off for me", foundational: 1, because: coin?.n } };
+  const mind = M.readMind(raw, { things: ask.things, shown: ask.shown });
+  const s1 = { ...sol, regard: {} }; M.rememberMind(s1, mind, { day: 5, rung: "known" });
+  const r1 = (s1.readings || [])[0];
+  check("§747: ⛔ after a scene, a known person holds a reading of the character, with what they saw that made it, and `true` unknown (done-when 1)", !!r1 && r1.reads === "you were showing off for me" && r1.true === null && /second coin|twice what he asks/.test(r1.from) && r1.since === 5 && r1.foundational === 1, JSON.stringify(s1.readings));
+  const none = { ...sol, met: 1 }; M.rememberMind(none, mind, { day: 5, rung: "passing" });
+  check("§747: …somebody passing keeps none, and a reading with no number of what made it is not kept", !(none.readings || []).length && (() => { const x = { ...sol }; M.rememberMind(x, M.readMind({ ...raw, reads: { ...raw.reads, because: 99 } }, { things: ask.things }), { day: 5, rung: "known" }); return !(x.readings || []).length; })());
+  r1.true = false;   // the record says otherwise: it was paid for the ferryman's sick child
+  const pk = M.whatTheyKnow(c, s1, { turns, rung: "known", readings: true }).text;
+  check("§747: ⛔ the reading can be false while the record is true, and their packet carries the reading and never whether it is so (done-when 2)", /R1\. you paid the ferryman double: you take it that you were showing off for me\./.test(pk) && !/\btrue\b|\bfalse\b|wrong about/i.test(pk.split("WHAT YOU MAKE OF")[1]?.split("\n").slice(0, 2).join(" ") || "x"), pk.slice(pk.indexOf("WHAT YOU MAKE"), pk.indexOf("WHAT YOU MAKE") + 200));
+  const ask2 = M.mindAsk(c, s1, { words: "I give Sol the rest of my coin.", turns: [{ narration: "You hand Sol Tidewell a purse, quietly, with no one to see.", player: "I give Sol the coin." }], rung: "known" });
+  check("§747: …and the next time they are asked what it did to it, and not for another while their rung is full", /"reading": null or \{"n": 1/.test(ask2.user) && !/"reads": null/.test(ask2.user) && ask2.shown.length === 1);
+  const purse = ask2.things.find(t => /purse|give Sol the coin/.test(t.text));
+  const bend = M.readMind({ wants: "w", does: "d", reading: { n: "R1", now: "bends", to: "you are kind when nobody is looking", because: purse?.n } }, { things: ask2.things, shown: ask2.shown });
+  const strain0 = s1.regard?.strain?.n || 0, b = M.rememberMind(s1, bend, { day: 6, rung: "known" });
+  check("§747: ⛔ a light reading the world goes against changes quietly, with the number of what changed it, and no jolt (done-when 5)", s1.readings[0].reads === "you are kind when nobody is looking" && /purse|give Sol the coin/.test(s1.readings[0].changes?.[0]?.because) && s1.readings[0].changes[0].was === "you were showing off for me" && !b.read.jolt && (s1.regard?.strain?.n || 0) === strain0 && !M.mindForGM(s1, bend).includes("broken"), JSON.stringify(s1.readings));
+  const nope = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "bends", to: "something else entirely", because: 999 } }, { things: ask2.things, shown: ask2.shown }); M.rememberMind(s1, nope, { day: 6, rung: "known" });
+  check("§747: …a change that gives no number of what did it changes nothing", s1.readings[0].reads === "you are kind when nobody is looking");
+  const mara = { id: "mara", name: "Mara", met: 9, relationship: 7, bondType: "romantic", regard: {}, readings: [{ id: "rd1", of: "you came back for me at the weir", reads: "you would never leave me behind", true: null, foundational: 3, since: 2, from: "You came back at the weir." }], readingsMade: 1 };
+  const ask3 = M.mindAsk(c, mara, { words: "I leave Mara at the gate and ride on.", turns: [{ narration: "You ride on without her, and Mara watches the gate close.", player: "I leave her." }], rung: "significant" });
+  const left = ask3.things.find(t => /gate close|I leave her/.test(t.text));
+  const brk = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "breaks", how: "anger", because: left?.n } }, { things: ask3.things, shown: ask3.shown });
+  const told = M.mindForGM(mara, brk), kept = M.rememberMind(mara, brk, { day: 9, rung: "significant" });
+  check("§747: ⛔ a reading much of them leaned on, broken in their sight, is a jolt in this beat, never a silent edit, and it strains them (done-when 4)", /has just broken\. In their own words: "you would never leave me behind"/.test(told) && /It takes them as anger/.test(told)
+    && mara.readings[0].state === "broken" && mara.readings[0].true === false && mara.readings[0].how === "anger" && kept.read.jolt?.strain === 2 && mara.regard.strain.n === 2 && /what they believed of you broke/.test(mara.regard.strain.why.join(" ")) && !G.readingsHeld(mara, "significant").length, told);
+  const kay = { id: "kayla", name: "Kayla Moss", met: 9, relationship: 5, regard: {}, readings: [{ id: "rd1", of: "you kept your word", reads: "you always keep your word", true: null, foundational: 2, since: 2, from: "x" }] };
+  const ask4 = M.mindAsk(c, kay, { words: "I break my word.", turns: [{ narration: "You break your word to Kayla.", player: "I break it." }], rung: "significant" }), w4 = ask4.things.find(t => /break your word|I break it/.test(t.text));
+  const den = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "breaks", how: "denial", because: w4?.n } }, { things: ask4.things, shown: ask4.shown });
+  const toldDen = M.mindForGM(kay, den); M.rememberMind(kay, den, { day: 9, rung: "significant" });
+  check("§747: …denial keeps it for now, marked, and they are shown they wouldn't see it; it can break again later", kay.readings[0].state === "denied" && G.readingsHeld(kay, "significant").length === 1 && /they refuse to see it/.test(toldDen) && kay.regard.strain.n === 1
+    && /Something went against it, and you wouldn't see it/.test(M.whatTheyKnow(c, kay, { rung: "significant", readings: true }).text));
+  check("§747: the rungs keep known 1, significant 2, close 3, legend 4, passing none; a name a reading makes up is checked like any other", ["passing", "known", "significant", "close", "legend"].map(r => G.RUNGS[r].readings).join() === "0,1,2,3,4"
+    && M.keepNames({ wants: "w", reads: { of: "a", reads: "you serve Corvin Aldertide" } }, { given: "", known: ["Corvin Aldertide"], offers: [] }).mind.reads.reads.length > 0);
+}
+
+/* ═════ §748 — A POWER'S MIND (CCODE-1113; Aevi's Q54, session (a); Erik, 12-17 14:58: "one valley") ═════
+ * The powers took one verb a day off a wheel. Each now also wants something: an aim, its reason, a plan of three to five steps, and stances toward the powers and people
+ * around it, seeded from its own fields. It thinks at a season's turn or a jolt, on Haiku, claimed first in the shared file. The daily verb leans to the plan's step, seeded
+ * by the day, so every game still takes the same one. The mind is shared; standing, holds and growth stay each player's. */
+console.log("\n── §748 · a power's mind (CCODE-1113) ──");
+{
+  const { loadContentHeadless: lch748 } = await import("./headless_content.mjs");
+  const C = await lch748(), PM = await import("../engine/powerminds.js"), PW = await import("../engine/powers.js");
+  const all = PW.powersFrom(C), toll = all.find(p => p.id === "power_switchback_tollmen"), crus = all.find(p => (p.verbs || []).includes("crusade") && (p.verbs || []).length >= 3);
+  const seed = PM.seedStances(toll, all);
+  check("§748: stances are seeded from its own fields: whom it answers to (owing), its rivals (enemy), and who opposes it, people as well as powers (wary)",
+    seed.power_gralloch_crown === "owing" && seed.the_kestrel === "wary" && Object.keys(seed).every(id => all.some(p => p.id === id) || (toll.opposedBy || []).includes(id)), JSON.stringify(seed));
+  const ws = { lastTickDay: 5 }; PM.seedMinds(ws, [toll, crus], all);
+  const season = PM.mindSeason(40);
+  check("§748: a mind that has never thought is due; one that thought this season with nothing since is not; a jolt or a new season makes it due again",
+    PM.dueToThink(ws.powerMinds[toll.id], { season }) && (() => { const m = { aim: "x", thought: { at: new Date(Date.now() - 1000).toISOString() }, season, jolts: [] }; const a = !PM.dueToThink(m, { season });
+      const b = PM.dueToThink({ ...m, jolts: [{ why: "j", at: new Date().toISOString() }] }, { season }), c = PM.dueToThink(m, { season: "late-winter" === season ? "early-spring" : "late-winter" }); return a && b && c; })());
+  const ask = PM.thinkAsk(toll, ws.powerMinds[toll.id], { all, npcs: C.npcs || {}, arcs: C.greaterArcs || [], season, locations: C.locations || {} });
+  const char = { id: "c748", name: "Vell", worldState: ws, powerState: { [toll.id]: { standing: -30, grownHeads: 9 } } };
+  check("§748: ⛔ the think is told its own fields, the shared arcs and the season, and nothing of any one player's world (no standing, no holds, no growth)",
+    /The Switchback Tollmen \[power_switchback_tollmen\]/.test(ask.user) && /Its verbs \(what its people can do\): toll, raid, tribute/.test(ask.user) && /The Gralloch|gralloch/i.test(ask.user) && /THE WORLD'S ARCS:/.test(ask.user)
+    && !/standing|grownHeads|-30/.test(ask.user) && /"plan": \[\{"do"/.test(ask.system));
+  const raw = { aim: "Take the whole high road's toll before the Gralloch's new captain comes", why: "Dessa wants out from under the Gralloch", arc: "arc_nope", step: 2,
+    plan: [{ do: "Tighten the chain at the upper turns", verb: "toll" }, { do: "Raid the waystation's stores", verb: "raid" }, { do: "Hold back the Gralloch's fifth", verb: "smuggle" }, { do: "x", verb: "toll" }, { do: "y" }, { do: "z" }],
+    stances: [{ id: "power_gralloch_crown", stance: "wary" }, { id: "power_made_up", stance: "ally" }, { id: "the_kestrel", stance: "friends" }] };
+  const read = PM.readThink(raw, toll, { known: Object.keys(ws.powerMinds[toll.id].stances), arcs: C.greaterArcs || [] });
+  check("§748: its answer is held to what it may say: stances only toward ids it was shown and only in the five words, steps only with its own verbs, an arc only if real, five steps at most",
+    read.stances.power_gralloch_crown === "wary" && !read.stances.power_made_up && !read.stances.the_kestrel && read.plan.length === 5 && read.plan[2].verb === null && read.arc === null && read.step === 1, JSON.stringify(read));
+  PM.keepThink(ws.powerMinds, toll, read, { season, day: 40, by: "c748", all });
+  const m = ws.powerMinds[toll.id];
+  check("§748: ⛔ after a think it has an aim, a plan and stances, and every stance traces to its own fields (done-when 1)", !!m.aim && m.plan.length >= 3 && m.season === season && m.thought.by === "c748"
+    && Object.keys(m.stances).every(id => id in seed) && m.stances.power_gralloch_crown === "wary" && m.stances.the_kestrel === "wary" && !m.claim);
+  // done-when 2: over 30 days, a crusading order's verbs mostly serve its plan step
+  const cm = { aim: "carry the war", plan: [{ do: "march", verb: "crusade" }, { do: "hold", verb: crus.verbs.find(v => v !== "crusade") }], step: 0, stances: {}, thought: { at: new Date().toISOString() } };
+  const days = Array.from({ length: 30 }, (_, i) => i + 41), withMind = days.filter(d => PW.verbForPass(crus, d, cm) === "crusade").length, wheel = days.filter(d => PW.verbForPass(crus, d) === "crusade").length;
+  check("§748: ⛔ over 30 days a crusading order's verbs mostly serve its plan's step, where the wheel spreads them evenly (done-when 2)", withMind >= 18 && withMind > wheel * 1.8 && wheel <= 30 / crus.verbs.length + 1, `${crus.id}: ${withMind} with a mind, ${wheel} by the wheel, of 30`);
+  check("§748: …and the lean is seeded by the power and the day, so every game takes the same verb", days.every(d => PW.verbForPass(crus, d, cm) === PW.verbForPass(crus, d, JSON.parse(JSON.stringify(cm)))) && PM.dayDraw("x", 3) === PM.dayDraw("x", 3) && PM.dayDraw("x", 3) !== PM.dayDraw("x", 4));
+  const moved = PW.movePowerStanding(char, toll, -5, { why: "you cut their chain", day: 41 });
+  check("§748: ⛔ a player's act jolts the shared mind, and the standing stays the player's own", moved?.to === -35 && char.powerState[toll.id].standing === -35 && /Vell went against it: you cut their chain/.test(ws.powerMinds[toll.id].jolts.at(-1).why) && PM.dueToThink(ws.powerMinds[toll.id], { season }) && !("standing" in ws.powerMinds[toll.id]));
+  const a = JSON.parse(JSON.stringify(ws.powerMinds)), b = JSON.parse(JSON.stringify(ws.powerMinds)), now = Date.now();
+  const first = PM.claimThinks(a, [toll.id], { by: "game-1", now }), merged = PM.mergeMinds(b, a, { now }), second = PM.claimThinks(merged, [toll.id], { by: "game-2", now: now + 1000 }), later = PM.claimThinks(merged, [toll.id], { by: "game-2", now: now + PM.POWER_MIND.claimMs + 5000 });
+  check("§748: ⛔ a mind is claimed in the shared file before it is thought, and a second game finds it taken until the claim runs out (P2)", first.join() === toll.id && !second.length && later.join() === toll.id);
+  const older = { ...m, aim: "an older aim", thought: { at: new Date(now - 60000).toISOString() }, jolts: [{ why: "from the other game", at: new Date(now - 30000).toISOString() }] };
+  const one = PM.mergeMinds({ [toll.id]: m }, { [toll.id]: older }, { now });
+  check("§748: ⛔ two games' minds made one: the later think wins and the jolts are the union, so two players in the valley take the same verb on the same day (done-when 7)",
+    one[toll.id].aim === m.aim && one[toll.id].jolts.some(j => j.why === "from the other game") && one[toll.id].jolts.some(j => /cut their chain/.test(j.why))
+    && JSON.stringify(PM.mergeMinds({ [toll.id]: older }, { [toll.id]: m }, { now })[toll.id].plan) === JSON.stringify(one[toll.id].plan));
+  const A = rd("app.js"), CL = rd("engine/claude.js"), AW = rd("engine/atwork.js");
+  check("§748: the game thinks after the world tick, quietly, and the think is its own task on Haiku", /if \(!_fireTestDry\) setTimeout\(\(\) => maybeThinkPowers\(\), 4500\);/.test(A) && /mine = claimThinks\(minds, due, \{ by \}\)/.test(A)
+    && /"power-mind": "claude-haiku-5-5"/.test(CL) && /"power-mind": 900/.test(CL) && /"power-mind": \{ icon:/.test(AW) && /task: "power-mind"/.test(A));
+}
+
+/* ═════ §749 — AS THEY TOOK IT (CCODE-1114; Aevi's Q57, session (b)) ═════
+ * Erik, 12-17 12:44: "What you actually did gets filtered through their mental model of you." The judge of each beat is shown what each person makes of the character
+ * (their live readings, two at most), judges served or crossed by their wants as they took it, and says how they took it; the regard log keeps it beside what was done. */
+console.log("\n── §749 · as they took it (CCODE-1114) ──");
+{
+  const R = await import("../engine/regard.js");
+  const c = { id: "c749", name: "Vell", npcRegistry: {} };
+  const lover = { id: "mara", name: "Mara", met: 9, relationship: 6, readings: [{ id: "rd1", of: "you came back for me at the weir", reads: "you love me", foundational: 3, true: null }] };
+  const cold = { id: "orrin", name: "Orrin", met: 5, relationship: -2, readings: [{ id: "rd1", of: "you paid the reeve", reads: "you buy whoever you need", foundational: 1, true: false }] };
+  const rows = [{ person: lover, wants: [{ text: "to be cared for" }] }, { person: cold, wants: [{ text: "not to be bought" }] }];
+  const ask = R.regardAsk(c, rows, { words: "I press a silver coin into each of their hands.", told: "You give them each a coin." });
+  check("§749: the judge is shown what each of them makes of the character, never whether it is so, and asked how they took it",
+    /What they make of Vell \(theirs, and it may be wrong\):\n   - you came back for me at the weir: you love me/.test(ask.user) && /you buy whoever you need/.test(ask.user) && !/\btrue\b|\bfalse\b/.test(ask.user.split("THE PEOPLE:")[1].split("WHAT VELL DID")[0])
+    && /the same coin is a kindness from someone who loves Vell and a bribe from someone who doesn't/.test(ask.system) && /"took": ""/.test(ask.system));
+  const raw = { people: [{ n: 1, it: "served", want: 1, did: "you gave me a silver coin", cost: "", against: "", fails: "", helped: false, took: "you were looking after me" },
+    { n: 2, it: "crossed", want: 1, did: "you pressed a silver coin on me", cost: "", against: "", fails: "", helped: false, took: "you were trying to buy me" }] };
+  const r = R.readRegard(raw, rows, { you: "Vell", character: c, told: "You give them each a coin." });
+  const moved = R.weigh(c, rows, r, { day: 7, scene: "s1", turn: 3 });
+  check("§749: ⛔ one act, two people with opposite readings: regard records two different \"as they took it\" (done-when 3)",
+    lover.regard.log.at(-1).took === "you were looking after me" && cold.regard.log.at(-1).took === "you were trying to buy me" && lover.regard.log.at(-1).did === "served" && cold.regard.log.at(-1).did === "crossed" && moved.moves.length === 2, JSON.stringify([lover.regard.log.at(-1), cold.regard.log.at(-1)]));
+  check("§749: …the storyteller's line about them carries it, and someone who makes nothing of the character yet is judged as before",
+    / As they took it: you were trying to buy me\./.test(R.regardForGM(c, cold)) && !/What they make of/.test(R.regardAsk(c, [{ person: { id: "x", name: "Ned", met: 1 }, wants: [] }], { words: "w", told: "t" }).user));
+}
+
+/* ═════ §750 — THE FAIR HUNGERS, PART 1: THE HIDDEN BLOCK AND ITS RECORD (CCODE-1115; Aevi's Q53, session (a)) ═════
+ * Some people are not people. The authored ones load from `lore/fair_hungers.json`: what each notable is goes in a store of its own, by the id of the person it belongs to,
+ * that only the storyteller's block reads. The loader writes no person; the block attaches when a record with that id exists. The tells are fixed and shown by number; the ladder with this player is a record; a refuted claim of theirs drops them a rung. */
+console.log("\n── §750 · the Fair Hungers, part 1 (CCODE-1115) ──");
+{
+  const { loadContentHeadless: lch750 } = await import("./headless_content.mjs");
+  const C = await lch750(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js"), SL = rd("engine/slots.js"), G = rd("engine/gm.js");
+  const b = C.hungers?.oren_of_the_stacks;
+  check("§750: the four authored hidden blocks load by the id of the person each belongs to, tells and ladder as written; the loader invents no person",
+    ["oren_of_the_stacks", "corisande_of_the_glass_porch", "master_quell", "the_quiet_mourner"].every(id => C.hungers?.[id]) && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && (!C.npcs?.oren_of_the_stacks || (C.npcs.oren_of_the_stacks.schemaVersion !== undefined && !("hunger" in C.npcs.oren_of_the_stacks))) && /stack-ghost/.test(b.localName || ""));   // CCODE-1119: Aevi's authored record of the mask is in npcs/ now; the loader still writes none
+  const met = { id: "oren_of_the_stacks", name: "Oren", met: 1, role: "under-archivist" };
+  const leak = (rec) => { const s = JSON.stringify(rec || {}); return [b.nature, b.lure, b.feeds, b.localName, ...b.tells].some(t => t && s.includes(t)) || /"hunger/.test(s); };
+  const c = { id: "c750", name: "Vell", npcRegistry: { oren_of_the_stacks: met }, establishedFacts: [] };
+  const row = GR.GM_CONTEXT.find(r => r.key === "hungerDetail"), env = (names) => ({ character: c, CONTENT: C, sceneState: { npcsPresent: names.map(name => ({ name })) } });
+  const told = row.build(env(["Oren"]));
+  check("§750: ⛔ with one in the scene the storyteller is told what they are, their ladder with this player, and the tells by number; with none here, nothing",
+    /Oren \[oren_of_the_stacks\] IS NOT WHAT THEY SEEM/.test(told) && /\(1\) his ink never dries/.test(told) && /With Vell they are at: help/.test(told) && /None shown to Vell yet/.test(told) && /"hungerOps": \[\{"who"/.test(told)
+    && row.build(env(["Sol Tidewell"])) === null && !c.hungerSeen, told.slice(0, 300));
+  check("§750: …the block has its place in the prompt and its slot, and is the one reader of the hidden store", /"hungerDetail", "sheetsDetail"/.test(SL) && /if \(hungerDetail\) world\.push\(`## ⛔ NOT WHAT THEY SEEM/.test(G));
+  const r = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "owe", tell: 2 }, { who: "Oren", rung: "villainy", tell: 9 }, { who: "Sol", rung: "help" }], { day: 4 });
+  check("§750: ⛔ a tell is kept only by a number on their list and a rung only from their ladder; a seam is never made up", c.hungerSeen.oren_of_the_stacks.rung === "owe" && c.hungerSeen.oren_of_the_stacks.shown.join() === "2"
+    && r.refused.length === 3 && r.refused.some(x => /tell 9 isn't one of theirs/.test(x.why)) && r.refused.some(x => /"villainy" isn't on their ladder/.test(x.why)) && /Shown to Vell so far: \(2\)/.test(row.build(env(["Oren"]))), JSON.stringify(r));
+  c.establishedFacts.push({ id: "claim-7", basis: "said", saidBy: "oren_of_the_stacks", text: "The stacks are open to anyone after the bell.", truth: "false", status: "refuted" });
+  const d1 = H.seenThrough(c, C, [{ op: "refute", id: "claim-7" }], { day: 5 }), d2 = H.seenThrough(c, C, [{ op: "refute", id: "claim-7" }], { day: 5 });
+  check("§750: ⛔ a refuted claim of theirs drops them a rung, once for that claim", d1.length === 1 && c.hungerSeen.oren_of_the_stacks.rung === "help" && !d2.length);
+  check("§750: ⛔ after all of it, nothing of the hidden block is on the person's record or the character's, so no card, page, codex, seat or canon line can print it",
+    !leak(c.npcRegistry.oren_of_the_stacks) && !leak({ ...c, hungerSeen: undefined, establishedFacts: undefined }) && H.maskName("Corisande, who greets guests") === "Corisande" && H.maskName("Master Quell, who lends") === "Master Quell");
+}
+
+/* ═════ §751 — THE FAIR HUNGERS, PART 2a: TRUST IS THE FOOD (CCODE-1116; Aevi's Q53, session (a); Fable's N1, N2, N3) ═════
+ * N1: regard is what somebody thinks of the character; nothing measured how far the PLAYER trusts a person. Now it is kept for a Fair Hunger, from deeds (help accepted, a debt
+ * taken, a secret told, followed somewhere; a claim refuted, a tell named, a refusal), and they climb no further than one rung past it. N2: most of the mask is what it believes,
+ * so a lie-reading craft finds only its few bare lies. N3: a reveal that wins shows the first tell not yet shown, never what they are. */
+console.log("\n── §751 · the Fair Hungers, part 2a: trust is the food (CCODE-1116) ──");
+{
+  const { loadContentHeadless: lch751 } = await import("./headless_content.mjs");
+  const C = await lch751(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js");
+  const c = { id: "c751", name: "Vell", npcRegistry: { oren_of_the_stacks: { id: "oren_of_the_stacks", name: "Oren", met: 2 } }, establishedFacts: [] };
+  const row = GR.GM_CONTEXT.find(r => r.key === "hungerDetail"), told = () => row.build({ character: c, CONTENT: C, sceneState: { npcsPresent: [{ name: "Oren" }] } });
+  const t0 = told();
+  check("§751: the storyteller is told how far the character trusts them and how high that lets them climb, that most of the mask is what it believes, and which tell a winning reveal shows",
+    /How far Vell trusts them: 0\. Trust is their food: they can climb no further than one rung past it, so from here they can reach owe and no higher\./.test(t0) && /a claim of that kind has "speakerBelieves": true/.test(t0)
+    && /shows \(1\), the first not yet shown, and never what they are/.test(t0) && /"trust": "up, down or null"/.test(t0), t0.slice(0, 200));
+  const far = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "lure" }]);
+  check("§751: ⛔ with no trust they can't reach their lure (Oren's is the third rung)", c.hungerSeen.oren_of_the_stacks.rung === "help" && /can't reach lure yet: Vell trusts them 0/.test(far.refused[0]?.why || ""), JSON.stringify(far));
+  H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", trust: "up", why: "help accepted" }, { who: "oren_of_the_stacks", rung: "owe", trust: "up", why: "a debt taken" }]);
+  const near = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "lure", tell: 1 }]), s = c.hungerSeen.oren_of_the_stacks;
+  check("§751: ⛔ trust bought by deeds lets them climb: two deeds, and the lure is in reach", s.trust === 2 && s.rung === "lure" && s.at === 2 && s.deeds.length === 2 && /help accepted/.test(s.deeds[0]) && !near.refused.length && /shows \(2\), the first not yet shown/.test(told()), JSON.stringify(s));
+  c.establishedFacts.push({ id: "claim-9", basis: "said", saidBy: "oren_of_the_stacks", text: "The bell rings at nine.", truth: "false", status: "refuted" });
+  H.seenThrough(c, C, [{ op: "refute", id: "claim-9" }]);
+  check("§751: ⛔ a claim of theirs refuted costs them a rung and the character's trust with it", s.at === 1 && s.rung === "owe" && s.trust === 1 && /claim refuted/.test(s.deeds.at(-1)));
+  const qu = { id: "c751b", name: "Ro", npcRegistry: { master_quell: { id: "master_quell", name: "Master Quell", met: 2 } }, establishedFacts: [] };
+  H.applyHungerOps(qu, C, [{ who: "master_quell", rung: "help" }]); H.applyHungerOps(qu, C, [{ who: "master_quell", trust: "up", why: "a debt taken" }, { who: "master_quell", rung: "owe" }]);
+  check("§751: a ladder that comes back to a rung (Master Quell's owe, help, owe…) moves on to the next one, not back to the first", qu.hungerSeen.master_quell.at === 2 && qu.hungerSeen.master_quell.rung === "owe", JSON.stringify(qu.hungerSeen.master_quell));
+}
+
+/* ═════ §752 — MISSIONS: THEIR BUSINESS ON THE ROADS (CCODE-1117; Aevi's Q54, session (b) part 1; spec §4) ═════
+ * A plan's step that sends people out makes a mission: a share of the power's authored strength, from its seat to a foe's seat or a place in its reach, by the road, leaving
+ * and arriving on world days. The world tick settles one that has arrived the same way in every game, and news of it travels to whoever knows the power. A done mission
+ * moves the plan to its next step. */
+console.log("\n── §752 · missions on the roads (CCODE-1117) ──");
+{
+  const { loadContentHeadless: lch752 } = await import("./headless_content.mjs");
+  const C = await lch752(), PM = await import("../engine/powerminds.js"), J = await import("../engine/journey.js");
+  const all = Object.values(C.powers || {}).length ? Object.values(C.powers) : (await import("../engine/powers.js")).powersFrom(C);
+  const crus = all.find(p => (p.verbs || []).includes("crusade") && p.seat && all.some(q => q.seat && q.id !== p.id && ((p.rivals || []).includes(q.id) || (q.rivals || []).includes(p.id))));
+  const route = (a, b) => J.routeBetween(a, b, C.locations, { rules: C.rules, content: C });
+  const at = new Date(Date.now() - 5000).toISOString();
+  const minds = { [crus.id]: { aim: "carry the war to its rivals", plan: [{ do: "march on the rival's seat", verb: "crusade" }, { do: "hold what was taken", verb: crus.verbs.find(v => v !== "crusade") || "protect" }], step: 0, stances: PM.seedStances(crus, all), thought: { at }, jolts: [] } };
+  const m = PM.planMission(minds, crus, { all, worldDay: 40, route });
+  const foeSeats = all.filter(q => q.seat && q.id !== crus.id && ((crus.rivals || []).includes(q.id) || (q.rivals || []).includes(crus.id))).map(q => q.seat);
+  check("§752: ⛔ a step that sends people out makes a mission: a share of its strength, to a foe's seat, by the road, leaving and arriving on world days", !!m && foeSeats.includes(m.to) && m.from === crus.seat && m.n >= PM.MISSION.fewest && m.n <= PM.MISSION.most
+    && m.leave === 41 && m.arrive > m.leave && m.path[0] === crus.seat && m.path.at(-1) === m.to && m.plan === at && m.verb === "crusade", JSON.stringify(m));
+  check("§752: …once for a step: asked again, it sends nobody new", PM.planMission(minds, crus, { all, worldDay: 41, route }) === null && minds[crus.id].missions.length === 1);
+  const other = JSON.parse(JSON.stringify(minds));
+  const early = PM.settleMissions(minds, { all, worldDay: m.arrive - 1 }), done = PM.settleMissions(minds, { all, worldDay: m.arrive }), theirs = PM.settleMissions(other, { all, worldDay: m.arrive + 3 });
+  check("§752: ⛔ it is settled once it has arrived, and every game settles it alike, whenever it looks", !early.length && done.length === 1 && ["done", "short", "failed"].includes(done[0].outcome) && theirs[0].outcome === done[0].outcome, done[0]?.outcome);
+  const x = minds[crus.id].missions[0]; x.outcome = "done";
+  check("§752: ⛔ a done mission moves its plan to the next step, and the daily verb leans to that step's now", PM.stepNow(minds[crus.id]) === 1 && PM.stepVerb(minds[crus.id], crus) === minds[crus.id].plan[1].verb);
+  const later = { ...minds[crus.id], thought: { at: new Date().toISOString() }, plan: [{ do: "a new plan", verb: "crusade" }, { do: "b", verb: "crusade" }] };
+  check("§752: …but a mission from an older plan never moves a new one", PM.stepNow(later) === 0);
+  const a = { [crus.id]: { ...minds[crus.id], missions: [{ ...x, outcome: undefined }] } }, b = { [crus.id]: { ...minds[crus.id], missions: [{ ...x }] } };
+  check("§752: two games' copies are one mission, and once settled it stays settled", PM.mergeMinds(a, b)[crus.id].missions.length === 1 && PM.mergeMinds(a, b)[crus.id].missions[0].outcome === "done" && PM.mergeMinds(b, a)[crus.id].missions[0].outcome === "done");
+  const n = PM.missionNews(x, { all, locations: C.locations });
+  check("§752: its news says who went, where, and how it came out, with the place for nearness", new RegExp(`^${x.n} of `).test(n.text) && /did what they went for: march on the rival's seat/.test(n.text) && n.locationId === x.to && n.powerId === crus.id, n.text);
+  const W = rd("engine/worldtick.js"), A = rd("app.js");
+  check("§752: the world tick settles them and carries their news; the game plans them after its powers think", /done = settleMissions\(ws\.powerMinds, \{ all, worldDay: absoluteWorldDay\(\) \}\)/.test(W) && /\.\.\.missionNews1117/.test(W)
+    && /for \(const p of near\) planMission\(ws\.powerMinds, p, \{ all, worldDay: day, route: road \}\);/.test(A));
+}
+
+/* ═════ §753 — PASSING THROUGH, AND THE PLAYER IN IT (CCODE-1118; Aevi's Q54, session (b) part 2; spec §4) ═════
+ * A mission is somewhere on its road each day it is out. Where it is today is where the character is, it is a point on their plot board ("a power moving here") and the
+ * telling shows it in PASSING THROUGH, seen and not told. What the character does about it is written on the shared mission, shifts how it settles, moves their standing
+ * (which jolts the power's mind), and the news of it says who. */
+console.log("\n── §753 · passing through (CCODE-1118) ──");
+{
+  const { loadContentHeadless: lch753 } = await import("./headless_content.mjs");
+  const C = await lch753(), PM = await import("../engine/powerminds.js"), PB = await import("../engine/plotboard.js"), GR = await import("../engine/gm_registry.js");
+  const all = Array.isArray(C.powers) ? C.powers : Object.values(C.powers || {}), p = all.find(q => q.id === "power_switchback_tollmen");
+  const x = { id: "m-test-41", powerId: p.id, step: 0, verb: "toll", does: "Tighten the chain at the upper turns", n: 5, what: "toll-men with crossbows and cudgels", from: "old_switchback", to: "kestrels_roost", path: ["old_switchback", "millbrook", "kestrels_roost"], leave: 41, arrive: 45 };
+  check("§753: a mission is somewhere on its road each day it is out, and nowhere before it leaves, after it arrives, or once settled",
+    PM.missionPlace(x, 41) === "old_switchback" && PM.missionPlace(x, 43) === "millbrook" && PM.missionPlace(x, 45) === "kestrels_roost" && PM.missionPlace(x, 40) === null && PM.missionPlace(x, 46) === null && PM.missionPlace({ ...x, outcome: "done" }, 43) === null);
+  const c = { id: "c753", name: "Vell", currentLocationId: "millbrook", quests: [], npcRegistry: {}, worldState: { powerMinds: { [p.id]: { aim: "a", plan: [{ do: "t", verb: "toll" }], step: 0, stances: {}, missions: [x] } } } };
+  const b = PB.boardEntries(c, { content: C, regionId: "valley", worldDay: 43 }), m = b.find(e => e.kind === "mission");
+  check("§753: ⛔ where it is today is where the character is: it is a point on their plot board", m?.key === "mission:m-test-41" && /^5 of The Switchback Tollmen's toll-men/.test(m.name) && /passing here today, toward/.test(m.stands) && !PB.boardEntries(c, { content: C, regionId: "valley", worldDay: 41 }).some(e => e.kind === "mission"), JSON.stringify(m));
+  const row = GR.GM_CONTEXT.find(r => r.key === "passingDetail"), told = row.build({ character: c, CONTENT: C, worldDay: 43 });
+  check("§753: ⛔ …and the telling's PASSING THROUGH shows them as seen, never what they are working toward, with the op for what the character does",
+    /^- 5 of The Switchback Tollmen's toll-men with crossbows and cudgels, on the road toward .+\[m-test-41\]/.test(told) && /never what they are working toward/.test(told) && /"missionOps": \[\{"id"/.test(told)
+    && row.build({ character: c, CONTENT: C, worldDay: 47 }) === null && /"hungerDetail", "sheetsDetail", "passingDetail"/.test(rd("engine/slots.js")) && /if \(passingDetail\) world\.push\(`## PASSING THROUGH/.test(rd("engine/gm.js")), told);
+  const t = PM.touchMission(c.worldState.powerMinds, "m-test-41", { by: "Vell", did: "misdirect", how: "pointed them down the wrong fork", day: 43 });
+  check("§753: ⛔ what the character does is written on the shared mission, and shifts how it settles", t?.powerId === p.id && x.touched[0].did === "misdirect" && PM.touchedOdds(x, 0.9) < 0.6 && PM.touchedOdds({ touched: [{ did: "join" }] }, 0.5) === 0.75
+    && PM.touchMission(c.worldState.powerMinds, "m-test-41", { by: "Vell", did: "dance" }) === null);
+  x.outcome = "failed";
+  check("§753: …and the news of it says who", /after Vell sent them the wrong way, and failed at what they went for/.test(PM.missionNews(x, { all, locations: C.locations }).text), PM.missionNews(x, { all, locations: C.locations }).text);
+  const a = { [p.id]: { missions: [{ ...x, outcome: undefined, touched: [{ by: "Ro", did: "help" }] }] } }, z = { [p.id]: { missions: [{ ...x }] } };
+  check("§753: two games' touches on one mission are both kept", PM.mergeMinds(a, z)[p.id].missions[0].touched.map(u => u.by).sort().join() === "Ro,Vell" && PM.mergeMinds(a, z)[p.id].missions[0].outcome === "failed");
+  const A = rd("app.js");
+  check("§753: the game writes the character's touch and moves their standing, which jolts the power's mind", /applyStep\("missionOps", \(\) => \{/.test(A) && /touchMission\(character\.worldState\.powerMinds, o\?\.id/.test(A) && /movePowerStanding\(character, p, by, \{ why: o\.how/.test(A) && /worldDay: absoluteWorldDay\(\) \}\);   \/\/ worldDay: CCODE-1118/.test(A));
+}
+
+/* ═════ §754 — HOSTING: THE GUESTS ARE THE ALLIANCES MADE VISIBLE (CCODE-1119; Aevi's Q54, session (c); spec §5; Erik 08:29) ═════
+ * A lordship or a sovereignty holds a gathering at its seat once a season. Its guests come from its own fields and stances, and the legends and Fair Hungers in its reach,
+ * so an unsavory lord's table fills with monsters and villains. An invitation reaches a player it has noticed who stands well with it, or one close to a guest. Any other
+ * way in is an ordinary roll by the host's temper, and being found out is a scale, never "you can't". It is shared, and its story travels as news. */
+console.log("\n── §754 · hosting and feasts (CCODE-1119) ──");
+{
+  const { loadContentHeadless: lch754 } = await import("./headless_content.mjs");
+  const C = await lch754(), PM = await import("../engine/powerminds.js"), GR = await import("../engine/gm_registry.js");
+  const all = Array.isArray(C.powers) ? C.powers : Object.values(C.powers || {}), roster = C.legends?.roster || [];
+  const villainHost = all.find(p => PM.HOSTING.kinds.includes(p.kind) && roster.some(l => l.alignment === "villain" && [p.seat, ...(p.reach || [])].includes(l.homeLocation)));
+  const echo = all.find(p => p.id === "power_echo_bridge"), order = all.find(p => p.kind === "order");
+  const mind = { aim: "keep both suitors guessing", plan: [], step: 0, stances: { ...PM.seedStances(echo, all), power_keelmouth_slip: "ally", power_firstsight_barony: "enemy" } };
+  const gl = PM.guestsOf(echo, mind, { all, npcs: C.npcs, legends: roster, hungers: C.hungers || {} });
+  check("§754: ⛔ the guests come from its own fields and stances: who courts it, its allies; and its enemies are left off (done-when 5)",
+    gl.guests.some(g => g.id === "power_radiant_plateau" && g.why === "they court it") && gl.guests.some(g => g.id === "power_keelmouth_slip" && g.why === "an ally") && gl.leftOff.some(n => /Firstsight/i.test(n)) && !gl.guests.some(g => g.id === "power_firstsight_barony"), JSON.stringify(gl).slice(0, 400));
+  const vg = PM.guestsOf(villainHost, { stances: {} }, { all, npcs: C.npcs, legends: roster });
+  check("§754: ⛔ …so a lord whose reach shelters villains seats them at its table", !!villainHost && vg.guests.some(g => g.kind === "legend" && /villain/.test(g.why)), villainHost?.id);
+  const minds = { [echo.id]: { ...mind, hosting: "a tourney" }, [order.id]: { aim: "x", stances: {} } };
+  const g = PM.planGathering(minds, echo, { all, worldDay: 40, season: "mid-summer", npcs: C.npcs, legends: roster });
+  check("§754: a lordship holds one gathering a season, at its seat, a few days off, of the kind its mind chose; an order holds none",
+    g?.at === echo.seat && g.what === "a tourney" && g.day >= 42 && g.day < 40 + PM.HOSTING.aheadMost && PM.planGathering(minds, echo, { all, worldDay: 41, season: "mid-summer" }) === null && PM.planGathering(minds, order, { all, worldDay: 40, season: "mid-summer" }) === null);
+  check("§754: ⛔ an invitation reaches a player the host has noticed who stands at known or better, or one close to a guest; nobody else",
+    !PM.invitedTo(g, { standing: 30, noticed: false }).yes && !PM.invitedTo(g, { standing: 2, noticed: true }).yes && PM.invitedTo(g, { standing: 5, noticed: true }).yes
+    && /as .+'s guest/.test(PM.invitedTo(g, { standing: 0, noticed: false, bonds: { x: { id: "x", name: g.guests.find(x => x.leader)?.leader, relationship: 4 } } }).how || ""));
+  const out = PM.feastForGM(g, { ...echo, temper: "cruel", secretsGM: ["It pays both suitors' spies."] }, { invite: { yes: false }, you: "Vell" });
+  check("§754: ⛔ a player not on the list may try any way in, an ordinary roll by the host's temper, and being found out is a scale, never \"you can't\" (done-when 9)",
+    /Vell is NOT on the list\. A bold one may try any way in .+each is an ordinary roll, "hard" against the hold's guard/.test(out) && /better entertainment than a guest/.test(out) && /Never a flat "you can't"/.test(out)
+    && /Overheard, a line at a time and never told as a secret: It pays both suitors' spies\./.test(out) && /"feastOps": \[\{"id": "g-power_echo_bridge-/.test(out)
+    && /Vell is on the list \(invited\)/.test(PM.feastForGM(g, echo, { invite: { yes: true, how: "invited" }, you: "Vell" })) && PM.FOUND_OUT.kind.startsWith("a laugh"), out.slice(0, 300));
+  PM.touchGathering(minds, g.id, { by: "Vell", did: "crash", found: true, how: "over the wall" }); PM.touchGathering(minds, g.id, { by: "Ro", did: "crash", found: false });
+  const other = JSON.parse(JSON.stringify(minds)); PM.touchGathering(other, g.id, { by: "Sel", did: "toast" });
+  const merged = PM.mergeMinds(minds, other), shut = PM.closeGatherings(merged, { worldDay: g.day + 2 }), news = PM.gatheringNews(shut[0], { all, locations: C.locations }).text;
+  check("§754: ⛔ two games' doings at one gathering are both kept; when it's over its story travels, and a crash nobody caught stays unknown",
+    merged[echo.id].gatherings[0].touched.length === 3 && shut.length === 1 && /held a tourney at/.test(news) && /Vell was caught coming in uninvited/.test(news) && /Sel raised a toast/.test(news) && !/Ro /.test(news), news);
+  const read = PM.readThink({ aim: "a", plan: [{ do: "x", verb: "tax" }], hosting: "An auction of seized goods" }, { ...echo, verbs: ["tax"] }, { known: [] });
+  check("§754: a host's think may choose the occasion, and only from the four", read.hosting === "an auction" && /"hosting": "what it holds at its seat this season/.test(PM.thinkAsk(echo, mind, { all }).system) && !/"hosting"/.test(PM.thinkAsk(order, { stances: {} }, { all }).system));
+  const c = { id: "c754", name: "Vell", currentLocationId: echo.seat, npcRegistry: {}, powerState: { [echo.id]: { standing: 9, noticed: { trigger: "x" } } }, worldState: { powerMinds: { [echo.id]: { ...minds[echo.id], gatherings: [{ ...g, touched: [] }] } } } };
+  const row = GR.GM_CONTEXT.find(r => r.key === "feastDetail"), told = row.build({ character: c, CONTENT: C, worldDay: g.day });
+  check("§754: the storyteller gets the gathering at the host's seat on its day, with this player's invitation, and not on another day or elsewhere",
+    /holds a tourney at its seat, today/.test(told) && /Vell is on the list \(invited\)/.test(told) && row.build({ character: c, CONTENT: C, worldDay: g.day + 3 }) === null && row.build({ character: { ...c, currentLocationId: "millbrook" }, CONTENT: C, worldDay: g.day }) === null
+    && /"passingDetail", "feastDetail"/.test(rd("engine/slots.js")) && /if \(feastDetail\) world\.push\(`## A GATHERING HERE, TODAY/.test(rd("engine/gm.js")));
+  const A = rd("app.js"), W = rd("engine/worldtick.js");
+  check("§754: the game plans them after its powers think, writes what the character did and moves their standing by the host's temper; the tick closes them and sends the invitation",
+    /for \(const p of near\) planGathering\(ws\.powerMinds, p,/.test(A) && /applyStep\("feastOps"/.test(A) && /FEAST_STANDING\.crash\[p\?\.temper\]/.test(A) && /An invitation reaches you/.test(W) && /\.\.\.feastNews1119/.test(W));
+}
+
+/* ═════ §755 — THE FAIR HUNGERS, PART 2b: THE LEGEND'S MASK, AND ONE MADE IN PLAY (CCODE-1120; Aevi's Q53, her answers of 17:2x) ═════
+ * The Other Half of Lowmarket is met as Hobb Tamsett, made from `hunger.maskPerson`; nothing of what it is goes on him, and a full reveal shows `reveal`. One minted person
+ * in forty is a Fair Hunger, drawn by their id at the one place a person is minted, its kind, tells and lure fixed there, and shared so it is one monster in every game. */
+console.log("\n── §755 · the Fair Hungers, part 2b (CCODE-1120) ──");
+{
+  const { loadContentHeadless: lch755 } = await import("./headless_content.mjs");
+  const C = await lch755(), H = await import("../engine/hungers.js"), G = await import("../engine/generate.js");
+  const hobb = C.npcs?.hobb_tamsett, hb = C.hungers?.hobb_tamsett, flat = JSON.stringify(hobb || {});
+  check("§755: ⛔ the legend is met as its mask: Hobb Tamsett, a witness at Lowmarket, and nothing on him says what he is",
+    hobb?.name === "Hobb Tamsett" && /Witness at the Table of Kept Terms/.test(hobb.role) && hobb.homeLocation === "the_low_market" && hobb.people === "human" && hobb.schemaVersion === 1
+    && !/needling|other half of lowmarket|hunger|trust-leech|scinn|pellax/i.test(flat) && hb?.legendId === "the_other_half" && /Hobb Tamsett/.test(hb.reveal || "") && hb.tells.length >= 3, flat.slice(0, 300));
+  const c = { id: "c755", name: "Vell", npcRegistry: {}, establishedFacts: [], hungerSeen: { hobb_tamsett: { rung: "help", at: 0, shown: [1, 2, 3, 4].slice(0, hb.tells.length), trust: 0, deeds: [] } } };
+  const told = H.hungerForGM(H.hungersHere(c, C, ["Hobb Tamsett"]), "Vell");
+  check("§755: …and once every tell has shown, a winning reveal shows it whole", /Every tell has shown: a craft that sees through people, used on them and won, shows it whole: The Other Half is Hobb Tamsett/.test(told || ""), (told || "").slice(0, 200));
+  const doc = C.fairHungers, ent = { name: "Pell Varrow", role: "a broker at the north stalls" };
+  const b1 = H.mintHunger(ent, "pell_varrow", doc, { rate: 1 }), b2 = H.mintHunger(ent, "pell_varrow", doc, { rate: 1 }), k = doc.kinds[b1?.kind];
+  check("§755: ⛔ a Fair Hunger made in play has its kind, three or four tells and a lure drawn from the kind's pools and fixed then, the same for the same person in every game",
+    !!b1 && JSON.stringify(b1) === JSON.stringify(b2) && b1.tells.length >= 3 && b1.tells.length <= 4 && b1.tells.every(t => k.tell_pool.includes(t)) && k.lures.includes(b1.lure) && /^Pell Varrow, a broker at the north stalls/.test(b1.mask)
+    && H.mintHunger(ent, "pell_varrow", doc, { rate: 0 }) === null, JSON.stringify(b1).slice(0, 300));
+  const many = Array.from({ length: 4000 }, (_, i) => H.mintHunger({ name: `P${i}` }, `p${i}`, doc)).filter(Boolean).length;
+  check("§755: …about one minted person in forty", many > 60 && many < 140, `${many} of 4000`);
+  const ch = { id: "c755b", name: "Ro", generated: {}, npcRegistry: {}, quests: [] }, loc = C.locations.millbrook || Object.values(C.locations)[0];
+  const fake = async () => ({ name: "Test Lovely Broker", role: "a broker grown for the test", spectrum: loc.spectrum || {}, fears: "being forgotten", wants: "to matter", homeLocation: loc.id });
+  const rec = await G.generate("npc", { character: ch, location: loc, day: 3, known: { authored: C.npcs, generated: {} }, genBudget: 5, ...G.mintWorld(C), hungerRate: 1 }, { callJSON: fake, schema: C.genSchemas?.npc || {} });
+  check("§755: ⛔ minted at the one place a person is minted: the block in the character's store, never on the record", !!rec?.id && !!ch.hungers?.[rec.id]?.block && ch.hungers[rec.id].made === true && !/hunger|tell|lure/i.test(JSON.stringify(rec)), JSON.stringify(rec || {}).slice(0, 200));
+  check("§755: two games' shared blocks are one, and the first made stays", H.mergeHungers({ a: { block: { mask: "new" } } }, { a: { block: { mask: "first" } }, b: { block: { mask: "b" } } }).a.block.mask === "first" && !!H.mergeHungers({ c: { block: {} } }, {}).c);
+  const A = rd("app.js");
+  check("§755: the game sends its own up and takes everybody's down, GM-side, once a day or when it has made one", /setTimeout\(\(\) => syncHungers\(\), 5500\)/.test(A) && /pushMergedFile\(HUNGERS_FILE/.test(A) && /mintWorld/.test(rd("engine/generate.js")) && /fairHungers: content\?\.fairHungers \|\| null/.test(rd("engine/generate.js")));
+}
+
+/* ═════ §756 — SERVICE: THE PLAYER IN A POWER'S WORK (CCODE-1121; Aevi's Q54, §5b; Erik 08:25: "YES please!") ═════
+ * Paid, sworn or pressed, grown from a power's own `offersYou` and `wantsFromYou`, offered as a choice in the telling and never automatically. The player's own sheet
+ * records the bond, and an oath stands among what is still to come as a pledge. A sworn player's orders follow the plan's step; refusing costs standing; a broken oath
+ * costs more and jolts the power's mind, so its next think answers it; its enemies may come courting. */
+console.log("\n── §756 · service (CCODE-1121) ──");
+{
+  const { loadContentHeadless: lch756 } = await import("./headless_content.mjs");
+  const C = await lch756(), PM = await import("../engine/powerminds.js"), PW = await import("../engine/powers.js"), GR = await import("../engine/gm_registry.js");
+  const all = PW.powersFrom(C), lord = all.find(p => p.id === "power_echo_bridge"), hard = all.find(p => PM.SERVICE.press.includes(p.temper) && (p.verbs || []).some(v => PM.SERVICE.pressVerbs.includes(v)));
+  const minds = { [lord.id]: { aim: "a", plan: [{ do: "march on the ford", verb: "patrol" }], step: 0, stances: {}, thought: { at: new Date(Date.now() - 60000).toISOString() } } };
+  const c = { id: "c756", name: "Vell", npcRegistry: {}, toCome: [], worldState: { powerMinds: minds }, powerState: { [lord.id]: { standing: 6, noticed: { trigger: "x" } }, [hard.id]: { standing: -10, noticed: { trigger: "y" } } } };
+  const offer = PM.serviceForGM(c, [lord, hard], { minds, all, you: "Vell" });
+  check("§756: ⛔ a power that has noticed the player and stands well with them could take them into its work, paid or sworn; a hard one that levies can press them; as a choice, never automatic",
+    new RegExp(`${lord.name} could take Vell into its work \\(paid, sworn\\)`).test(offer) && new RegExp(`${hard.name} could take Vell into its work \\(pressed\\)`).test(offer) && /Only if the telling comes to it, as a choice/.test(offer)
+    && PM.serviceForGM({ ...c, powerState: {} }, [lord], { minds, all }) === null && /"serviceOps": \[\{"power"/.test(offer), offer);
+  const r = PM.applyServiceOps(c, [{ power: lord.id, op: "take", kind: "sworn", terms: "your sword for its name on the road" }], { all, day: 50 });
+  check("§756: ⛔ an oath taken is on the player's own sheet (who, what kind, since when, what was promised) and goes into what is still to come as a pledge",
+    c.service[lord.id].kind === "sworn" && c.service[lord.id].since === 50 && /sword for its name/.test(c.service[lord.id].terms) && r.pledges[0]?.text.startsWith(`Your oath to ${lord.name}`) && r.pledges[0].by === "you"
+    && PM.applyServiceOps(c, [{ power: lord.id, op: "take", kind: "paid" }], { all }).refused.length === 1);
+  const orders = PM.serviceForGM(c, [lord], { minds, all, you: "Vell" });
+  check("§756: ⛔ a sworn player's orders follow the power's plan step (done-when 8)", new RegExp(`Vell is SWORN to ${lord.name}`).test(orders) && /Its orders follow its plan, now: march on the ford/.test(orders) && /Refusing an order costs standing/.test(orders), orders);
+  const ref = PM.applyServiceOps(c, [{ power: lord.id, op: "refuse", terms: "would not ride to the ford" }], { all, day: 51 });
+  check("§756: ⛔ refusing an order moves standing (done-when 8)", ref.standing[0]?.by === PM.SERVICE.refuse && c.service[lord.id].refused === 1);
+  const br = PM.applyServiceOps(c, [{ power: lord.id, op: "break", terms: "rode for its rival instead" }], { all, day: 52 });
+  for (const s of br.standing) PW.movePowerStanding(c, all.find(p => p.id === s.powerId), s.by, { why: s.why, day: 52 });
+  check("§756: ⛔ a broken oath costs more, and jolts the power's mind so its next think answers it (done-when 8)",
+    br.standing[0]?.by === PM.SERVICE.broken && c.service[lord.id].broken && c.service[lord.id].ended && PM.dueToThink(minds[lord.id], { season: "x" })
+    && /Vell went against it: you broke your oath/.test(PM.thinkAsk(lord, minds[lord.id], { all }).user));
+  const foe = all.find(p => p.id !== lord.id && p.id !== hard.id); minds[foe.id] = { stances: { [lord.id]: "enemy" } };
+  check("§756: …and its enemies may come courting", new RegExp(`${foe.name} has heard Vell broke with ${lord.name}, and may come courting`).test(PM.serviceForGM(c, [foe], { minds, all, you: "Vell" }) || ""));
+  const pr = { id: "c2", name: "Ro", service: {}, powerState: {} }; PM.applyServiceOps(pr, [{ power: hard.id, op: "take", kind: "pressed", terms: "a season on the walls" }], { all, day: 1 });
+  const ran = PM.applyServiceOps(pr, [{ power: hard.id, op: "run" }], { all, day: 3 });
+  check("§756: pressed service is served out, bought out or run from, and running costs standing", ran.standing[0]?.by === PM.SERVICE.ran && pr.service[hard.id].ended.how === "ran" && /PRESSED|could take/.test(PM.serviceForGM({ ...pr, service: { [hard.id]: { kind: "pressed", since: 1 } } }, [hard], { minds, all }) || ""));
+  const A = rd("app.js");
+  check("§756: the game writes it: standing through the one door, the oath as a pledge, a broken oath as a broken pledge; and the storyteller is told it",
+    /applyStep\("serviceOps"/.test(A) && /addComing\(character, \{ text: g\.text, due: g\.due, by: g\.by, to: g\.to \}/.test(A) && /kept: "broken", how: s\.broken\.how/.test(A)
+    && /"feastDetail", "serviceDetail"/.test(rd("engine/slots.js")) && /if \(serviceDetail\) world\.push\(`## SERVICE/.test(rd("engine/gm.js")) && !!GR.GM_CONTEXT.find(r => r.key === "serviceDetail"));
+}
+
+/* ═════ §757 — A COMPANION'S BOND COUNTS WHEN THEY'D COME FOR THE DEAD (CCODE-1122; Aevi's death run, F3) ═════
+ * `whoComesFor` read only the registry's relationship. A companion's bond is kept apart, in `companionBonds` by the same id: Silas's raven Marrow read 2 instead of 10. */
+console.log("\n── §757 · a companion's bond counts (CCODE-1122) ──");
+{
+  const D = await import("../engine/death.js");
+  const c = { id: "c757", name: "Silas", companionBonds: { marrow: 10 }, npcRegistry: { marrow: { id: "marrow", name: "Maren (Marrow) Ossitide", relationship: 2 }, cael: { id: "cael", name: "Cael", relationship: 4 } } };
+  const rows = D.whoComesFor(c, c.npcRegistry, { rules: {}, currentDay: 10 });
+  check("§757: ⛔ the person behind a companion is read by the larger bond, so they come first", rows.find(r => r.id === "marrow")?.bond === 10 && rows[0].id === "marrow" && rows.find(r => r.id === "cael").bond === 4, JSON.stringify(rows.map(r => [r.id, r.bond])));
+}
+
+/* ═════ §758 — DREAD MANTLE AGAIN, AND THE PAID PRICE (CCODE-1123; Erik, 12-17 15:43, Q59: "1. yes") ═════
+ * The Ashwardens' `dread` was renamed The Lid Off on 12-16 by a name from a playtest that was never Erik's. It is Dread Mantle again, and the Abyssal craft that shared the
+ * name is The Paid Price. Ids unchanged, each keeping the name it left; the Deathless line about its sister craft reads right again. */
+console.log("\n── §758 · Dread Mantle again, and The Paid Price (CCODE-1123) ──");
+{
+  const read = (f) => { const j = JSON.parse(rd(`content/packs/core/abilities/${f}`)); return Array.isArray(j) ? j : (j.abilities || Object.values(j).find(Array.isArray) || []); };
+  const dread = read("reach_death_life.json").find(a => a.id === "dread"), paid = read("reach_demonic_angelic.json").find(a => a.id === "dread_mantle"), deathless = read("reach_death_life.json").find(a => a.id === "deathless");
+  check("§758: ⛔ `dread` is Dread Mantle and the Abyssal `dread_mantle` is The Paid Price, ids unchanged, each keeping the name it left and Erik's ruling",
+    dread?.name === "Dread Mantle" && /The Lid Off/.test(dread._nameWas) && /15:43/.test(dread._renamed_20261217 || "") && paid?.name === "The Paid Price" && /^Dread Mantle/.test(paid._nameWas) && /reads oddly/.test(paid._renamed_20261217 || ""));
+  check("§758: …and Deathless's line about its sister craft is right again, and the archetypes say so", /Where Dread Mantle shows the ending/.test(deathless?.description || "") && /Wither · Dread Mantle · Grief/.test(rd("docs/ARCHETYPES.md")) && /\*\*Survival:\*\* The Paid Price/.test(rd("docs/ARCHETYPES.md")));
+}
+
+/* ═════ §759 — TURNING A FAIR HUNGER, AND WHAT LOSING COSTS (CCODE-1124; Aevi's Q53, session (b) part 1; spec §3–§4) ═════
+ * A player who finds what else would feed one and offers it turns it (fed, a bargain, an ally that keeps its nature), and later tellings honour it; the record keeps the
+ * change with its how. Reaching the lure unprepared costs something real and recoverable, and play goes on; a memory taken is gone from the record with a way back. */
+console.log("\n── §759 · turning, and what losing costs (CCODE-1124) ──");
+{
+  const { loadContentHeadless: lch759 } = await import("./headless_content.mjs");
+  const C = await lch759(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js");
+  const b = C.hungers.oren_of_the_stacks, c = { id: "c759", name: "Vell", npcRegistry: { oren_of_the_stacks: { id: "oren_of_the_stacks", name: "Oren", met: 3 } }, establishedFacts: [] };
+  const bad = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", turn: "fed", how: "a bag of silver" }]);
+  const good = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", turn: "fed", how: "I told him freely my memory of my mother's last letter" }], { day: 9 });
+  const s = c.hungerSeen.oren_of_the_stacks;
+  check("§759: ⛔ only an offer that is one of what feeds them some other way turns them, and the record keeps it with its how (done-when 5)",
+    /isn't one of what feeds them some other way/.test(bad.refused[0]?.why || "") && s.turned?.as === "fed" && /mother's last letter/.test(s.turned.how) && s.changes.some(x => /turned: fed/.test(x.what)) && good.kept.some(k => k.turned === "fed"), JSON.stringify(b.satisfiedBy));
+  const up = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", trust: "up", why: "help accepted" }, { who: "oren_of_the_stacks", rung: "owe" }]);
+  const told = H.hungerForGM(H.hungersHere(c, C, ["Oren"]), "Vell");
+  check("§759: ⛔ …and later tellings honour it: they don't lure the player, and the storyteller is told the hunger is still theirs", /fed with Vell now, and don't lure them/.test(up.refused.at(-1)?.why || "") && /TURNED with Vell: fed/.test(told) && /the hunger is still theirs/.test(told));
+  const q = { id: "c759b", name: "Ro", npcRegistry: {}, establishedFacts: [] };
+  const no = H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "memory", what: "your sister's face" } }]);
+  H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "memory", what: "your sister's face", wayBack: "her letters, kept at the Hollow" } }], { day: 12 });
+  const lost = GR.GM_CONTEXT.find(r => r.key === "takenDetail").build({ character: q, CONTENT: C });
+  check("§759: ⛔ a lure reached costs something real and recoverable: a memory goes into the record as gone, with a way back, and the storyteller keeps it from them (done-when 2)",
+    /needs what it was of and a way back/.test(no.refused[0]?.why || "") && q.memoriesTaken?.[0]?.of === "your sister's face" && /Ro does not remember your sister's face/.test(lost || "") && /The way back: her letters/.test(lost) && /never say so/.test(lost));
+  H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", found: true }], { day: 20 });
+  check("§759: …until it is found, and then the storyteller is told nothing more of it; a lure costs only one of the five", q.memoriesTaken[0].found?.day === 20 && GR.GM_CONTEXT.find(r => r.key === "takenDetail").build({ character: q, CONTENT: C }) === null
+    && /a lure costs purse, debt, trust, memory, wound/.test(H.applyHungerOps(q, C, [{ who: "oren_of_the_stacks", lured: { cost: "soul" } }]).refused[0]?.why || "")
+    && /"serviceDetail", "takenDetail"/.test(rd("engine/slots.js")) && /if \(takenDetail\) world\.push/.test(rd("engine/gm.js")));
+}
+
+/* ═════ §760 — WHAT A PORTRAIT ON THE AUTHOR'S SHEETS IS TOLD (CCODE-1125; Aevi's Q60 and Q61, the review of 191 first portraits) ═════
+ * The "show" words sent the look and nothing else of the body: 77 of 178 people with a sex had none in the words, and seven came back in underwear. Now: who (a grown
+ * person of their people, their sex, their age), the look, what they wear, how their people dress, what they hold, the style and "Everything worn is hand-made". Nobody
+ * who may be a child reaches here; nobody-to-see is drawn as their place. And two content checks: a look's pronouns match its sex; a look names a body or something worn. */
+console.log("\n── §760 · what a portrait is told (CCODE-1125) ──");
+{
+  const { loadContentHeadless: lch760 } = await import("./headless_content.mjs");
+  const C = await lch760(), S = await import("../engine/sheets.js"), ART = await import("../engine/art.js");
+  S.setPortraitWorld(C);
+  check("§760: ⛔ who is in the picture, from the record's sex (the body), people and age, and gender never changes the body (Erik 18:30, CCODE-1126); an Ent is an Ent",
+    S.whoSaid({ sex: "female", people: "human", age: 45 }) === "A grown human woman of 45." && S.whoSaid({ sex: "male", people: "rootkin" }) === "A grown rootkin man."
+    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown construct." && S.whoSaid({}) === "");
+  const quell = S.personFig(C.npcs.master_quell), w = S.sheetWords("show", quell) || "";
+  check("§760: ⛔ …and what they wear, how their people dress, and what they hold, from their gear and their people's look, ending hand-made (Master Quell)",
+    /A grown human man of 45\./.test(w) && /Wearing a good coat\./.test(w) && /Holding a ledger\./.test(w) && !/\bno pages\b/.test(w) && /Everything worn is hand-made\.$/.test(w) && /^One figure, full body from head to feet, standing, facing the viewer/.test(w), w);
+  const blaze = { id: "npc-x", look: "A tall broad woman with burn-scarred forearms", sex: "female", people: "human", tradition: "blazeborn" }, bw = S.sheetWords("show", blaze) || "";
+  check("§760: …a people's dress is their aesthetic's clothing sentences, never for a body that doesn't dress", /Dressed the way The Blazeborn dress: .*cloth/i.test(bw) && !/Dressed the way/.test(S.sheetWords("show", { ...blaze, people: "ent", look: "An old oak that walks" }) || ""), bw);
+  check("§760: ⛔ nobody who may be a child is drawn, and one there's nothing to see of is drawn as their place, with nobody in it",
+    S.sheetWords("show", { ...blaze, age: 12 }) === null && /Empty, and still/.test(S.sheetWords("show", { id: "npc-k", look: "Nothing to look at: a stillness", people: "precursor", homeLocation: "millbrook" }) || "") && !!ART.isMinorSubject({ age: 12 }));
+  const look = (p) => String(p.look || p.appearance || p.form || ""), people = Object.values(C.npcs || {});
+  const HE = /\b(?:he|him|his|himself)\b/i, SHE = /\b(?:she|her|hers|herself)\b/i;
+  const crossed = people.filter(p => (p.sex === "female" && HE.test(look(p)) && !SHE.test(look(p))) || (p.sex === "male" && SHE.test(look(p)) && !HE.test(look(p))));
+  check("§760: ⛔ CONTENT: a look's pronouns match the record's sex (how Vael's \"himself\" was found)", crossed.length === 0, crossed.map(p => p.id).join(", "));
+  const BODY = /\b(?:face|faced|hair|eyes?|hands?|tall|short|build|shoulders?|skin|body|beard|scar\w*|arms?|legs?|frame|young|old|aged|lean|broad|stout|slight|heavy|thin|small|large|huge|head|mouth|teeth|feathers?|fur|scales?|wings?|horns?|antlers?|bark|stone|glass|light|shape|figure|man|woman|child|girl|boy|elder|years?|middle)\b/i;
+  const WORN = /\b(?:coat|cloak|robes?|mail|armou?r|leathers?|hood|gown|dress\w*|tunic|boots?|cap|hat|mantle|veil|apron|vest|shirt|gloves?|sash|jerkin|scarf|wear\w*|worn|cloth\w*|clad|garb)\b/i;
+  const bare = people.filter(p => !(BODY.test(look(p)) || WORN.test(look(p))));
+  // ⚑ A RATCHET, NOT A WALL: 18 looks name neither on 12-18 (after Aevi's ten new lines), and the rest are hers to write. It may only go down.
+  check("§760: ⛔ CONTENT: a look names a body or something worn; the ones that don't may only grow fewer (18 on 12-18)", bare.length <= 18, `${bare.length}: ${bare.map(p => p.id).join(", ")}`);
+  check("§760: the game sets the world the words read from once its content is loaded", /applyDevDials\(\);[^\n]*\r?\n\s*setPortraitWorld\(CONTENT\);/.test(rd("app.js")));
+}
+
+/* ═════ §761 — A PORTRAIT'S BODY IS ITS SEX ALONE (CCODE-1126; Erik, 12-17 18:30, Lenten: "the picture follows sex only, and gender never changes the body") ═════ */
+console.log("\n── §761 · a portrait's body is its sex alone (CCODE-1126) ──");
+{
+  const S = await import("../engine/sheets.js");
+  check("§761: ⛔ gender never changes the body in the picture: a woman of any gender is drawn as a woman", S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ sex: "male", gender: "woman", people: "human" }) === "A grown human man." && !/androgynous/.test(S.whoSaid({ sex: "male", gender: "nonbinary", people: "rootkin" })));
 }
 
 /* ══════════ REPORT ══════════ */

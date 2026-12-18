@@ -91,6 +91,7 @@
       "level": 34,
       "origin": "wright",
       "background": "lineage_taught",
+      "rating": "R+",
       "where": {
         "locationId": "millbrook",
         "placeName": "Millbrook",
@@ -99,7 +100,7 @@
         "settlementName": "Millbrook",
         "sinceWorldDay": 88
       },
-      "updatedAt": "2026-12-16T01:41:43.956Z"
+      "updatedAt": "2026-12-17T15:11:47.896Z"
     },
     "char-mrmvjtwp": {
       "id": "char-mrmvjtwp",
@@ -179,6 +180,7 @@
       "level": 3,
       "origin": "numinous",
       "background": "orphan",
+      "rating": "R+",
       "where": {
         "locationId": "the_crossing",
         "placeName": "The Crossing",
@@ -187,7 +189,7 @@
         "settlementName": "The Crossing",
         "sinceWorldDay": 169
       },
-      "updatedAt": "2026-12-16T00:16:09.150Z"
+      "updatedAt": "2026-12-17T16:19:17.657Z"
     },
     "char-msto2oe1": {
       "id": "char-msto2oe1",
@@ -289,14 +291,35 @@
       "background": "cartographer",
       "rating": "PG-13",
       "where": {
-        "locationId": "wellspring",
-        "placeName": "Wellspring",
-        "communityId": "threnodist.wellspring",
-        "settlementId": "wellspring",
-        "settlementName": "Wellspring",
-        "sinceWorldDay": 166
+        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "placeName": "The Far Landing Of The Chain Ferry",
+        "communityId": null,
+        "settlementId": "gen-the-far-landing-of-the-chain-ferry",
+        "settlementName": "The Far Landing Of The Chain Ferry",
+        "sinceWorldDay": 171,
+        "place": {
+          "name": "The Far Landing Of The Chain Ferry",
+          "regionId": "the_feeling_coast",
+          "descriptionSeed": "A landing on the road out of Wellspring.",
+          "tags": [
+            "transitional"
+          ],
+          "connections": [
+            "wellspring"
+          ],
+          "dangerLevel": 2,
+          "_mintedAs": "transit",
+          "tier": "settlement",
+          "role": "waypoint",
+          "worldPos": {
+            "colatitude": 81.997,
+            "longitude": 339.539,
+            "depth": 0,
+            "derivedFrom": "wellspring"
+          }
+        }
       },
-      "updatedAt": "2026-12-17T12:20:24.508Z"
+      "updatedAt": "2026-12-18T04:22:52.033Z"
     }
   }
 }

@@ -44,7 +44,8 @@ import { affiliationOf, regionHomeTradition, buildPeopleVocab, affiliationAt, af
 import { defaultSchoolsForDomains } from "./substrate.js"; // SNG-193b §3.2: seed a school per practised domain on old saves
 import { mintableBraidsFor, buildBraidDef, mintBraid, braidTreeFor } from "./braids.js"; // SNG-196: mint the braids a character already earned · ✅ 2026-09-12: braidTreeFor for the template-rank repair
 import { findExistingNpc, prettifyNpcName, REGISTRY_CAP, collapseScenePresence, subjectFromCaption, subjectFromSeed, rekeyPerson } from "./npcs.js"; // SNG-199/205: registry + codex backfill
-import { bondOf, companionCodexUpdate, companionStageCount } from "./companions.js"; // SNG-200: stage + codex backfill
+import { bondOf, companionCodexUpdate, companionStageCount } from "./companions.js";
+import { wakeTheStuck } from "./aura.js";   // CCODE-998 (Q52 §7.1) // SNG-200: stage + codex backfill
 import { isCoercedObjectArtefact, isDescriptiveNotName } from "./state.js"; // SNG-329: the artefact detector, shared with the mint that now refuses it
 import { spectrumIdsOf, retireOffAtlasAxes, cleanAxes } from "./spectrum.js";   // CCODE-436: step 70
 import { earnAt, saidEarned, startingPurseFloor } from "./money.js";   // CCODE-443: step 71 — the owed purse, paid by place
@@ -3456,6 +3457,39 @@ export const CHARACTER_STEPS = [
       const n = paid.filter(g => g.field === "skillPoints").reduce((s, g) => s + g.amount, 0);
       return { applied: paid.map(g => `${g.sub} ${g.at} → +${g.amount} ${g.field}`),
         notes: n ? [`Your Insight has earned you ${n === 1 ? "a skill point" : `${n} skill points`}: one comes at Insight 7, and one at 14.`] : [] };
+    }
+  },
+  {
+    version: 106, id: "an-aura-that-cant-be-stilled-works", playerFacing: true,
+    // ⛔ CCODE-998 (Q52 §7.1, Erik 12-17 08:20: "not all auras can be suppressed by action or direction"): a save that stilled a strong companion's aura,
+    // or switched off a thing with no switch, has it working again, and is told once, by name.
+    apply: (c, ctx) => { const named = wakeTheStuck(c, ctx?.content || {});
+      return named.length ? { applied: named.map(n => `${n} works again`), notes: [`${named.join(", ")} can't be stilled, so ${named.length === 1 ? "it works" : "they work"} again.`] } : {}; }
+  },
+  {
+    version: 105, id: "a-push-under-a-name-no-arc-has", playerFacing: false,
+    // ⛔ CCODE-980 (§33.8, Aevi's measure): The Reaching Light and The Second Thread pushed `the_second_manifestation` and `the_poles_pull`, and the arcs are
+    // `arc_manifestation_storm` (named "The Second Manifestation") and `arc_the_poles_pull`. Silas's +1 went to the shared store under an id no arc has, every
+    // save took it as `othersPush`, and the real arc never moved. Aevi fixed the content; this moves what a save already pushed to the arc it meant.
+    // ⛑ Matched, never guessed: only an id no arc has, whose arc is `arc_<id>` or whose name says the id. A personal arc's id matches neither and is left alone.
+    // ⛑ AND THE SHARED STORE MENDS ITSELF: the old entry keeps `push: 0`, so the next publish writes this player's 0 under the dead id, and every other save's
+    // `othersPush` there falls to 0 at its next sync (the store is a projection of the saves; see version 62).
+    apply: (c, ctx) => {
+      const stages = c?.worldState?.arcStages, arcs = ctx?.content?.greaterArcs || [];
+      if (!stages || !arcs.length) return {};
+      const known = new Set(arcs.map(a => a?.id).filter(Boolean));
+      const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const moved = [];
+      for (const [id, st] of Object.entries(stages)) {
+        if (known.has(id) || !st || !Number.isFinite(st.push) || !st.push) continue;
+        const real = arcs.find(a => a?.id === `arc_${id}`) || arcs.find(a => slug(a?.name) === slug(id));
+        if (!real) continue;
+        const to = stages[real.id] || {};
+        stages[real.id] = { ...to, push: (Number.isFinite(to.push) ? to.push : 0) + st.push, ...(to.byQuest || !st.byQuest ? {} : { byQuest: st.byQuest }), ...(to.sinceDay != null || st.sinceDay == null ? {} : { sinceDay: st.sinceDay }) };
+        moved.push(`${id} → ${real.id} (${st.push > 0 ? "+" : ""}${st.push})`);
+        stages[id] = { ...st, push: 0, movedTo: real.id };
+      }
+      return moved.length ? { applied: moved } : {};
     }
   },
   {

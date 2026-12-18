@@ -74,6 +74,8 @@
             "type": "string",
             "description": "The content ceiling this member's own game reads by. A telling the party shares goes by the strictest."
           },
+          "sheet": { "type": "object", "description": "CCODE-1100 (Q52 §6.4): what the others' advice needs to work out this member's crafts' ground: crafts and ranks, schools, what they carry (`own`) and a hold's field here (`hold`). Written with their beat.", "properties": { "crafts": { "type": "array", "maxItems": 24, "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string" }, "level": { "type": "number" } } } }, "schools": { "type": "object" }, "own": { "type": "number" }, "hold": { "type": "number" } } },
+          "auras": { "type": "array", "maxItems": 8, "description": "CCODE-999 (Q52 §6.3): what this member gives off that reaches past them, for the others' ground. Written by their own game with each beat.", "items": { "type": "object", "required": ["name", "delta", "on"], "properties": { "name": { "type": "string" }, "of": { "type": "string" }, "delta": { "type": "number" }, "on": { "type": "boolean" }, "hidden": { "type": "boolean" } } } },
           "does": {
             "type": "array",
             "items": {
@@ -498,6 +500,7 @@
       "type": "integer",
       "description": "CCODE-792: as a strand's `placed`, for the group the file itself holds."
     },
+    "alarm": { "type": "object", "description": "CCODE-996 (§33.3): a member's emergency, so every screen at the table shows it: whose, what, by whom, the stake, turns left. Cleared by its owner's next write once it closes." },
     "meanwhile": {
       "type": "array",
       "maxItems": 24,

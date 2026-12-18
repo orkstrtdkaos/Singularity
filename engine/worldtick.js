@@ -53,9 +53,10 @@ import { travelerCard, cardChanged, mergeTravelerCard, ledgerMonthsSince, whereO
 import { stampEventChange, mergeEventStages, mergeQuestOutcomes, actorOf, questKey } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
 import { bandDialsOf } from "./melee.js";                                    // SNG-634 C1: a raiding power bleeds on the dials a band does
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
-import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass } from "./powers.js";  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
+import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
+import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
-import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
+import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers, answerMeetInto, leftMeetInto } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
 import { boundFigures } from "./companionlives.js";   // SNG-597 §3: a companion who is also a figure of the world
 import { decayWakes, wakeArcPush } from "./wake.js"; // SNG-204: wakes decay on the tick + lean on connected arcs
 import { FATES_PATH, WOUND_DAYS, STOP_DAYS, fatesOfWorld, foldFates, adoptFates, fateNews,   // CCODE-381: a legend's fate is the world's
@@ -909,7 +910,27 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // ⛔ SNG-634 C4 — THE POWERS TAKE A VERB. One each, rotated by the day so the pass is reproducible, and
   // every consequence lands on `character.powerState` rather than on the shared record: the Gralloch grows
   // in YOUR world because YOUR Tollmen went on paying it. ⚠️ A broken power takes no verb at all.
-  const powersPass = powerPass(character, { content, rules: content?.rules || null, day: currentDay });
+  // ⛔ CCODE-1110 (Aevi's P55): ONE PASS A DAY. The tick runs on every screen the play draws, an open with no turn among them, and the pass ran each time: the same
+  //  day's verbs credited again and again, so a power's wins moved on an unchanged day (Vell: 2 → 1, `lastVerbDay` 5 throughout, four opens and no turn). It was the
+  //  day re-run, not the world moving on. The day's pass is taken once; the world's own clock (`runGenerationTurn`) still moves by real time.
+  const powersPass = ws.powersPassDay === currentDay ? [] : powerPass(character, { content, rules: content?.rules || null, day: currentDay });
+  ws.powersPassDay = currentDay;
+  // ⛔ CCODE-1117 (Q54 §4): a mission that has arrived is settled, by the world's day and a draw seeded by the mission, so every game settles it alike; its news is
+  //  this player's when they know the power
+  const missionNews1117 = (() => { try { const all = powersFrom(content), done = settleMissions(ws.powerMinds, { all, worldDay: absoluteWorldDay() });
+    return done.filter(x => isKnownPower(character, x.powerId)).slice(0, 2).map(x => missionNews(x, { all, locations: content?.locations || {} })); } catch { return []; } })();
+  // ⛔ CCODE-1119 (Q54 §5): a gathering over is closed alike in every game, and its story is news to whoever knows the host; an invitation reaches a player the host has
+  //  noticed and who stands well enough with it, or one close to a guest, once
+  const feastNews1119 = (() => { try {
+    const all = powersFrom(content), wd = absoluteWorldDay(), locs = content?.locations || {}, told = ws.invitesTold = ws.invitesTold && typeof ws.invitesTold === "object" ? ws.invitesTold : {};
+    const news = closeGatherings(ws.powerMinds, { worldDay: wd }).filter(g => isKnownPower(character, g.powerId)).slice(0, 2).map(g => gatheringNews(g, { all, locations: locs }));
+    for (const m of Object.values(ws.powerMinds || {})) for (const g of (Array.isArray(m?.gatherings) ? m.gatherings : [])) {
+      if (g.over || told[g.id] || wd > g.day) continue;
+      const st = powerStateOf(character, g.powerId) || {}, inv = invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: character.npcRegistry || {} }); if (!inv.yes) continue;
+      const host = all.find(q => q.id === g.powerId); told[g.id] = wd;
+      news.push({ text: `An invitation reaches you${inv.how === "invited" ? "" : ` (${inv.how})`}: ${host?.name || "a power"} holds ${g.what} at ${locs[g.at]?.name || g.at} on day ${g.day}.`, section: "yours", powerId: g.powerId, locationId: locs[g.at] ? g.at : null });
+    }
+    return news.slice(0, 3); } catch { return []; } })();
   // ✅ AEVI'S 09-29 TAIL ITEM 4 — A POWER TAKES AN ARCH, AND LETS IT GO BY ITS TEMPER.
   // ⛔ THE VERB IS THE TRIGGER: when `seize_arch` comes up in a power's own rotation and it stands on an unheld arch of
   // the Lattice's laying, it takes it. ⚠️ No power carries the verb yet — Aevi's note says the generator may give it to
@@ -992,7 +1013,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // someone else's, the damages are owed — to its keeper, who comes after them up R3's ladder, or to its owner alone
   const holdHits731 = (() => { try { return holdHitsPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   const holdDebt731 = (() => { try { return holdDebtPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
-  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
+  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 
   // ⚠️ SNG-368: the RETURN is stamped too, on BOTH paths. The early return handed back raw entries
   // while the normal path handed back stamped ones, so a caller reading `.news[0].section` got a section on
@@ -1675,7 +1696,21 @@ export async function syncInvitations({ character } = {}) {
 export async function sendInvitation(inv) {
   if (!syncEnabled()) throw new Error("shared-world sync isn't set up");
   let merged = null;
-  await pushMergedFile(INVITES_PATH, (remote) => (merged = mergeInvitation(remote, inv)), `invitation: ${inv.fromName} → ${inv.toName} (${inv.bandName})`);
+  await pushMergedFile(INVITES_PATH, (remote) => (merged = mergeInvitation(remote, inv)), `invitation: ${inv.fromName} → ${inv.toName} (${inv.kind === "meet" ? "to meet up" : inv.bandName})`);
+  return merged;
+}
+/** ⛔ CCODE-990: this character left a meeting place before the other came: how long they waited, and which way they went. Throws on failure. */
+export async function noteMeetLeft(id, character, { waited = 0, toward = null } = {}) {
+  if (!syncEnabled()) throw new Error("shared-world sync isn't set up");
+  let merged = null;
+  await pushMergedFile(INVITES_PATH, (remote) => (merged = leftMeetInto(remote, id, character?.id, { waited, toward })), `meet: ${character?.name} went on`);
+  return merged;
+}
+/** ⛔ CCODE-989: answer a meet: the place chosen and the addressee's own days to it, or null for no. Only the addressee's answer lands, and only once. Throws on failure. */
+export async function answerMeet(id, choice, character) {
+  if (!syncEnabled()) throw new Error("shared-world sync isn't set up");
+  let merged = null;
+  await pushMergedFile(INVITES_PATH, (remote) => (merged = answerMeetInto(remote, id, choice, { byCharacterId: character?.id })), `meet answered: ${character?.name} — ${choice ? choice.name : "not now"}`);
   return merged;
 }
 
@@ -3700,7 +3735,9 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     ws.arcRetrievals = retrievals;
     for (const n of companionWishNews(ws, wantedNow, boundFigures(character, { content, roster: worldRoster(ws, content) }), currentWorldDay)) news.push(n);
     for (const r of retrievals) {
-      if (r.outcome === "return") news.push({ text: `${r.byName || "Someone"} went into the dark and came back with them. The valley has one of its own again — changed, but back.`, worldDay: currentWorldDay, tier: "event" });
+      // ⛔ CCODE-979 (§29 point 5): "when one comes back, that's news of the same weight". It never said who: now it names them, and is a return, read first like a death
+      const back979 = worldRoster(ws, content).find(f => f?.id === r.deadId)?.name || null;
+      if (r.outcome === "return") news.push({ text: `${r.byName || "Someone"} went into the dark and came back with ${back979 || "them"}. The valley has one of its own again — changed, but back.`, worldDay: currentWorldDay, tier: "event", kind: "return", returnedId: r.deadId, byId: r.byId || null });
       else if (r.sealed) news.push({ text: `${r.byName || "Someone"} reached too deep and lost them for good. That road is closed now.`, worldDay: currentWorldDay, tier: "event" });
     }
 

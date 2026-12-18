@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 1,
+ "id": "master_quell",
+ "name": "Master Quell",
+ "role": "Lender to the Hundred Markets' stallholders, at no interest at all",
+ "homeLocation": "the_hundred_markets",
+ "communityId": "center.markets",
+ "personality": {
+  "warmth": 0.8,
+  "trust": 0.3,
+  "candor": 0.35,
+  "patience": 0.95
+ },
+ "spectrum": {
+  "chaos_order": 0.2,
+  "falsehood_truth": -0.3,
+  "individual_collective": 0.3
+ },
+ "voiceHints": "A generous laugh and a hand on your shoulder. 'Pay me when you can, friend. No hurry.' Never mentions what you owe him unless you do.",
+ "knowledge": [
+  "Who on every lane is short this month",
+  "What each stall really clears in a season",
+  "What you owe other people"
+ ],
+ "wants": "That no honest stallholder on his lanes goes under for want of a loan.",
+ "fears": "A debtor who pays him off.",
+ "reactsToReputation": {
+  "any": "offers you a loan before you've asked",
+  "wealthy": "cools a little, and is courteous",
+  "in-debt": "warms right up"
+ },
+ "appearance": "Broad-shouldered and easy, a generous laugh, good teeth and a better coat worn plain on purpose; the best-looking man on his lane.",
+ "physicality": "Big, warm, easy in his body, about forty-five, a man people lean toward. WHAT CATCHES THE EYE: the laugh, and the coat that's better than he lets it look.",
+ "intimacyNotes": "⛔ ADULT. The warmth on the surface is real, and underneath it is a rung of the ladder. Intimacy never satisfies the hunger, and the lure rung never takes place inside an intimate scene: the trap is elsewhere. CONSENT: asked plainly, in their own voice, and an answer is taken literally. TONE: generous, easy, attentive; he likes to give, and to be owed a little.",
+ "romanceEligible": true,
+ "_physWhy": "⚠️ Authored per `po/CONTENT_POLICY_physicality.md`. ⛔ ADULT. A Fair Hunger (`lore/fair_hungers.json`, hidden block in `content.hungers`): the loveliness is real and is part of the lure. Nothing in this record names what they are; the reveal lives only in the hidden block.",
+ "age": 45,
+ "people": "human",
+ "sex": "male",
+ "gender": "male",
+ "pronouns": "he/him",
+ "domains": {
+  "primary": "bargainers",
+  "secondary": "veilwright",
+  "tertiary": "umbral"
+ },
+ "assistTags": [
+  "bargain",
+  "talk",
+  "read-people",
+  "analyze"
+ ],
+ "vocation": "BROKER",
+ "tier": "notable",
+ "level": 15,
+ "gear": [
+  "a ledger with no pages for anyone paid off",
+  "a purse of loan coin",
+  "a good coat"
+ ],
+ "purse": {
+  "crystal": 900
+ },
+ "questSeeds": [
+  "A stallholder can't make his payment to Master Quell, and Quell asks you to carry him a gentle word",
+  "Quell offers to stake you a stall of your own"
+ ]
+}

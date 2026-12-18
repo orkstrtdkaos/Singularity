@@ -20,12 +20,12 @@ import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
-import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
+import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment, lookAtFigure } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords, setPortraitWorld } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
+import { arcFateOf, giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS, setRunOf, RUNS, pinDice } from "./engine/claude.js";
@@ -42,22 +42,22 @@ import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, merg
 import { mountEnergyMap } from "./engine/energymap_draw.js"; // CCODE-850: the skill wheel's island mode (§27)
 import { inUseOf } from "./engine/energymap.js";
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
-import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync, tryingWith, tryingAfter, refusalOvertaken } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf, movedBecause } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS, toldCandidates, askTold, closeTold, noteTold } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
-import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
+import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver, FEAR, frighten, fearWords, dutyWords, holdsOf, pullFor } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { askedToDo, helperAction, theirHands, invites, notTheirWork, fitOffered, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, theirHands, invites, notTheirWork, fitOffered, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched, answersAsFriend } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, doneAt, keptByDoing, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing, settleComing, onTheDay } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -68,7 +68,7 @@ import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH, needsGentle, g
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
 // family this session has been chasing all day, committed by me while fixing it.
 import { composeImagePrompt } from "./engine/imageprompt.js";   // CCODE-190: code selects the parts, a model composes the line
-import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
+import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, eatenInStory, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
 import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, madeAtLevelOf } from "./engine/earnedpower.js"; // SNG-251 §2c · SNG-659 §2b: the level an item was made at/§4: the earned-power economy (ceiling = f(level, craft rank); ~1 evolution/day)
 import { newClock, readClock, advanceClock, nightHours, toldHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
 import { smartClamp, playerText, normName, resolveByName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
@@ -76,7 +76,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, momentFromRefs, whoIsInIt, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -114,7 +114,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
-import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable } from "./engine/npcs.js";   // R45c: a person can hold a thing
+import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, correctOwnName, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable, withSomeone } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
@@ -128,7 +128,9 @@ import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featu
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
-import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
+import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -136,15 +138,15 @@ import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, 
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
-import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
+import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, handsFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
-import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
+import { fallbackPersonalArc, isFallbackArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
-import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
-import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
-import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
+import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, reachesBeyond, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
+import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen, hubWaygate } from "./engine/waygate.js";
+import { routeBetween, routeLine, twoWayRoads, roadDays, roadRoute, roadDistances } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, craftOdds, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
 import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom, offerDays, goneLine } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
@@ -156,19 +158,25 @@ import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays,
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey, sharedRatingFloor } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { applyPassageOps, ridersOf } from "./engine/pace.js";   // CCODE-772: what carries you
+import { applyPassageOps, ridersOf, rideTold, passageHere } from "./engine/pace.js";   // CCODE-772: what carries you
 import { asksOffRoad, standIn, walkedPast } from "./engine/overland.js";   // CCODE-833: off the roads
-import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, eatADayFrom, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
-import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
+import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
+import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, flipAura, givenOff, othersOn, othersSum, onFoe, whoseOn, seatSheet, othersMoved, othersSaid, hereSaidWith } from "./engine/aura.js";   // ⛔ CCODE-998, 999, 1100 (Q52)
+import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
+import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
+import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
+import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
+import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
@@ -187,7 +195,7 @@ import { addAssignment, delegationRefusal, activeDelegates, MISSION_KINDS, MISSI
 import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player closing a surfaced arc (the handled/resolved fate)
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
-import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canGiveBack, giveBackCraft, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
+import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canGiveBack, giveBackCraft, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, senseSlotFor, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
 import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, fullerFacts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
@@ -201,7 +209,7 @@ import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound, leadLine, storedHowTo } from "./engine/round.js";   // CCODE-776
-import { heldPath, placeKey, copyIn, seatPost, placeOf, takeCopy, sinceCopy, retakeWhy, withSeat, withCopy, sameSeat } from "./engine/scenecopy.js";   // CCODE-950: the scene's own stored prompt
+import { heldPath, placeKey, copyIn, seatPost, placeOf, takeCopy, sinceCopy, retakeWhy, withSeat, withCopy, seatDue } from "./engine/scenecopy.js";   // CCODE-950: the scene's own stored prompt
 import { historyOf, askRecall, briefAsk, recallAsk, noteRecall } from "./engine/recall.js";   // CCODE-951: Recall
 import { withRecall, postAmends } from "./engine/table.js";   // CCODE-951
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, doorOpen, cameNow, ARRIVAL_QUIET_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
@@ -234,7 +242,7 @@ import { capabilityMenu, resolveTier } from "./engine/capabilities.js";
 // from smoke.mjs: work banked, nothing advanced it, and `PROJECT_TICKS` was the one INERT verdict in the
 // effect audit. A threshold nothing counts toward is a duration that never elapses.
 import { tickAllProjects, openProject, projectProgress, interruptProject, resumeProject, sabotageProject, inheritProject } from "./engine/projects.js";   // CCODE-295: the four verbs the content already depends on
-import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying, savesBy, healsTheDying, paysForCraft } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
+import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying, savesBy, healsTheDying, paysForCraft, woundOfTheDead } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
 import { deathDepth, DEATH_DEPTH_NAMES } from "./engine/death.js";   // §48.7: a raising reads the depth it is reaching into, and names it in the note
 import { enterUndeath, raiseOdds } from "./engine/undeath.js";       // §48: the OTHER road — `retrieve` brings them back to life, `raise` does not
 import { alliesOf } from "./engine/combatants.js"; // CCODE-276: the roster the party block renders
@@ -257,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.14";
+const APP_VERSION = "2.47.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1145,6 +1153,7 @@ let turnsSinceEncounter = 99;   // cooldown counter (turns since the last narrat
 // SNG-127: the cooldown is now the player's pacing (resolvePacing → cooldown), read per-turn from config.
 // SNG-080: the world must push. Track quiet turns; past a threshold, the world ACTS.
 let quietTurns = 0;             // consecutive uneventful GM turns
+let pendingPlotPush = null, pushedThisBeat991 = false;   // ⛔ CCODE-992 (§33.2): the swirl's push for the next telling; whether a push of either kind went out on this one
 let pressureStreak = 0;         // pressures applied in the current idle streak (escalation level)
 let pendingPressure = null;     // a world-pressure directive to weave into the next GM turn
 let pendingSubstrateNote = null; // SNG-090: a "the lattice is thin/crowded here" note for the next GM turn
@@ -1194,6 +1203,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   try {
     CONTENT = await loadContent();
     applyDevDials();   // SNG-263 r4: dev-only live balance overrides, applied over the loaded content
+    setPortraitWorld(CONTENT);   // CCODE-1125: a portrait's words read a people's dress, a place and an item's name from here
     setHeadsTall(CONTENT.rules?.pictures?.headsTall);   // CCODE-964 (§25 rule 3): how many heads tall, by age band, is content
     FN_INDEX = buildFunctionIndex(CONTENT.functionVocabulary); // SNG-124: verb→function-family index for coverage + badges
     GENERATABLE_TYPES = new Set(Object.keys(CONTENT.genSchemas || {})); // SNG-250 §5: derived, never a literal
@@ -1239,7 +1249,9 @@ async function syncPullCharacter(local) {
       ? "Loaded the newer version from another device — this device's local changes were kept as a recovery copy."
       : "Loaded your latest from another device." };
   }
-  if (res.conflict) { preserveRecovery(remote, "remote"); return { character: local, note: "Kept this device's newer version — the other device's copy was saved as a recovery copy." }; }
+  // ⛔ CCODE-1106 (Aevi's P111, F299): after an update lands mid-play the old tab couldn't send, and reopening said another device's copy was put aside. It was this
+  //  device's own turns, waiting for the new version: say so. The copy up there is still kept as a recovery copy.
+  if (res.conflict) { preserveRecovery(remote, "remote"); const was = lastPushInfo(local.id); return { character: local, note: was && !was.ok && /GH_STALE_BUILD/.test(String(was.reason || "")) ? "Your last turns were waiting on this device for the new version. They go up as you play." : "Kept this device's newer version — the other device's copy was saved as a recovery copy." }; }
   return { character: local, note: null };
 }
 
@@ -1283,19 +1295,20 @@ function lastPushInfo(id) { try { return JSON.parse(localStorage.getItem(LAST_PU
  *  line can be. The last good stamp is carried forward, so "not going up" can always say since when. */
 function noteLastPush(id, info) {
   const prev = lastPushInfo(id) || {};
+  if (refusalOvertaken(info, { lastOkRev: prev.lastOkRev ?? (prev.ok ? prev.rev : null) })) return;   // CCODE-1106 (F299): a late refusal for a copy already overtaken
   const okAt = info.ok ? info.at : (prev.lastOkAt ?? (prev.ok ? prev.at : null));
   const okRev = info.ok ? info.rev : (prev.lastOkRev ?? (prev.ok ? prev.rev : null));
   const okSent = info.ok ? (info.sent ?? null) : (prev.lastOkSent ?? (prev.ok ? prev.sent ?? null : null));
-  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent })); } catch { /* best-effort */ }
+  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent, trying: tryingAfter(prev, info) })); } catch { /* best-effort */ }
 }
 /** ⛔ AEVI P111 (F373, a third way): a tab that closes sends its save as it goes, and the save lands, but nobody is left to note that it did, so the next opening took
  *  this device's own copy for another device's. The stamp is written down before sending (`trying`), and the next successful note clears it. */
 function noteTrying(id, sent) {
   if (!(Number(sent) > 0)) return;
-  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...(lastPushInfo(id) || {}), trying: Number(sent) })); } catch { /* best-effort */ }
+  try { const prev = lastPushInfo(id) || {}; localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...prev, trying: tryingWith(prev, sent) })); } catch { /* best-effort */ }   // CCODE-1106: the last four
 }
 /** ⛔ CCODE-849 (Aevi's P89): the `updatedAt` of the copies this device sent, the last it saw land and the one it was sending (P111), or null. A remote that is exactly one of these is our own. */
-const ownPushOf = id => { const p = lastPushInfo(id), s = [p?.lastOkSent, p?.trying].map(Number).filter(n => Number.isFinite(n) && n > 0); return s.length ? s : null; };
+const ownPushOf = id => { const p = lastPushInfo(id), s = [p?.lastOkSent, ...[].concat(p?.trying ?? [])].map(Number).filter(n => Number.isFinite(n) && n > 0); return s.length ? s : null; };
 /** …and the save itself learns it: the copy up there and the one here were the same at `sent`. It goes down with the next save. */
 const landed = (c, sent) => { if (c && sent > (Number(c.syncedAt) || 0)) c.syncedAt = sent; };
 
@@ -1818,7 +1831,9 @@ async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sh
   const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
   // CCODE-963: a shared scene is cleaned to the shared floor (`ratingLevel`), not this viewer's
   const floor = w => sanitizeImagePrompt(w, { ratingLevel: ratingLevel ?? viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
-  if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
+  // ⛔ CCODE-1101 (Q56): with no place on the record, the painter is given the loser's home for ground (in words only: no caption names a place it guessed)
+  const hl = made.facts?.place ? null : [fight.victim, fight.killer].map(x => CONTENT.locations?.[x?.homeLocation]).find(Boolean), home = hl ? hl.appearance || hl.descriptionSeed || "" : "";
+  if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor, home });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
   const prompt = floor(again || beat ? battleWords(scene, made.facts, { again }) : made.prompt);
   return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
 }
@@ -2073,6 +2088,54 @@ function sheetRoster() {
   return { near: all.filter(f => inNews.has(f.id)), rest: all.filter(f => !inNews.has(f.id)) };
 }
 
+const _lookingAtMoments = new Set();
+/** ⛔ CCODE-985 (§25's rule 5 for moments, Aevi's §34.3 point 8): SOMEBODY LOOKS AT A MOMENT ONCE. Does it show what the moment's own words say, and, when it was
+ *  drawn from the character's reference, is it them (the reference is sent beside it)? When not, it is drawn ONE more time and that one is looked at too. Both
+ *  are kept, as a fight keeps both (CCODE-198), and the one the look preferred is what the telling shows. Not waited for. */
+async function lookOverMoment(turn, { url, words, likeness = null, faces = false, moment, ratingLevel = 2, isMinor = false }) {
+  const me = character; if (!url || !moment || !imagesEnabled() || _lookingAtMoments.has(url)) return;
+  _lookingAtMoments.add(url);
+  try {
+    const refUrl = likeness ? String(me.refPicture?.figure || "").split("#")[0] : "", first = await smallPicture(url), ref = refUrl ? await smallPicture(refUrl) : null;
+    if (!first || character !== me) return;
+    const saw = await lookAtMoment(first, words, { ref }); if (!saw || character !== me) return;
+    const g = (me.gallery || []).find(x => x.url === url); if (g) g.looked = saw.ok ? "yes" : saw.why;
+    if (!saw.ok) {
+      const again = faces ? momentFromRefs(words, me, { mine: likeness, seedKey: `${moment.id}:2`, ratingLevel, isMinor }) : null;   // CCODE-986: from the same references
+      const two = again?.url || ensureImage({ id: `${moment.id}-2`, prompt: moment.prompt }, "moment", { ratingLevel, isMinor, field: "image", promptOpts: { person: whoIsInIt(words, me).length > 0 } });   // CCODE-1102
+      const small = two ? await smallPicture(two) : null, then = small ? await lookAtMoment(small, words, { ref }) : null;
+      if (small && character === me) {
+        const better = !then || then.missed < saw.missed;
+        notePromptFor(two, again?.prompt || moment.prompt);
+        addGalleryImage(me, { kind: "moment", prompt: moment.prompt, url: two, caption: g?.caption || "", worldDay: g?.worldDay ?? absoluteWorldDay() });
+        const g2 = (me.gallery || []).find(x => x.url === two); if (g2) { g2.looked = !then ? "not looked at" : then.ok ? "yes" : then.why; g2.other = url; } if (g) g.other = two;
+        if (better) { turn.momentArt = two; for (const img of document.querySelectorAll(".moment-art img")) if (img.getAttribute("src") === url) img.setAttribute("src", two); }
+      }
+    }
+    if (character === me) saveCharacter(me);
+  } catch (err) { console.warn("[moment] not looked over:", err?.message); } finally { _lookingAtMoments.delete(url); }
+}
+
+const _keepingFigure = new Set();
+/** ⛔ CCODE-986 (§25c): A REFERENCE KEEPS ITSELF for everybody who isn't the player: the first good figure of them, made from their portrait the way the
+ *  player's is, and looked at beside it (one person, the whole body, the same face). Two tries at most; nobody looking keeps the first. None good, and this
+ *  portrait isn't tried again; a new portrait is. Made on first need, when a moment names them, and kept for every moment after. Never a child. */
+async function keepFigureOf(person) {
+  const me = character; if (!person?.id || !person.image || !imagesEnabled() || _keepingFigure.has(person.id)) return;
+  const l = person.refPicture || {}; if ((l.figure && l.from === person.image) || l.triedFrom === person.image) return;
+  const fig = personFig(person); if (!fig || !sheetURL("sheet", fig, 1, person.image)) return;   // a child, or nothing to draw it from
+  _keepingFigure.add(person.id);
+  try {
+    const face = await smallPicture(String(person.image).split("#")[0]);
+    for (const go of [1, 2]) {
+      const url = sheetURL("sheet", fig, go, person.image), got = url ? await askSheet(url) : { why: "nothing to draw it from" }; if (got.why || character !== me) break;
+      const small = await smallPicture(url), saw = small && face ? await lookAtFigure(small, face) : null;
+      if (!saw || saw.ok) { person.refPicture = { figure: withKey(url, got.key), from: person.image, at: absoluteWorldDay(), looked: saw ? "yes" : "not looked at" }; saveCharacter(me); return; }
+    }
+    if (character === me) { person.refPicture = { ...l, triedFrom: person.image }; saveCharacter(me); }
+  } catch (err) { console.warn("[figure] not kept:", err?.message); } finally { _keepingFigure.delete(person.id); }
+}
+
 const _lookingOver = new Set();
 /** ⛔ CCODE-829 (§25, "look before you keep"): SOMEBODY LOOKS AT A FIGHT ONCE. Two people, touching, doing what was asked? When not, it is drawn ONE more time, and that one is looked at too. ⚠️ The first is never taken away (CCODE-198, Erik: "I don't want
  *  the first generated image to disappear"): both are there, side by side, and the better of the two is what the fight opens with next time. One the player has kept is theirs, and nobody judges it. */
@@ -2099,11 +2162,15 @@ async function lookOverFight(item, key, onAnother = null) {
   } catch (err) { console.warn("[battle] not looked over:", err?.message); } finally { _lookingOver.delete(key); }
 }
 
-/** ⛔ CCODE-963 (spec §29, Aevi's §34.1 point 2; Erik ruled 12-16): A LEGEND'S DEATH HAS ONE SCENE, DRAWN ONCE, KEPT FOR EVERYONE.
+/** ⛔ CCODE-963 (spec §29, Aevi's §34.1 point 2): A LEGEND'S DEATH HAS ONE SCENE, DRAWN ONCE, KEPT FOR EVERYONE.
  *  Keyed on who died, who killed them and the day (`deathSceneKey`), and kept in the world's canon beside the approved sheets
- *  (`pushCanonLook`, kind "deathScene"). Drawn at the lowest rating any player in the shared world holds, from the two fighters'
- *  approved sheets and nothing else: "a picture everybody keeps is not drawn from a guess". It is never redrawn upward.
- *  → "kept" (there is one), "drawable" (both sheets approved, pictures on, likeness on), or null (words only, for now). */
+ *  (`pushCanonLook`, kind "deathScene"), from the two fighters' approved sheets and nothing else: "a picture everybody keeps is not
+ *  drawn from a guess".
+ *  ⛔ CCODE-966 (Erik, 12-17 06:52, Aevi's §34.4: "Don't have death pictures made at the lowest setting. Each player has a option to redraw
+ *  at their settling."): it is drawn at the rating of the player whose game draws it first, and every player can draw their own at their
+ *  own setting, which is what their card shows from then on. Nobody is shown a picture drawn above their own rating: theirs shows the words
+ *  and the redraw. → { key, kept, own, above, ready, killerId, state }: "kept" (there is one to show or redraw), "drawable" (both sheets
+ *  approved, pictures on, likeness on), or null (words only, for now). */
 function deathSceneOf(n) {
   const victimId = n?.victimId || n?.loserId || null;
   if (!victimId) return null;
@@ -2111,31 +2178,54 @@ function deathSceneOf(n) {
   const unseen = !!(fell?.unseen || n.unseen);
   const killerId = fell?.killerId || rec?.killedBy || n.killerId || n.winnerId || null;
   const key = deathSceneKey({ victimId, killerId, day: fell?.day ?? rec?.diedWorldDay ?? n.worldDay ?? null, unseen });
-  const kept = key ? canonLookOf("deathScene", key) : null;
-  if (kept?.image) return { key, kept, state: "kept" };
+  const kept = key && canonLookOf("deathScene", key)?.image ? canonLookOf("deathScene", key) : null;
   // ⛑ a killer nobody saw, or a character's own hand, has no second approved sheet to draw from: words only, for now
   const legendKiller = !unseen && !fell?.byCharacter && killerId ? (worldRoster(character.worldState || {}, CONTENT) || []).find(f => f.id === killerId) : null;
   const ready = !!legendKiller && imagesEnabled() && hasFeature(profile, "likeness") && !!filedSheet("sheet", victimId)?.image && !!filedSheet("sheet", legendKiller.id)?.image;
-  return { key, kept: null, state: ready ? "drawable" : null, killerId: legendKiller?.id || null };
+  const mine = viewerRatingLevel(), at = (r) => RATING_LEVEL[r?.rating] ?? 0;
+  const drew = key ? character?.battleImages?.[key] : null, own = drew?.own && drew.url && at(drew) <= mine ? drew : null;
+  const above = !!kept && at(kept) > mine;
+  return { key, kept, own, above, ready, state: kept || own ? "kept" : ready ? "drawable" : null, killerId: legendKiller?.id || null };
 }
 async function sharedDeathScene(item) {
   const s = deathSceneOf(item);
   if (!s?.state) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
+  // ⛔ CCODE-966: this player's own drawing, when they made one, is what their card shows; the one everybody has is an arrow away
+  const everyone = s.kept && !s.above ? { url: s.kept.image, prompt: s.kept.drawnFrom || "" } : null;
+  if (s.own) return { url: s.own.url, prompt: s.own.prompt || "", kind: "battle", key: s.key, shared: true, own: true, everyone, ready: s.ready };
   if (s.state === "kept") {
-    const at = RATING_LEVEL[s.kept.rating];
-    if (at != null && at > viewerRatingLevel()) return { why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it." };
-    return { url: s.kept.image, prompt: s.kept.drawnFrom || "", kind: "battle", key: s.key, shared: true };
+    if (s.above) return { why: "This death's picture was drawn for everyone at a rating above yours: the card tells it, and you can draw it at your own setting.", redraw: s.ready };
+    return { url: s.kept.image, prompt: s.kept.drawnFrom || "", kind: "battle", key: s.key, shared: true, ready: s.ready };
   }
   const fight = fightOf({ ...item, killerId: s.killerId, winnerId: s.killerId, outcome: "killed" });
   if (!fight) return { why: "This death is told in words." };
-  const floorName = sharedRatingFloor(sharedTravelers?.index?.travelers || {}, ratingCeilingNow());
-  const drawn = await drawFight(fight, s.key, { sheets: true, ratingLevel: RATING_LEVEL[floorName] });
+  // ⛔ CCODE-966: at the rating of the player whose game draws it first (`drawFight` cleans to this viewer's own), and kept with it
+  const mine = ratingCeilingNow();
+  const drawn = await drawFight(fight, s.key, { sheets: true });
   if (!drawn?.url) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
   const put = await pushCanonLook({ entityId: s.key, kind: "deathScene", authored: true, url: drawn.url, by: character.name || null,
-    worldDay: absoluteWorldDay(), drawnFrom: drawn.prompt || null, rating: floorName });
+    worldDay: absoluteWorldDay(), drawnFrom: drawn.prompt || null, rating: mine });
   if (put?.ok && put.look) sharedCanonLooks = { ...(sharedCanonLooks || {}), [lookKey("deathScene", s.key)]: put.look };
   notePromptFor(drawn.url, drawn.prompt);
-  return { url: drawn.url, prompt: drawn.prompt, kind: "battle", key: s.key, shared: true };
+  return { url: drawn.url, prompt: drawn.prompt, kind: "battle", key: s.key, shared: true, ready: s.ready };
+}
+/** ⛔ CCODE-966 (Erik, 12-17: "Each player has a option to redraw at their setting"): THIS PLAYER'S OWN DRAWING OF A DEATH'S SCENE, at their
+ *  own rating, from the same two approved sheets. Theirs alone: kept in their save (`battleImages`, marked `own`, with the rating it was
+ *  drawn at), never pushed to the world, and what their card shows from then on. The one everybody has stays for everybody else. */
+async function ownDeathScene(item) {
+  const s = deathSceneOf(item);
+  if (!s?.ready || !s.key) return null;
+  const fight = fightOf({ ...item, killerId: s.killerId, winnerId: s.killerId, outcome: "killed" });
+  if (!fight) return null;
+  character.battleImages = character.battleImages || {};
+  const tries = (character.battleImages[s.key]?.tries || 0) + 1;
+  const drawn = await drawFight(fight, s.key, { sheets: true, attempt: tries });
+  if (!drawn?.url) return null;
+  const rec = { url: drawn.url, prompt: drawn.prompt || "", kind: "battle", own: true, rating: ratingCeilingNow(), tries };
+  character.battleImages[s.key] = rec; notePromptFor(rec.url, rec.prompt);
+  addGalleryImage(character, { kind: "battle", prompt: rec.prompt, url: rec.url, worldDay: item.worldDay, caption: battleCaption(fight.victim, fight.killer, "killed", { said: item.text }), subjectKind: "battle", subjectId: s.key });
+  saveCharacter(character);
+  return { ...rec, key: s.key, shared: true, ready: true };
 }
 
 async function battleImageFor(item) {
@@ -3311,6 +3401,7 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       ${canonOk ? `<button class="lightbox-keep" data-lbcanon title="Make this how ${esc(it.regen.label || "this")} looks for EVERYONE by default — anyone can still draw their own; theirs wins at their table.${it.words ? " The words it was drawn from become the record's, with who changed them and when." : ""}">${it.words ? "☑ And keep these words for everyone" : "☑ Canon look"}</button>`
         : canCanon ? `<button class="lightbox-keep" disabled title="Not in the shared world yet — something the game grew joins it when the world promotes it, and its look can go with it then. Keep it for yourself meanwhile.">☑ Canon look — not in the shared world yet</button>` : ""}
       ${canKeep ? `<button class="lightbox-keep${isKept ? " kept" : ""}" data-lbkeep title="${isKept ? "Stop using this one as a guide to what they look like" : `Keep this look for ${esc(it.regen.label || "them")} — future pictures of them will be drawn toward it. Keep as many as you like; what they agree on counts most.`}">${isKept ? "★ kept — remove" : "☆ Keep this look"}</button>` : ""}
+      ${it.extra?.run && imagesEnabled() ? `<button class="lightbox-regen" data-lbextra title="${esc(it.extra.title || "")}">${esc(it.extra.label || "↻ Draw")}</button>` : ""}
       </div>
     </div>`;
     el.querySelector("[data-lbclose]").onclick = close;
@@ -3320,6 +3411,15 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       const cap = el.querySelector(".lightbox-cap");
       const refused = await artRefusalOf(it.url);   // ⛔ CCODE-447: "try Draw again" is a promise a refusing service cannot keep
       if (cap) cap.textContent = `${it.caption || ""} · ${refused ? refusedSaid(refused.why || refused) : "this one didn't come through — try Draw again"}`;
+    };
+    // ⛔ CCODE-966: an item's own action (a death's "draw at my setting"): what it draws goes in beside it, as a redraw does
+    const extraBtn = el.querySelector("[data-lbextra]");
+    if (extraBtn) extraBtn.onclick = async (ev) => {
+      ev.stopPropagation();
+      const label = extraBtn.textContent; extraBtn.disabled = true; extraBtn.textContent = "…drawing";
+      const drawn = await it.extra.run().catch(err => { console.warn("[art] draw failed", err); return null; });
+      if (drawn?.url) { list.splice(i + 1, 0, drawn); i = i + 1; render(); return; }
+      extraBtn.textContent = "✕ couldn't draw"; setTimeout(() => { extraBtn.disabled = false; extraBtn.textContent = label; }, 2500);
     };
     const regenBtn = el.querySelector("[data-lbregen]");
     if (regenBtn) regenBtn.onclick = async (ev) => {
@@ -3714,12 +3814,12 @@ async function runFireTests({ apply = false, only = null } = {}) {
  *  reach, and fails if one is neither here nor shut some other way — a list kept by hand is the list that goes stale. */
 function turnModuleState() {
   return { sceneTurns, sceneBeats, sceneState, sceneSubPlace, gambitHintCooldown, pendingBraidMoments, pendingEncounterOffer,
-    pendingGambitProposal, pendingPressure, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
+    pendingGambitProposal, pendingPressure, pendingPlotPush, pushedThisBeat991, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
     turnsSinceEncounter, sharedScene, seenBeats, setRightSaid, _applyPhase, _placeNotes };
 }
 function setTurnModuleState(s) {
   ({ sceneTurns, sceneBeats, sceneState, sceneSubPlace, gambitHintCooldown, pendingBraidMoments, pendingEncounterOffer,
-    pendingGambitProposal, pendingPressure, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
+    pendingGambitProposal, pendingPressure, pendingPlotPush, pushedThisBeat991, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
     turnsSinceEncounter, sharedScene, seenBeats, setRightSaid, _applyPhase, _placeNotes } = s);
 }
 
@@ -4963,7 +5063,7 @@ function renderMachine() {
   // wrote outcome data the panel never showed. A smoke test now pins this set to the logOpOutcome callers.
   // CCODE-158 adds moveTo: the applier now REFUSES an unearned relocation, and a refusal nobody can see
   // is the same invisible-outcome bug this set exists to prevent.
-  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo", "threadOps"]);
+  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo", "threadOps", "emergencyOps"]);   // CCODE-996
   const vocab = [...new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", ...Object.keys(ledger), ...Object.keys(emitted)])];
   const firedOps = vocab.filter(isEmitted).sort((a, b) => (emitted[b] || 0) - (emitted[a] || 0));
   const neverOps = vocab.filter(op => !isEmitted(op)).sort();
@@ -5158,6 +5258,10 @@ function renderMachine() {
       </div>`;
     })()}
 
+    ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
+      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${character.plotBoard.push.slow ? "slow half, " : ""}${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
+        + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`)
+        + `<div class="hint" style="text-transform:none;margin-top:4px">Weight of the last tellings: ${esc((character?.plotBoard?.weights || []).map(w => w.w).join(" · ") || "none yet")}${character?.plotBoard?.finish ? ` · last finish: ${esc(character.plotBoard.finish.what)} (${esc(character.plotBoard.finish.size)}${character.plotBoard.finish.told ? ", told" : ", waiting"})` : ""}${character?.plotBoard?.emergency ? ` · emergency open: ${esc(character.plotBoard.emergency.what)}, ${esc(String(character.plotBoard.emergency.left))} left` : ""}</div>` + `</div>`; })()}   ${/* CCODE-995: each beat's weight (done-when 1) */""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
       <p class="hint" style="margin:0 0 8px">Each one builds a real turn and hands it to the same <code>applyTurn</code> a beat uses — no stub, no seam. It runs on a COPY of ${esc(character.name || "this character")}, so nothing here touches your save unless you say so. <strong>no-op</strong> means the op applied cleanly and wrote nothing, which is how a dead op looks. <strong>threw</strong> is a live defect. <strong>n/a</strong> means this character can't host the test, which is not a failure.</p>
       <div id="fire-rows">${(() => {
@@ -5601,8 +5705,8 @@ function renderRoster() {
           if (!syncEnabled()) return `<div class="hint">on this device only — sync is not set up here</div>`;
           const info = lastPushInfo(c.id);
           if (!info) return `<div class="hint">nothing sent up from this device yet — it goes up as you play</div>`;
-          return info.ok
-            ? `<div class="hint">last sent up ${esc(agoWords(info.at))}</div>`
+          return info.ok || refusalOvertaken(info)   // CCODE-1106 (F299): a refusal older than what went up says nothing
+            ? `<div class="hint">last sent up ${esc(agoWords(info.ok ? info.at : info.lastOkAt))}</div>`
             : (() => {
               const w = syncReasonWords(info.reason, runningBuild()), last = info.lastOkAt ? `Last sent up ${esc(agoWords(info.lastOkAt))}.` : "No copy has gone up from here yet.";
               // F51: the list kept showing a refusal from before the reload that cured it
@@ -6495,7 +6599,7 @@ function ensureQuestArt(promptStr, cacheKey) {
   if (!imagesEnabled() || !promptStr || !cacheKey) return null;
   character.questImages = character.questImages || {};
   if (character.questImages[cacheKey]) return character.questImages[cacheKey]; // cached — never regen
-  const url = ensureImage({ id: cacheKey, prompt: String(promptStr) }, "moment", { ratingLevel: viewerRatingLevel(), field: "image" });
+  const url = ensureImage({ id: cacheKey, prompt: String(promptStr) }, "moment", { ratingLevel: viewerRatingLevel(), field: "image", promptOpts: { person: whoIsInIt(String(promptStr), character).length > 0 } });   // CCODE-1102
   if (url) {
     character.questImages[cacheKey] = url;
     try { addGalleryImage(character, { kind: "quest", prompt: String(promptStr), url, worldDay: absoluteWorldDay() }); } catch { /* gallery is a convenience — addGalleryImage clamps the prompt */ }
@@ -7124,9 +7228,30 @@ function wardDenialFor(def, family, ability) {
 }
 
 /** End an encounter: outcome XP, clear state, incapacitation floor. */
+/** ⛔ CCODE-981 (§30b, Aevi's §34.2 point 15): VIOLENCE SEEN. Nothing weighs regard during a fight, so this is the one writer, at its end, when the character won it:
+ *  everybody on record who was in the scene saw it (+2, or +3 when the foe on record is dead), and the foe too, if they're somebody on record and alive. Bonded
+ *  companions stay out of version one. Somebody who stands at the character's tier or above takes half. Returns the moves. */
+const WON981 = new Set(["opponent_fell", "opponent_yielded"]);
+function fearAfterFight(enc, outcome) {
+  if (!WON981.has(outcome) || enc?.def?.type !== "duel") return [];
+  const reg = character.npcRegistry || {}, at = regardAt(character), where = CONTENT.locations?.[character.currentLocationId]?.name || "";
+  const foeName = enc.def?.opponent?.name || "", find = nm => Object.values(reg).find(n => n?.name && namesMatch(n.name, nm)) || null;
+  const foe = foeName ? find(foeName) : null, died = !!(foe && /^dead/i.test(foe.status || ""));
+  const mine = activeCompanions(character, CONTENT.companions || {}).map(c => c?.name).filter(Boolean), out = [];
+  for (const nm of new Set([...(sceneState?.npcsPresent || []).map(n => (typeof n === "string" ? n : n?.name)), foeName].filter(Boolean))) {
+    if (mine.some(m => namesMatch(m, nm))) continue;
+    const p = find(nm); if (!p || /^dead/i.test(p.status || "")) continue;
+    const brave = /^(?:epic|legendary|mythic)$/i.test(String(p.tier || "")) || (Number(p.level) > 0 && Number(p.level) >= (Number(character.level) || 1));
+    const m = frighten(p, died && p !== foe ? FEAR.died : FEAR.seen, { of: `${died && p !== foe ? "a death" : "the fight"}${where ? ` at ${where}` : ""}`, ...at, brave });
+    if (m) out.push(m);
+  }
+  return out;
+}
 function endEncounter(outcome) {
   const enc = activeEnc();
   if (!enc) return;
+  try { fearAfterFight(enc, outcome); } catch (err) { console.warn("[fear]", err?.message || err); }   // ⛔ CCODE-981
+  try { emergencyFightEnded996(outcome); } catch (err) { console.warn("[emergency]", err?.message || err); }   // ⛔ CCODE-996: the fight an emergency opened closes it
   // ✅ 2026-09-05: `endBattle` is the one end — XP, the companions' bond, the encounter cleared, and the incapacitation
   // table when the player went down. The skill-battle path never reached this until `sbEnd` called it too.
   endBattle(character, { outcome, def: enc.def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
@@ -7153,7 +7278,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo())), character.id, character.activeScene?.lastTurn?.narration));
+  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo(), myAuras999(), mySheet1100())), character.id, character.activeScene?.lastTurn?.narration));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -7231,7 +7356,7 @@ async function lookForParty(none) {
 
 async function joinPartyScene(sceneId, at = {}) {
   const mine = walkingWithMe(), seat = seatMine();
-  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo())));
+  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo(), myAuras999(), mySheet1100())));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
   if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }   // CCODE-792: and whoever joins a party that is spread out joins its leader
   await meetParty(joined);
@@ -8097,14 +8222,14 @@ function seatMine() {
 function withMyHours(write) {
   countHours(character);
   const rep = partyReport(character, partyPlaceNow()), mine = walkingWithMe(), seat = seatMine();
-  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo()));
+  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo(), myAuras999(), mySheet1100()));
 }
 
 function publishPartyBeat(label, degree, summary, told) {
   if (!sharedScene || !character.sharedSceneId) return;
   const beat = { by: character.id, name: character.name, label: arrivalOr(label), degree, summary, ...(told ? { told } : {}), at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
-  return pushScene(character.sharedSceneId, withMyHours(s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt)))
+  return pushScene(character.sharedSceneId, withMyHours(s => alarmOn996(setEncounterState(mergeBeat(s, beat), character.id, encReceipt))))   // CCODE-996: the alarm rides the beat
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
@@ -8196,7 +8321,7 @@ async function lockForTable(ctx, { resolution = null, label = null, words = null
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
   saveCharacter(character);
   busy = false;
-  if (sceneCopyOn() && !together) postSeat({ ctx });   // CCODE-950: my seat again, if it has changed; nothing waits on it
+  if (sceneCopyOn() && !together) postSeat({ ctx });   // CCODE-950: my seat again, when a copy would read it differently (CCODE-987); nothing waits on it
   if (recallOn() && !together) recallForLock(ctx, character.tableLock.at, words || said).catch(() => {});   // CCODE-951: and what my past says of this choice
   if (onPlayScreen()) { redrawPlay(); try { document.getElementById("table-status")?.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* it is on the page */ } }
   await sendToTable();
@@ -8355,12 +8480,13 @@ async function postSeat({ ctx = null } = {}) {
   const me = character, id = me.sharedSceneId, scene = sharedScene;
   try {
     const c = ctx || assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} }));
-    const seat = seatPost(sectionsOf(c), { name: me.name, names: namesHere(scene, c), at: new Date().toISOString(), build: APP_VERSION, where: placeKey(scene), short: sheetPart(tierParts(c)) });
+    const round987 = tableOf(scene).round, seat = seatPost(sectionsOf(c), { name: me.name, names: namesHere(scene, c), at: new Date().toISOString(), build: APP_VERSION, where: placeKey(scene), short: sheetPart(tierParts(c)), round: round987 });
     const key = `${id}|${placeKey(scene)}`, brief = briefs.get(key);   // ✅ CCODE-951: Recall's lines, once it has answered; the filter's until then
     if (brief) Object.assign(seat, { brings: brief, by: "recall" });
     else if (recallOn() && (briefTries.get(key) || 0) < 2) { briefTries.set(key, (briefTries.get(key) || 0) + 1); askBrief(c, scene, key).catch(() => {}); }
-    if (sameSeat(seatPosted.get(id), seat)) return seat;
-    await pushMergedFile(heldPath(id), remote => withSeat(remote, id, me.id, seat), `seat: ${me.name} at ${id}`);
+    const due = seatDue(seatPosted.get(id), seat, { round: round987 });   // ⛔ CCODE-987: not every choice; when a copy would read it differently
+    if (!due) return seat;
+    await pushMergedFile(heldPath(id), remote => withSeat(remote, id, me.id, seat), `seat: ${me.name} at ${id} (${due})`);
     seatPosted.set(id, seat);
     return seat;
   } catch (err) { console.warn("[table] my seat was not posted:", err?.message); return null; }
@@ -8371,8 +8497,8 @@ async function copyForRound(scene, ctx) {
   const id = scene?.sceneId, where = placeKey(scene), ids = (scene?.party || []).map(m => m.characterId);
   if (!id || !where) return null;
   try {
-    await postSeat({ ctx });
-    const file = await fetchRepoJSON(heldPath(id)), seats = file?.seats || {};
+    const mine987 = await postSeat({ ctx });
+    const file = await fetchRepoJSON(heldPath(id)), seats = { ...(file?.seats || {}), ...(mine987 ? { [character.id]: mine987 } : {}) };   // CCODE-987: the teller's own, always fresh
     const had = copyIn(file, where), since = sinceCopy(scene, had, seats), why = retakeWhy(had, { where, build: APP_VERSION, ids, since });
     if (!why) return { copy: had, since };
     const fresh = takeCopy(scene, { place: placeOf(sectionsOf(ctx)), seats, howTo: storedHowTo(scene), by: character.id, at: new Date().toISOString(), build: APP_VERSION, where });
@@ -8800,13 +8926,14 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
 /** CCODE-962: what a death card reads beside the line: the roster, the legends' records, who rises, and names for places and crafts. */
 function deathCardCtx({ roster = null } = {}) {
   const ws = character?.worldState || {};
-  return { roster: roster || worldRoster(ws, CONTENT) || [], epicStatus: ws.epicStatus || {}, minted: ws.mintedFigures || [],
+  return { roster: roster || worldRoster(ws, CONTENT) || [], epicStatus: ws.epicStatus || {}, minted: ws.mintedFigures || [], wanted: ws.retrievalWanted || [], careers: ws.figureCareer || {},   // CCODE-979
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), rules: CONTENT.rules || {}, characterId: character?.id ?? null,
     placeName: (id) => CONTENT.locations?.[id]?.name || null, regionName: (id) => regionNameOf(id), powerName: (id) => CONTENT.abilities?.[id]?.name || null };
 }
 /** The fight behind a line, one tap away: the same button `newsBodyHtml` puts on a fight line, for a death card's foot. */
 function newsOpenButton(n) {
-  const cue = n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end") : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
+  const s966 = n.kind === "death" ? deathSceneOf(n) : null, redraw966 = !!(s966?.above && !s966.own && s966.ready);   // CCODE-966: above this player's rating
+  const cue = redraw966 ? "↻ draw it at my setting" : n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end") : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
   return `<button class="news-open" data-battlenews="${attrJson({ kind: n.kind, outcome: n.outcome || null, victimId: n.victimId || n.loserId || null, killerId: n.killerId || n.winnerId || null, winnerId: n.winnerId || n.killerId || null, loserId: n.loserId || n.victimId || null, abilityId: n.abilityId || null, locationId: n.locationId || null, regionId: n.regionId || null, arcId: n.arcId || null, worldDay: n.worldDay ?? null, text: n.text || "", strike: n.strike || null })}" title="${n.kind === "death" ? (n.killerId ? "See the fight that ended them" : "See how it ended") : "See this fight"}"><span class="news-open-cue">${cue}</span></button>`;
 }
 /** ⛔ CCODE-962 (§29, §34.1 point 8): somebody who died this turn. Nobody else there makes it unseen; a legend among them is dead in
@@ -8832,7 +8959,8 @@ function wireBattleNews(root) {
     // ⚠️ CCODE-190: the compose call sits in front of an image call that already costs more, but it is not
     // free — say so, or a click looks dead for a second. The label is restored either way.
     const was = b.title; b.title = "Drawing…";
-    const img = await battleImageFor(item);
+    let img = await battleImageFor(item);
+    if (img?.redraw) img = await ownDeathScene(item) || img;   // ⛔ CCODE-966: the card said "draw it at my setting", and this is that
     b.title = was;
     if (!img?.url) { b.title = img?.why || "There is no picture for this one — the figure is not on the roster."; return; }   // CCODE-963: and says why
     const roster = worldRoster(character.worldState || {}, CONTENT) || [];
@@ -8843,10 +8971,13 @@ function wireBattleNews(root) {
       caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome, { told: character.promptCompositions?.[`battle:${img.key}`]?.caption, said: item.text }),
       // ⛔ CCODE-963: a shared death scene is one picture for everyone: no redraw, no second try, never kept as somebody's look
       regen: img.shared ? null : { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) },
-      ...(img.shared ? { lookOnly: true } : {})
+      ...(img.shared ? { lookOnly: true } : {}),
+      // ⛔ CCODE-966: …but every player can draw their own at their own setting, beside it
+      ...(img.shared && img.ready ? { extra: { label: "↻ Draw at my setting", title: "Draw this death again at your own rating, from the same two approved sheets. It is yours: your card shows it from then on, and everybody else keeps the one they have.",
+        run: async () => { const o = await ownDeathScene(item); return o?.url ? page(o, "drawn at your setting") : null; } } } : {})
     });
-    // CCODE-829: the other try at it, when there was one, is an arrow away
-    const box = openLightbox([page(img), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
+    // CCODE-829: the other try at it, when there was one, is an arrow away; CCODE-966: and beside a player's own, the one everybody has
+    const box = openLightbox([page(img, img.own ? "drawn at your setting" : ""), ...(img.everyone?.url ? [page(img.everyone, "the one everybody has")] : []), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
     if (killer && !img.shared) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
     // CCODE-834: the same fight from the sheets of the two in it, beside the one the game drew, until Erik has judged them
     const fight = killer && isDev() && !img.shared ? fightOf(item) : null, from = fight ? await drawFight(fight, img.key, { sheets: true }) : null;
@@ -9196,6 +9327,67 @@ function armBuildWatch() {
   } catch { /* a browser without intervals plays exactly as before */ }
 }
 
+/* ═════ ⛔ CCODE-1113 (Aevi's Q54, session (a); Erik, 12-17 14:58: "One valley: aim, why, plan, stances, missions and feasts are shared across the family") — THE POWERS
+ *  AROUND THE PLAYER THINK. After the world tick, quietly: the powers reaching the place they stand in or anywhere in its region get a mind (seeded from their own
+ *  fields); the shared minds are read; up to two that are due (never thought, a new season, or jolted since) are claimed in the shared file, thought on Haiku, and
+ *  written back. Once a world day for each game, sooner when something jolted one. Never holds up a beat, and without a key only the seeds and the jolts move. ═════ */
+let _powerThinking = false;
+async function maybeThinkPowers() {
+  const who = character; if (!who?.worldState || _powerThinking) return;
+  const ws = who.worldState, day = absoluteWorldDay(), all = powersFrom(CONTENT), locs = CONTENT.locations || {}, here = locs[who.currentLocationId] || null, region = here?.regionId || here?.region || null;
+  const near = all.filter(p => isStanding(who, p) && (Array.isArray(p.reach) ? p.reach : []).some(id => id === who.currentLocationId || (region && (locs[id]?.regionId || locs[id]?.region) === region)));
+  if (!near.length) return;
+  seedMinds(ws, near, all);
+  const lastJolt = () => Math.max(0, ...Object.values(ws.powerMinds || {}).flatMap(m => (Array.isArray(m?.jolts) ? m.jolts : []).map(j => Date.parse(j?.at || "") || 0)));
+  if (ws.powerMindsDay === day && lastJolt() <= (Number(ws.powerMindsSeen) || 0)) return;
+  _powerThinking = true;
+  try {
+    const by = who.id || "local", season = mindSeason(day), shared = syncEnabled(), key = !!getApiKey(), arcs = (CONTENT.greaterArcs || []).filter(a => a?.id);
+    const fileOf = (minds) => ({ schemaVersion: 1, region: "valley", minds, lastTick: new Date().toISOString() });
+    if (shared) { const remote = await fetchRepoJSON(MINDS_FILE).catch(() => null); if (remote?.minds) ws.powerMinds = mergeMinds(ws.powerMinds, remote.minds); }
+    const due = near.filter(p => dueToThink(ws.powerMinds[p.id], { season })).slice(0, POWER_MIND.perVisit).map(p => p.id);
+    let mine = key ? due : [];
+    if (mine.length && shared) {   // ⛔ P2: claim before thinking, so two games never think one mind at once
+      mine = [];
+      await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); mine = claimThinks(minds, due, { by }); if (!mine.length) return null; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} is thinking ${due.length} mind(s)`);
+    }
+    for (const id of mine) {
+      const p = all.find(x => x.id === id), m = ws.powerMinds[id]; if (!p || !m) continue;
+      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs });
+      try { keepThink(ws.powerMinds, p, readThink(await callClaudeJSON([{ role: "user", content: user }], { task: "power-mind", system, maxTokens: 900 }), p, { known: Object.keys(m.stances || {}), arcs }), { season, day, by, all }); }
+      catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
+    }
+    // ⛔ CCODE-1117 (Q54 §4): a plan's step that sends people out makes a mission, by the road (P9). Only where a mind has an aim, and once for a step
+    const road = (a, b) => { try { return routeBetween(a, b, locs, { rules: CONTENT.rules, content: CONTENT }); } catch { return null; } };
+    for (const p of near) planMission(ws.powerMinds, p, { all, worldDay: day, route: road });
+    // ⛔ CCODE-1119 (Q54 §5): a lordship or a sovereignty here holds a gathering at its seat once a season, its guests from its own fields and stances
+    for (const p of near) planGathering(ws.powerMinds, p, { all, worldDay: day, season, npcs: CONTENT.npcs || {}, legends: CONTENT.legends?.roster || [], hungers: CONTENT.hungers || {} });
+    if (shared) await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); for (const id of mine) if (minds[id]?.claim?.by === by) delete minds[id].claim; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} ${mine.length ? "thought" : "carried word"}`);
+    ws.powerMindsDay = day; ws.powerMindsSeen = lastJolt();
+    if (character === who) saveCharacter(who);
+  } catch (err) { console.warn("[powers] the minds were not kept:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _powerThinking = false; }
+}
+/* ═════ ⛔ CCODE-1120 (Aevi's answer 3, 17:2x: "a Needling is a person in the shared world, so what it is has to be shared too") — the Fair Hungers made in play, in
+ *  `world/hungers/valley.json`: this game's go up, everybody's come down into this character's store, GM-side only. The first one made stays. Each player's ladder, trust
+ *  and tells seen stay in their own save. Once a world day, or when this game has made one; never holds up a beat. ═════ */
+let _hungersSyncing = false;
+async function syncHungers() {
+  const who = character; if (!who || _hungersSyncing || !syncEnabled()) return;
+  const day = absoluteWorldDay(), mine = Object.fromEntries(Object.entries(who.hungers || {}).filter(([, h]) => h?.made && !h.sent).map(([id, h]) => [id, { block: h.block, day: h.day ?? null }]));
+  if (who.hungersReadDay === day && !Object.keys(mine).length) return;
+  _hungersSyncing = true;
+  try {
+    let all = (await fetchRepoJSON(HUNGERS_FILE).catch(() => null))?.hungers || {};
+    if (Object.keys(mine).length) await pushMergedFile(HUNGERS_FILE, (fresh) => { all = mergeHungers(mine, fresh?.hungers || {}); return { schemaVersion: 1, region: "valley", hungers: all, lastTick: new Date().toISOString() }; }, `hungers: ${Object.keys(mine).length} made in play`);
+    who.hungers = who.hungers && typeof who.hungers === "object" ? who.hungers : {};
+    for (const [id, h] of Object.entries(all)) if (h?.block && !who.hungers[id]) who.hungers[id] = { block: h.block, day: h.day ?? null };
+    for (const id of Object.keys(mine)) if (who.hungers[id]) who.hungers[id].sent = true;
+    who.hungersReadDay = day;
+    if (character === who) saveCharacter(who);
+  } catch (err) { console.warn("[hungers] the shared ones were not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _hungersSyncing = false; }
+}
 async function maybeTick() {
   tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
   const currentDay = readClock(character.clock).day;
@@ -9268,6 +9460,8 @@ async function maybeTick() {
   // ⛑ CCODE-728: a hinge person the arc's birth minted is live this session, as a person the GM asked for is
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
+  if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
+  if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
   const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)
@@ -9305,8 +9499,9 @@ async function maybeTick() {
     try { const tr = await syncTrades({ character, economy: CONTENT.rules?.economy || null }); if (tr.synced && tr.store) sharedTrades = tr.store; } catch (err) { console.warn("[trades] tick skipped:", err?.message); }
     const tv = await syncTravelers({ character, profile, locations: CONTENT.locations });   // CCODE-359: and where they are
     // ⛔ CCODE-360: invitations — what has arrived for this character, and any answer come back to one they sent.
-    try { const iv = await syncInvitations({ character }); if (iv.synced) sharedInvites = iv.store; } catch (err) { console.warn("[invitations] tick skipped:", err?.message); }
+    try { const iv = await syncInvitations({ character }); if (iv.synced) { sharedInvites = iv.store; meetTick989(); } } catch (err) { console.warn("[invitations] tick skipped:", err?.message); }
     if (tv.synced) sharedTravelers = { index: tv.index || sharedTravelers.index, ledger: Array.isArray(tv.ledger) ? tv.ledger : sharedTravelers.ledger };
+    meetWatch990();   // ⛔ CCODE-990: where each meeting agreed stands, now both are read
   } catch (err) { console.warn("[travelers] tick skipped:", err?.message); }
   // SNG-201: publish first-finder braids + adopt any the world found first; refresh the recipe cache.
   await syncBraidRecipes({ character, profile });
@@ -11932,7 +12127,10 @@ function renderCreate() {
     // SNG-192 §1: the by-right starter kit is computed HERE, not silently at commit, so a pick can never be
     // wasted on a craft the character already gets free. Grants are shown as a non-spendable group and
     // EXCLUDED from the choosable pool. (Recomputed on every entry, so a late attribute change is honoured.)
-    const grantIds = nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex);
+    // ⛔ CCODE-1104 (R3): one sense craft from the primary domain, chosen here; the people's own unless they take another (the three with none: the domain's first)
+    const sense1104 = senseSlotFor({ domains: state.domains, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex);
+    state.senseChoice = sense1104.pool.length ? (sense1104.pool.includes(state.senseChoice) ? state.senseChoice : (sense1104.own || sense1104.pool[0])) : null;
+    const grantIds = nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin, senseChoice: state.senseChoice }, CONTENT.rules, CONTENT.traditionIndex);
     const grantSet = new Set(grantIds);
     const choosable = creationChoosable(state, grantSet);
     state.abilities = state.abilities.filter(id => choosable.some(a => a.id === id)).slice(0, maxAbilities());
@@ -11986,7 +12184,9 @@ function renderCreate() {
       <p class="hint" style="margin-bottom:10px">Choose <strong>${maxAbilities()}</strong>. Nothing is barred. Your own people, their kin and the Valley's folk arts are the near ground. Anything further is a <em>reach</em>, and it is yours to take. The people opposite yours (your <strong>antipode</strong>) are the furthest reach of all.</p>
       ${grantIds.length ? `<div class="sys-group"><div class="sys-label">Yours by right of being ${esc(traditionLabel(state.domains?.primary || state.nativeTradition || state.origin))}</div>
         <p class="hint" style="margin:0 0 6px">Already yours — you don't spend a pick on these.</p>
-        <div class="opt-row">${grantIds.map(id => { const g = fullCatalog()[id]; return g ? `<span class="opt" style="opacity:.6;cursor:default;border-style:dashed" title="${abTitle(g)}">✓ ${esc(g.name)}</span>` : ""; }).join("")}</div></div>` : ""}
+        ${sense1104.pool.length > 1 ? `<p class="hint" style="margin:0 0 4px"><strong>Your sense</strong>: how you take in the world, one of ${esc(sense1104.domain)}'s ways of perceiving.${sense1104.own ? " Your people's own is chosen to start; take another if it suits you better." : " Your people have none of their own, so choose one."} It costs energy to use, like any craft.</p>
+        <div class="opt-row" style="margin-bottom:6px">${sense1104.pool.map(id => { const g = fullCatalog()[id]; return g ? `<button class="opt ${state.senseChoice === id ? "selected" : ""}" data-sense="${esc(id)}" title="${abTitle(g)}">${esc(g.name)}${id === sense1104.own ? ` <span class="hint" style="opacity:.75">(your people's)</span>` : ""}</button>` : ""; }).join("")}</div>` : ""}
+        <div class="opt-row">${grantIds.filter(id => !(sense1104.pool.length > 1 && id === state.senseChoice)).map(id => { const g = fullCatalog()[id]; return g ? `<span class="opt" style="opacity:.6;cursor:default;border-style:dashed" title="${abTitle(g)}">✓ ${esc(g.name)}</span>` : ""; }).join("")}</div></div>` : ""}
       ${archetypes.length ? `<div class="sys-group"><div class="sys-label">A shape to start from — optional, a lens not a class</div>
         <div class="opt-row">${archetypes.map(a => `<button class="opt ${state.archetype === a.archetype ? "selected" : ""}" data-arch="${esc(a.archetype)}" title="${esc(a.whatItIsHere)}">${esc(a.archetype)}</button>`).join("")}</div>
         ${selectedArch ? `<p class="hint" style="margin-top:6px">${esc(selectedArch.whatItIsHere)} <em>${esc(selectedArch.signature)}</em> The suggestions below lean toward this shape now — change any, or click ${esc(selectedArch.archetype)} again to clear.</p>` : `<p class="hint" style="margin-top:4px">Pick a shape — Magus, Shadow, Seer, Warden… — to see a build lean your way, or ignore it and choose freely.</p>`}</div>` : ""}
@@ -12016,6 +12216,7 @@ function renderCreate() {
     };
     for (const b of app.querySelectorAll("[data-ab]")) b.onclick = () => togglePick(b.dataset.ab);
     for (const g of app.querySelectorAll("[data-cwnode]")) g.onclick = () => togglePick(g.dataset.cwnode);
+    for (const b of app.querySelectorAll("[data-sense]")) b.onclick = () => { state.senseChoice = b.dataset.sense; renderAbilityStep(); };   // CCODE-1104
     // SNG-192 §4: the archetype lens toggles — it biases the suggestions, never touches the picks (never locks).
     for (const b of app.querySelectorAll("[data-arch]")) b.onclick = () => {
       state.archetype = (state.archetype === b.dataset.arch) ? null : b.dataset.arch;
@@ -12254,6 +12455,7 @@ function renderCreate() {
       worldState: { ...initWorldState(1), updatesToldTo: APP_VERSION },   // CCODE-439: a new character is current, and is not told of an update
       // SNG-055: the domains chosen on the great circle (what this character can ever learn)
       domains: (state.domains && state.domains.primary) ? { ...state.domains } : null,
+      senseChoice: state.senseChoice || undefined,   // CCODE-1104 (R3): the sense they chose, which the by-right grant reads
       // SNG-193b: each practised domain starts at its tradition's pure/root school (the orthodoxy). A
       // teacher or a hard turning (adoptSchool, story-gated) can move it to an augmented school, which
       // shifts that craft's best-ground — the whole point of §3.3.
@@ -12664,7 +12866,8 @@ function renderCreate() {
   function finishPrologue() {
     const reconciled = reconcileStartingAbilities(state.prologue.granted || [], state.domains, CONTENT.abilities, CONTENT.traditionIndex), { grantedFromPrimary } = reconciled;
     // ⛔ CCODE-939 (P57): the opening starts where the other door does, at two counted crafts; what is the character's by right takes no room
-    const free939 = new Set(nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex));
+    { const s = senseSlotFor({ domains: state.domains, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex); if (!s.pool.includes(state.senseChoice)) state.senseChoice = s.own || s.pool[0] || null; }   // CCODE-1104: the opening gives their people's sense
+    const free939 = new Set(nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin, senseChoice: state.senseChoice }, CONTENT.rules, CONTENT.traditionIndex));
     const { abilities, left: left939, faded: faded939 } = withinTheStartingCap(reconciled, { free: free939, cap: maxAbilities(), primary: state.domains?.primary || null, catalog: CONTENT.abilities, index: CONTENT.traditionIndex });
     const grandfathered = reconciled.grandfathered.filter(id => abilities.includes(id));
     state.abilities = abilities;
@@ -12705,7 +12908,7 @@ function forgetLastCharacter() {
   _playedLast = character.id;
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
   setTurnModuleState({ sceneTurns: [], sceneBeats: 0, sceneState: null, sceneSubPlace: null, gambitHintCooldown: 0, pendingBraidMoments: [], pendingEncounterOffer: null,
-    pendingGambitProposal: null, pendingPressure: null, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
+    pendingGambitProposal: null, pendingPressure: null, pendingPlotPush: null, pushedThisBeat991: false, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
     turnsSinceEncounter: 99, sharedScene: null, seenBeats: 0, setRightSaid: new Set(), _applyPhase: null, _placeNotes: [] });
   _lastRoll = null; lastPlayerAction = null; gambitDraft = null; _playScroll = null; _codexListY = 0; _atWork = newTurn(); askMode = false;   // F356: "Who worked on this turn" showed the last character's calls · F359: and the box was still asking the GM, so the next one's act went as a question
 }
@@ -12769,6 +12972,15 @@ async function maybeAskLivedStages() {
 function livedStripHtml() {
   const a = activeEnc() ? null : livedAhead(character);
   if (!a) return "";
+  // ⛔ CCODE-1108 (Aevi's P95): they have gone past the open part: say so, with what they did after it
+  if (a.past) return `<div class="enc-frame enc-strip enc-frame-decision" id="lived-strip">
+    <div class="enc-frame-top"><span class="enc-frame-title">✦ ${esc(a.title)}</span><span class="enc-frame-kind">your own story</span></div>
+    <div class="enc-frame-win">You've gone past this part of it:</div>
+    <div class="lived-stage">${esc(a.past.objective)}</div>
+    <div class="enc-frame-win">You have already done what comes after:</div>
+    ${a.stages.map(s => `<div class="lived-stage">${esc(s.because)}<span class="dec-road-hint">${esc(s.objective)}</span></div>`).join("")}
+    <div class="dec-roads"><button class="dec-road" data-lived="yes"><span class="dec-road-name">That part's behind me</span><span class="dec-road-hint">It closes, and what you did after it is offered next.</span></button>
+      <button class="dec-road" data-lived="no"><span class="dec-road-name">Not yet</span><span class="dec-road-hint">Both stay open. You can mark either yourself in the quest log whenever it's true.</span></button></div></div>`;
   const many = a.stages.length > 1;
   return `<div class="enc-frame enc-strip enc-frame-decision" id="lived-strip">
     <div class="enc-frame-top"><span class="enc-frame-title">✦ ${esc(a.title)}</span><span class="enc-frame-kind">your own story</span></div>
@@ -12978,6 +13190,7 @@ function gmEnv(extra = {}) {
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
       invitationsStore: () => sharedInvites,   // CCODE-360
+      ownDay: () => readClock(character.clock).day,   // CCODE-989: the character's own day, for a letter
       isPlaceKnown: (id) => isPlaceKnown(character, id, CONTENT.locations)   // SNG-176: recall only what the character KNOWS
     },
     ...extra
@@ -13118,13 +13331,16 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
     return `The player has just done real WORK upon "${it.customName || it.name}" — an item they are carrying — in their own words. This is an evolution beat, and it is the thing that has been silently failing: you MUST emit \`itemUpdates\` for it THIS TURN, not next time. Update its description to what it has become${it.customName ? "" : ", and give it a truer name if it has earned one"}, say what it now LOOKS like (\`imagePrompt\`) if its appearance changed, and — if the fiction genuinely earned power (a rune actually bound, a craft actually completed) — state that power EXPLICITLY as \`grants\`, each naming what it does and what it explicitly cannot do. ${budget.canEvolve ? `This item can take on new power today; the engine will clamp it to what is reasonable at ${ceiling.band} and refuse anything past ${ceiling.maxGrants} grants.` : `This item has already taken on all the power it can hold today — evolve its PROSE and its name, but grant no new mechanics this beat.`}${splitLine}${bandLine}`;
   })();
   const pushed = pendingPressure; pendingPressure = null; // SNG-080: a quiet-turn push
+  const f995 = character?.plotBoard?.finish, finishDetail = f995 && !f995.told ? finishSlot(f995) : null; if (finishDetail) f995.slotted = true;
+  const emergencyDetail = character?.plotBoard?.emergency ? emergencySlot(character.plotBoard.emergency) : null;   // ⛔ CCODE-996: every telling while it is open   // ⛔ CCODE-995 (§33.3): a finish waiting is landed in this telling
+  const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!(pushed || plotPushDetail);   // ⛔ CCODE-992 (§33.2): the swirl's push, one beat
   // ⛔ CCODE-410 (Erik, of Courtney's Adelheid: "ship it") — AN INVITATION MEANT FOR THIS CHARACTER RIDES THE NEXT BEAT THAT HAS ROOM,
   // and is counted SAID only when that beat comes back (below, after `result.ok`). ⚑ Sister Vreni's had waited since day 2 on the
   // quiet-turn push, which her GM's quest updates reset on 19 of 22 beats; and the old line marked it delivered the moment it was SET,
   // so a reload or a failed call on the next beat would have lost it for good. Room is the hard floor only (pacing.roomForAnInvitation).
   const invitation410 = roomForAnInvitation({
     encounterActive: !!activeEnc(), gambitOpen: !!gambitDraft, intentPending: !!character._pendingIntent,
-    framing: !!(encounterWeaveDetail || encounterOfferDetail || fightFramingDetail), reveal: !!stageRevealDetail, worldActing: !!pushed,
+    framing: !!(encounterWeaveDetail || encounterOfferDetail || fightFramingDetail), reveal: !!stageRevealDetail, worldActing: !!(pushed || plotPushDetail),
     intense: !!sceneState?.intense, intimate: !!sceneState?.intimate, tender: tenderIntent(resolution)
   }) ? nextInvitation(ensurePressureQueue(character.worldState), character, e => pressureApplies(e, character)) : null;
   const worldPressureDetail = pushed || (invitation410 ? invitationDirective(invitation410.oneLineHook) : null) || null;
@@ -13204,7 +13420,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { plotPushDetail, finishDetail, emergencyDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -13436,6 +13652,9 @@ function romanceGateLine(resolution) {
     const a = resolution?.action || {}, reg = character?.npcRegistry || {}, p = reg[a.targetNpcId] || Object.values(reg).find(n => n?.name && a.targetName && namesMatch(a.targetName, n.name));
     if (!p) return "";
     const g = romanceable(p, character, { authored: CONTENT.npcs?.[p.id] || null });
+    // ⛔ CCODE-968 (Erik, 12-17: "It would be difficult for many that are already married or with someone though"): open, and hard
+    const taken = g.ok ? withSomeone(p, { authored: CONTENT.npcs?.[p.id] || null }) : null;
+    if (taken) return `\n${p.name} is with ${taken.with}. A romance with ${character.name} is not barred, and it is hard: they hesitate, it costs them, and each step takes more than it would with somebody free. Tell what it costs them, in their own way.`;
     return g.ok ? "" : `\n⛔ ${p.name} IS NOT OPEN TO ROMANCE WITH ${character.name}: ${g.why}. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them. Never say why in those words.`;
   } catch { return ""; }
 }
@@ -13492,7 +13711,9 @@ function endsHTML() {
 const regardOn = () => { try { const now = new URLSearchParams(location.search).get("regard"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.regard") !== "0"; } catch { return true; } };
 const regardAt = mine => { const day = readClock(mine.clock).day; return { day, scene: `${(mine.chronicle || []).length}:${day}`, turn: mine._regard?.n || 0 }; };   // one scene of one day
 /** What nobody has to judge. Returns the moves. */
-const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean).concat(carriedOver(mine, here || [], regardAt(mine)));   // CCODE-960: and a kindness held over from an earlier day
+/** ⛔ CCODE-984 (§30c): who can be romanced, through the one gate, and who they are already with: for attraction, kept each beat. */
+const romanceOf = mine => ({ canRomance: p => romanceable(p, mine, { authored: CONTENT.npcs?.[p.id] || null }).ok, takenOf: p => withSomeone(p, { authored: CONTENT.npcs?.[p.id] || null }) });
+const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here, at: regardAt(mine), people: CONTENT.npcs || null, ...romanceOf(mine) }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean).concat(carriedOver(mine, here || [], regardAt(mine)));   // CCODE-960: and a kindness held over from an earlier day
 function regardKept(mine, kept) {
   mine._regard = noteRegard(mine._regard, { ...kept, day: readClock(mine.clock).day });
   for (const m of kept.moves || []) if (m.by || m.held) console.info(`[regard] ${m.name} ${m.was} → ${m.now}: ${m.how}${m.want ? ` (${m.want})` : ""}${m.held ? `; held: ${m.held}` : ""}`);
@@ -13532,9 +13753,15 @@ function paintWhoIsHereBands() {
 }
 /** On a person's page: what has moved them, and the want behind it. ⛔ A want they hide isn't named to the player; in developer play everything is, with what was held back. */
 function regardHtml(rec) {
-  const dev = isDevMode(), rows = regardShown(rec, { all: dev }), side = dev && rec ? sideOf(character, rec) : null, OPEN = 5; if (!rows.length && !side) return "";
+  const dev = isDevMode(), rows = regardShown(rec, { all: dev }), side = dev && rec ? sideOf(character, rec) : null, OPEN = 5;
+  const fear981 = rec ? fearWords(rec, (() => { try { return readClock(character.clock).day; } catch { return null; } })()) : "";   // ⛔ CCODE-981 (§30b): it shows as words on their page
+  const duty982 = rec ? dutyWords(character, rec) : "";   // ⛔ CCODE-982 (§30c2): and what they hold they owe you
+  // ⛔ CCODE-983 (§30c3): words, not four bars, and "Wearing thin." when it is; Machine shows the numbers
+  const h983 = rec ? holdsOf(character, rec, (() => { try { return readClock(character.clock).day; } catch { return null; } })()) : null;
+  const thin983 = h983?.left ? "They have left you." : h983?.over ? "Wearing thin." : "", nums983 = dev && h983 && (h983.holds || h983.strain) ? `holds ${h983.holds} (trust ${h983.trust} · duty ${h983.duty} · attraction ${h983.attraction} · fear ${h983.fear}) · strain ${h983.strain} · signs ${h983.signs}` : "";
+  if (!rows.length && !side && !fear981 && !duty982 && !thin983 && !nums983) return "";
   const row = x => `<div class="codex-fact">${x.by > 0 ? "Warmer" : x.by < 0 ? "Cooler" : "No change"}${x.day != null ? ` on day ${x.day}` : ""}: ${esc(playerText(x.how))}.${x.want ? ` <span class="hint">(${x.did === "served" ? "it helped with" : "it went against"} ${/^(?:something they|what you)/.test(x.want) ? esc(playerText(x.want)) : `what they want: “${esc(playerText(x.want).replace(/[“”]/g, "’"))}”`})</span>` : ""}${x.cost ? ` <span class="hint">(${x.by > 1 ? "it counted for more, for what it cost you" : "what it cost you"}: ${esc(playerText(x.cost))})</span>` : ""}${x.held ? ` <span class="hint">[${esc(x.held)}]</span>` : ""}</div>`;
-  return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
+  return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${thin983 ? `<div class="codex-fact"><em>${thin983}</em></div>` : ""}${nums983 ? `<div class="codex-fact hint">${esc(nums983)} (dev only)</div>` : ""}${duty982 ? `<div class="codex-fact"><strong>${esc(duty982.charAt(0).toUpperCase() + duty982.slice(1))}</strong></div>` : ""}${fear981 ? `<div class="codex-fact"><strong>${esc(fear981.charAt(0).toUpperCase() + fear981.slice(1))}</strong></div>` : ""}${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
 }
 /** Machine's page of it: every move with the want behind it, and what the GM suggested that wasn't taken. */
 function regardPanel() {
@@ -13712,6 +13939,7 @@ function stepsHTML() {
 function foeRemembers(outcome, def, state) {
   const who = def ? whoFights(character, def, { npcs: CONTENT.npcs || {} }) : null;
   if (who) rememberFight(character, who, { outcome, state: state || {}, day: readClock(character.clock).day, place: hereNow()?.name || null });
+  if (who && FOE_WON995.has(outcome)) { try { foeFinish995(who); } catch (err) { console.warn("[finish]", err?.message || err); } }   // ⛔ CCODE-995 (§33.7): somebody on record beaten is a finish
 }
 /** The same mind, as the panel under a telling shows any other. */
 const mindInFight = (st) => ({ person: { id: st.foeMind.id, name: st.foeMind.name }, who: st.foeMind.name, fight: true, ms: 0, read: 0, wrote: 0, ...st.foeMind.cost, mind: { ...st.foeMind, does: [st.foeMind.tries && `try ${st.foeMind.tries.name}`, st.foeMind.plan].filter(Boolean).join("; "), refuses: "", fears: "" } });
@@ -13761,8 +13989,8 @@ function mindsRemember(minds) {
     for (const m of minds) {
       const day = absoluteWorldDay(), entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id) || (m.person.fresh ? seatOf(m.person.name, Object.values(character.npcRegistry || {}).filter(n => n?.name)) : null);
       if (!entry) continue;
-      const { wrote, refused } = rememberMind(entry, m.mind, { day, short: !!m.short, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
-      m.grew = wrote; m.refused = refused; logSheet(character, entry, m.grew, { day });
+      const { wrote, refused, read } = rememberMind(entry, m.mind, { day, short: !!m.short, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null, rung: mindRung(entry) });   // CCODE-1112: and what they make of you
+      m.grew = wrote; m.refused = refused; m.read = read || null; logSheet(character, entry, m.grew, { day });
     }
     saveCharacter(character); paintMind();
   } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
@@ -13786,7 +14014,7 @@ function mindHTML(narration, turn = null) {
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
   if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
   return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.filter(x => !x.short).map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
-    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Would stop for", x.mind.stops)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Would stop for", x.mind.stops)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${x.mind.reads ? row("Takes you to be", `${x.mind.reads.of}: ${x.mind.reads.reads} (leans on it ${x.mind.reads.foundational} of 3)${x.read?.made ? "" : " (not kept)"}`) : ""}${x.mind.reading && x.mind.reading.now !== "holds" ? row("What they made of you", `${x.mind.reading.was.reads}: it ${x.mind.reading.now}${x.mind.reading.to ? `, to: ${x.mind.reading.to}` : ""}${x.mind.reading.how ? `, as ${x.mind.reading.how}` : ""}`) : ""}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${whyGrew(g)}${g.was ? `; in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">${x.refused ? `They spoke of a change (${esc(x.mind.change?.text || "who they are")}) and it wasn't written: ${esc(x.refused)}.` : "Nothing changed for good, so nothing went on their sheet."}</div>` : ""}`).join("")}${edgesHTML(m.minds.filter(x => x.short))}
     ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
@@ -14091,12 +14319,18 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
   // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
+  // ⛔ CCODE-995 (§33.3, §33.7): a finish waiting is shown at this telling. A medium or large one gets its picture from the brief (the cost in the body, the
+  // payoff in the scene), drawn from references like any moment, and its card under it. The telling that carried its slot has told it; its choices aren't more of the quest
+  const f995 = character.plotBoard?.finish || null;
+  if (f995 && !f995.shown) { f995.shown = true;
+    if (pictured(f995.size)) { if (f995.brief) { result.turn.imagePrompt = f995.brief; result.turn.imageMedium = undefined; } result.turn.finish995 = cardSaid995(f995, f995.card); } }
+  if (f995?.slotted && !f995.told) { f995.told = true; if (f995.def) result.turn.choices = notMoreOfIt(result.turn.choices, f995.def); }
   const said845 = result.turn.imagePrompt || null;   // CCODE-845: the GM's own words, before anybody's look is written into them
   if (result.turn.imagePrompt) result.turn.imagePrompt = artworkStyle(result.turn.imageMedium) ? result.turn.imagePrompt : momentPicturePrompt(result.turn.imagePrompt, character);   // CCODE-799: with their own look in it. A thing they made is of what they drew
   else if (resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
     result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
   }
-  if (result.turn.imagePrompt && imagesEnabled() && sceneArtCount < 1) {
+  if (result.turn.imagePrompt && imagesEnabled() && (sceneArtCount < 1 || result.turn.finish995)) {   // CCODE-995: a finish always gets its picture
     try {
       const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt) };
       // ⛔ CCODE-357: a picture the character MADE is drawn in its own medium, and kept as their artwork.
@@ -14104,10 +14338,12 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const young845 = !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character);
       // ⛔ CCODE-845 (§25c): a moment the player is in is drawn from their own reference picture, when they have one, so it is their face and not a new guess at it
       const ref845 = !medium357 && hasFeature(profile, "likeness") ? likenessRef(character) : null;
-      const drawn845 = ref845 ? momentWithLikeness(said845 || moment.prompt, character, { ref: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
-      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
+      // ⛔ CCODE-986 (§25c): drawn from everybody's kept reference, four at most: the character's, then the people the words name, in the order they name them
+      const faces986 = !medium357 && hasFeature(profile, "likeness"), drawn845 = faces986 ? momentFromRefs(said845 || moment.prompt, character, { mine: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
+      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : { person: whoIsInIt(said845 || moment.prompt, character).length > 0 } });   // ⛔ CCODE-1102: somebody in it, and no reference yet, is still drawn by FLUX.2
       if (url) {
         result.turn.momentArt = url;
+        if (result.turn.finish995) { result.turn.finish995.picture = url; const kept995 = character.plotBoard?.cards?.[f995?.key]; if (kept995) kept995.picture = url; }
         sceneArtCount++;
         // SNG-401 §1: a moment has no record to re-read, so its prompt IS its provenance — held in the
         // url-keyed lookup rather than a DOM attribute, because it is the GM's own words about a beat.
@@ -14115,6 +14351,9 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
         addGalleryImage(character, { kind: medium357 ? "artwork" : "moment", ...(medium357 ? { medium: medium357 } : {}), prompt: moment.prompt, url,
           caption: medium357 ? `${character.name}'s ${medium357}` : (result.turn.sceneSummary || "").slice(0, 90), worldDay: absoluteWorldDay() });
         saveCharacter(character);
+        // ⛔ CCODE-985: somebody looks at it, not waited for. A thing the character made is of what they made, and isn't judged
+        if (!medium357) lookOverMoment(result.turn, { url, words: said845 || moment.prompt, likeness: drawn845?.refs?.some(r => r.who === "you") ? ref845 : null, faces: !!drawn845?.url, moment, ratingLevel: viewerRatingLevel(), isMinor: young845 });
+        if (faces986) for (const p of whoIsInIt(said845 || moment.prompt, character)) keepFigureOf(p);   // ⛔ CCODE-986: whoever has none yet gets one, for every moment after
       }
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }
@@ -14838,6 +15077,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — taken from you.`); }
+  // ⛔ CCODE-973 (Aevi's P166, F393): FOOD EATEN IN THE STORY LEAVES THE PACK, and does what eating it does. A bag of several days gives up one (CCODE-969).
+  if (!ask) for (const it of eatenInStory({ act: playerWords || "", narration: turn.narration || "", inventory: character.inventory || [], removed: d.inventoryRemove || [] })) {
+    const nm = it.customName || it.name, day = eatADayFrom(character, it, CONTENT.rules, CONTENT.items || {}), fx = day ? day.fx : consumeItem(character, it.name);
+    const got = [fx?.health ? `${fx.health > 0 ? "+" : ""}${fx.health} health` : null, fx?.energy ? `${fx.energy > 0 ? "+" : ""}${fx.energy} energy` : null].filter(Boolean);
+    _invNotes.push(`${nm}: eaten${got.length ? ` (${got.join(", ")})` : ""}${day ? `; ${day.daysLeft ? `${day.daysLeft} ${day.daysLeft === 1 ? "day" : "days"} left in it` : "that was the last of it"}` : ""}.`);
+  }
   if (_invNotes.length) turn.narration = (turn.narration || "") + "\n\n" + _invNotes.map(n => `*${n}*`).join("\n");
   // SNG-137: items EVOLVE — the GM grows an owned item's story (description/name/provenance/use).
   // SNG-251 §2c: and now, when the FICTION earned it, the evolution can carry explicit MECHANICAL GRANTS —
@@ -14940,7 +15185,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   // people & places remember (typed ops, clamped)
-  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, authoredNpc: id => CONTENT.npcs?.[id] || null,   // CCODE-960: the romance gate reads the content's word on a person homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
+  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, authoredNpc: id => CONTENT.npcs?.[id] || null, pullOf: (p, stage, taken) => pullFor(p, stage, { day: readClock(character.clock).day, taken }),   // CCODE-984   // CCODE-960: the romance gate reads the content's word on a person homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     told: turn.narration || "",   // CCODE-797: what the player has read somebody called
@@ -15019,6 +15264,31 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (!ask) namesMet(turn);   // CCODE-822: once everybody the beat brought in has a record
   if (!ask) applyStep("factUpdates", () => { knowThem(character); oneOfEach(character, { day: endsAt.day }); });   // CCODE-821: a promise finds the person it was made to, and new terms on it are the same promise
   if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
+  // ⛔ CCODE-1115 (Q53): a Fair Hunger's ladder and tells, as the telling moved them; a refuted claim of theirs drops them a rung
+  if (!ask) applyStep("hungerOps", () => { applyHungerOps(character, CONTENT, turn.hungerOps || [], { day: endsAt.day }); seenThrough(character, CONTENT, turn.factUpdates || [], { day: endsAt.day }); });
+  // ⛔ CCODE-1118 (Q54 §4): what the character did about a power's people passing here. Written on the mission (it shifts how it settles) and on their standing,
+  //  which jolts the power's shared mind; the news of it, when it settles, says who
+  if (!ask) applyStep("missionOps", () => { for (const o of (Array.isArray(turn.missionOps) ? turn.missionOps : [])) {
+    const t = character.worldState ? touchMission(character.worldState.powerMinds, o?.id, { by: character.name || "a traveler", did: o?.did, how: o?.how, day: absoluteWorldDay() }) : null; if (!t) continue;
+    const p = powersFrom(CONTENT).find(x => x.id === t.powerId), by = { join: 3, help: 2, trade: 1, hinder: -4, misdirect: -5 }[String(o.did || "").toLowerCase().trim()] || 0;
+    if (p && by) movePowerStanding(character, p, by, { why: o.how || `you ${o.did} their people on the road`, day: absoluteWorldDay() });
+  } });
+  // ⛔ CCODE-1119 (Q54 §5): what the character did at a gathering. Written on it (its story travels when it's over); a toast, a bargain or an insult moves their standing
+  //  with the host, and so does being caught coming in uninvited, by the host's temper. A crash nobody caught moves nothing
+  if (!ask) applyStep("feastOps", () => { for (const o of (Array.isArray(turn.feastOps) ? turn.feastOps : [])) {
+    const t = character.worldState ? touchGathering(character.worldState.powerMinds, o?.id, { by: character.name || "a traveler", did: o?.did, how: o?.how, found: o?.found === true, day: absoluteWorldDay() }) : null; if (!t) continue;
+    const p = powersFrom(CONTENT).find(x => x.id === t.powerId), did = String(o.did || "").toLowerCase().trim(), by = did === "crash" ? (o.found === true ? FEAST_STANDING.crash[p?.temper] ?? FEAST_STANDING.crash.fair : 0) : FEAST_STANDING[did] || 0;
+    if (p && by) movePowerStanding(character, p, by, { why: o.how || (did === "crash" ? "you were caught at their gathering uninvited" : `you ${did === "toast" ? "raised a toast" : did === "insult" ? "insulted them" : "struck a bargain"} at their gathering`), day: absoluteWorldDay() });
+  } });
+  // ⛔ CCODE-1121 (Q54 §5b): service, on the player's own sheet. Standing moves through the one door (which jolts the power's mind, so its next think answers a broken
+  //  oath); an oath stands among what is still to come as a pledge, and breaking it breaks the pledge
+  if (!ask) applyStep("serviceOps", () => {
+    const r = applyServiceOps(character, turn.serviceOps || [], { all: powersFrom(CONTENT), day: absoluteWorldDay() }), pw = (id) => powersFrom(CONTENT).find(x => x.id === id);
+    for (const s of r.standing) { const p = pw(s.powerId); if (p) movePowerStanding(character, p, s.by, { why: s.why, day: absoluteWorldDay() }); }
+    for (const g of r.pledges) addComing(character, { text: g.text, due: g.due, by: g.by, to: g.to }, { ...endsAt });
+    for (const id of r.ended) { const p = pw(id), s = character.service?.[id]; if (!p || !s?.broken) continue;
+      const e = stillToCome(character).find(x => String(x.text || "").startsWith(`Your oath to ${p.name}`)); if (e) settleComing(character, { id: e.id, op: "came", kept: "broken", how: s.broken.how || "the oath was broken" }, { ...endsAt }); }
+  });
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
@@ -15314,6 +15584,25 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // rendered in the Purse block, because a console warning is not "reaching the player".
     character._exchangeReceipts = rec.filter(r => r && (r.ok === false || r.settled));
   });
+  // ⛔ CCODE-970 (Aevi's P164, F392): A HORSE HIRED IN THE STORY IS ON THE ROAD. With a road planned and nobody on record to carry them, a telling or an act that
+  // hires or lends them something to ride, with no passageOps: settled here when money went with it this turn (the one paid, or the one named, lends it);
+  // otherwise the storyteller is asked on the next turn (`rideToldForGM`).
+  applyStep("passageOps", () => {
+    if (ask) return;   // CCODE-973: a question out of character hires nothing
+    const people = [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})];
+    const r = rideTold({ act: playerWords || "", narration: turn.narration || "", passageOps: turn.passageOps || [], planned: !!(character.journey && !character.journey.underway),
+      carried: !!passageHere(character), rules: CONTENT.rules, people });
+    if (!r) { delete character._rideTold; return; }
+    const paidNow = (character._exchangeReceipts || []).some(x => x?.settled && /^(?:pay|buy)$/.test(x.op || ""));
+    const payee = (turn.exchangeOps || []).find(o => /^(?:pay|buy)$/.test(o?.op || "") && o.to)?.to || null;
+    if (!paidNow) { character._rideTold = { words: r.words, by: r.by || payee }; return; }
+    delete character._rideTold;
+    const said = applyPassageOps(character, [{ op: "lend", by: r.by || payee || "the one you hired it from", how: "ride" }], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay: character.journey.stay || [] }).count });
+    if (!said.length) return;
+    character._stepAsides = [...(character._stepAsides || []), ...said.map(s => `${s} (the telling hired it, and you paid)`)].slice(-4);
+    replanHere();
+  });
   if (turn.encounterOps) applyStep("encounterOps", () => { const encA = activeEnc(); if (!encA) return; const ops = sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state), over = ops.find(o => o.op === "over");
     applyEncounterOps(encA.state, ops.filter(o => o.op !== "over"));
     if (over) turn._encounterOver = over.won ? "completed" : "abandoned"; });   // ⛔ AEVI P140 (F350): the telling ended it, and nothing is left to roll. Ended once the turn has landed (endEncounter pays out and saves: not a thing to do inside applyTurn)
@@ -15538,7 +15827,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
           else if (!paysForCraft(given, cost)) noCraft = given ? ` (the ${given.customName || given.name} gives ${Number(given.effects?.energy) || 0} energy, and ${skName} takes ${cost}: the dead have none of their own)` : ` (${name} has no energy for ${skName}: the dead have none, and nothing that restores it was put into their hand)`;
           else { paid = given; craft = { name: skName, chance: odds(sk), roll: Math.floor(Math.random() * 100) + 1 }; }
         }
-        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: item || paid, craft });
+        // ⛔ CCODE-967: a draught saves them only if it heals enough against how badly they were hurt
+        const hurt = woundOfTheDead(ent, { level: opposerFor(who)?.level ?? null, rules: CONTENT.rules });
+        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: item || paid, craft, wound: item ? hurt.wound : null });
         if (!res.ok) { say(res.why); continue; }
         hoursGiven++;
         const used = item || paid;   // taken: drunk to live, or to pay for the craft, which is spent whether the craft holds or not
@@ -15546,7 +15837,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         if (res.averted && item) say(`${name} drinks the ${res.gift.item} with the hour ${gab.name} gave them, and does not die`);
         else if (res.averted) say(`${name} takes the ${res.gift.item} and turns ${res.gift.craft} on their own death with the hour ${gab.name} gave them (${res.gift.rolled} against ${res.gift.chance}%), and does not die`);
         else {
-          const tried = held || own, why = craft ? ` (they take the ${res.gift.item}, and ${res.gift.craft}, ${res.gift.rolled} against ${res.gift.chance}%: it did not hold)` : noCraft || (tried ? ` (the ${tried.customName || tried.name} would not have saved them)` : op.item ? ` (there is no ${smartClamp(String(op.item), 40)} to give them)` : "");
+          const tried = held || own, short = res.gift.short, why = short ? ` (they drink the ${res.gift.item}: it heals ${short.heals}, and the wound wants ${short.wound})` : craft ? ` (they take the ${res.gift.item}, and ${res.gift.craft}, ${res.gift.rolled} against ${res.gift.chance}%: it did not hold)` : noCraft || (tried ? ` (the ${tried.customName || tried.name} would not have saved them)` : op.item ? ` (there is no ${smartClamp(String(op.item), 40)} to give them)` : "");
           say(`${name} is given their hour${res.gift.act ? `: ${res.gift.act}` : ""}${why}. The death stands`);
         }
       } else if (kind === "retrieve") {
@@ -15642,6 +15933,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // applyTurn here, so the invented encounter was never registered and the choice referencing it did nothing.
     let nd = null;
     applyStep("newEncounter", () => { nd = sanitizeNewEncounter(turn.newEncounter); if (nd) { character.customEncounters = character.customEncounters || {}; character.customEncounters[nd.id] = nd; } });
+    if (nd?.strike && !ask) applyStep("emergencyOps", () => openEmergency(character, { what: `${nd.opponent?.name || nd.name || "Somebody"} came for ${character.name}`, by: nd.opponent?.name || null, stake: { kind: "health" }, fight: true, from: "strike" }, { day: readClock(character.clock).day }));   // ⛔ CCODE-996: a strike is an emergency
     // CCODE-19: registering the def is necessary but NOT sufficient — a fight only STARTS when a choice carries
     // its encounterId (onChoice path A, ~4368). The GM invents the def yet rarely wires a matching choice, so the
     // duel it just narrated never begins ("I can't get a fight/duel to start"). Guarantee the engage path: when
@@ -16068,7 +16360,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // the teleport: "Silas's Mother's House — Kitchen" is a sub-place of Cairnhold, so it now lands in
     // Cairnhold (where he already stood) instead of falling through resolve→routeGmMoveTo's hub branch.
     // (parentId is always a real location — places.js sets it to the location or a resolveLocationId id.)
-    const subParent = findSubPlaceParent(character, moveRef);
+    const subParent = findSubPlaceParent(character, moveRef, { here: character.currentLocationId });   // CCODE-971: a room of this town first
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
       && isNearStep(moveRef, ownWords(resolution?.action), `${turn.narration || ""}\n${sceneShown()}`, whoIsNearNamed());
@@ -16077,6 +16369,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
     }
     const subParentId = doorstep ? character.currentLocationId : subParent && CONTENT.locations[subParent.parentId] ? subParent.parentId : null;
+    // ⛔ CCODE-971 (Aevi's P173, F409): "A SUB-PLACE IS NEVER A MOVE" HOLDS ONLY FOR A SUB-PLACE OF HERE. A room filed under another place (the ghost town a
+    // day and a half off) carried Maren there with no card. One under another place goes through the same two questions as any move: did they ask, and is it a road.
+    const subHere = !!subParentId && subParentId === character.currentLocationId;
     // CCODE-10: a transit FROM A WAYGATE is routed by the gate network, not by name-matching. Without
     // this, "you step through the waygate" minted a place called "Waygate" and "you arrive at the
     // Center" minted one called "Center" — the GM-offer half of SNG-148's REACHABLE link was never
@@ -16108,7 +16403,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // an ordinary adjacent step in the same region, or any beat where the player DID intend to travel.
     const askedToTravel = !!travelIntentOf(resolution?.action);
     const unearnedMove = destId && destId !== character.currentLocationId && !askedToTravel
-      && !subParentId && !wgRoute && isConsequentialMove(character.currentLocationId, destId, CONTENT.locations);
+      && !subHere && !wgRoute && isConsequentialMove(character.currentLocationId, destId, CONTENT.locations);
     if (unearnedMove) {
       const dest = CONTENT.locations[destId];
       refusedMove = true;
@@ -16121,9 +16416,16 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
     // ⛔ CCODE-387 — A FAR TRIP IS A JOURNEY, AND THE BEAT THAT AGREES TO IT DOES NOT ALSO ARRIVE. Not a known sub-place, not a gate the
     // player stepped through: a road of a day's walk or more is logged, readied, and walked from the journey card.
-    if (destId && destId !== character.currentLocationId && !subParentId && !wgRoute) {
+    if (destId && destId !== character.currentLocationId && !subHere && !wgRoute) {
       const plan387 = journeyPlanFor(destId, null, asksOffRoad([resolution?.action?.label, resolution?.action?.exactWords].filter(Boolean).join(" ")) ? "country" : null);
-      if (plan387) {
+      // ⛔ CCODE-971 (P173 (c)): a road nobody asked for doesn't write over the one they planned; it is said, and the planned road stays
+      const keeps971 = plan387 && !askedToTravel && character.journey && !character.journey.underway && character.journey.destId && character.journey.destId !== destId;
+      if (keeps971) {
+        refusedMove = true; logOpOutcome("moveTo", "journey-kept");
+        character._correctionAside = [character._correctionAside, `Your road to ${character.journey.destName || "where you planned"} is still the one planned. The beat spoke of ${plan387.destName}, ${waysBrief833(plan387)}: say so if you mean to go there instead.`]
+          .filter(Boolean).join(" ");
+        destId = null;
+      } else if (plan387) {
         refusedMove = true;
         logOpOutcome("moveTo", "journey-planned"); if (!askedToTravel) setOutUnseen(resolution?.action, plan387.destName);
         if (character.journey?.destId !== destId) logJourney(plan387);
@@ -16230,12 +16532,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   if (!ask) countThePlaces(turn);   // CCODE-837
-  if (!ask) applyStep("threadOps", () => openQuestions(turn, { fresh: !!sceneClean }));   // CCODE-824: with the scene of this beat in place
+  if (!ask) applyStep("threadOps", () => openQuestions(turn, { fresh: !!sceneClean }));
+  if (!ask && turn.emergencyOps) applyStep("emergencyOps", () => { const r = applyEmergencyOps(character, turn.emergencyOps, { day: readClock(character.clock).day });   // ⛔ CCODE-996
+    for (const why of r.refused) { logOpOutcome("emergencyOps", "rejected-refused"); console.info("[emergency] refused:", why); } if (r.opened || r.closed) logOpOutcome("emergencyOps", "applied"); if (r.closed) emergencyClosed996(r.closed, turn); });   // CCODE-824: with the scene of this beat in place
   // SNG-075: the valley is alive in narrative play too — maybe turn something up (woven next turn)
   const road776 = !tableOn() || (turn._round && turn._leads);   // CCODE-776: what the road turns up, it turns up for the party, and the leader brings it
   if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
   if (road776) maybeWorldPressure(turn, resolution);
+  if (!ask) boardTick991(turn);   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved. CCODE-992: and the swirl
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
   // sometimes returns an OBJECT that still parses — pushed raw into the chronicle (below) it rendered
@@ -16258,6 +16563,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (nameFix.fixed.length) {
       turn.narration = nameFix.text;
       console.warn(`[names] the narrator respelled ${nameFix.fixed.map(f => `"${f.was}" → "${f.now}" (${f.person})`).join(", ")}`);   // prose-cap-ok: a console diagnostic
+    }
+    // ⛔ CCODE-975 (Aevi's P169): and the character's own name, where it is theirs: before their surname, or after "I'm"
+    const others975 = (turn.npcUpdates || []).map(u => u?.name).filter(Boolean);
+    for (const k of ["narration", "summary"]) {
+      const own = typeof turn[k] === "string" ? correctOwnName(turn[k], character, { others: others975 }) : null;
+      if (own?.fixed.length) { turn[k] = own.text; console.warn(`[names] the narrator respelled the character's own name: ${own.fixed.map(f => `"${f.was}" → "${f.now}"`).join(", ")}`); }   // prose-cap-ok: a console diagnostic
     }
   }
   // ⛔ CCODE-911 (ERIK 12-15: "fix not giving Marrow away"; Aevi's P56). A companion who still seems "it" is told as it until the bond's reveal, and the storyteller
@@ -16324,7 +16635,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       // be c" — and this text is now read back to other players' GMs as the whole of what the world saw.
       where: location.id, what: smartClamp(String(e.what || "").trim(), 200), tags: e.tags || [],
       spectrumDeltas: e.spectrumDeltas || {}, visibility: e.visibility || "witnessed",
-      impactsLocal: !!e.impactsLocal, // SNG-041: crosses the far-world/local boundary to whoever it affects
+      impactsLocal: reachesBeyond(e), // SNG-041: crosses the far-world/local boundary to whoever it affects; CCODE-974: never an ordinary deal
       // ⛔ CCODE-461: WHO IT IS ABOUT, AS A KEY. The reader on the other side is keyed by PERSON and every row
       // ever written named nobody it could key on. ⚠️ Derived HERE from this character's own registry rather than
       // asked of the model — the writer already knows who was in the scene, and a key the model invents is a key
@@ -16371,7 +16682,7 @@ function substrateForAction(choice, location) {
   if (!ab) return null;
   const comps = activeCompanions(character, CONTENT.companions);
   // ✅ R46b: a hold's pool or sink is a STATIONARY aura — it rides the same term a carried charge does.
-  const carried = carriedSubstrate(character, CONTENT.items, comps) + holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items });
+  const cn = carriedNow999(location), carried = cn.carried;   // ⛔ CCODE-999 (Q52 §6.3): and the others' auras that reach me
   // ✅ Q3 (GO_LIST_20260904 §2, Erik): THE ROLL READS THE CRAFT, NOT THE TRADITION. This used to build its own band from
   // the tradition (`substrateBand[tradition]`) while the wheel's card read the craft's SOURCE (`craftSource` → the
   // school's extension, the craft's `powerSystem`, the tradition's primary, a foothill's parents) — two answers to
@@ -16390,7 +16701,7 @@ function substrateForAction(choice, location) {
   // say which thing. A ward that quietly halves your craft — or a staff that quietly saves it — is
   // the "cruellest possible bug" the SNG-090 round-2 note names. Attribution rides the verdict.
   // ⛔ CCODE-444: and a hold's own wells and sinks, and what its vault keeps switched on — they ride the same term, so they are named too
-  if (carried !== 0) verdict.carriedBy = [...carriedSubstrateSources(character, CONTENT.items, comps), ...holdingFieldSources(character, location?.id, holdCfgNow(), { items: CONTENT.items })];
+  if (carried !== 0) verdict.carriedBy = [...carriedSubstrateSources(character, CONTENT.items, comps), ...cn.others.map(x => ({ name: whoseOn(x), delta: x.delta, kind: "theirs" })), ...holdingFieldSources(character, location?.id, holdCfgNow(), { items: CONTENT.items })];
   verdict.carried = carried;
   return verdict;
 }
@@ -16656,6 +16967,7 @@ function againstOf(c) {
   if (!raw || /^(?:null|none|nobody|no one)$/i.test(raw) || activeEnc()) return {};
   const here = peopleHere(), who = here.find(p => String(p.id) === raw) || resolveByName(raw, here);
   if (!who?.id || String(who.id) === "player" || activeCompanions(character, CONTENT.companions).some(x => String(x.id) === String(who.id))) return {};
+  if (answersAsFriend(c?.label, character?.npcRegistry?.[who.id])) return {};   // ⛔ CCODE-1107 (Aevi's P159): a friend answering a question isn't in the way
   const p = opposerFor(who.id); if (!p || p.isYou) return {};
   return { opposer: { id: p.id, name: p.name, short: p.short, level: p.level } };
 }
@@ -16663,12 +16975,13 @@ function againstOf(c) {
 function helperGear(helper) { try { return equipmentBonus(helper.body, helper.action?.tags || [], CONTENT.rules, helper.action?.attribute).bonus || 0; } catch { return 0; } }
 /** Their body for the dice: the one their work and a job roll (`jobPersonFor`). */
 function opposerFor(id) { try { return jobPersonFor(character, id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { return null; } }
-/** ✅ CCODE-948 — WHAT A DEAD PERSON CARRIES THAT IS WRITTEN AS THEIRS: their record's items and gear, as `npcGear` reads them, and never the ordinary kit it gives
- *  everybody with nothing written (`npcStanding.defaultLoadout`, which holds a healing draught). That kit is rebuilt each time it is read, so its draught is never
- *  drunk: it would turn back every death of the first day, and Erik's "it's not guaranteed" with it. */
+/** ✅ CCODE-948 — WHAT A DEAD PERSON CARRIES: their record's items and gear, as `npcGear` reads them.
+ *  ⛔ CCODE-967 (Erik, 12-17: "Starting healing draught can work too... if it can heal enough vs how much you are damaged"): AND THE ORDINARY KIT it gives everybody
+ *  with nothing written (`npcStanding.defaultLoadout`, which holds a healing draught). Whether it saves them is the size of the wound (`woundOfTheDead`), not where
+ *  the draught came from. ⚑ That kit is rebuilt each time it is read, so a draught drunk from it is not taken off them; a death is given one hour all the same. */
 function kitOfTheDead(who, ent) {
   const a = CONTENT.npcs?.[who] || {}, list = (x) => (Array.isArray(x) ? x : []);
-  try { return npcGear({ inventory: [...list(a.inventory), ...list(ent?.inventory)], gear: [...list(a.gear), ...list(ent?.gear)] }, { items: CONTENT.items || null, cfg: {} }); } catch { return []; }
+  try { return npcGear({ inventory: [...list(a.inventory), ...list(ent?.inventory)], gear: [...list(a.gear), ...list(ent?.gear)] }, { items: CONTENT.items || null, cfg: CONTENT.rules?.npcStanding || {} }); } catch { return []; }
 }
 /** …and one they drank is gone from them, where it is written on their record here. What is authored in content cannot be, and a death is given one hour. */
 function spendFromKit(ent, item) {
@@ -16797,7 +17110,8 @@ function oddsBarHtml(odds, { wide = false } = {}) {
  *  when the ground is full or the move has no source — silence is the good state. */
 function sbGroundChip(g) {
   const t = groundTag(g);
-  return t ? `<span class="sb-ground sb-ground-${t.tone}" title="${esc(t.tip)}">${esc(t.tag)}</span>` : "";
+  const by = g?.others?.length ? `: ${g.others.join(", ")}` : "";   // ⛔ CCODE-999 (Q52 §6.4): somebody else's aura on you, named, with no tap
+  return t ? `<span class="sb-ground sb-ground-${t.tone}" title="${esc(t.tip + (by ? ` What somebody near you gives off is on you too${by}.` : ""))}">${esc(t.tag + by)}</span>` : "";
 }
 
 /** ✅ ERIK 2026-09-11 — "THE GROUND MUST REACH A FIGHT. SKILL SUCCESS DEPENDS ON IT." WHERE a contest is, handed to
@@ -16817,9 +17131,9 @@ function fightForecast(def, oppSheet) {
 function sbGround() {
   const location = hereNow();
   if (!location || !CONTENT.substrateModel) return null;
-  const comps = activeCompanions(character, CONTENT.companions);
-  return { location,
-    carried: carriedSubstrate(character, CONTENT.items, comps) + holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }),
+  const comps = activeCompanions(character, CONTENT.companions), cn = carriedNow999(location), d = auraDials(CONTENT.rules);
+  return { location, carried: cn.carried, carriedAlone: cn.alone, others: cn.others,   // ⛔ CCODE-999 (Q52 §6.3): the others' auras on me, and a strong one on the foe
+    foeCarried: onFoe(auraSources(character, CONTENT.items, comps, d), character?.sharedSceneId && sharedScene ? sharedScene.party : [], character.id, d),
     present: peoplePresentAt(location?.id, { registry: character?.npcRegistry || {}, npcs: CONTENT.npcs || {} }),
     meaningAura: holdingMeaningAura(character, location?.id, holdCfgNow()) };
 }
@@ -17820,6 +18134,197 @@ function runPressureProducers() {
  *  world acts with a REAL DRIVEN thing (a bonded NPC's want, a threat that comes to you) — and only falls back to
  *  the generic escalating push when the queue is empty. If the world already acted this beat (an encounter, a
  *  quest change, a scene end), the streak resets. DRIVEN, never RELENTLESS: a tender/charged beat is never broken. */
+/** ⛔ CCODE-991 — THE BOARD (spec §33.1, Q12 step 1): built from the records each beat, kept with the beat each entry last moved. Read-only: nothing acts on
+ *  it yet. Every player's game keeps its own character's board. */
+/** ⛔ CCODE-994 (§33.5 rule 3, §33.6 issue 6): under an ending, what it does, as this character can see it: one line, more with Insight and Reason. */
+function linesHtml994(q, o) {
+  let r; try { r = endingLines(o, character, { content: CONTENT, catalog: CONTENT.abilities || {}, quest: q }); } catch { return ""; }
+  if (!r.lines.length) return "";
+  return `<ul class="ending-lines" style="margin:4px 0 0;padding-left:16px;text-align:left">${r.lines.map(l => `<li class="hint" style="text-transform:none">${esc(l.text)}</li>`).join("")}`
+    + `${r.more ? `<li class="hint" style="text-transform:none;font-style:italic">${esc(ENDING_LINES.more)}</li>` : ""}</ul>`;
+}
+const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id), worldDay: absoluteWorldDay() });   // worldDay: CCODE-1118, a power's mission passing here
+function boardTick991(turn = null) {
+  if (!character) return;
+  try {
+    const pb = character.plotBoard || {}, before = Object.entries(pb.seen || {}).map(([key, v]) => ({ key, sig: v.sig })), since = pb.at || null;
+    nextBeat(character);
+    const after = trackBoard(character, boardEntries(character, boardCtx991()));
+    // ⛔ CCODE-992 (§33.2): what moved, and the swirl. A swirl push wins the beat over pacing's, and resets pacing's streak.
+    const sheet = (character.sheetChanges || []).filter(s => !since || String(s?.at || "") > since);
+    const moved = movedOn(turn, { before, after, sheet });
+    const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
+      held: !!activeEnc() || !!character.plotBoard?.emergency, pushedLast: pushedThisBeat991 });   // CCODE-996: an open emergency has its own clock
+    // ⛔ CCODE-995 (§33.3, §33.7): what this beat cost goes on the ledger; what closed by the character's own hand is landed, sized from the record; the beat has its weight
+    noteCost(character, turn, { beat: character.plotBoard.beat });
+    // ⛔ CCODE-996 (§33.3): an emergency's clock, one turn a telling; a live fight holds it; at nought it is lost
+    { const c = emergencyTick(character, { fightLive: !!activeEnc(), day: readClock(character.clock).day }); if (c) emergencyClosed996(c, turn); }
+    const fin = finishesNow995(turn, since), top = fin.includes(character.plotBoard.finish) ? character.plotBoard.finish : fin.at(-1) || null, wait = character.plotBoard.finish;
+    if (top?.def && turn) turn.choices = notMoreOfIt(turn.choices, top.def);
+    noteWeight(character, top ? `finish (${top.size})` : character.plotBoard.emergency ? "emergency" : wait?.slotted && !wait.told ? `landing (${wait.size})` : "ordinary", { beat: character.plotBoard.beat });
+    character.plotBoard.moved = moved.slice(0, 6); character.plotBoard.at = new Date().toISOString();
+    if (sw.due) {
+      const p = pickPush(after, { last: character.plotBoard.push || null });
+      if (p) { pendingPlotPush = pushLine(p, sw.n); pendingPressure = null; quietTurns = 0; pressureStreak = 0; character.plotBoard.push = { ...p, beat: character.plotBoard.beat }; character.plotBoard.swirl.n = 0; }
+    }
+    // ⛔ CCODE-997 (§33.4, §33.6 issue 4): THE SLOW HALF. Their own matter, still a long while, is offered again; a shared arc isn't moved for them, it is
+    // brought to them. Only on a beat with no other push (pacing's ran first), never in a fight or an emergency.
+    if (!pendingPlotPush && !pendingPressure && !pushedThisBeat991 && !activeEnc() && !character.plotBoard.emergency) {
+      const b = character.plotBoard.beat, p = longStill(after, { own: ownKey(character), nudged: character.plotBoard.nudged || {}, beat: b });
+      if (p) { pendingPlotPush = slowLine(p); character.plotBoard.push = { ...p, beat: b, slow: true }; noteNudge(character, p, b); }
+    }
+    nextArc997();   // …and when their own story is over, the next rises from what it left
+  } catch (err) { console.warn("[board] skipped:", err?.message); }
+}
+/* ═════ ⛔ CCODE-995 (§33.3, §33.7; Q12 step 5) · A FINISH LANDS, SIZED FROM THE RECORD ═════
+ * Erik 12-16 12:45: "if you finish something, maybe we set a medium impact threshold, it should show you a picture and indicate things the journey took and
+ * the payoff." A finish is landed on the board (engine/finish.js) and waits there until a telling has SHOWN it (a medium or large one's picture and card, on the
+ * telling of the beat it closed, or the next) and TOLD it (its slot in the uncached tail). The choices after it are never more of the quest itself. */
+const FOE_WON995 = new Set(["opponent_fell", "opponent_yielded", "completed"]);
+const defOf995 = q => ({ title: q?.title || q?.name || "", stages: (q?.stages || []).map(s => ({ objective: s?.objective || s?.name || "" })) });
+const cardSaid995 = (f, card) => ({ size: f.size, what: f.what, took: tookSaid(card?.took), paid: card?.paid || [] });
+/** A pictured finish's card, kept on the board by its key (a quest read through `myQuests()` is a copy, so it can't hold it), the last 30. */
+const keepCard995 = (key, said) => { const pb = character.plotBoard = character.plotBoard || {}; pb.cards = Object.fromEntries(Object.entries({ ...(pb.cards || {}), [key]: said }).slice(-30)); return said; };
+function finishCardHtml995(f) {
+  const took = f?.took || [], paid = f?.paid || [];
+  return `<div class="finish-card" style="margin:8px 0;padding:8px 10px;border:1px solid var(--line, #555);border-radius:8px;text-align:left">`
+    + `<div class="hint" style="text-transform:none"><strong>${esc(f?.what || "It's done")}</strong></div>`
+    + (took.length ? `<div class="hint" style="text-transform:none;margin-top:4px"><strong>What it took:</strong> ${esc(took.join("; "))}</div>` : "")
+    + (paid.length ? `<div class="hint" style="text-transform:none;margin-top:4px"><strong>What it paid:</strong> ${esc(paid.join("; "))}</div>` : "") + `</div>`;
+}
+/** An ending the player took: sized from the quest and what its effects did (an arc closed or turned is large), its card read from the record. */
+function landQuestFinish995(q, o, r) {
+  const day = readClock(character.clock).day, size = finishSize({ quest: q, applied: r.applied });
+  if (!size) return null;
+  const card = finishCard(character, q, { outcome: o, applied: r.applied, day, content: CONTENT });
+  const f = landFinish(character, { key: `quest:${q.id}`, kind: "quest", size, what: `${character.name} ended "${q.title}": ${o.name}`, quest: q.title, def: defOf995(q),
+    card, brief: pictured(size) ? finishBrief(card, { who: character.name, title: q.title, ending: o.name }) : null }, { day, chronicled: true });
+  if (f && pictured(size)) keepCard995(f.key, cardSaid995(f, card));
+  return f;
+}
+/** What closed in this beat by the character's own hand: a quest seen through, a promise of theirs kept, a debt paid off. The first time it runs, what had
+ *  closed before is marked as landed and not landed again. → the finishes landed, smallest first. */
+function finishesNow995(turn, since) {
+  const pb = character.plotBoard, day = readClock(character.clock).day, out = [];
+  const done = myQuests().filter(q => q?.status === "completed" && !q.structured);
+  const kept = (character.toCome || []).filter(e => e?.came === "kept" && e.owes?.id === "you");
+  if (!Array.isArray(pb.landed)) { pb.landed = [...done.map(q => `quest:${q.id}`), ...kept.map(e => `promise:${e.id}`)].slice(-FINISH.landed); return []; }
+  for (const q of done) if (!pb.landed.includes(`quest:${q.id}`) && (!since || String(q.resolvedAt || "") > since)) {
+    const size = finishSize({ quest: q }); if (!size) continue;
+    const card = pictured(size) ? finishCard(character, q, { day, content: CONTENT, note: (q.progress || []).at(-1) || q.summary }) : null;
+    out.push({ key: `quest:${q.id}`, kind: "quest", size, what: `${character.name} saw "${q.title}" through`, quest: q.title, def: defOf995(q), card,
+      brief: card ? finishBrief(card, { who: character.name, title: q.title }) : null });
+  }
+  for (const e of kept) if (!pb.landed.includes(`promise:${e.id}`)) out.push({ key: `promise:${e.id}`, kind: "promise", size: "small", what: `${character.name} kept their word: ${smartClamp(String(e.text || ""), 120)}` });
+  for (const o of turn?.debtOps || []) if (o?.op === "settle" && o.holderId) {
+    const who = character.npcRegistry?.[o.holderId]?.name || String(o.holderId).replace(/_/g, " ");
+    out.push({ key: `debt:${o.holderId}:${pb.beat}`, kind: "debt", size: "small", what: `${character.name} paid off what was owed to ${who}` });
+  }
+  const R = { small: 1, medium: 2, large: 3 }, landed = [];
+  for (const f of out.sort((a, b) => R[a.size] - R[b.size])) { const got = landFinish(character, f, { day }); if (got) { landed.push(got); if (got.card && pictured(got.size)) keepCard995(got.key, cardSaid995(got, got.card)); } }
+  return landed;
+}
+/* ═════ ⛔ CCODE-998 (Q52, SPEC_aura_advice §3.1, §6.2, §7.1) · AN AURA SAYS WHAT IT'S DOING TO THIS CRAFT, AND ONE TAP STILLS OR WAKES IT ═════
+ * Erik 12-17 07:39: "I don't have a good idea of when I should turn the aura off or back on for the skill i'm trying to use." The advice asks the card the
+ * roll asks (engine/aura.js), with the same carried term `substrateForAction` builds: what is carried, then a hold's field, which isn't switched. */
+function auraCtx998(location = hereNow()) {
+  const comps = activeCompanions(character, CONTENT.companions), dials = auraDials(CONTENT.rules);
+  return { dials, sources: auraSources(character, CONTENT.items, comps, dials), extra: holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }), others: othersSum(othersOnMe999()),
+    ground: { schools: CONTENT.schools, substrate: CONTENT.substrateModel, location, locations: CONTENT.locations, powerSources: CONTENT.powerSources, foothills: CONTENT.foothills,
+      present: peoplePresentAt(location?.id, { registry: character?.npcRegistry || {}, npcs: CONTENT.npcs || {} }), meaningAura: holdingMeaningAura(character, location?.id, holdCfgNow()) } };
+}
+/** ⛔ CCODE-999 (Q52 §6.3): the others' working auras that reach me, from my group of the party (whoever stands where I stand). Solo, none. */
+function othersOnMe999() { return character?.sharedSceneId && sharedScene ? othersOn(sharedScene.party, character.id, auraDials(CONTENT.rules)) : []; }
+/** What my seat gives off, for the others' games: written with my seat on every beat. */
+function myAuras999() { try { const d = auraDials(CONTENT.rules); return givenOff(character, auraSources(character, CONTENT.items, activeCompanions(character, CONTENT.companions), d), d); } catch { return []; } }
+/** ⛔ CCODE-1100 (Q52 §6.4): what my seat writes so the others' advice can work out my crafts' ground: crafts and ranks, schools, what I carry, a hold's field here. */
+function mySheet1100() { try { const loc = hereNow(); return seatSheet(character, carriedSubstrate(character, CONTENT.items, activeCompanions(character, CONTENT.companions)), holdingFieldDelta(character, loc?.id, holdCfgNow(), { items: CONTENT.items }), fullCatalog()); } catch { return null; } }
+const myGroup1100 = () => (character?.sharedSceneId && sharedScene ? sharedScene.party || [] : []);
+/** My ground's carried term: what I carry and the others' auras on me, held to ±1, then a hold's field. → `{ carried, alone, others }`, `alone` without the others. */
+function carriedNow999(location) {
+  const own = carriedSubstrate(character, CONTENT.items, activeCompanions(character, CONTENT.companions)), others = othersOnMe999(), hold = holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items });
+  return { carried: Math.max(-1, Math.min(1, own + othersSum(others))) + hold, alone: own + hold, others };
+}
+/** §6.2: the one line, beside a choice that uses a craft and under a craft's row in a fight. Empty when nothing carried moves it by `adviceAt`. */
+function auraLineHtml998(abId) {
+  try {
+    const ab = abId && CONTENT.substrateModel ? fullCatalog()[abId] : null; if (!ab) return "";
+    const x = auraCtx998(); if (!x.sources.length) return "";
+    const adv = auraAdvice(ab, character, x.sources, x), l = auraLine(adv); if (!l) return "";
+    const about = x.sources.find(s => s.id === (l.tap?.id || adv.stuck?.[0]?.id)), party = myGroup1100();   // ⛔ CCODE-1100 (§6.4): and who else it touches
+    const said = about && party.length > 1 ? othersSaid(othersMoved(about, x.sources, party, character.id, fullCatalog(), { ground: x.ground, dials: x.dials }), about.on) : "";
+    return `<div class="aura-advice hint" style="text-transform:none;margin:2px 0 4px">${esc(l.text)}${said ? ` ${esc(said)}` : ""}${l.tap ? ` <button class="opt aura-tap" data-aura-tap="${esc(l.tap.id)}">${l.tap.to === "wake" ? "Wake it" : "Still it"}</button>` : ""}</div>`;
+  } catch (err) { console.warn("[aura]", err?.message); return ""; }
+}
+/** §6.2: on the switch itself, what this one does to their crafts here. */
+function auraHereHtml998(srcId) {
+  try {
+    if (!CONTENT.substrateModel) return "";
+    const x = auraCtx998(), src = x.sources.find(s => s.id === srcId); if (!src) return "";
+    const crafts = (character.abilities || []).map(a => fullCatalog()[a?.abilityId || a?.id]).filter(Boolean);
+    const party = myGroup1100(), moved = party.length > 1 ? othersMoved(src, x.sources, party, character.id, fullCatalog(), { ground: x.ground, dials: x.dials }) : [];   // ⛔ CCODE-1100 (§6.4)
+    return `<div class="aura-here hint" style="text-transform:none">${esc(hereSaidWith(auraHere(src, crafts, character, x.sources, x), moved))}</div>`;
+  } catch (err) { console.warn("[aura]", err?.message); return ""; }
+}
+/** A tap writes the record the switches write, and the odds redraw. */
+function wireAuraTaps998(root = document) {
+  for (const btn of root.querySelectorAll("[data-aura-tap]")) btn.onclick = (e) => { e.stopPropagation(); const x = auraCtx998();
+    if (flipAura(character, { id: btn.dataset.auraTap }, x.sources)) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {}); } };
+}
+/* ═════ ⛔ CCODE-997 (§33.4) · THE NEXT STORY RISES FROM THE LAST ONE'S ENDING ═════
+ * Their own story's quest is over (an ending closed its arc, or the quest is done): the next arc is asked for once, with what the last one left, and only
+ * with the author's key. A fallback is never taken for an answer; the old one stays until a real one comes. At most SLOW.tries asks for one ending. */
+async function nextArc997() {
+  const c = character, pb = c?.plotBoard; if (!c || !pb || _fireTestDry || !getApiKey()) return;   // a fire test's copy never asks
+  const pa = c.personalArc, left = arcEnded(c, ownStoryQuest(c), pa ? arcFateOf(c, pa.arcId) : null); if (!left) return;
+  const ask = pb.nextArc?.for === left.id ? pb.nextArc : (pb.nextArc = { for: left.id, tries: 0 });
+  if (ask.tries >= SLOW.tries || (ask.at && Date.now() - ask.at < 180000)) return;   // one ask in flight: its time is on the board, not in a module variable (§306)
+  ask.tries++; ask.at = Date.now();
+  try {
+    const round = arcRound(c), { system, user } = buildPersonalArcPrompt(c, { ratingLine: ratingLineForGM(), locations: CONTENT.locations, before: beforeLines(left) });
+    const raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system });
+    const arc = sanitizePersonalArc(raw, c, { locations: CONTENT.locations, round });
+    if (arc?.premise && !isFallbackArc(arc) && c === character && c.personalArc === pa) {
+      if (arc.id === pa.id) arc.id = `${arc.id}-${round}`;
+      keepArcPast(c, left, { day: storyDay() }); c.personalArc = arc; delete pb.nextArc;
+      saveCharacter(c);
+    }
+  } catch (err) { console.warn("[next story]", err?.message || err); }
+}
+/* ═════ ⛔ CCODE-996 (§33.3, §33.6 issue 5) · AN EMERGENCY IS A RECORD, AND IT STAYS OPEN ═════
+ * engine/emergency.js keeps it on the board. Handled is a finish (medium); lost has changed something through the record already, and says what. */
+function emergencyClosed996(c, turn = null) {
+  if (!c) return null;
+  const day = readClock(character.clock).day;
+  if (c.how === "handled") return landFinish(character, { key: `emergency:${character.plotBoard?.beat ?? 0}:${c.what}`, kind: "emergency", size: finishSize({ kind: "emergency" }), what: `${character.name} dealt with it: ${c.what}`,
+    card: { took: { coin: {}, goods: [], crossed: [], gaveUp: [], days: null, beats: null, hurt: 0 }, paid: [] } }, { day });
+  if (turn && c.lost) turn.narration = `${String(turn.narration || "").trimEnd()}\n\n*⚠ ${c.what}: it was lost. ${c.lost[0].toUpperCase()}${c.lost.slice(1)}.*`;   // what losing changed, said where the telling is
+  return null;
+}
+/** The fight an emergency opened has ended: won is handled; anything else lost, and the fight has already cost what it cost. */
+function emergencyFightEnded996(outcome) {
+  const e = character?.plotBoard?.emergency; if (!e?.fight) return null;
+  return emergencyClosed996(closeEmergency(character, FOE_WON995.has(outcome) ? "handled" : "lost", { day: readClock(character.clock).day, paid: true }));
+}
+/** The alarm: mine, or a member's at my table. At a table it rides the beat's own write. */
+function alarmHtml996() {
+  const mine = character?.plotBoard?.emergency, theirs = !mine ? wholeParty()?.alarm || sharedScene?.alarm || null : null;
+  const said = mine ? alarmSaid(mine) : theirs && theirs.by !== character?.id ? alarmSaid(theirs, theirs.name) : "";
+  return said ? `<div class="emergency-alarm" role="alert" style="margin:6px 0;padding:8px 10px;border:1px solid #b33;border-radius:8px;font-weight:600">${esc(said)}</div>` : "";
+}
+const alarmOn996 = s => { const e = character?.plotBoard?.emergency; if (e) return { ...s, alarm: { by: character.id, name: character.name, what: e.what, ...(e.by ? { by2: e.by } : {}), stake: e.stake, left: e.left, at: new Date().toISOString() } };
+  if (s?.alarm?.by === character?.id) { const { alarm, ...rest } = s; return rest; } return s; };
+/** Somebody on record beaten is a finish: medium, and a great figure large. */
+function foeFinish995(who) {
+  const ws = character.worldState, great = !!(ws && legendOfPerson(who, worldRoster(ws, CONTENT) || [])), size = finishSize({ kind: "foe", great, named: true });
+  if (!size) return null;
+  const pb = character.plotBoard || {}, hp = Number(character.health), hurt = Number.isFinite(pb.hp) && Number.isFinite(hp) && pb.hp > hp ? pb.hp - hp : 0, day = readClock(character.clock).day;
+  const card = { took: { hurt, coin: {}, goods: [], crossed: [], gaveUp: [], days: null, beats: null }, paid: [] };
+  const f = landFinish(character, { key: `foe:${who.id}:${day}`, kind: "foe", size, what: `${character.name} beat ${who.name}`, card,
+    brief: pictured(size) ? finishBrief(card, { who: character.name, title: `the fight with ${who.name}` }) : null }, { day });
+  if (f && pictured(size)) keepCard995(f.key, cardSaid995(f, card));
+  return f;
+}
 function maybeWorldPressure(turn, resolution) {
   const woveEncounter = !!pendingWeave; // SNG-075 just set one → the world already acted this beat
   const questChanged = !!(turn?.questUpdates?.length || turn?.stateOps?.length);
@@ -17832,6 +18337,7 @@ function maybeWorldPressure(turn, resolution) {
   if (sceneState?.intense || sceneState?.intimate) return;
   if (tenderIntent(resolution)) return;
   quietTurns++;
+  if (pushedThisBeat991) return;   // ⛔ CCODE-992 (§33.6 issue 2, edge 2): no push of either kind on the beat after a push
   const tier = pressureTier(quietTurns, pressureStreak);
   if (tier <= 0) return;
   const loc = hereNow();
@@ -21131,6 +21637,7 @@ function paintRegionMap(regionId) {
     const pr692 = base.toScreen(Number(l692.movedFrom.longitude), Number(l692.movedFrom.colatitude) - 90, W, H);
     if (pr692 && Number.isFinite(pr692.x)) drawStateMark(ctx, "trace", pr692.x, pr692.y, 6);
   }
+  const fallen978 = fallenAtPlaces();   // ⛔ CCODE-978 (Aevi's P165): where a legend fell, as the globe marks it (CCODE-962)
   for (const m of marks416) {
     // ✅ M2 (CCODE-711): the one place-reader, so a place made in play has a row and a kind (a minted place's label floated over nothing)
     const meta = mapPlace(_terrain, locs692, m.id, { kinds: CONTENT.locationKinds?.kinds }) || {};
@@ -21146,6 +21653,7 @@ function paintRegionMap(regionId) {
     }
     if (m.heard && m.view?.mark) drawStateMark(ctx, m.view.mark, m.p.x, m.p.y, m.id === here ? 9 : 7);
     if (m.heard && m.view?.mending) drawStateMark(ctx, "mending", m.p.x, m.p.y, m.id === here ? 9 : 7);   // ✅ Part R · R2: under repair
+    if (m.heard && fallen978.has(m.id)) { ctx.save(); ctx.fillStyle = "#d9c6c6"; ctx.font = "10px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText("☠", m.p.x - 7, m.p.y - 5); ctx.restore(); }   // CCODE-978
     /* ✅ AEVI (ruling 2): THE FOUR SPREADING PLACES — *"the Blaze, the Churn Edge, the Scouring, the Ceaseless get a dashed,
      * outward-hatched edge."* The mark itself is where it is; the edge is the spreading. */
     if (isSpreading(m.id, CONTENT)) {
@@ -21780,6 +22288,136 @@ async function loadTerrain() {
 
 /** ✅ I (CCODE-727): what the globe calls a pin — its name once the character has heard of it, the card's own words until then. */
 /** AEVI 12-12 (P34): the other players' characters, nearest first. */
+// ═══ ⛔ CCODE-989 — MEET UP (P39, `po/SPEC_meet_up.md` §2 steps 1 to 3). The engine is `invitations.js`; this is the asking, the letter and the answer. ═══
+/** This character's own days to a place, by the ways their plan would offer: 0 where they stand, null where no way goes. */
+function meetDaysTo(id) {
+  const here = character?.currentLocationId, L = CONTENT.locations || {};
+  if (!id || !here || !L[id]) return null;
+  if (id === here) return 0;
+  const p = journeyPlanFor(id);
+  if (p?.options?.length) return Math.min(...p.options.map(o => Number(o.days)).filter(Number.isFinite));
+  const w = walkingDays(L[here], L[id]);
+  return Number.isFinite(w) && w < 1 ? w : null;   // a step, not a journey
+}
+/** Road days from here to the nearest place people live: 0 in one. What a letter waits on. */
+function townDays989(locId = character?.currentLocationId) {
+  const L = CONTENT.locations || {};
+  if (!L[locId]) return null;
+  if (L[locId].communityId) return 0;
+  try { const { dist } = roadDistances(locId, L, { character, content: CONTENT }), ds = Object.entries(dist || {}).filter(([id]) => L[id]?.communityId).map(([, d]) => d); return ds.length ? Math.min(...ds) : null; } catch { return null; }
+}
+/** A meeting agreed gets its line in Still to come, once. */
+function meetLinesOn(ch = character) {
+  for (const m of ch?.meetups || []) if (m?.state === "agreed" && !m.coming) {
+    const r = addComing(ch, { text: `Meet ${m.with?.name || "them"} at ${m.place?.name || "the place agreed"}`, due: "when you are both there" }, { day: absoluteWorldDay() });
+    m.coming = r?.entry?.id || "noted";
+  }
+}
+/** After each read of the shared file: letters noted on this character's own days, and lines for meetings agreed. */
+function meetTick989() {
+  if (!character) return;
+  const n = noteLetters(character, sharedInvites, { day: readClock(character.clock).day, townDays: townDays989() }), had = (character.meetups || []).filter(m => !m.coming).length;
+  meetLinesOn(character);
+  if (n || had) saveCharacter(character);
+}
+/** ⛔ CCODE-990: is this character, or another by their card, at a meeting place? The town's grain, as "here" is everywhere (`whereOf`). */
+function atMeetPlace990(placeId, where = null) {
+  const L = CONTENT.locations || {}, w = where || whereOf(character, L), p = whereOf({ currentLocationId: placeId }, L);
+  return !!w && !!placeId && (w.locationId === placeId || (!!p && !!w.settlementId && w.settlementId === p.settlementId));
+}
+/** ⛔ CCODE-990 (§2 steps 5 and 6, §2.2): arriving, waiting, leaving and meeting, each tick. Leaving before the other came goes on the shared record. */
+function meetWatch990() {
+  if (!character?.meetups?.length) return;
+  const me = character, cards = sharedTravelers.index?.travelers || {};
+  const changed = meetWatch(me, { atPlace: id => atMeetPlace990(id), theyAt: (cid, id) => !!cards[cid]?.where && atMeetPlace990(id, cards[cid].where),
+    metWith: cid => { const w = wholeParty(); return !!w?.party?.some(p => p.characterId === cid) && !!w?.party?.some(p => p.characterId === me.id); },
+    left: m => theirLeaving(sharedInvites, m), toward: me.journey?.underway ? me.journey.destName : (CONTENT.locations?.[me.currentLocationId]?.name || null) });
+  for (const { m, now } of changed) {
+    if (now === "left") noteMeetLeft(m.id, me, { waited: m.left?.waited || 0, toward: m.left?.toward || null }).then(s => { if (s) sharedInvites = s; }).catch(err => console.warn("[meet] leaving not noted:", err?.message));
+    if (now === "met" && m.coming) settleComing(me, { op: "came", id: m.coming, kept: "kept" }, { day: absoluteWorldDay() });
+  }
+  if (changed.length) saveCharacter(me);
+}
+const meetDays989 = (d) => (d == null ? "?" : d < 0.5 ? "a short walk" : `${Math.round(d) || 1} day${Math.round(d) === 1 || d < 1.5 ? "" : "s"}`);
+/** ⛔ ASKING (§2 step 1): where we could meet, by this character's own days; nothing of the route goes. Carried by somebody this character knows, or as a letter. */
+async function askToMeetUp(cardId) {
+  document.getElementById("help-pop")?.remove();
+  const card = sharedTravelers.index?.travelers?.[cardId];
+  if (!card || !character) return;
+  const L = CONTENT.locations || {}, here = character.currentLocationId, there = await takeInTheirPlace(card).catch(() => null);
+  const gates = (character.knownPlaces || []).filter(id => isNetworkGate(L[id]) || (L[id]?.gateYardId && isNetworkGate(L[L[id].gateYardId])));
+  let between = []; try { between = there ? (roadRoute(here, there, L, { character, content: CONTENT })?.path || []).slice(1, -1) : []; } catch { between = []; }
+  const places = meetPlaces({ hereId: here, thereId: there, gates, between, hubId: hubWaygate(L)?.id || null, locations: L, daysTo: meetDaysTo });
+  const carriers = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name && n.nameUnknown !== true && n.nameRevealed !== false && !/dead|deceased/i.test(String(n.status || "")))
+    .map(([id, n]) => ({ id, name: n.name })).sort((x, y) => String(x.name).localeCompare(String(y.name)));
+  const pop = document.createElement("div");
+  pop.id = "help-pop"; pop.className = "help-overlay";
+  pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Meet up" style="max-height:min(86vh,720px); overflow-y:auto">
+    <div class="whois-head">Meet up with ${esc(card.name)}</div>
+    ${!places.length ? `<div class="insight">None of your roads reach anywhere you could meet ${esc(card.name)} yet.</div>` : `
+    <p class="hint">Where you could meet, and how long each would take you. ${esc(card.name)}'s game adds their own days, and shows them the three where the slower of you gets there soonest.</p>
+    <ul class="meet-places">${places.map(p => `<li>${esc(p.name)}: ${esc(meetDays989(p.days))} for you</li>`).join("")}</ul>
+    <label class="hint" for="meet-carrier">Carried by</label>
+    <select id="meet-carrier" style="width:100%;margin-bottom:8px"><option value="">A letter (it takes a few of their days to arrive)</option>${carriers.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>
+    <label class="hint" for="meet-line">In your words (optional)</label>
+    <textarea id="meet-line" rows="3" maxlength="280" style="width:100%;box-sizing:border-box" placeholder="What ${esc(character.name)} would want said"></textarea>
+    <p class="hint">Somebody you name carries it if ${esc(card.name)} knows them too; if not, it comes as a letter. Nothing of your route goes, only the places and your days.</p>`}
+    <div class="help-foot">${places.length ? `<button class="btn" id="meet-send">Send word</button>` : ""}<button class="btn secondary" id="help-close">Close</button></div>
+  </div>`;
+  document.body.appendChild(pop);
+  const close = () => pop.remove();
+  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  document.getElementById("help-close").onclick = close;
+  const send = document.getElementById("meet-send");
+  if (send) send.onclick = async () => {
+    const c = carriers.find(r => r.id === document.getElementById("meet-carrier").value) || null;
+    const inv = makeMeet({ from: { id: character.id, name: character.name, playerKey: profile?.playerKey || null }, to: { id: card.id, name: card.name }, carrier: c, places, hereId: here,
+      townDays: townDays989(), worldDay: absoluteWorldDay(), line: document.getElementById("meet-line").value });
+    if (!inv) return;
+    send.disabled = true; send.textContent = "Sending…";
+    try { sharedInvites = await sendInvitation(inv) || sharedInvites; }
+    catch (err) { send.disabled = false; send.textContent = "Send word"; alert(syncErrorMessage("The word did not go")); return; }
+    close();
+    renderPlay(character.activeScene?.lastTurn || null, { aside: c ? `${c.name} will carry word to ${card.name}.` : `Your letter is on its way to ${card.name}.` });
+  };
+}
+/** ⛔ ANSWERING (§2 step 3): this character's own days to the places offered, three shown with both counts; one chosen, or not now. */
+async function answerWhereToMeet(id) {
+  document.getElementById("help-pop")?.remove();
+  const inv = incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).find(i => i.id === id);
+  if (!inv) return;
+  const choices = meetChoices(inv, { daysTo: meetDaysTo, known: character.knownPlaces || [], hubId: hubWaygate(CONTENT.locations || {})?.id || null });
+  const pop = document.createElement("div");
+  pop.id = "help-pop"; pop.className = "help-overlay";
+  pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Where to meet" style="max-height:min(86vh,720px); overflow-y:auto">
+    <div class="whois-head">Where to meet ${esc(inv.fromName)}</div>
+    ${inv.line ? `<p class="hint">"${esc(inv.line)}"</p>` : ""}
+    ${choices.length ? `<p class="hint">Where the slower of you gets there soonest. The first one there goes on playing until the other arrives.</p>
+      ${choices.map(c => `<button class="opt" type="button" data-meet-at="${esc(c.id)}" style="display:block;width:100%;margin-bottom:6px">${esc(c.name)}: ${esc(meetDays989(c.mine))} for you, ${esc(meetDays989(c.theirs))} for ${esc(inv.fromName)}</button>`).join("")}`
+      : `<div class="insight">None of the places ${esc(inv.fromName)} offered can be reached from where you are yet.</div>`}
+    <div class="help-foot"><button class="btn secondary" id="meet-no">Not now</button><button class="btn secondary" id="help-close">Close</button></div>
+  </div>`;
+  document.body.appendChild(pop);
+  const close = () => pop.remove();
+  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  document.getElementById("help-close").onclick = close;
+  const by = inv.carrierName && knowsCarrier(character, inv) ? ` through ${inv.carrierName}` : "";
+  document.getElementById("meet-no").onclick = async () => {
+    try { sharedInvites = await answerMeet(id, null, character) || sharedInvites; } catch { alert(syncErrorMessage("Your answer did not go")); return; }
+    close(); saveCharacter(character);
+    renderPlay(character.activeScene?.lastTurn || null, { aside: by ? `You send word back${by}: not now.` : "You write back: not now." });
+  };
+  for (const b of pop.querySelectorAll("[data-meet-at]")) b.onclick = async () => {
+    const c = choices.find(x => x.id === b.dataset.meetAt);
+    if (!c) return;
+    b.disabled = true;
+    try { sharedInvites = await answerMeet(id, c, character) || sharedInvites; } catch { b.disabled = false; alert(syncErrorMessage("Your answer did not go")); return; }
+    agreeMeet(character, { id: inv.id, withId: inv.fromCharacterId, withName: inv.fromName, place: { id: c.id, name: c.name }, myDays: c.mine, theirDays: c.theirs, day: absoluteWorldDay() });
+    meetLinesOn(character); saveCharacter(character); close();
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You send word back${by || " by letter"}: ${c.name}. That's ${meetDays989(c.mine)} for you and ${meetDays989(c.theirs)} for ${inv.fromName}. It's in Still to come.` });
+  };
+}
+
 function otherTravelersNear(opts = {}) {
   try { return travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name,
     fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, ...opts }); } catch { return []; }
@@ -23321,6 +23959,11 @@ function wireMapTierBar() {
  * these surfaces would silently start placing cards at the wrong zoom.
  * @param extra  optional {label, onClick} for one more button — W7's "Show on region map"
  */
+/** ⛔ CCODE-978 (Aevi's P165, F397's other half): where the legends fell, by place id → their names. The globe drew it (CCODE-962); the region map, which the Map
+ *  button opens, and the place card didn't. One reader for all three. */
+function fallenAtPlaces() {
+  try { return fallenMarks(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx())); } catch { return new Map(); }
+}
 function closePlaceCard() {
   const el = document.getElementById("place-card");
   if (el) { el.hidden = true; el.innerHTML = ""; el.classList.remove("sheet"); }
@@ -23496,6 +24139,7 @@ function placeCardHTML(selectedId) {
         ${(l.dangerLevel | 0) >= 1 ? `<span class="rep-band danger-chip dl${Math.min(5, l.dangerLevel | 0)}">${esc(dangerLabel(Math.min(5, l.dangerLevel | 0)))}</span>${infoDot("world.danger")}` : `<span class="rep-band trusted">safe</span>`}
         ${visited ? (() => { const d = locationDensity(l, CONTENT.substrateModel); if (d == null) return ""; const lab = d < 0.34 ? "thin lattice" : d > 0.66 ? "dense lattice" : "even lattice"; return `<span class="rep-band" title="How much power is in the ground here: ${Math.round(d * 100)}% (the lattice). Continuous crafts work best where there is a lot of it, Returned crafts where there is little.">${lab}</span>`; })() : ""}
         ${l.id === here ? `<span class="rep-band trusted">you are here</span>` : ""}
+        ${(() => { const fell = known ? fallenAtPlaces().get(l.id) || [] : []; return fell.length ? `<span class="rep-band" title="A legend died here">☠ ${esc(fell.length > 2 ? `${fell.slice(0, 2).join(", ")} and ${fell.length - 2} more` : fell.join(" and "))} fell here</span>` : ""; })()}
         ${/* ═════ SNG-679 S5 · WHAT STATE THIS PLACE IS IN, IF ANYTHING HAS HAPPENED TO IT ═════
              ✅ ERIK: *"Every single thing that exists needs to be able to be added, damaged, ruined, moved, etc
              by the game."* ⛑ THE WORD IS THE WORLD'S, from `mapStates.words`, never composed here: a place
@@ -24118,6 +24762,21 @@ function islandLine(abilityId) {
 }
 
 /** THE WORLD'S MAP (§27.5): every craft, no character, from the Library. The same island, with the "world" lens and no Learn. */
+/** [Aevi] 2026-12-17, at Erik's word ("please put this into the game replacing the current energy prototype"). The skill glass is one built page,
+ *  `skill_glass.html` (source and build: po/ref/skill_glass/). It is shown in a frame and handed the character at the table: what they hold, and
+ *  what `canLearnAbility` says they can learn now (the wheel's `reachable`, the one gate). With no character it opens on its own stand-in.
+ *  ⚠ NOT YET REVIEWED: Q61. The older map (`renderEnergyMapWorld`) and its checks are untouched and still reachable from the Library. */
+function renderSkillGlass(back = () => renderLibrary()) {
+  chrome(`<div class="screen screen-ground">
+    <iframe id="skill-glass" src="skill_glass.html" title="The world in a glass" style="width:100%; height:calc(100vh - 150px); min-height:520px; border:0; border-radius:12px; background:#05060d"></iframe>
+    <button class="btn secondary" id="glass-back" style="margin-top:10px">Back</button>
+  </div>`);
+  const fr = document.getElementById("skill-glass");
+  fr.addEventListener("load", () => { if (!character) return;
+    try { const m = buildWheelModel(character); fr.contentWindow.postMessage({ type: "glass:character", name: character.name, mine: m.nodes.filter(n => n.owned).map(n => n.id), next: m.nodes.filter(n => n.reachable && !n.owned).map(n => n.id) }, location.origin); }
+    catch (e) { console.warn("skill glass: the character was not handed over", e); } });
+  document.getElementById("glass-back").onclick = back;
+}
 function renderEnergyMapWorld(back = () => renderLibrary()) {
   const cat = CONTENT.abilities || {};
   if (!CONTENT.traditionIndex || !islandCfg().traditions) { back(); return; }
@@ -24989,7 +25648,10 @@ function renderLevelUp(status = "") {
         poolCosts.push({ name: ab.name, cost: Number(cost) });
         const of = domainVerdict(ab).band, mine = !!ownPeople && String(abilityTradition(ab) || "").toLowerCase() === ownPeople;
         const whose = mine ? `THEIR OWN PEOPLE'S${of === "primary" ? "" : ", though not their strongest domain"}` : of === "primary" ? "their strongest domain, NOT their own people's" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
-        const hand = handFor(character, craftRollsOf(ab)), rolls = hand ? `rolls ${plainId(hand.name)} ${hand.value}${hand.side === "weak" ? ", WEAK for them" : hand.side ? ", strong for them" : ""}` : "rolls —";   // CCODE-830
+        const hand = handFor(character, craftRollsOf(ab)), said = (h) => `${plainId(h.name || h.sub)} ${h.value}${h.side === "weak" ? ", WEAK for them" : h.side ? ", strong for them" : ""}`;   // CCODE-830
+        // ⛔ CCODE-976 (Aevi's P172): verb by verb when its verbs roll on different hands, first verb first, and the chance its first verb lands here
+        const hands = handsFor(character, craftRollsOf(ab)), here = (() => { try { return craftChanceHere(ab, null)?.chance; } catch { return null; } })();
+        const rolls = (hands.length > 1 ? `rolls ${hands.map(h => `${h.verbs.length ? `${h.verbs.map(plainId).join(", ")}: ` : ""}${said(h)}`).join("; ")}` : hand ? `rolls ${said(hand)}` : "rolls —") + (Number.isFinite(here) ? ` · ${here}% here` : "");
         return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
@@ -27763,6 +28425,8 @@ function renderInventoryScreen(openName = null) {
 
 // ---------- quest detail ----------
 
+/** F417: the giver as a person, when the record holds their id ("aubade-rondel-ferryman"). */
+const questGiverSaid = (q) => character?.npcRegistry?.[giverRegistryId(character?.npcRegistry, q?.giver)]?.name || String(q?.giver || "");
 function renderQuestDetail(questId, guidance = null, loading = false) {
   const q = myQuests().find(x => x.id === questId);
   if (!q) { renderPlay(character.activeScene?.lastTurn || null, {}); return; }
@@ -27772,7 +28436,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
     <h2 style="margin-top:4px">${esc(q.title)}</h2>
     <p class="map-details-desc">${esc(q.summary)}</p>
     ${q.kind === "journey" && q.status === "active" && character.journey?.id === q.id ? `<div style="margin:8px 0"><button class="btn" id="quest-journey-go">${character.journey.underway ? "Take up the road to" : "Set out for"} ${esc(character.journey.destName)}</button> <button class="btn secondary" id="quest-journey-stay">${character.journey.underway ? "End the journey here" : "Stay"}</button></div>` : ""}
-    <div class="hint">${q.giver ? `From ${esc(q.giver)} · ` : ""}started ${String(q.startedAtDay ?? "").trim() ? "Day " + esc(String(q.startedAtDay).trim()) : q.startedAt ? "on " + esc(new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
+    <div class="hint">${q.giver ? `From ${esc(questGiverSaid(q))} · ` : ""}started ${String(q.startedAtDay ?? "").trim() ? "Day " + esc(String(q.startedAtDay).trim()) : q.startedAt ? "on " + esc(new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
     ${q.giverEntityId && character.codex?.topics?.[q.giverEntityId] ? `<button class="codex-link" data-questgiver="${esc(q.giverEntityId)}" style="margin-top:6px">◈ ${esc(character.codex.topics[q.giverEntityId].label)} in Codex</button>` : ""}
     ${q.progress?.length ? `<div style="margin-top:12px"><h3 class="codex-title" style="font-size:15px">The story so far</h3>${q.progress.map(p => `<div class="codex-fact">${esc(p)}</div>`).join("")}</div>` : ""}
     <div style="margin-top:14px">
@@ -27974,6 +28638,7 @@ async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
   const day = readClock(character.clock).day;
   const r = resolveStructuredQuest(character, q.id, outcomeId, questResolveCtx());
   if (r.ok) {
+    try { landQuestFinish995(q, o, r); } catch (err) { console.warn("[finish]", err?.message || err); }   // ⛔ CCODE-995: an ending taken is a finish
     saveCharacter(character);
     const say = a => a.type === "world_event" ? "a ripple spreads through the world"
       : a.type === "disposition" ? `${traditionLabel(a.people).replace(/^The /, "the ")} feel ${a.delta >= 0 ? "warmer" : "colder"} toward you`
@@ -28036,6 +28701,7 @@ function renderStructuredQuestDetail(q) {
       const left = dl.day - absoluteWorldDay();
       return `<div class="quest-deadline hint" style="margin-top:6px;text-transform:none">${left > 0 ? `<strong>${left} day${left === 1 ? "" : "s"}</strong> left.` : "<strong>The time for this has run out.</strong>"}</div>`; })()}
     ${resolved ? `<div class="quest-outcome-banner"><strong>Outcome:</strong> ${esc(q.outcomeName || "resolved")}</div>` : ""}
+    ${(() => { const c = resolved ? character.plotBoard?.cards?.[`quest:${q.id}`] : null; return c ? `${c.picture && !artOff() ? `<div class="moment-art"><img src="${esc(c.picture)}" alt="" data-lightbox="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ""}${finishCardHtml995(c)}` : ""; })()}   ${/* CCODE-995: the finish's picture and card */""}
     <h3 class="codex-title" style="font-size:15px;margin-top:16px">Stages</h3>
     ${q.stages.map(stageRow).join("")}
     ${/* CCODE-762 (Aevi's Session 8): at the decision the ways through are behind you, and the endings below say the same things again as buttons */""}
@@ -28048,11 +28714,11 @@ function renderStructuredQuestDetail(q) {
     ${atDecision ? `<h3 class="codex-title" style="font-size:15px;margin-top:16px">Resolve — decide what the truth is for</h3>
       <div class="hint" style="margin-bottom:8px">Every stage is behind you. Every ending is a real ending — what you choose changes the world durably, and you'll be able to go back and see it.</div>
       ${/* ⛔ CCODE-459: THE DECISIONS ALREADY TAKEN HAVE SHUT SOME OF THESE DOORS, and a door a decision shut
-            is not offered. ⚠️ Nor is it LISTED as shut — naming an ending you can no longer reach is a spoiler
-            for a quest you are still inside. The engine refuses a closed ending too; this is the courtesy, not
-            the gate. */""}
-      ${outcomeAvailability(q).open.map(o => { const oimg = imagesEnabled() ? ensureQuestArt(o.imagePrompt, `quest-${q.id}-out-${o.id}`) : null; return `<button class="opt quest-outcome-btn" data-outcome="${esc(o.id)}" style="display:block;width:100%;text-align:left;margin:4px 0">
-        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(endingHint(q, o))}</div></button>`; }).join("")}`
+            is not offered. The engine refuses a closed ending too; this is the courtesy, not the gate.
+            ⛔ CCODE-993 (§33.5): AND WHAT YOU DIDN'T EARN SHOWS, SHUT, with the reason, after the ones you can take. This reverses 459's
+            "nor is it listed": the spec's rule is that a player learns what they do along the way matters by seeing what it would have opened. */""}
+      ${outcomeAvailability(q, character).open.map(o => { const oimg = imagesEnabled() ? ensureQuestArt(o.imagePrompt, `quest-${q.id}-out-${o.id}`) : null; return `<button class="opt quest-outcome-btn" data-outcome="${esc(o.id)}" style="display:block;width:100%;text-align:left;margin:4px 0">
+        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(endingHint(q, o))}</div>${linesHtml994(q, o)}</button>`; }).join("")}${outcomeAvailability(q, character).closed.map(o => `<div class="opt quest-outcome-shut" aria-disabled="true" style="display:block;width:100%;opacity:.45;cursor:default;margin-top:6px"><strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.why || "")}</div></div>`).join("")}`
     : !resolved ? `<div class="hint" style="margin-top:16px">This isn't finished yet. Play it — the stages close as you actually do them, and the endings appear when you reach the decision.</div>`
     : `<h3 class="codex-title" style="font-size:15px;margin-top:16px">What you did</h3>
       ${(() => {
@@ -28105,7 +28771,7 @@ function renderQuestLog() {
   const stageLabel = x => { if (!x.structured) return x.progress?.length ? x.progress[x.progress.length - 1] : x.kind === "journey" && x.status !== "active" ? (x.status === "completed" ? "You arrived." : "Set down before it was walked.") : x.summary;
     const s = x.stages?.[x.stageIndex] || x.stages?.[x.stages.length - 1]; return x.status === "active" ? (s?.objective || "resolve") : (x.outcomeName || x.summary || ""); };
   const row = x => `<button class="quest quest-click" data-quest="${esc(x.id)}" style="display:block;width:100%;text-align:left;margin:3px 0">
-      <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(x.giver)}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
+      <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(questGiverSaid(x))}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
       <div class="quest-note">${esc(stageLabel(x))}</div>${thingsGoneHtml(x)}</button>`;
   const section = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(row).join("")}</div>` : "";
   // SNG-065/SNG-112: authored quests startable HERE — giver present, at/adjacent to the quest's place, or thread already touched (not bare region).
@@ -28168,7 +28834,9 @@ function chronicleViewCtx(character) {
     .map(s => ({ who: s.kind === "people" ? traditionLabel(s.holderId) : (CONTENT.locations?.[character.currentLocationId]?.name || s.holderId), band: s.band }));
   const dshape = traditions.map(traditionLabel).join(" · ");
   const aim = character.bio?.currentAim || character.bio?.motivation || "";
-  const arc = `${aim ? aim + " — " : ""}${dshape}`.trim();
+  // ⛔ CCODE-980 (§33.8 step 0, item 1): the Chronicle takes the line when their own story has closed
+  const pa980 = character.personalArc, f980 = pa980 ? arcFateOf(character, pa980.arcId) : null;
+  const arc = `${aim ? aim + " — " : ""}${dshape}${f980 ? ` · their own story, "${pa980.name || "their story"}", closed: ${f980.fate}${f980.note ? ` (${f980.note})` : ""}` : ""}`.trim();
   return { bonds, standing, arc, ratingLine: ratingLineForGM() };
 }
 
@@ -30164,7 +30832,8 @@ function renderChronicle() {
         if (pa && pa.premise) {
           const taken = (character.quests || []).find(q => q.arcId === pa.arcId);
           const stage = taken ? (pa.stages[taken.stageIndex] || pa.stages[pa.stages.length - 1]) : null;
-          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(storyText(pa.premise))}</p><div class="hint">${stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
+          const closed980 = arcFateOf(character, pa.arcId);   // ⛔ CCODE-980 (§33.8 step 0, item 1): the arc's view shows how it closed, and the note
+          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(storyText(pa.premise))}</p><div class="hint">${closed980 ? `Closed: ${esc(closed980.fate)}${closed980.note ? ` — ${esc(closed980.note)}` : ""}` : stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
         }
         return `<div class="chronicle-arc">${ctx.arc ? esc(ctx.arc) : "<span class='insight'>their path is still forming</span>"}</div>`;
       })()}
@@ -30502,13 +31171,15 @@ async function renderLibrary(catIdx = 0, entryId = null) {
       : entry.kind === "md" ? libMdToHtml(data) : loreToHtml(data, 0); }
   chrome(`<div class="screen screen-ground">
     <h2>📖 The Library <span class="hint" style="text-transform:none">— the world's guide, open to read</span></h2>
-    ${CONTENT.rules?.energyMap?.traditions ? `<button class="btn secondary lib-energy" id="lib-energy" title="Every craft in the world, set where its energy lives">✦ The energy map</button>` : ""}
+    <button class="btn secondary lib-energy" id="lib-glass" title="Every people's crafts, people and places, on the island they come from">✦ The world in a glass</button>
+    ${CONTENT.rules?.energyMap?.traditions ? `<button class="btn secondary lib-energy" id="lib-energy" title="Every craft in the world, set where its energy lives">✦ The older energy map</button>` : ""}
     <div class="library-cats">${LIBRARY_INDEX.map((c, i) => `<button class="lib-cat ${i === catIdx ? "on" : ""}" aria-pressed="${i === catIdx}" data-libcat="${i}">${esc(c.cat)}</button>`).join("")}</div>
     <div class="library-entries">${cat.entries.map(e => `<button class="lib-entry ${e.id === entry.id ? "on" : ""}" aria-pressed="${e.id === entry.id}" data-libentry="${esc(e.id)}">${esc(e.label)}</button>`).join("")}</div>
     <div class="library-body"><h3 class="lore-title">${esc(entry.label)}</h3>${body}</div>
     <button class="btn secondary" id="lib-back" style="margin-top:14px">Back</button>
   </div>`);
   for (const b of app.querySelectorAll("[data-libcat]")) b.onclick = () => renderLibrary(+b.dataset.libcat, null);
+  const libGlass = document.getElementById("lib-glass"); if (libGlass) libGlass.onclick = () => renderSkillGlass(() => renderLibrary(catIdx, entryId));   // [Aevi] 12-17, Erik: "put this into the game replacing the current energy prototype"
   const libEnergy = document.getElementById("lib-energy"); if (libEnergy) libEnergy.onclick = () => renderEnergyMapWorld(() => renderLibrary(catIdx, entryId));   // CCODE-850
   for (const b of app.querySelectorAll("[data-libentry]")) b.onclick = () => renderLibrary(catIdx, b.dataset.libentry);
   document.getElementById("lib-back").onclick = () => { if (character) renderPlay(character.activeScene?.lastTurn || null, {}); else renderRoster(); };
@@ -30631,7 +31302,7 @@ function sawHtml(rec) {
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {
   const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at, e.by && `${e.by} showed you`, e.holds === false ? "it won't hold" : e.holds && "it holds", e.fixed && "it can't be otherwise"].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by", never: "Never came" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
-  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(saidToYou(e.text, character)))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
+  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(saidToYou(onTheDay(e.text, e.d, storyDay()), character)))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
 }
 const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
 /** The nearest few, for the side of the play screen; the rest are on the quest log's page. */
@@ -30643,7 +31314,7 @@ function comingHtml({ most = 4, done = 0 } = {}) {
 /** One quiet line over the scene when something the character knows of is within half a day, so nobody sleeps through their own promise. */
 function nextUpHtml() {
   const now = storyHour(), n = comingShown(character, now).open.find(e => e.state === "due" || (e.state === "soon" && (() => { const x = character.toCome.find(t => t.id === e.id); return (x.by ? x.till : x.from) - now <= 12; })()));
-  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(saidToYou(n.text, character)))}</span></div>` : "";
+  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(saidToYou(onTheDay(n.text, n.d, storyDay()), character)))}</span></div>` : "";
 }
 
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.
@@ -31289,12 +31960,15 @@ function useItem(name) {
   const item = character.inventory.find(i => i.name === name || i.customName === name);
   if (!item) return;
   if (item.consumable) {
-    const fx = consumeItem(character, name);
+    // ⛔ CCODE-969 (Aevi's P170): a bag that holds several days is eaten a day at a time, and says what is left; anything else is used whole, as before
+    const day = eatADayFrom(character, item, CONTENT.rules, CONTENT.items || {});
+    const fx = day ? day.fx : consumeItem(character, name);
     saveCharacter(character);
     const parts = [];
     if (fx?.health) parts.push(`${fx.health > 0 ? "+" : ""}${fx.health} health`);
     if (fx?.energy) parts.push(`${fx.energy > 0 ? "+" : ""}${fx.energy} energy`);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `You use the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}.` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: day ? `You eat a day's worth of the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}; ${day.daysLeft ? `${day.daysLeft} ${day.daysLeft === 1 ? "day" : "days"} left in it` : "that was the last of it"}.`
+      : `You use the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}.` });
   } else {
     openUseIntent(item); // SNG-114: a non-consumable's use is a scene action WITH intent, not a canned sentence
   }
@@ -31350,7 +32024,7 @@ function itemCard(it, { open = false, toggleAttr = "data-item-toggle", showPin =
       </div>` : ""}
       ${it.derived?.length ? `<div class="item-tags">split into: ${it.derived.map(esc).join(", ")}</div>` : ""}
       ${(() => { const c = chargeOf(it, CONTENT.items || {}); if (!c) return ""; const on = it.active !== false;   // ⛔ CCODE-444: a well or sink, and its switch
-        return `<div class="item-charge">${c > 0 ? "A well" : "A sink"}: it ${c > 0 ? "thickens" : "thins"} the ground wherever you carry it, by ${Math.abs(c)}. <strong>${on ? "On" : "Off"}.</strong> <button class="opt" data-item-charge="${esc(it.name)}">${on ? "Switch it off" : "Switch it on"}</button></div>`; })()}
+        return `<div class="item-charge">${c > 0 ? "A well" : "A sink"}: it ${c > 0 ? "thickens" : "thins"} the ground wherever you carry it, by ${Math.abs(c)}. ${canStill({ kind: "item", def: { ...((it.id && CONTENT.items?.[it.id]) || {}), ...it } }, auraDials(CONTENT.rules)) ? `<strong>${on ? "On" : "Off"}.</strong> <button class="opt" data-item-charge="${esc(it.name)}">${on ? "Switch it off" : "Switch it on"}</button>` : `<strong>Always on.</strong> It has no switch: put it down to be rid of it.`}${auraHereHtml998(`item:${(character.inventory || []).indexOf(it)}`)}</div>`; })()}
       <div class="item-actions">
         <button class="opt" data-item-use="${esc(it.name)}">${it.consumable ? "Consume" : "Use in scene"}</button>
         ${/* SNG-251 §2a: the PLAYER-INITIATED evolution. Erik should not have to beg the GM to notice that
@@ -31715,6 +32389,7 @@ function sbPriceMove(allSkills, fog, st, sb) {
     const myAttr = Number((character.attributes || {})[s.attribute]) || 0;
     const mine = myAttr * 16 + ((s.rank ?? s.tier) || 1) * 5 + matchupBonus(s.function, theirFn, sb) - (gv?.chancePenalty || 0);   // DUEL §C.2: the rank term, not the tier · the ground
     const est = estimateExchange({ myStack: mine, theirStack, fogTier, counterCraft: counter, sb });
+    if (gv && where.others?.length && groundForDecl({ ...s, abilityId: s.id }, character, { content: CONTENT, location: where.location, carried: where.carriedAlone || 0, present: where.present || 0, meaningAura: where.meaningAura || 0 })?.chancePenalty !== gv.chancePenalty) gv.others = where.others.map(whoseOn);   // CCODE-999 (§6.4)
     if (gv && gv.chancePenalty) est.ground = gv;
     est.tip = est.show === "none"
       ? `Your senses do not reach this yet — read them first. ${counter ? "" : "A craft that counters what they are doing would also let you judge it."}`
@@ -31872,6 +32547,7 @@ function skillBattlePanel() {
           const vOdds = priceOf(v), vFin = finisherPotential(v, fullCatalog()[v.id], sb);
           return `<button class="btn secondary sb-skill${vOn ? " on" : ""}" data-sbskill="${vi}" title="${vOn ? "Deselect" : `Use ${esc(v.name)} as a ${esc(v.function)}`}">${vOn ? `<span class="sb-pick-n">${vPick + 1}</span> ` : ""}${esc(v.function)} <span class="cost">T${v.tier}${v.energyCost ? ` · ${v.energyCost}e` : ""}</span>${vOdds ? `<span class="sb-odds sb-odds-${vOdds.show}" title="${esc(vOdds.tip)}">${esc(vOdds.label)}</span>` : ""}${vFin?.can ? `<span class="sb-fin" title="FINISHING POTENTIAL">\u26a1</span>` : ""}</button>`;
         }).join("") : ""}
+        ${auraLineHtml998(s.id)}
       </div>`;
     }).join("");
     // CCODE-38 (Erik: "can we make the categories collapsible?"): each family is a <details> — open by default,
@@ -33141,7 +33817,7 @@ function renderPlay(turn, opts = {}) {
         // name and place (cut with an ellipsis), the distance as a badge, a compact → to plan the way. Three nearest; the rest counted.
         const short = (d) => d == null ? "" : d < 0.05 ? "here" : d < 1.5 ? "a day" : `${Math.round(d)} d`;
         const place = (c) => c.where.placeName || c.where.settlementName || "somewhere";
-        const row = (c) => `<div class="company-row" data-far title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
+        const row = (c) => `<div class="company-row" data-far title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}<button class="company-action" type="button" data-meetup="${esc(c.id)}" title="ask ${esc(c.name)} to meet up somewhere between you" aria-label="Meet up with ${esc(c.name)}">meet</button></span></div>`;   // ⛔ CCODE-989 (P39): meet up
         return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? moreList("players", `+${all.length - 3} more, farther off`, all.slice(3).map(row).join("")) : ""}`;   // CCODE-912: it opens
       })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit
@@ -33151,7 +33827,7 @@ function renderPlay(turn, opts = {}) {
         // ⛔ SNG-353 — THE WHOLE NAME IS THE TAP TARGET, because `title=` was the ONLY delivery for role
         // and appearance and hover does not exist on touch. And the badge reads as PROGRESS, not a score:
         // every number in it (`bond 4/10 · s2 · next at 7`) was already computed and never said.
-        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>`; }).join("")}</div>` : "";
+        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) && !canStill({ kind: "companion", delta: Number(c.substrateAura), def: c }, auraDials(CONTENT.rules)) ? `<span class="company-action aura-always" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. It's what they are: it can't be stilled.">aura always</span>` : Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>${Number(c.substrateAura) ? auraHereHtml998(`companion:${id}`) : ""}`; }).join("")}</div>` : "";   // CCODE-998: what it does here
       // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
       const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
         roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}${r.stayedAt ? ` <span class="hint">· stayed at ${esc(CONTENT.locations?.[r.stayedAt.locationId]?.name || r.stayedAt.placeName || "where you left them")}</span>` : ""}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer: while they are with you, you can learn this people's highest crafts (capstones)">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
@@ -33533,13 +34209,14 @@ function renderPlay(turn, opts = {}) {
       const decs = questsAtDecision();
       if (!decs.length) return "";
       const q = decs[0]; // the primary decision; any others are noted below and remain on the Quests screen
-      const roads = outcomeAvailability(q).open.map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
-        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(endingHint(q, o))}</span>` : ""}</button>`).join("");
+      const av993 = outcomeAvailability(q, character);   // ⛔ CCODE-993: the ones your play earned, then the ones it didn't, shut, with why
+      const roads = av993.open.map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
+        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(endingHint(q, o))}</span>` : ""}${linesHtml994(q, o)}</button>`).join("");
       const more = decs.length > 1 ? `<div class="dec-more">＋ ${decs.length - 1} other decision${decs.length - 1 > 1 ? "s are" : " is"} also ready — on the Quests screen</div>` : "";
       return `<div class="enc-frame enc-strip enc-frame-decision">
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
-        <div class="dec-roads">${roads}</div>${more}</div>`;
+        <div class="dec-roads">${roads}${av993.closed.map(o => `<span class="dec-road dec-road-shut" aria-disabled="true" style="opacity:.45;cursor:default"><span class="dec-road-name">${esc(o.name)}</span><span class="dec-road-hint">${esc(o.why || "")}</span></span>`).join("")}</div>${more}</div>`;
     })()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
@@ -33694,7 +34371,20 @@ function renderPlay(turn, opts = {}) {
   // ⚠️ PROPOSING IS THE RIGHT DESIGN — who walks beside you is the player's call, the same rule travel has — so this
   // renders the offer rather than forcing the seat. Same one-tap shape as the arrival above.
   // ⛔ CCODE-360 — AN INVITATION HAS ARRIVED, carried by someone this character knows. Her choice, one tap, either way.
-  for (const inv of incomingInvitations(sharedInvites, character).slice(0, 2)) {
+  for (const m of (character?.meetups || []).filter(x => x?.state === "here" || (x?.theyLeft && x.state !== "met" && x.state !== "off")).slice(0, 2)) {   // ⛔ CCODE-990
+    const w = esc(m.with?.name || "them"), at = esc(m.place?.name || "the place agreed");
+    if (m.state === "here" && m.theyHere) main += `<div class="arrive-banner invite-banner"><strong>${w}</strong> is here at ${at}, as you agreed. <button class="btn arrive-btn" data-meet-them="${esc(m.id)}">Meet them</button></div>`;
+    else if (m.theyLeft && !m.theyHere) main += `<div class="arrive-banner">${w} waited ${esc(String(m.theyLeft.waited))} day${m.theyLeft.waited === 1 ? "" : "s"} at ${at} and went on${m.theyLeft.toward ? ` toward ${esc(m.theyLeft.toward)}` : ""}. `
+      + `<button class="btn arrive-btn" data-meetup="${esc(m.with?.characterId || "")}">Ask again</button> <button class="btn secondary" data-meet-off="${esc(m.id)}">Let it go</button></div>`;
+    else if (m.state === "here") main += `<div class="hint meet-wait">Waiting for ${w} at ${at}, as you agreed. Go on as you like; you'll see when they come.</div>`;
+  }
+  for (const inv of incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).slice(0, 2)) {
+    if (inv.kind === "meet") {   // ⛔ CCODE-989: somebody wants to meet up; where is the player's to choose
+      const by = inv.carrierName && knowsCarrier(character, inv) ? `<strong>${esc(inv.carrierName)}</strong> carries word from` : "A letter has come from";
+      main += `<div class="arrive-banner invite-banner">${by} <strong>${esc(inv.fromName)}</strong>, another traveler, who would like to meet up somewhere between you.${inv.line ? ` <span class="hint">"${esc(inv.line)}"</span>` : ""} `
+        + `<button class="btn arrive-btn" data-meet-answer="${esc(inv.id)}">Choose where</button> <button class="btn secondary" data-invite-no="${esc(inv.id)}">Not now</button></div>`;
+      continue;
+    }
     main += `<div class="arrive-banner invite-banner"><strong>${esc(inv.carrierName)}</strong> carries word from <strong>${esc(inv.fromName)}</strong> — another traveler — who would welcome you into <em>${esc(bandPhrase(inv.bandName))}</em>.${inv.line ? ` <span class="hint">"${esc(inv.line)}"</span>` : ""} `
       + `<button class="btn arrive-btn" data-invite-yes="${esc(inv.id)}">Accept</button> `
       + `<button class="btn secondary" data-invite-no="${esc(inv.id)}">Decline</button></div>`;
@@ -33720,7 +34410,9 @@ function renderPlay(turn, opts = {}) {
     // ⛔ CCODE-821 (Aevi's F217): A SCENE ENDED AND NOTHING SAID SO. Only the player's own "close the scene" had a word for it
     if (turn.sceneEnded && turn._beats) main += `<div class="scene-over">The scene ends here. ${turn._beats === 1 ? "Its one beat is" : `Its ${turn._beats} beats are`} in your chronicle now, and what you do next opens a new one.</div>`;
     main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
+    main = alarmHtml996() + main;   // ⛔ CCODE-996 (§33.3): the alarm and its clock, above the telling, for me and for my table
     if (turn.momentArt && !artOff()) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
+    if (turn.finish995) main += finishCardHtml995(turn.finish995);   // ⛔ CCODE-995 (§33.7): the finish card, under its picture
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never
     // automatic. Only when family-sync is on (a shared feed needs the shared repo). Not canon — a scrapbook post.
     if (syncEnabled() && turn.narration) main += `<div class="turn-post"><button class="opt" id="post-to-feed" title="Put this moment on the family feed, told to suit each reader's rating. It never changes anyone's game.">📮 Post to feed</button></div>`;
@@ -33806,6 +34498,8 @@ function renderPlay(turn, opts = {}) {
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: action._contest ? action._contest.partialPct : rules.d100?.partialBand, rules });
         if (sensed) senseHtml += oddsBarHtml(sensed, { wide: true });
       }
+      // ⛔ CCODE-977 (Aevi's P174): a choice that breaks their word says so, by the storyteller's mark or by a promise of theirs on the record
+      { const bw = c.breaks ? { line: `this breaks ${c.breaks}` } : breaksWord(c, character); if (bw) abilityHtml += `<span class="spend-tag breaks-tag" title="A promise of yours is on the record">${esc(` · ${bw.line}`)}</span>`; }
       // SNG-015 Part B: fast tap = auto intensity + default ability; ⚙ expand-to-tune
       const canTune = !(c.trivial && !c.abilityId) && !c.encounterId && !c.emergenceId;
       const gear = canTune ? `<button class="tune-toggle" data-tune="${i}" aria-expanded="${tuneOpen === i}" aria-label="Choose the craft and how hard, for: ${esc(c.label)}" title="Tune which ability + how hard (Conserve / Standard / Surge)">⚙</button>` : "";
@@ -33836,7 +34530,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${!set.crafts.length && helper ? `${esc(helper.short)}’s roll` : `${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy`}</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${farHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${farHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${!helper && (c.abilityId || (c.comboAbilities || [])[0]) ? auraLineHtml998(c.abilityId || c.comboAbilities[0]) : ""}${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -34019,8 +34713,10 @@ function renderPlay(turn, opts = {}) {
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCompanionPanel(el.dataset.companion); } };
   }
   // ⛔ CCODE-444 (Erik: "The same for companion sink and well effects"): a companion's aura is stilled, or let work, at the character's word
+  wireAuraTaps998(app);   // ⛔ CCODE-998: a tap from a choice or a fight's row
   for (const btn of app.querySelectorAll("[data-aura-toggle]")) btn.onclick = () => {
     const id = btn.dataset.auraToggle;
+    if (!canStill({ kind: "companion", delta: Number(CONTENT.companions?.[id]?.substrateAura) || 0, def: CONTENT.companions?.[id] }, auraDials(CONTENT.rules))) return;   // CCODE-998 (§7.1)
     character.aurasOff = { ...(character.aurasOff || {}) };
     if (character.aurasOff[id]) delete character.aurasOff[id]; else character.aurasOff[id] = true;
     saveCharacter(character);
@@ -34135,7 +34831,7 @@ function renderPlay(turn, opts = {}) {
   for (const b of document.querySelectorAll("[data-invite-yes], [data-invite-no]")) b.onclick = async () => {
     const id = b.dataset.inviteYes || b.dataset.inviteNo;
     const answer = b.dataset.inviteYes ? "accepted" : "declined";
-    const inv = incomingInvitations(sharedInvites, character).find(i => i.id === id);
+    const inv = incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).find(i => i.id === id);   // CCODE-989: a letter too
     if (!inv) return;
     b.disabled = true;
     try { sharedInvites = await answerInvitation(id, answer, character) || sharedInvites; }
@@ -34144,7 +34840,7 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: answer === "accepted"
       ? `You send word back through ${inv.carrierName}: yes. You are one of ${bandPhrase(inv.bandName)} now.`
-      : `You send word back through ${inv.carrierName}: not now.` });
+      : inv.carrierName && knowsCarrier(character, inv) ? `You send word back through ${inv.carrierName}: not now.` : `You write back: not now.` });   // CCODE-989: a letter has no carrier
   };
   for (const b of document.querySelectorAll("[data-seat-no]")) b.onclick = () => {
     const id = b.getAttribute("data-seat-no");
@@ -34245,6 +34941,14 @@ function renderPlay(turn, opts = {}) {
       return;
     }
     if (await askYes(`Walk to ${to.name}? ${who} was last seen there. The scene here ends.`)) await travelTo(loc);
+  });
+  document.querySelectorAll("[data-meetup]").forEach(b => b.onclick = () => { if (!busy) askToMeetUp(b.dataset.meetup); });   // ⛔ CCODE-989
+  document.querySelectorAll("[data-meet-answer]").forEach(b => b.onclick = () => { if (!busy) answerWhereToMeet(b.dataset.meetAnswer); });
+  document.querySelectorAll("[data-meet-them]").forEach(b => b.onclick = () => { if (busy) return; const m = (character.meetups || []).find(x => x.id === b.dataset.meetThem); lookForParty(`No shared scene is open here yet. Start one ${m?.with?.name || "they"} can join?`); });   // ⛔ CCODE-990: the join that exists
+  document.querySelectorAll("[data-meet-off]").forEach(b => b.onclick = () => {
+    const m = (character.meetups || []).find(x => x.id === b.dataset.meetOff); if (!m) return;
+    m.state = "off"; if (m.coming) settleComing(character, { op: "resolve", id: m.coming, how: "let go after they went on" }, { day: absoluteWorldDay() });
+    saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {});
   });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
   if (meetBtn) meetBtn.onclick = () => lookForParty("No shared scene is open here yet. Start one they can join?");

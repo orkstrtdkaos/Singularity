@@ -38,6 +38,7 @@ function factEnded(facts, u) {
 /** Apply GM factUpdates ops. op "add" pins a fact, from today; op "change" says what was so and no longer is, or wasn't and now is, and "resolve"
  *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "tell", that somebody who wasn't there has heard of it now; "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766). An op with "due" is still to come, and "came" is how it came out (tocome.js, CCODE-811; `ctx.now`: the hour the beat ends at).
  *  `ctx.present` ({id, name}): who is there, so every line keeps who saw it (witness.js). `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
+const IN_FORCE = /\b(?:(?:now |is |are )?in force|in effect|takes? effect|took effect|comes? into (?:force|effect)|came into (?:force|effect)|(?:is|are) now (?:on|under way|begun)|has begun|have begun|is being kept|are being kept|is kept|still holds?|is honou?red)\b/i;
 export function applyFactUpdates(character, updates = [], ctx = {}) {
   ensureFacts(character);
   const notes = [], refused = [], made = [], had = (character.toCome || []).map(e => e.id), making = ctx.making?.won ? ctx.making : (!ctx.ask && character._lieOwed) || null, before = (character.establishedFacts || []).filter(f => ctx.reading?.ids.includes(f.id)).map(f => [f, f.status, f.read]);
@@ -61,6 +62,11 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
       else if (!ids.length) took({ refused: `"tell" needs "seenBy", who has heard it now, and they have to be on record${u.seenBy ? ` ("${smartClamp([].concat(u.seenBy).join(", "), 60)}" isn't: npcUpdates "meet" first)` : ""}.` });
       else notes.push(nowTold(it, ids).length ? `they know now: ${it.text}` : "they knew that already");
       continue;
+    }
+    // ⛔ CCODE-970 (Aevi's P164, S70): AN AGREEMENT THAT COMES INTO FORCE ISN'T ONE THAT'S OVER. "Hired Maren a grey mare" was ended on the day the hire began,
+    // "the hire is now in force", and the keeper handed it on as no longer so. In play, an end whose "how" says it began, holds or is kept is refused, and said why.
+    if (!ctx.ask && (op === "resolve" || (op === "change" && !u.now)) && IN_FORCE.test(String(u.how || ""))) {
+      took({ refused: `"${smartClamp(String(u.text || u.id || "that"), 80)}" hasn't ended: "${smartClamp(String(u.how), 60)}" says it goes on being so. Resolve it on the day it stops.` }); continue;
     }
     if (op === "change") { took(changeThing(character, u, ctx, factEnded(shownFacts(character), u))); continue; }
     if (op === "hold") { took(holdLie(character, u, { ...ctx, making })); continue; }

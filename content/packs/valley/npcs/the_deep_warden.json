@@ -1,13 +1,13 @@
 {
  "id": "the_deep_warden",
  "name": "Corvane, the Deep Warden",
- "sex": "none",
+ "sex": "male",
  "tier": "legendary",
  "level": 61,
  "role": "Legendary Precursor-delver who goes where no one returns from, and returns",
  "people": "human",
- "gender": "neither",
- "pronouns": "they/them",
+ "gender": "male",
+ "pronouns": "he/him",
  "romanceEligible": false,
  "homeLocation": "archive_hollow",
  "arc": "arc_precursor_waking",
@@ -34,15 +34,15 @@
  },
  "knowledge": [
   "Live Precursor remnants, from the inside",
-  "What the drift costs, measured on themselves",
-  "Where every mark they have left is, and why"
+  "What the drift costs, measured on himself",
+  "Where every mark he has left is, and why"
  ],
  "wants": [
   "To understand What Sleeps Under before it wakes — and is running out of self to spend on the question"
  ],
  "fears": "⚠️ Not death. ⛔ Stopping before the answer, with the spent self unaccounted for.",
- "appearance": "More than half-changed. The lattice shows at the edges and they have stopped covering it.",
- "voiceHints": "Precise, tired, and foreclosed — they answer the question you asked and not the one you meant.",
+ "appearance": "A gaunt man of no clear age, more than half-changed: the lattice shows at his edges, fine bright lines in the skin of his face and hands and one eye gone glass-clear. Mail under a delver's rig of straps and lamps, a short-hafted pick at his belt. He has stopped covering it.",
+ "voiceHints": "Precise, tired, and foreclosed — he answers the question you asked and not the one you meant.",
  "assistTags": [
   "precursor",
   "analyze",
@@ -74,7 +74,7 @@
   {
    "abilityId": "hold_the_aperture",
    "level": 3,
-   "why": "they hold a live site open long enough to read it"
+   "why": "he holds a live site open long enough to read it"
   },
   {
    "abilityId": "order_sense",
@@ -89,7 +89,7 @@
   {
    "abilityId": "old_roads",
    "level": 2,
-   "why": "they get there"
+   "why": "he gets there"
   },
   {
    "abilityId": "latticework",
@@ -99,7 +99,7 @@
   {
    "abilityId": "unmoving_mind",
    "level": 2,
-   "why": "cogitant secondary — how they survive the deep"
+   "why": "cogitant secondary — how he survives the deep"
   },
   {
    "abilityId": "numen_sense",
@@ -119,7 +119,7 @@
   {
    "abilityId": "fault_sense",
    "level": 2,
-   "why": "they read what is about to fail"
+   "why": "he reads what is about to fail"
   },
   {
    "abilityId": "keen_appraisal",
@@ -141,14 +141,14 @@
   "candor": 0.9,
   "patience": 0.8
  },
- "physicality": "ADULT. Gaunt, lattice-marked, indeterminate age. WHAT CATCHES THE EYE: the parts that are no longer entirely them.",
+ "physicality": "ADULT. Gaunt, lattice-marked, indeterminate age. WHAT CATCHES THE EYE: the parts that are no longer entirely him.",
  "canOppose": true,
  "canAlly": true,
  "canRecruit": "temporary",
- "intimacyNotes": "⛔ NOT AVAILABLE — ⚠️ 'meeting them is meeting the drift-cost embodied.' There is less of them than there was.",
+ "intimacyNotes": "⛔ NOT AVAILABLE — ⚠️ 'meeting him is meeting the drift-cost embodied.' There is less of him than there was.",
  "questSeeds": [
-  "⚑ They will take you into a live remnant if you are on the Precursor road, and they will not slow down for you.",
-  "⛔ They are spending themselves on What Sleeps Under and know it. Someone could make them stop. Nobody has tried."
+  "⚑ He will take you into a live remnant if you are on the Precursor road, and he will not slow down for you.",
+  "⛔ He is spending himself on What Sleeps Under and knows it. Someone could make him stop. Nobody has tried."
  ],
  "schemaVersion": 1,
  "_authoredWhy": "⛑ PROMOTED FROM `npcs/legends.json` TO A FILE OF ITS OWN, 2026-09-08. ⛔ CCODE'S ROSTER: 'authored on disk, never loaded — 4, all in npcs/legends.json', and `state.js` claimed they 'arrive hydrated from legends.roster' WHICH THEY DO NOT. ⚠️ THE FILE IS REGISTERED IN THE MANIFEST AND ITS PEOPLE NEVER REACH THE GAME — the pooled-container failure a third time, after the coliseum champions and the Saehara challengers. ⛔ AND THREE OF THE FIVE ARE HINGES: `the_deep_warden` on FOUR of six arcs, `aevi_the_watcher` on two, `the_last_choirmistress` on two. ⚑ Erik: 'make them fully authored with their arc wants etc. THEY'RE FULL NPCS.' ⚠️ EVERY FIELD BELOW IS CARRIED FROM THE POOLED RECORD — role, power, wants, hooks, seenBefore, approachRequirement, canOppose/canAlly/canRecruit. ⛑ WHAT IS NEW IS ONLY WHAT A SHEET NEEDS: tier from renown, level from the tier floor, domains, subAttributes and a kit.",
@@ -167,5 +167,10 @@
  },
  "fullName": "Corvane Brevis Plumbline",
  "nameKnown": "world",
- "title": "the Deep Warden"
+ "title": "the Deep Warden",
+ "_sexSet_20261217": "Erik 2026-12-17 20:39 (\"this game doesn't have non-binary\"; 18:46): sex, gender and pronouns set; they/them changed to match in the record's own text. Was: none/neither or they, they/them.",
+ "_appearanceWas_20261217": {
+  "was": "More than half-changed. The lattice shows at the edges and he has stopped covering it.",
+  "why": "Erik 2026-12-17 20:39, on the neither-sex sheet: \"corvane needs a reimage. man.\""
+ }
 }

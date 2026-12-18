@@ -14,6 +14,12 @@
   ],
   "properties": {
     "partyUnsent": { "type": ["object", "null"], "description": "CCODE-775: turns of mine the shared scene never got (a tab on an old build may not write; a dead network cannot). Kept until they are there.", "properties": { "sceneId": { "type": "string" }, "beats": { "type": "array" }, "why": { "type": "string", "enum": ["stale", "failed"] } } },
+    "service": {"type": "object", "description": "CCODE-1121 (Q54 §5b): the character's bonds with powers, by the power's id: `{kind: paid|sworn|pressed, since, terms, fee, refused, broken, ended}`. Standing stays in powerState."},
+    "memoriesTaken": {"type": "array", "description": "CCODE-1124 (Q53 §3): memories a Fair Hunger took at its lure, `{of, by, wayBack, day, found}`, kept until found; the storyteller never lets them be recalled before."},
+    "hungers": {"type": "object", "description": "CCODE-1120 (Q53): the hidden blocks of Fair Hungers made in play, by the person's id (`{block, day, made, sent}`), GM-side only; shared in world/hungers/valley.json."},
+    "hungersReadDay": {"type": ["number", "null"], "description": "CCODE-1120: the world day the shared Fair Hungers were last read."},
+    "hungerSeen": {"type": "object", "description": "CCODE-1115 (Q53): where each Fair Hunger stands with this player, by the person's id: `{rung, shown: [tell numbers], back, day}`. The hidden block itself is never here."},
+    "senseChoice": { "type": ["string", "null"], "description": "CCODE-1104 (R3): the Tier-1 sense craft chosen at creation from the primary domain, in place of the people's own. The by-right grant reads it; absent on characters made before." },
     "tableLock": { "type": ["object", "null"], "description": "CCODE-776: my choice for the round the party is in, with what was rolled for it, until that round is told. It is here before it is in the scene, so a reload or a dead line loses neither.", "properties": { "sceneId": { "type": "string" }, "round": { "type": "integer" }, "at": { "type": "string" }, "lock": { "type": "object" }, "resolution": { "type": ["object", "null"] }, "words": { "type": ["string", "null"] }, "claimReading": { "type": ["object", "null"] }, "lieMaking": { "type": ["object", "null"] }, "foreseeing": { "type": ["object", "null"] }, "lookedInto": { "type": ["object", "null"] }, "jobs": { "type": "array" }, "invitation": { "type": ["string", "null"] }, "in": { "type": "boolean" }, "why": { "type": "string" } } },
     "tableSay": { "type": ["object", "null"], "description": "CCODE-776: what has happened to me that the party's next telling has to know, until the scene has it: { sceneId, list: [{ text, at, now }], why }." },
     "tableSeat": { "type": ["object", "null"], "description": "CCODE-776: the last round of this scene I have lived (`took`), and a line for each I was there for, which go into the chronicle when I leave.", "properties": { "sceneId": { "type": "string" }, "took": { "type": "integer" }, "said": { "type": "array", "maxItems": 40 } } },
@@ -132,6 +138,27 @@
         "refused": { "type": "array", "items": { "type": "object" } }, "asked": { "type": "number" }, "failed": { "type": "number" }, "ms": { "type": "number" }, "read": { "type": "number" }, "wrote": { "type": "number" }
       }
     },
+    "plotBoard": {
+      "type": "object",
+      "description": "CCODE-991 (engine/plotboard.js, spec §33.1): the Plot agent's board as it last saw it: the beat (one telling, one beat) and, per entry, its signature and the beat it last moved.",
+      "properties": { "beat": { "type": "number" }, "at": { "type": "string" }, "moved": { "type": "array", "items": { "type": "string" } }, "swirl": { "type": "object", "description": "CCODE-992: beats with nothing moving, in one place with the same people" }, "push": { "type": "object", "description": "CCODE-992: the last push: its kind, the entry, the beat" }, "seen": { "type": "object", "additionalProperties": { "type": "object", "properties": { "sig": { "type": "string" }, "at": { "type": "number" }, "from": { "type": ["number", "null"], "description": "CCODE-995: the beat it came on the board" } } } },
+        "ledger": { "type": "array", "items": { "type": "object" }, "description": "CCODE-995 (engine/finish.js, §33.7): what each beat cost, for the finish card: `{at, t, coin: {currency: n}, goods: [name], hurt}`, beats with a cost only, the last 60" },
+        "hp": { "type": "number", "description": "CCODE-995: health at the last beat, so the next can see it fall" },
+        "landed": { "type": "array", "items": { "type": "string" }, "description": "CCODE-995: the finishes already landed, by key, so none lands twice" },
+        "finish": { "type": "object", "description": "CCODE-995 (§33.3): the last finish: key, kind, size, what, its card and picture brief, and whether a telling has shown it and told it" },
+        "weights": { "type": "array", "items": { "type": "object" }, "description": "CCODE-995 (§33.3): each beat's weight, the last 12: ordinary, a finish by size, or the telling that lands one" },
+        "emergency": { "type": ["object", "null"], "description": "CCODE-996 (engine/emergency.js, §33.3): the emergency open now: what, by whom, the stake (`{kind: health|item|person|holding, id, name, amount}`), turns left, whether a fight it opened holds the clock" },
+        "emergencies": { "type": "array", "items": { "type": "object" }, "description": "CCODE-996: the last six closed: what, by whom, handled or lost, and what losing changed" },
+        "nudged": { "type": "object", "additionalProperties": { "type": "object" }, "description": "CCODE-997 (engine/slowhalf.js, §33.4): what the slow half pushed, by the board's key: the beat and how many times; nothing is pushed again inside 20 turns" },
+        "nextArc": { "type": "object", "description": "CCODE-997: the next story asked for, after their own story ended: which ending it follows, and how many asks (two at most)" },
+        "cards": { "type": "object", "additionalProperties": { "type": "object" }, "description": "CCODE-995 (§33.7): each pictured finish's card by its key (`quest:id`, `foe:id:day`): size, what, what it took, what it paid, its picture; the last 30" } }
+    },
+    "personalArcsPast": { "type": "array", "items": { "type": "object" }, "description": "CCODE-997 (§33.4): their own stories that are over, the last six: the arc id, its name, how it ended, what it was. The next arc rose from the last of them." },
+    "encounterLog": {
+      "type": "array",
+      "description": "CCODE-995 (engine/battle_turn.js endBattle): each fight's end, the last 40: `{id, name, won, outcome, day}`. Read by a quest's `resolve` stage and an ending's `resolve` need.",
+      "items": { "type": "object" }
+    },
     "caseFiles": {
       "type": "array",
       "description": "CCODE-824 (engine/casefile.js): the questions the story has left open, and what lies behind each, decided once. ⛔ GM-private: the player is trying to find it out.",
@@ -156,6 +183,16 @@
           "over": { "type": "object", "description": "`{day, by, how, who}`, with `by` told (it came out), `let go`, left (nobody came back to it), or one of the world's ways: overtaken, obvious, somebody." }
         }
       }
+    },
+    "meetups": {
+      "type": "array",
+      "description": "CCODE-989 (meet-up §2): meetings agreed with another player's character: who, where, both sides' days, and the line in Still to come (`coming`).",
+      "items": { "type": "object", "properties": { "id": { "type": "string" }, "with": { "type": "object", "properties": { "characterId": { "type": "string" }, "name": { "type": "string" } } }, "place": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }, "myDays": { "type": ["number", "null"] }, "theirDays": { "type": ["number", "null"] }, "day": { "type": ["number", "null"] }, "state": { "type": "string", "description": "agreed, here (this character is there), left (went on before the other came), met, or off (let go)" }, "coming": { "type": "string" }, "arrived": { "type": ["number", "null"] }, "left": { "type": "object" }, "theyHere": { "type": "boolean" }, "theyLeft": { "type": "object", "description": "CCODE-990: the other went on before this one came: how long they waited and which way" }, "met": { "type": ["number", "null"] } } }
+    },
+    "meetLetters": {
+      "type": "object",
+      "description": "CCODE-989: letters asking to meet, as this character's game first saw them. `seen` and `at` are this character's own days; the letter arrives at `at`. `sent` is the meet's own `sentAt`, so a meet asked again is a new letter.",
+      "additionalProperties": { "type": "object", "properties": { "sent": { "type": "string" }, "seen": { "type": "number" }, "at": { "type": "number" } } }
     },
     "toCome": {
       "type": "array",

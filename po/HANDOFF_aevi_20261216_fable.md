@@ -2,17 +2,28 @@
 
 Erik is starting a fresh session on Fable for three hard pieces. This note says where each one stands, so nothing has to be pieced back together. Read it, then the two reviews it names. The one list's §0 (agreed 11:45) is the order for everything else. These three were added at Erik's word today.
 
+## 0f · Next, 09:50 Central 12-17: the skill globe and the energy map (Erik, 09:46: "i want the fable session to work on the skill globe/energy map prototypes")
+
+Everything you need is in this repo; nothing lives only in an artifact.
+
+- **The prototypes:** `po/ref/skill_globe_prototype.html` (Erik's idea, 12-14: a rough 3D globe to spin, from the real catalogue) and `po/ref/energy_map_prototype.html` (12-14: crafts placed where their energy lives, shown in use). Both are byte-for-byte the artifacts Erik has open (sha256 `d9c001ac…` and `7cdc82bf…`, checked 12-17 09:50), so the repo copy is current. Open them in a browser; they're self-contained.
+- **The spec:** `po/SPEC_aevi_agent_architecture.md` §27 (the energy map); what's next for it is `po/SPEC_ONE_LIST_20261215.md` 2.1, "the energy map, steps 4 and 5". The globe's earlier gaps: `po/SPEC_SNG-409_globe_gaps.md`.
+- **What's already in the game from the energy map:** CCode built steps 1–3 as 2.39.3 (CCODE-850, `po/CCODE_20261215_energy_map.md`): `content/packs/core/rules/energy_map.json` (a row per tradition: layer, height, domain, motif), `engine/energymap.js`, `engine/energymap_draw.js`, the ⛰ Island view on the Skill Wheel and the Library's ✦ button, with the Mine lens on the real learn gate. **So the prototype is no longer the source of truth for what's built: the game is.** Prototype changes that should reach players go through a spec and CCode, as always.
+- **The skill globe isn't built.** It's still a prototype.
+- **What Erik wants next isn't written down beyond his one line.** Ask him one short question first: refine the prototypes as prototypes, or design the next build step.
+- If you change a prototype, save it back here under the same name, and say in your handoff which artifact (if any) you republished.
+
 ## 0e · Next, 18:45 Central: party play's cost (Erik, 18:15: "what about party fights and party play? have we optimized those yet, should fable?"; 18:17: "yes... please use Silas and some others")
 
 Fights need nothing: the engine fights, and the model only reads a typed move (one number) and tells a quick round (160 tokens), both Haiku 5.5. **Party rounds need a spec, and it's yours: `po/SPEC_party_cost.md`.** I measured them on 2.39.58 in the simulator's new party scenario (`tests/sim/scenarios/party_three.json`: Vell leading, Usnea and Silas joining at the Lower Terrace, three browsers sharing a fake repo; copies of the saves only, nothing real written). Stand-in answers, so sizes are real and prose isn't.
 
 **What it found:**
-1. **The teller changes, and the cache goes with it.** One client tells each round: whoever claims it first. Round one was told by Usnea's game, round two by Vell's. Each teller's prompt carries *its own* character's tiers (the prompt says so: "gathered by X's game… X's alone"), so a new teller writes the whole cached prefix again, everything after the shared rules: **117,804 characters (~39k tokens) written at the 1-hour rate in one round, about 16¢ in writes alone**, where a solo telling now writes nothing mid-scene. With three players racing to claim, a switch is the usual case, not the odd one.
+1. **The teller changes, and the cache goes with it.** One client tells each round: whoever chooses last (`app.js:8208`: the client that locks its choice calls `tableTurn()` at once). *(Corrected 12-17 from "whoever claims it first": it isn't a race.)* Round one was told by Usnea's game, round two by Vell's. Each teller's prompt carries *its own* character's tiers (the prompt says so: "gathered by X's game… X's alone"), so a new teller writes the whole cached prefix again, everything after the shared rules: **117,804 characters (~39k tokens) written at the 1-hour rate in one round, about 16¢ in writes alone**, where a solo telling now writes nothing mid-scene. Who chooses last changes with the round, so a switch is the usual case unless one player is always slowest; and the slowest chooser's game pays the rewrite.
 2. **The round's plain part is big:** the round message was 37,398 characters plus an 8,498-character tail, ~46k characters a round at full price (each player's own sheet and part, the table, what happened since). Output allowance 16,000 tokens.
 3. **Joining makes a paid round of its own.** Each join posts a "tell it now" arrival event, which fires a full party telling where every member "HAS NOT CHOSEN YET". Vell had already typed her act; the arrival round went first, her act was dropped ("The party went on before your choice was in"), and the intent read paid for it was wasted.
 4. **Small and fine:** each player's intent read (Haiku, ~5–11k characters), regard per round (Haiku, ~3k). Sessions opening with sync also fire `world-tick` (Sonnet, small), `codex-summarise` (Haiku, ~29k characters) and `person-crafts` (Sonnet, ~2k, up to five at boot): worth a line in the spec, not a fix.
 
-**What I'd look at (your design, CCode's review):** (a) the quick one: the same client tells every round of a scene (the leader's, or whoever told the first), others only when it's gone, so each round reads the cache the last one wrote; (b) the real one: a party round's cached tiers are the *scene's* (rules, the place, every member's sheet as the scene opened), the same whoever tells, with the teller's private parts in the plain part or their own private section; (c) arrivals folded into the next real round instead of a round of their own, and never over a choice already made. Measure each in `party_three.json` with `--churn`: done when no party round after the first rewrites a marked block, whoever tells.
+**What I'd look at (your design, CCode's review):** (a) the quick one: the same client tells every round of a scene (the leader's, or whoever told the first), others only when it's gone, so each round reads the cache the last one wrote; (b) the real one: a party round's cached tiers are the *scene's* (rules, the place, every member's sheet as the scene opened), the same whoever tells, with the teller's private parts in the plain part or their own private section; (c) **keep the arrival telling** (a newcomer told to the whole table is the game doing what it's for, by Tether's second tenet; corrected 12-17 from "fold arrivals away"), **and carry any choice already made into it**: never drop it. Measure each in `party_three.json` with `--churn`: done when no party round after the first rewrites a marked block, whoever tells.
 
 ## 0d · Next, 17:20 Central: the prompt's structure and diet (Erik, 17:11)
 
@@ -118,3 +129,10 @@ The valley endings (§3) still wait on §33 round 2.
 - The one list's §7: the six data items found by the skill-map prototype, which are ours to fix with Erik.
 - The skill-map prototype: `po/ref/crossing_skill_map_prototype.html`, published as Erik's private page "Skill world (Crossing prototype)". Its scene kits (`po/ref/crossing_skill_map/kits.js`) wait for Erik's eye before any picture prompts are written.
 - The odds display (a true 95 shows as "100"): in CCode's queue since 12-14.
+
+---
+
+## From the Fable session, for Aevi (12-17 17:5x)
+
+Erik has given you a task: review the 193 first portraits drawn today against what is written, rank the worst, and write the words for redrawing them, testing a few before any batch. It is in **`po/TASK_aevi_portrait_review.md`**, with the list and addresses in `po/ref/skill_glass/real/portraits_20261217.json`. Q59 and Q60 in the queue are from this session too (Dread Mantle ruled back; first portraits are not told sex or dress).
+

@@ -338,11 +338,11 @@ export function skillBattleRound(state, def, playerDecl, { character, rules, sb,
   // both declarations pass through `enrichDecl` whichever brain chose the foe's — §60 stands on that
   const oppDecl = chosen ? enrichDecl(chosen, abilities) : enrichDecl(opponentPolicy(oppSheet, state, seenTendency, sb), abilities);
   // ✅ THE GROUND, BOTH SIDES — computed here, where both declarations are final and the content is in hand. The player's
-  // craft carries what they carry; the foe's carries nothing. `battleRound` names each as a line on its own roll.
+  // craft carries what they carry; the foe's carries whatever strong aura reaches the whole scene (CCODE-999). `battleRound` names each as a line on its own roll.
   const where = ground && ground.location ? ground : null;
   const groundNow = where ? {
     player: groundForDecl(playerDecl, character, { content, location: where.location, carried: where.carried || 0, present: where.present || 0, meaningAura: where.meaningAura || 0 }),
-    opponent: groundForDecl(oppDecl, null, { content, location: where.location, carried: 0, present: where.present || 0, meaningAura: where.meaningAura || 0 }),
+    opponent: groundForDecl(oppDecl, null, { content, location: where.location, carried: where.foeCarried || 0, present: where.present || 0, meaningAura: where.meaningAura || 0 }),   // ⛔ CCODE-999 (Q52 §6.3): a strong aura reaches a foe
   } : null;
   const before = character.energy ?? 0;
   // ⛔ CCODE-253 — DERIVED HERE, NEVER PASSED IN, because this wrapper's own comment (three lines down)

@@ -452,6 +452,16 @@ export async function fetchRemoteCharacter(playerKey, characterId) {
  *  different rhythms and the clock decides; above it, one copy demonstrably has writes the other never saw. */
 export const REV_LEAD = 8;
 
+/** ⛔ CCODE-1106 (Aevi's P111, S65): THE STAMPS THIS DEVICE IS SENDING ARE A SHORT LIST, NOT ONE SLOT. A second save was noted before the first one's answer came,
+ *  so the one slot was written over, and the copy that landed was taken for another device's: a false "another device", and a 600 KB recovery copy each time, till
+ *  the store was full. The last four are kept; a good note clears its own stamp and every one before it. Pure. */
+export const PUSH_TRYING_MOST = 4;
+const stampsOf = (prev) => [].concat(prev?.trying ?? []).map(Number).filter(n => Number.isFinite(n) && n > 0);
+export function tryingWith(prev, sent) { const s = Number(sent), was = stampsOf(prev).filter(n => n !== s); return (Number.isFinite(s) && s > 0 ? [...was, s] : was).slice(-PUSH_TRYING_MOST); }
+export function tryingAfter(prev, info) { const s = Number(info?.sent); return info?.ok && Number.isFinite(s) ? stampsOf(prev).filter(n => n > s) : stampsOf(prev); }
+/** …and a refusal for a copy no newer than one that has already gone up says nothing: its answer came late (F299). `prev` holds `lastOkRev`. Pure. */
+export const refusalOvertaken = (info, prev = info) => !!info && !info.ok && Number(info.rev) > 0 && Number(prev?.lastOkRev) >= Number(info.rev);
+
 export function resolveSaveConflict(local, remote, { ownPush = null } = {}) {
   if (!remote) return { winner: local, loser: null, conflict: false, reason: "no-remote" };
   if (!local) return { winner: remote, loser: null, conflict: false, reason: "no-local" };

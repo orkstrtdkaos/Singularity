@@ -5579,7 +5579,9 @@
       "id": "grael",
       "history": [],
       "knownFacts": [],
-      "skillsObserved": []
+      "skillsObserved": [],
+      "sex": "male",
+      "_sexFrom": "read"
     },
     "keeper_ilma": {
       "name": "Keeper Ilma",
@@ -5588,7 +5590,9 @@
       "id": "keeper_ilma",
       "history": [],
       "knownFacts": [],
-      "skillsObserved": []
+      "skillsObserved": [],
+      "sex": "female",
+      "_sexFrom": "read"
     },
     "logana": {
       "id": "logana",
@@ -5651,7 +5655,9 @@
       "allyNote": "trusts your judgment on old and dangerous things going forward",
       "history": [],
       "knownFacts": [],
-      "skillsObserved": []
+      "skillsObserved": [],
+      "sex": "none",
+      "_sexFrom": "read"
     },
     "hub-runner-dawn": {
       "id": "hub-runner-dawn",
@@ -5779,7 +5785,9 @@
       },
       "domainsSource": "derived",
       "trueName": "Holt",
-      "nameUnknown": true
+      "nameUnknown": true,
+      "sex": "none",
+      "_sexFrom": "read"
     },
     "runner-whistling-woman-d16": {
       "id": "runner-whistling-woman-d16",
@@ -5908,7 +5916,7 @@
       "pronouns": "she/her",
       "bondType": "sworn",
       "kin": "sworn",
-      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/timeless%20grey%20highlights%20attention%20eyes%20feathers%20full%20figure%2C%20great%20death%20raven%20beautiful%20powerful%20woman%2C%20Maren%20(Marrow)%20Ossitide%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=20894&nologo=true",
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Great%20Death%20Raven%20beautiful%20powerful%20woman%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=20895&nologo=true",
       "_portraitTier": "sworn",
       "statusNote": "In the reclamation system's hollow, reading the seam with complete attention. Will attend the system's final work while Silas carries word to the valley.",
       "domains": {
@@ -7052,137 +7060,6 @@
     "news": [
       {
         "day": 19,
-        "worldDay": 165,
-        "text": "This reaches your area — Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living (near Harmonic Heights — Lower Terrace)",
-        "tier": "event",
-        "section": "elsewhere",
-        "impactsLocal": true,
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 19,
-        "worldDay": 167,
-        "text": "This reaches your area — Vell fixed the drift's edge at its seventh-day line on the Choir's rise with a Standing Word and left a copy of the boundary map under a marker stone (near Harmonic Heights — Lower Terrace)",
-        "tier": "event",
-        "section": "elsewhere",
-        "impactsLocal": true,
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 19,
-        "worldDay": 168,
-        "text": "A new name is being spoken of — Dain Garrick the Scarred, of the Great Coliseum; survived the fighting that killed The Nine-Year Master.",
-        "tier": "murmur",
-        "section": "world",
-        "kind": "birth",
-        "figureId": "person-38142c095a11e40d",
-        "locationId": "the_great_coliseum",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 19,
-        "worldDay": 168,
-        "text": "A new name is being spoken of — Torv Dray the Unbroken Line, sent by the Great Coliseum to take up what The Nine-Year Master left unfinished.",
-        "tier": "murmur",
-        "section": "world",
-        "kind": "birth",
-        "figureId": "person-d64cc46f179b367f",
-        "locationId": "the_great_coliseum",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "The One Called Athena broke Cinder Vael, the Wright Who Would Not Stop — a stranger, and now an enemy. Cinder Vael is out of the reckoning while the wound holds.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_one_called_athena",
-        "loserId": "cinder_vael",
-        "outcome": "wounded",
-        "locationId": "the_wayhouse",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "The Choirmaster Who Would Not Return broke Halcyon, Who Built One Perfect Thing — a stranger, and now an enemy. Halcyon is out of the reckoning while the wound holds.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_unbodied_choir_master",
-        "loserId": "halcyon_the_finished",
-        "outcome": "wounded",
-        "locationId": "the_thinning",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "The One With a Hundred Faces broke Halvex Coil, the Rewriter — a stranger, and now an enemy. Halvex Coil is out of the reckoning while the wound holds.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_hundred_faces",
-        "loserId": "halvex_coil",
-        "outcome": "wounded",
-        "locationId": "the_hall_of_mirrors",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "The Scouring Hand was ambushed at The Scour — The One With a Hundred Faces, a trickster of the Veilwrights, hard to have seen — and Sister Alder, the Ward That Does Not Break stood in the way, of the Threnodists, with Keening. The One With a Hundred Faces got away, but not unseen.",
-        "tier": "event",
-        "section": "world",
-        "kind": "strike",
-        "winnerId": "sister_alder",
-        "loserId": "the_hundred_faces",
-        "outcome": "guarded",
-        "figureId": "the_scouring_hand",
-        "locationId": "the_scour",
-        "arcId": "arc_manifestation_storm",
-        "strike": "quiet"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "The knife meant for Morvane of the Harvest Hand at The Long Grey found The Hour-Hoarder first. The One Who Has Not Forgotten sent it, an avenger of the Umbrals, fighting from the dark they brought — The Hour-Hoarder was a miser of the Hourkeepers, the moment held a half-beat too long. Somebody in the valley knows the face.",
-        "tier": "event",
-        "section": "world",
-        "kind": "strike",
-        "winnerId": "the_hour_hoarder",
-        "loserId": "the_long_grudge",
-        "outcome": "guarded",
-        "figureId": "morvane_the_harvest",
-        "locationId": "the_long_grey",
-        "arcId": "arc_what_wakes_beneath",
-        "strike": "quiet"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "Something happened to The Hundred Hands at The High Temple of the Body and The Hundred Hands will not discuss it. Somebody came to kill them, fighting from the dark they brought.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "loserId": "the_hundred_hands",
-        "outcome": "stalemate",
-        "abilityId": "carried_dark",
-        "locationId": "the_flesh_temple",
-        "arcId": "arc_the_poles_pull",
-        "strike": "quiet"
-      },
-      {
-        "day": 19,
-        "worldDay": 169,
-        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 19,
         "worldDay": 169,
         "text": "The Last Walker of the Sealed Wood is spoken of: not choosing, publicly, again.",
         "tier": "murmur",
@@ -7253,13 +7130,126 @@
         "tier": "event",
         "section": "world",
         "figureId": "urgent-courier-whistling-woman"
+      },
+      {
+        "day": 19,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 19,
+        "worldDay": 169,
+        "text": "The Starless One turned The Last Walker of the Sealed Wood back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_starless",
+        "loserId": "the_last_walker",
+        "outcome": "stopped",
+        "locationId": "the_slow_stair",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Halcyon, Who Built One Perfect Thing turned The Farwalker back at The Long Span. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halcyon_the_finished",
+        "loserId": "the_farwalker",
+        "outcome": "stopped",
+        "abilityId": "weapon_at_hand",
+        "locationId": "the_long_span",
+        "arcId": "arc_manifestation_storm"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: the ones she did not reach in time, whose names she keeps.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Word from Radiant Plateau — Edge District — Overseer Grael of the Edge District: keeping the board tidy.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Hollow King of the Wild Half is spoken of: holding court for no one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_maw"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Halvex Coil, the Rewriter has not been seen at home in a long while — whatever is happening has all of them.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Starless One has not been seen at home in a long while — whatever is happening has all of them.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_slow_stair"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Last Choirmistress and The Choirmaster Who Would Not Return finally met at The Numen. The Last Choirmistress walked away from it; The Choirmaster did not, and will not be seen for a season.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_last_choirmistress",
+        "loserId": "the_unbodied_choir_master",
+        "outcome": "wounded",
+        "abilityId": "plain_seeming",
+        "locationId": "the_numen"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Choirmaster Who Would Not Return: In the quiet hours a few sleepers near the world's thin places woke humming the same wordless note, the Choirmaster's first faint call sounding through them.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "the_unbodied_choir_master",
+        "locationId": "the_thinning",
+        "placedBy": "figureId"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Siol — Elven traveler at the Hub plaza, tall, pale coat, bir has hit trouble — A Hub warden stopped Siol in the plaza and questioned their papers, and now their habitual bench is watched, so the easy routine they cling to is already fraying.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "siol-elven-traveler-at-the-hub-plaza-tal",
+        "locationId": "gen-waygate",
+        "placedBy": "figureId"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-16T01:41:36.221Z",
-    "lastTickWorldDay": 169,
-    "lastCanonWorldDay": 169,
-    "lastGenCount": 4057,
+    "lastSharedReadAt": "2026-12-17T15:46:27.788Z",
+    "lastTickWorldDay": 170,
+    "lastCanonWorldDay": 170,
+    "lastGenCount": 4095,
     "turnsSinceOffer": 0,
     "recentOffers": [
       {
@@ -7305,13 +7295,13 @@
       "siol-elven-traveler-at-the-hub-plaza-tal": {
         "progress": 0,
         "status": "active",
-        "updatedWorldDay": 71,
-        "lastOutcome": "stall"
+        "updatedWorldDay": 170,
+        "lastOutcome": "problem"
       },
       "tane-solr": {
         "progress": 0,
         "status": "active",
-        "updatedWorldDay": 35,
+        "updatedWorldDay": 170,
         "lastOutcome": "stall"
       },
       "cassiel-ord": {
@@ -7613,6 +7603,18 @@
         "status": "active",
         "updatedWorldDay": 164,
         "lastOutcome": "progress"
+      },
+      "the_unbodied_choir_master": {
+        "progress": 1,
+        "status": "active",
+        "updatedWorldDay": 170,
+        "lastOutcome": "progress"
+      },
+      "the-last-mercy": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 170,
+        "lastOutcome": "stall"
       }
     },
     "assignments": {
@@ -7813,9 +7815,16 @@
         "sinceDay": 28
       },
       "the_second_manifestation": {
-        "push": 1,
+        "push": 0,
         "sinceDay": 28,
         "byQuest": "the-second-thread",
+        "othersPush": 0,
+        "movedTo": "arc_manifestation_storm"
+      },
+      "arc_manifestation_storm": {
+        "push": 1,
+        "byQuest": "the-second-thread",
+        "sinceDay": 28,
         "othersPush": 0
       }
     },
@@ -8118,6 +8127,30 @@
         "surfaced": false,
         "fate": "growing",
         "lastMovedCount": 4057
+      },
+      "palelands-eastern-seed-suspicion": {
+        "id": "palelands-eastern-seed-suspicion",
+        "regionId": "the_palelands",
+        "kind": "feud",
+        "premise": "Eastern Palelands families have begun noticing their communal seed allotments shrinking, and are starting to whisper that the western settlements are hoarding at their expense.",
+        "cause": "The elder's secret redirection of the communal seed-stores westward, on top of the eastern wells already failing, leaves the eastern settlers short and…",
+        "stage": 0,
+        "seededAtCount": 4095,
+        "surfaced": false,
+        "fate": "growing",
+        "lastMovedCount": 4095
+      },
+      "valley-healer-miller-barter": {
+        "id": "valley-healer-miller-barter",
+        "regionId": "valley",
+        "kind": "decision",
+        "premise": "The valley's healer is quietly weighing whether to trade her last reserves of wound-fever herb to the miller for extra grain, which would leave the valley defenseless if fever comes.",
+        "cause": "The healer's herb stores are nearly exhausted after a sparse season, and grain is already scarce and dear because the miller has been shorting weights to pay…",
+        "stage": 0,
+        "seededAtCount": 4095,
+        "surfaced": false,
+        "fate": "growing",
+        "lastMovedCount": 4095
       }
     },
     "pressureQueue": [
@@ -8206,7 +8239,7 @@
         "locationId": "gen-whistling-woman-post"
       }
     ],
-    "offscreenCursor": 50,
+    "offscreenCursor": 3,
     "retrievalWanted": [],
     "arcRetrievals": [],
     "figureTenure": {
@@ -8257,9 +8290,9 @@
       "halcyon_the_finished": {
         "tier": "epic",
         "sinceDay": 35,
-        "wins": 3,
+        "wins": 4,
         "losses": 4,
-        "deeds": 23,
+        "deeds": 26,
         "deedLog": [
           {
             "by": "arcContestWon",
@@ -8315,8 +8348,14 @@
             "by": "strikeSurvived",
             "worldDay": 82,
             "playerInvolved": false
+          },
+          {
+            "by": "arcContestWon",
+            "worldDay": 170,
+            "playerInvolved": true
           }
-        ]
+        ],
+        "playerTouched": true
       },
       "the_last_mercy": {
         "tier": "epic",
@@ -8445,20 +8484,10 @@
       "halvex_coil": {
         "tier": "epic",
         "sinceDay": 42,
-        "wins": 5,
+        "wins": 6,
         "losses": 1,
-        "deeds": 36,
+        "deeds": 40,
         "deedLog": [
-          {
-            "by": "guardIntercept",
-            "worldDay": 69,
-            "playerInvolved": false
-          },
-          {
-            "by": "heldTheLine",
-            "worldDay": 74,
-            "playerInvolved": false
-          },
           {
             "by": "arcContestWon",
             "worldDay": 74,
@@ -8507,6 +8536,16 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
+            "playerInvolved": false
+          },
+          {
+            "by": "arcContestWon",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ],
@@ -8652,7 +8691,7 @@
         "sinceDay": 164,
         "wins": 0,
         "losses": 0,
-        "deeds": 4,
+        "deeds": 5,
         "deedLog": [
           {
             "by": "heldThroughCrisis",
@@ -8662,6 +8701,11 @@
           {
             "by": "strikeLanded",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -9246,13 +9290,8 @@
         "sinceDay": 35,
         "wins": 8,
         "losses": 2,
-        "deeds": 60,
+        "deeds": 61,
         "deedLog": [
-          {
-            "by": "heldThroughCrisis",
-            "worldDay": 76,
-            "playerInvolved": false
-          },
           {
             "by": "heldThroughCrisis",
             "worldDay": 78,
@@ -9306,6 +9345,11 @@
           {
             "by": "arcContestWon",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -9477,13 +9521,8 @@
         "sinceDay": 35,
         "wins": 0,
         "losses": 0,
-        "deeds": 24,
+        "deeds": 25,
         "deedLog": [
-          {
-            "by": "heldThroughCrisis",
-            "worldDay": 73,
-            "playerInvolved": false
-          },
           {
             "by": "heldThroughCrisis",
             "worldDay": 74,
@@ -9537,6 +9576,11 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -9719,13 +9763,8 @@
         "sinceDay": 35,
         "wins": 4,
         "losses": 4,
-        "deeds": 38,
+        "deeds": 39,
         "deedLog": [
-          {
-            "by": "arcContestWon",
-            "worldDay": 76,
-            "playerInvolved": true
-          },
           {
             "by": "heldThroughCrisis",
             "worldDay": 78,
@@ -9779,6 +9818,11 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ],
@@ -9859,7 +9903,7 @@
         "sinceDay": 35,
         "wins": 0,
         "losses": 0,
-        "deeds": 16,
+        "deeds": 17,
         "deedLog": [
           {
             "by": "strikeSurvived",
@@ -9899,6 +9943,11 @@
           {
             "by": "guardIntercept",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -10144,13 +10193,8 @@
         "sinceDay": 35,
         "wins": 3,
         "losses": 0,
-        "deeds": 41,
+        "deeds": 42,
         "deedLog": [
-          {
-            "by": "heldThroughCrisis",
-            "worldDay": 74,
-            "playerInvolved": false
-          },
           {
             "by": "heldThroughCrisis",
             "worldDay": 75,
@@ -10204,6 +10248,11 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -10393,7 +10442,7 @@
         "tier": "epic",
         "sinceDay": 35,
         "wins": 3,
-        "losses": 2,
+        "losses": 3,
         "deeds": 22,
         "deedLog": [
           {
@@ -10585,7 +10634,7 @@
         "sinceDay": 35,
         "wins": 0,
         "losses": 0,
-        "deeds": 13,
+        "deeds": 14,
         "deedLog": [
           {
             "by": "heldThroughCrisis",
@@ -10640,6 +10689,11 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldThroughCrisis",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -11078,7 +11132,7 @@
         "tier": "epic",
         "sinceDay": 164,
         "wins": 0,
-        "losses": 0,
+        "losses": 1,
         "deeds": 0,
         "deedLog": []
       },
@@ -11203,7 +11257,7 @@
         "tier": "heroic",
         "sinceDay": 35,
         "wins": 0,
-        "losses": 8,
+        "losses": 9,
         "deeds": 17,
         "deedLog": [
           {
@@ -11361,7 +11415,7 @@
         "tier": "heroic",
         "sinceDay": 39,
         "wins": 2,
-        "losses": 5,
+        "losses": 6,
         "deeds": 13,
         "deedLog": [
           {
@@ -11536,15 +11590,21 @@
         "sinceDay": 169,
         "wins": 0,
         "losses": 0,
-        "deeds": 0,
-        "deedLog": []
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "heldTheLine",
+            "worldDay": 170,
+            "playerInvolved": false
+          }
+        ]
       },
       "person-d9f15497a71b44d7": {
         "tier": "notable",
         "sinceDay": 88,
         "wins": 0,
         "losses": 0,
-        "deeds": 4,
+        "deeds": 7,
         "deedLog": [
           {
             "by": "heldThroughCrisis",
@@ -11564,6 +11624,11 @@
           {
             "by": "heldThroughCrisis",
             "worldDay": 169,
+            "playerInvolved": false
+          },
+          {
+            "by": "heldTheLine",
+            "worldDay": 170,
             "playerInvolved": false
           }
         ]
@@ -11615,9 +11680,9 @@
         "spread": 0
       },
       "halcyon_the_finished": {
-        "deeds": 23,
+        "deeds": 26,
         "losses": 4,
-        "wins": 4,
+        "wins": 5,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -11641,7 +11706,7 @@
         "spread": 0
       },
       "the_raw_chord": {
-        "deeds": 60,
+        "deeds": 61,
         "losses": 3,
         "wins": 8,
         "deaths": 0,
@@ -11680,9 +11745,9 @@
         "spread": 0
       },
       "halvex_coil": {
-        "deeds": 57,
+        "deeds": 61,
         "losses": 4,
-        "wins": 9,
+        "wins": 10,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 1,
@@ -11788,7 +11853,7 @@
         "spread": 0
       },
       "the_starless": {
-        "deeds": 33,
+        "deeds": 34,
         "losses": 0,
         "wins": 1,
         "deaths": 0,
@@ -12027,7 +12092,7 @@
       },
       "the_farwalker": {
         "deeds": 22,
-        "losses": 2,
+        "losses": 3,
         "wins": 3,
         "deaths": 0,
         "retrieved": 0,
@@ -12118,7 +12183,7 @@
       },
       "the_long_grudge": {
         "deeds": 25,
-        "losses": 8,
+        "losses": 9,
         "wins": 3,
         "deaths": 0,
         "retrieved": 0,
@@ -12157,7 +12222,7 @@
       },
       "the_penitent_maw": {
         "deeds": 17,
-        "losses": 8,
+        "losses": 9,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
@@ -12182,7 +12247,7 @@
         "spread": 0
       },
       "the_burning_certainty": {
-        "deeds": 38,
+        "deeds": 39,
         "losses": 4,
         "wins": 4,
         "deaths": 0,
@@ -12221,7 +12286,7 @@
         "spread": 0
       },
       "the_hour_hoarder": {
-        "deeds": 16,
+        "deeds": 17,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -12287,7 +12352,7 @@
       },
       "the_one_called_athena": {
         "deeds": 13,
-        "losses": 5,
+        "losses": 6,
         "wins": 2,
         "deaths": 0,
         "retrieved": 0,
@@ -12299,7 +12364,7 @@
         "spread": 0
       },
       "the_still_lattice": {
-        "deeds": 41,
+        "deeds": 42,
         "losses": 0,
         "wins": 3,
         "deaths": 0,
@@ -12416,7 +12481,7 @@
         "spread": 0
       },
       "the_ender_who_forgot": {
-        "deeds": 24,
+        "deeds": 25,
         "losses": 1,
         "wins": 0,
         "deaths": 0,
@@ -12455,7 +12520,7 @@
         "spread": 0
       },
       "the_oathbreaker_sel": {
-        "deeds": 13,
+        "deeds": 14,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -12546,7 +12611,7 @@
         "spread": 0
       },
       "person-daf1562a9d614dae": {
-        "deeds": 4,
+        "deeds": 7,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -12559,7 +12624,7 @@
         "spread": 0
       },
       "person-d9f15497a71b44d7": {
-        "deeds": 4,
+        "deeds": 7,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -12628,7 +12693,7 @@
       },
       "the_hundred_faces": {
         "arcId": "arc_manifestation_storm",
-        "push": 4.893665740231673
+        "push": 5.037665740231673
       },
       "the_last_mercy": {
         "arcId": "arc_manifestation_storm",
@@ -12636,7 +12701,7 @@
       },
       "the_scouring_hand": {
         "arcId": "arc_manifestation_storm",
-        "push": -5.76
+        "push": -5.775446863204376
       },
       "the_open_figure": {
         "arcId": "arc_manifestation_storm",
@@ -12704,7 +12769,7 @@
       },
       "the_long_grudge": {
         "arcId": "arc_what_wakes_beneath",
-        "push": -5.7408310764757005
+        "push": -5.9044674401120645
       },
       "sunwrack_valen": {
         "arcId": "arc_what_wakes_beneath",
@@ -12720,11 +12785,11 @@
       },
       "the_unbound_churn": {
         "arcId": "arc_block_bleed",
-        "push": 5.710379232249836
+        "push": 5.854379232249836
       },
       "the_still_lattice": {
         "arcId": "arc_block_bleed",
-        "push": 2.579437881404642
+        "push": 0.4101217873884879
       },
       "the_cornerstone": {
         "arcId": "arc_block_bleed",
@@ -12740,7 +12805,7 @@
       },
       "overseer_grael": {
         "arcId": "arc_block_bleed",
-        "push": 4.24
+        "push": 2.108678774422838
       },
       "ember_who_banks_the_fire": {
         "arcId": "arc_the_poles_pull",
@@ -12828,11 +12893,11 @@
       },
       "the_war_ender": {
         "arcId": "arc_the_poles_pull",
-        "push": -4.000407903330213
+        "push": -4.067607903330213
       },
       "the_penitent_maw": {
         "arcId": "arc_the_poles_pull",
-        "push": -4.704349987770105
+        "push": -4.786168169588287
       },
       "morvane_the_harvest": {
         "arcId": "arc_the_poles_pull",
@@ -12852,7 +12917,7 @@
       },
       "the_one_called_athena": {
         "arcId": "arc_what_wakes_beneath",
-        "push": -3.618638602557639
+        "push": -3.700456784375821
       },
       "the_one_called_loki": {
         "arcId": "arc_block_bleed",
@@ -12876,7 +12941,7 @@
       },
       "person-daf1562a9d614dae": {
         "arcId": "arc_the_poles_pull",
-        "push": 4
+        "push": 5.347318820773744
       },
       "person-d9f15497a71b44d7": {
         "arcId": "arc_the_poles_pull",
@@ -12884,15 +12949,15 @@
       },
       "person-efeb8943b0a0dd2b": {
         "arcId": "arc_manifestation_storm",
-        "push": 0.591709090909091
+        "push": 0.8605090909090909
       },
       "person-38142c095a11e40d": {
         "arcId": "arc_manifestation_storm",
-        "push": 0.10560000000000001
+        "push": 0.2208
       },
       "person-d64cc46f179b367f": {
         "arcId": "arc_manifestation_storm",
-        "push": 0.21120000000000003
+        "push": 0.4416
       }
     },
     "epicStatus": {
@@ -13014,13 +13079,12 @@
         }
       },
       "the_unbodied_choir_master": {
-        "status": "stopped",
+        "status": "wounded",
         "stoppedUntilDay": 78,
         "stoppedBy": "the_long_grudge",
-        "fateBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
+        "sinceWorldDay": 170,
+        "woundedUntilDay": 178,
+        "woundedBy": "the_last_choirmistress"
       },
       "the_long_grudge": {
         "status": "stopped",
@@ -13276,15 +13340,15 @@
         }
       },
       "maren_ossitide": {
-        "status": "stopped",
+        "status": "wounded",
         "sinceWorldDay": 169,
-        "woundedUntilDay": 90,
-        "woundedBy": "the_gate_that_gapes",
+        "woundedUntilDay": 177,
+        "woundedBy": "halvex_coil",
         "stoppedUntilDay": 172,
         "stoppedBy": "the_raw_chord",
         "fateBy": {
-          "characterId": "char-mxlhmu68",
-          "name": "Test — describe 2026-12-13"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "neth_the_stayed": {
@@ -13345,11 +13409,12 @@
       },
       "the_last_walker": {
         "status": "stopped",
-        "stoppedUntilDay": 42,
-        "stoppedBy": "the_weeping_archive",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "the_starless",
+        "sinceWorldDay": 169,
         "fateBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "halcyon_the_finished": {
@@ -13366,18 +13431,14 @@
       },
       "the_farwalker": {
         "status": "stopped",
-        "sinceWorldDay": 168,
-        "stoppedUntilDay": 171,
-        "stoppedBy": "the_deep_lantern",
+        "sinceWorldDay": 170,
+        "stoppedUntilDay": 173,
+        "stoppedBy": "halcyon_the_finished",
         "diedWorldDay": 99,
         "killedBy": "the_kind_liar",
         "returnedFromDeath": {
           "day": 99,
           "changed": "came back changed"
-        },
-        "fateBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
         }
       },
       "the_edge_that_holds": {
@@ -13531,67 +13592,52 @@
     },
     "arcContests": {
       "arc_manifestation_storm": {
-        "duels": 2,
-        "proWins": 2,
-        "conWins": 0,
-        "fought": 5,
-        "worked": 12
+        "duels": 1,
+        "proWins": 0,
+        "conWins": 1,
+        "fought": 2,
+        "worked": 16
       },
       "arc_what_wakes_beneath": {
+        "duels": 1,
+        "proWins": 1,
+        "conWins": 0,
+        "fought": 4,
+        "worked": 9
+      },
+      "arc_block_bleed": {
         "duels": 0,
         "proWins": 0,
         "conWins": 0,
         "fought": 0,
         "worked": 13
       },
-      "arc_block_bleed": {
-        "duels": 1,
-        "proWins": 0,
-        "conWins": 1,
-        "fought": 3,
-        "worked": 11
-      },
       "arc_the_poles_pull": {
-        "duels": 1,
-        "proWins": 1,
+        "duels": 0,
+        "proWins": 0,
         "conWins": 0,
-        "fought": 2,
-        "worked": 17
+        "fought": 0,
+        "worked": 19
       }
     },
-    "arcCasualties": [],
-    "arcStrikes": [
+    "arcCasualties": [
       {
         "arcId": "arc_manifestation_storm",
-        "kind": "quiet",
-        "target": "the_scouring_hand",
-        "sender": "the_hundred_faces",
-        "outcome": "guarded",
-        "guard": "sister_alder"
-      },
-      {
-        "arcId": "arc_what_wakes_beneath",
-        "kind": "quiet",
-        "target": "morvane_the_harvest",
-        "sender": "the_long_grudge",
-        "outcome": "guarded",
-        "guard": "the_hour_hoarder"
-      },
-      {
-        "arcId": "arc_the_poles_pull",
-        "kind": "quiet",
-        "target": "the_hundred_hands",
-        "sender": "the_starless",
-        "outcome": "stalemate",
-        "targetTier": "epic",
-        "trace": "none"
+        "winner": "halcyon_the_finished",
+        "loser": "the_farwalker",
+        "kind": "stopped",
+        "locationId": "the_long_span",
+        "abilityId": "weapon_at_hand",
+        "winnerTier": "epic",
+        "loserTier": "epic"
       }
     ],
+    "arcStrikes": [],
     "arcVacancies": {
       "arc_the_poles_pull": 10,
-      "arc_block_bleed": 2,
-      "arc_manifestation_storm": 11,
-      "arc_green_schism": 5,
+      "arc_block_bleed": 3,
+      "arc_manifestation_storm": 10,
+      "arc_green_schism": 6,
       "arc_what_wakes_beneath": 7
     },
     "arcStageSeen": {
@@ -13602,87 +13648,111 @@
       "arc_green_schism": 1
     },
     "personalCoverage": {
-      "lived": 36,
-      "onThePage": 36,
-      "neglected": 22
+      "lived": 50,
+      "onThePage": 50,
+      "neglected": 8
     },
     "personalBeats": [
       {
         "id": "sister_alder",
         "name": "Sister Alder, the Ward That Does Not Break",
-        "pursuit": "not forgiving herself for the last one",
+        "pursuit": "the ones she did not reach in time, whose names she keeps",
         "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "id": "overseer_grael",
+        "name": "Overseer Grael of the Edge District",
+        "pursuit": "keeping the board tidy",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "id": "the_hollow_king",
+        "name": "The Hollow King of the Wild Half",
+        "pursuit": "holding court for no one",
+        "locationId": "the_maw"
       },
       {
         "id": "the_last_walker",
         "name": "The Last Walker of the Sealed Wood",
-        "pursuit": "not choosing, publicly, again",
+        "pursuit": "walking the wood's edge where the two arguments meet",
         "locationId": "the_greenward"
       },
       {
         "id": "neth_the_stayed",
         "name": "Neth, Who Has Buried More Than She Has Known",
-        "pursuit": "sitting with someone who has no one else",
+        "pursuit": "sleeping, badly, for the first time in four days",
         "locationId": "the_quiet_ground"
+      },
+      {
+        "id": "morvane_the_harvest",
+        "name": "Morvane of the Harvest Hand",
+        "pursuit": "re-reading her own old judgements and finding them soft",
+        "locationId": "the_long_grey"
       },
       {
         "id": "halcyon_the_finished",
         "name": "Halcyon, Who Built One Perfect Thing",
-        "pursuit": "teaching one student, slowly",
+        "pursuit": "sitting with a finished work and not adding to it",
         "locationId": "the_forge_eternal"
       },
       {
         "id": "vessa_truename",
         "name": "Vessa Who Trades in True Names",
-        "pursuit": "playing cards badly and on purpose, to watch people cheat",
+        "pursuit": "auditing her own old bargains for the one she got wrong",
         "locationId": "the_bargain_gate"
       },
       {
         "id": "the_last_choirmistress",
         "name": "The Last Choirmistress",
-        "pursuit": "listening for the waking at the thin hours",
+        "pursuit": "teaching a hymn to people who do not believe it",
         "locationId": "the_numen"
       },
       {
         "id": "ember_who_banks_the_fire",
         "name": "Ember, Who Banks the Fire",
-        "pursuit": "teaching a neighbour's child to carry flame safely",
+        "pursuit": "arguing with Valen by letter and not sending it",
         "locationId": "glasshome"
       },
       {
         "id": "the_weeping_archive",
         "name": "The Weeping Archive",
-        "pursuit": "pressing flowers, which is keeping a small grief",
+        "pursuit": "carrying something she has not put down",
         "locationId": "the_grief_house"
       },
       {
         "id": "the_last_mercy",
         "name": "The Last Mercy",
-        "pursuit": "keeping a list she will not show anyone",
+        "pursuit": "gardening, and being unsentimental about thinning",
         "locationId": "the_clearing_ground"
       },
       {
         "id": "the_scouring_hand",
         "name": "The Scouring Hand",
-        "pursuit": "moving on before anyone notices",
+        "pursuit": "unmaking something small and unnecessary",
         "locationId": "the_scour"
       },
       {
         "id": "the_edge_that_holds",
         "name": "Kesh Ardent, the Edge That Holds",
-        "pursuit": "standing a watch nobody assigned him",
+        "pursuit": "whittling, and giving the results away",
         "locationId": "the_redline"
       },
       {
         "id": "keeper_the_unsaid",
         "name": "The Keeper of the Unsaid",
-        "pursuit": "gardening at night",
+        "pursuit": "checking that the peace has held",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_lidded_calm",
+        "name": "The Lidded Calm",
+        "pursuit": "quieting a room that was arguing usefully",
         "locationId": "the_stillhold"
       },
       {
         "id": "the_unbending_witness",
         "name": "Seraphine the Unbending Witness",
-        "pursuit": "a friendship she lost saying the true thing, which she does not regret aloud",
+        "pursuit": "saying the true thing to someone who did not want it",
         "locationId": "the_unblinking_stone"
       },
       {
@@ -13694,7 +13764,7 @@
       {
         "id": "the_clockmother",
         "name": "The Clockmother, Who Keeps the Deep Hour",
-        "pursuit": "repairing clocks that are not hers",
+        "pursuit": "refusing to spend an hour she could",
         "locationId": "the_slow_hour"
       },
       {
@@ -13704,40 +13774,58 @@
         "locationId": "the_flesh_temple"
       },
       {
+        "id": "the_appetite",
+        "name": "The Appetite",
+        "pursuit": "being briefly, genuinely satisfied and finding it unbearable",
+        "locationId": "the_appetite_halls"
+      },
+      {
         "id": "the_glad_dissolution",
         "name": "The Glad Dissolution",
-        "pursuit": "keeping the churn moving",
+        "pursuit": "making something and letting it go",
         "locationId": "the_churn_edge"
+      },
+      {
+        "id": "the_final_argument",
+        "name": "The Final Argument",
+        "pursuit": "proving a thing that did not need proving",
+        "locationId": "the_proof_halls"
       },
       {
         "id": "the_kind_liar",
         "name": "The Kind Liar",
-        "pursuit": "telling a kind fiction and watching it land",
+        "pursuit": "checking whether the kindness held",
         "locationId": "the_kindly_court"
       },
       {
         "id": "the_open_figure",
         "name": "The Open Figure",
-        "pursuit": "arguing with the Still Lattice, at distance",
+        "pursuit": "refusing to finish a figure",
         "locationId": "the_untethered"
       },
       {
         "id": "the_farwalker",
         "name": "The Farwalker",
-        "pursuit": "refusing to open the one waygate",
+        "pursuit": "walking a distance to prove it is crossable",
         "locationId": "the_long_span"
       },
       {
         "id": "the_gate_that_gapes",
         "name": "The Gate That Gapes",
-        "pursuit": "opening a way and not looking through",
+        "pursuit": "being untroubled by what came through",
         "locationId": "the_unlanded"
       },
       {
         "id": "first_flame_ateph",
         "name": "Ateph of the First Flame",
-        "pursuit": "watching other people's fires",
+        "pursuit": "refusing to teach the strike",
         "locationId": "the_lensward"
+      },
+      {
+        "id": "prodigal_gearheart",
+        "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
+        "pursuit": "failing to match it",
+        "locationId": "the_gearlands_verge"
       },
       {
         "id": "the_lost_chord_seeker",
@@ -13748,25 +13836,31 @@
       {
         "id": "the_two_who_are_one",
         "name": "The Two Who Are One",
-        "pursuit": "they garden; it is the only thing they do separately",
+        "pursuit": "each other, which is the whole of it",
         "locationId": "the_grief_house"
       },
       {
         "id": "iselde_the_wanderer",
         "name": "Iselde Wend, She Who Reads the Long Roads",
-        "pursuit": "learning a song in each place and carrying it to the next",
+        "pursuit": "two places that stopped speaking, and she carries word between them",
         "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_unravelled_mind",
+        "name": "The Unravelled Mind",
+        "pursuit": "losing it mid-sentence",
+        "locationId": "the_cogitarium"
       },
       {
         "id": "the_hundred_faces",
         "name": "The One With a Hundred Faces",
-        "pursuit": "being someone else for a day",
+        "pursuit": "forgetting which one is hers",
         "locationId": "the_hall_of_mirrors"
       },
       {
         "id": "the_long_grudge",
         "name": "The One Who Has Not Forgotten",
-        "pursuit": "wondering what she is afterward",
+        "pursuit": "counting the debt",
         "locationId": "the_lampless_market"
       },
       {
@@ -13776,21 +13870,27 @@
         "locationId": "the_told_ground"
       },
       {
+        "id": "the_bridgewright",
+        "name": "The One Who Bridged the Unbridgeable",
+        "pursuit": "building something that will outlast the argument",
+        "locationId": "the_weighing_yard"
+      },
+      {
         "id": "the_war_ender",
         "name": "The One Who Ended the Long War",
-        "pursuit": "sitting with whoever will not take it",
+        "pursuit": "walking into a war unarmed",
         "locationId": "the_stillhold"
       },
       {
         "id": "the_penitent_maw",
         "name": "The Penitent Maw",
-        "pursuit": "accounting, honestly, for the first time",
+        "pursuit": "paying for it herself",
         "locationId": "the_bargain_gate"
       },
       {
         "id": "the_pattern_prophet",
         "name": "The One Who Reads the Coming Shape",
-        "pursuit": "describing the pattern to someone who leaves",
+        "pursuit": "waiting to be understood in time",
         "locationId": "cloudform"
       },
       {
@@ -13802,8 +13902,38 @@
       {
         "id": "the_one_called_athena",
         "name": "The One Called Athena",
-        "pursuit": "refusing to say she told them",
+        "pursuit": "rebuilding a plan nobody will now use",
         "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_ares",
+        "name": "The One Called Ares",
+        "pursuit": "being called for the one thing",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "person-617fc1f9d32fdabd",
+        "name": "Bram the Scarred",
+        "pursuit": "avoiding where it happened",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-5e7fbd40733ed12e",
+        "name": "Ganna the Edgeholder",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-daf1562a9d614dae",
+        "name": "Cinder the Unshadowed",
+        "pursuit": "avoiding where it happened",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "person-d9f15497a71b44d7",
+        "name": "Cinder the Burning Truth",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_blaze"
       },
       {
         "id": "person-efeb8943b0a0dd2b",
@@ -13832,24 +13962,6 @@
         "locationId": "the_service_ways"
       },
       {
-        "id": "overseer_grael",
-        "name": "Overseer Grael of the Edge District",
-        "arcId": "arc_block_bleed",
-        "locationId": "radiant_plateau_edge"
-      },
-      {
-        "id": "the_hollow_king",
-        "name": "The Hollow King of the Wild Half",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_maw"
-      },
-      {
-        "id": "morvane_the_harvest",
-        "name": "Morvane of the Harvest Hand",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_long_grey"
-      },
-      {
         "id": "the_starless",
         "name": "The Starless One",
         "arcId": "arc_the_poles_pull",
@@ -13868,12 +13980,6 @@
         "locationId": "the_marchward"
       },
       {
-        "id": "the_lidded_calm",
-        "name": "The Lidded Calm",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_stillhold"
-      },
-      {
         "id": "the_burning_certainty",
         "name": "The Burning Certainty",
         "arcId": "arc_what_wakes_beneath",
@@ -13886,76 +13992,16 @@
         "locationId": "the_stopped"
       },
       {
-        "id": "the_appetite",
-        "name": "The Appetite",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_appetite_halls"
-      },
-      {
         "id": "the_still_lattice",
         "name": "The Still Lattice",
         "arcId": "arc_block_bleed",
         "locationId": "the_grand_lattice"
       },
       {
-        "id": "the_final_argument",
-        "name": "The Final Argument",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_proof_halls"
-      },
-      {
         "id": "the_oathbreaker_sel",
         "name": "Sel Who Broke the Warding",
         "arcId": "arc_what_wakes_beneath",
         "locationId": "the_mercy_house"
-      },
-      {
-        "id": "prodigal_gearheart",
-        "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
-        "arcId": "arc_block_bleed",
-        "locationId": "the_gearlands_verge"
-      },
-      {
-        "id": "the_unravelled_mind",
-        "name": "The Unravelled Mind",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_cogitarium"
-      },
-      {
-        "id": "the_bridgewright",
-        "name": "The One Who Bridged the Unbridgeable",
-        "arcId": "arc_block_bleed",
-        "locationId": "the_weighing_yard"
-      },
-      {
-        "id": "the_one_called_ares",
-        "name": "The One Called Ares",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_wayhouse"
-      },
-      {
-        "id": "person-617fc1f9d32fdabd",
-        "name": "Bram the Scarred",
-        "arcId": "arc_the_poles_pull",
-        "locationId": null
-      },
-      {
-        "id": "person-5e7fbd40733ed12e",
-        "name": "Ganna the Edgeholder",
-        "arcId": "arc_the_poles_pull",
-        "locationId": null
-      },
-      {
-        "id": "person-daf1562a9d614dae",
-        "name": "Cinder the Unshadowed",
-        "arcId": "arc_the_poles_pull",
-        "locationId": null
-      },
-      {
-        "id": "person-d9f15497a71b44d7",
-        "name": "Cinder the Burning Truth",
-        "arcId": "arc_the_poles_pull",
-        "locationId": null
       }
     ],
     "figureTier": {
@@ -13979,15 +14025,15 @@
     },
     "outOfAction": {
       "sister_alder": 0,
-      "halvex_coil": 1,
+      "halvex_coil": 0,
       "overseer_grael": 0,
       "maren_ossitide": 0,
       "the_hollow_king": 0,
       "cinder_vael": 0,
-      "the_last_walker": 0,
+      "the_last_walker": 1,
       "neth_the_stayed": 0,
       "morvane_the_harvest": 0,
-      "halcyon_the_finished": 1,
+      "halcyon_the_finished": 0,
       "vessa_truename": 0,
       "thornmother_sealed": 0,
       "the_last_choirmistress": 0,
@@ -13996,18 +14042,18 @@
       "ember_who_banks_the_fire": 0,
       "the_deep_lantern": 0,
       "the_starless": 0,
-      "the_weeping_archive": 1,
+      "the_weeping_archive": 0,
       "the_raw_chord": 0,
       "the_cogitant_ninefold": 0,
       "harrow_the_hollowing": 0,
-      "the_last_mercy": 1,
-      "the_scouring_hand": 0,
+      "the_last_mercy": 0,
+      "the_scouring_hand": 1,
       "the_edge_that_holds": 0,
       "the_ender_who_forgot": 0,
-      "keeper_the_unsaid": 1,
+      "keeper_the_unsaid": 0,
       "the_lidded_calm": 0,
       "the_unbending_witness": 0,
-      "the_last_seraph": 1,
+      "the_last_seraph": 0,
       "the_burning_certainty": 0,
       "the_clockmother": 0,
       "the_hour_hoarder": 0,
@@ -14015,13 +14061,13 @@
       "the_appetite": 0,
       "the_ninefold_ascendant": 0,
       "the_one_who_stayed_embodied": 0,
-      "the_glad_dissolution": 1,
+      "the_glad_dissolution": 0,
       "the_still_lattice": 0,
       "the_final_argument": 0,
       "the_kind_liar": 0,
       "the_cornerstone": 0,
-      "the_open_figure": 1,
-      "the_farwalker": 1,
+      "the_open_figure": 0,
+      "the_farwalker": 0,
       "the_gate_that_gapes": 0,
       "first_flame_ateph": 0,
       "the_first_moot": 0,
@@ -14066,30 +14112,7 @@
       "heldTheLine": 0
     },
     "arcStandings": {
-      "risen": [
-        {
-          "id": "overseer_grael",
-          "name": "Overseer Grael of the Edge District",
-          "from": "heroic",
-          "to": "epic",
-          "deeds": 22,
-          "causedByPlayer": false,
-          "path": null,
-          "why": "holding a front at their own cost",
-          "title": "Whom The Lattice-Cities Named"
-        },
-        {
-          "id": "person-daf1562a9d614dae",
-          "name": "Cinder the Unshadowed",
-          "from": "riffraff",
-          "to": "notable",
-          "deeds": 4,
-          "causedByPlayer": false,
-          "path": null,
-          "why": "holding a front at their own cost",
-          "title": "Whom The Blazeborn Named"
-        }
-      ],
+      "risen": [],
       "fallen": []
     },
     "arcUnheldStreak": {
@@ -14101,10 +14124,10 @@
     },
     "arcBirths": [],
     "arcNetPush": {
-      "arc_manifestation_storm": 5.695412112472118,
-      "arc_what_wakes_beneath": -8.058243154773422,
-      "arc_block_bleed": 7.084210254464427,
-      "arc_the_poles_pull": -7.260634499696103,
+      "arc_manifestation_storm": 6.438365249267738,
+      "arc_what_wakes_beneath": -8.303697700227968,
+      "arc_block_bleed": 2.92757293487111,
+      "arc_the_poles_pull": -6.062333860740537,
       "arc_green_schism": -11.154622284218672
     },
     "offscreenBacklog": {
@@ -14114,12 +14137,12 @@
         "want": null
       },
       "dara-holt": {
-        "days": 135,
+        "days": 136,
         "since": 35,
         "want": null
       },
       "leth": {
-        "days": 135,
+        "days": 136,
         "since": 35,
         "want": null
       },
@@ -14139,7 +14162,7 @@
         "want": null
       },
       "unnamed-hydraulic-engineer": {
-        "days": 136,
+        "days": 137,
         "since": 35,
         "want": null
       },
@@ -14148,23 +14171,18 @@
         "since": 35,
         "want": null
       },
-      "tane-solr": {
-        "days": 134,
-        "since": 39,
-        "want": null
-      },
       "deni-cors": {
-        "days": 130,
+        "days": 131,
         "since": 41,
         "want": null
       },
       "cookhouse-woman": {
-        "days": 129,
+        "days": 130,
         "since": 41,
         "want": null
       },
       "aldric": {
-        "days": 127,
+        "days": 128,
         "since": 42,
         "want": null
       },
@@ -14174,17 +14192,17 @@
         "want": null
       },
       "silas-mother": {
-        "days": 123,
+        "days": 124,
         "since": 67,
         "want": null
       },
       "old-shepherd-woman": {
-        "days": 102,
+        "days": 103,
         "since": 68,
         "want": null
       },
       "hub-runner-dawn": {
-        "days": 101,
+        "days": 102,
         "since": 69,
         "want": null
       },
@@ -14194,47 +14212,42 @@
         "want": null
       },
       "dara-holt-the-ditch-mother": {
-        "days": 99,
+        "days": 100,
         "since": 71,
         "want": null
       },
       "bette-harrow-the-seed-ledger": {
-        "days": 99,
+        "days": 100,
         "since": 71,
         "want": null
       },
-      "siol-elven-traveler-at-the-hub-plaza-tal": {
-        "days": 98,
-        "since": 73,
-        "want": null
-      },
       "morvane-the-harvest": {
-        "days": 98,
+        "days": 99,
         "since": 73,
         "want": null
       },
       "cassiel-ord": {
-        "days": 96,
+        "days": 97,
         "since": 74,
         "want": null
       },
       "warden-coll": {
-        "days": 96,
+        "days": 97,
         "since": 74,
         "want": null
       },
       "edvar-crane": {
-        "days": 96,
+        "days": 97,
         "since": 74,
         "want": null
       },
       "bryn-callowell": {
-        "days": 95,
+        "days": 96,
         "since": 75,
         "want": null
       },
       "cael": {
-        "days": 95,
+        "days": 96,
         "since": 75,
         "want": null
       },
@@ -14244,52 +14257,52 @@
         "want": null
       },
       "mara-wells": {
-        "days": 94,
+        "days": 95,
         "since": 76,
         "want": null
       },
       "corvin": {
-        "days": 94,
+        "days": 95,
         "since": 76,
         "want": null
       },
       "sorel": {
-        "days": 93,
+        "days": 94,
         "since": 78,
         "want": null
       },
       "fendt": {
-        "days": 93,
+        "days": 94,
         "since": 78,
         "want": null
       },
       "road-traveler": {
-        "days": 93,
+        "days": 94,
         "since": 78,
         "want": null
       },
       "maret-doss": {
-        "days": 91,
+        "days": 92,
         "since": 80,
         "want": null
       },
       "morning-shepherd": {
-        "days": 91,
+        "days": 92,
         "since": 80,
         "want": null
       },
       "bren-thalle": {
-        "days": 91,
+        "days": 92,
         "since": 80,
         "want": null
       },
       "siol": {
-        "days": 89,
+        "days": 90,
         "since": 81,
         "want": null
       },
       "orvil": {
-        "days": 89,
+        "days": 90,
         "since": 81,
         "want": null
       },
@@ -14299,42 +14312,42 @@
         "want": null
       },
       "ossian": {
-        "days": 88,
+        "days": 89,
         "since": 82,
         "want": null
       },
       "renna": {
-        "days": 88,
+        "days": 89,
         "since": 82,
         "want": null
       },
       "osten": {
-        "days": 88,
+        "days": 89,
         "since": 82,
         "want": null
       },
       "person-83693e0ee6487310": {
-        "days": 88,
+        "days": 89,
         "since": 82,
         "want": null
       },
       "keeper_ilma": {
-        "days": 87,
+        "days": 88,
         "since": 88,
         "want": null
       },
       "logana": {
-        "days": 87,
+        "days": 88,
         "since": 88,
         "want": null
       },
       "archive_guardian": {
-        "days": 87,
+        "days": 88,
         "since": 88,
         "want": null
       },
       "mason-threshold-post": {
-        "days": 81,
+        "days": 82,
         "since": 101,
         "want": null
       },
@@ -14349,69 +14362,79 @@
         "want": null
       },
       "person-efeb8943b0a0dd2b": {
-        "days": 18,
-        "since": 101,
-        "want": null
-      },
-      "the-last-mercy": {
-        "days": 81,
+        "days": 19,
         "since": 101,
         "want": null
       },
       "bryn-calowell": {
-        "days": 68,
+        "days": 69,
         "since": 164,
         "want": null
       },
       "person-617fc1f9d32fdabd": {
-        "days": 68,
+        "days": 69,
         "since": 164,
         "want": null
       },
       "person-5e7fbd40733ed12e": {
-        "days": 68,
+        "days": 69,
         "since": 164,
         "want": null
       },
       "person-daf1562a9d614dae": {
-        "days": 5,
+        "days": 6,
         "since": 169,
         "want": null
       },
       "person-d9f15497a71b44d7": {
-        "days": 5,
+        "days": 6,
         "since": 169,
         "want": null
       },
       "person-38142c095a11e40d": {
-        "days": 5,
+        "days": 6,
         "since": 169,
         "want": null
       },
       "person-d64cc46f179b367f": {
-        "days": 5,
+        "days": 6,
         "since": 169,
         "want": null
       },
       "huginn": {
-        "days": 5,
+        "days": 6,
         "since": 169,
+        "want": null
+      },
+      "overseer-grael": {
+        "days": 1,
+        "since": 170,
+        "want": null
+      },
+      "dav-cutter": {
+        "days": 1,
+        "since": 170,
+        "want": null
+      },
+      "urgent-courier-whistling-woman": {
+        "days": 1,
+        "since": 170,
         "want": null
       }
     },
     "careIdle": {
       "sister_alder": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 4,
+        "arc_the_poles_pull": 5,
         "arc_what_wakes_beneath": 0
       },
       "halvex_coil": {
         "arc_what_wakes_beneath": 0,
-        "arc_block_bleed": 2,
-        "arc_manifestation_storm": 2
+        "arc_block_bleed": 3,
+        "arc_manifestation_storm": 3
       },
       "overseer_grael": {
-        "arc_the_poles_pull": 1,
+        "arc_the_poles_pull": 2,
         "arc_block_bleed": 0
       },
       "maren_ossitide": {
@@ -14427,12 +14450,12 @@
       },
       "the_last_walker": {
         "arc_the_poles_pull": 0,
-        "arc_green_schism": 17,
+        "arc_green_schism": 18,
         "arc_manifestation_storm": 0
       },
       "neth_the_stayed": {
         "arc_the_poles_pull": 0,
-        "arc_green_schism": 21,
+        "arc_green_schism": 22,
         "arc_what_wakes_beneath": 0
       },
       "morvane_the_harvest": {
@@ -14442,7 +14465,7 @@
         "arc_manifestation_storm": 0
       },
       "vessa_truename": {
-        "arc_the_poles_pull": 28,
+        "arc_the_poles_pull": 30,
         "arc_block_bleed": 0
       },
       "thornmother_sealed": {
@@ -14455,7 +14478,7 @@
       "sunwrack_valen": {},
       "ember_who_banks_the_fire": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 18
+        "arc_the_poles_pull": 19
       },
       "the_deep_lantern": {
         "arc_manifestation_storm": 0,
@@ -14463,11 +14486,11 @@
       },
       "the_starless": {
         "arc_manifestation_storm": 0,
-        "arc_green_schism": 22
+        "arc_green_schism": 23
       },
       "the_weeping_archive": {
         "arc_block_bleed": 0,
-        "arc_the_poles_pull": 14
+        "arc_the_poles_pull": 15
       },
       "the_raw_chord": {},
       "the_cogitant_ninefold": {
@@ -14479,7 +14502,7 @@
       },
       "the_last_mercy": {
         "arc_manifestation_storm": 0,
-        "arc_what_wakes_beneath": 22
+        "arc_what_wakes_beneath": 23
       },
       "the_scouring_hand": {
         "arc_what_wakes_beneath": 0,
@@ -14488,24 +14511,24 @@
       "the_edge_that_holds": {
         "arc_green_schism": 0,
         "arc_block_bleed": 0,
-        "arc_the_poles_pull": 14
+        "arc_the_poles_pull": 15
       },
       "the_ender_who_forgot": {
         "arc_manifestation_storm": 0
       },
       "keeper_the_unsaid": {
         "arc_block_bleed": 0,
-        "arc_the_poles_pull": 14
+        "arc_the_poles_pull": 15
       },
       "the_lidded_calm": {
-        "arc_green_schism": 4,
+        "arc_green_schism": 5,
         "arc_the_poles_pull": 0,
         "arc_what_wakes_beneath": 0
       },
       "the_unbending_witness": {
-        "arc_manifestation_storm": 1,
+        "arc_manifestation_storm": 2,
         "arc_block_bleed": 0,
-        "arc_the_poles_pull": 18
+        "arc_the_poles_pull": 19
       },
       "the_last_seraph": {
         "arc_the_poles_pull": 0
@@ -14514,7 +14537,7 @@
       "the_clockmother": {
         "arc_manifestation_storm": 0,
         "arc_block_bleed": 0,
-        "arc_what_wakes_beneath": 13
+        "arc_what_wakes_beneath": 14
       },
       "the_hour_hoarder": {
         "arc_what_wakes_beneath": 0,
@@ -14522,8 +14545,8 @@
       },
       "the_hundred_hands": {
         "arc_the_poles_pull": 0,
-        "arc_green_schism": 0,
-        "arc_what_wakes_beneath": 2
+        "arc_green_schism": 1,
+        "arc_what_wakes_beneath": 3
       },
       "the_appetite": {
         "arc_what_wakes_beneath": 0
@@ -14544,11 +14567,11 @@
       "the_still_lattice": {
         "arc_the_poles_pull": 0,
         "arc_block_bleed": 0,
-        "arc_manifestation_storm": 9
+        "arc_manifestation_storm": 10
       },
       "the_final_argument": {
         "arc_the_poles_pull": 0,
-        "arc_block_bleed": 22
+        "arc_block_bleed": 23
       },
       "the_kind_liar": {
         "arc_manifestation_storm": 0,
@@ -14570,7 +14593,7 @@
       },
       "the_gate_that_gapes": {
         "arc_what_wakes_beneath": 0,
-        "arc_manifestation_storm": 13
+        "arc_manifestation_storm": 14
       },
       "first_flame_ateph": {
         "arc_manifestation_storm": 0,
@@ -14582,13 +14605,13 @@
       },
       "the_oathbreaker_sel": {
         "arc_what_wakes_beneath": 0,
-        "arc_the_poles_pull": 2
+        "arc_the_poles_pull": 3
       },
       "the_nine_year_master": {},
       "prodigal_gearheart": {
         "arc_manifestation_storm": 0,
         "arc_block_bleed": 0,
-        "arc_what_wakes_beneath": 3
+        "arc_what_wakes_beneath": 4
       },
       "the_edge_seeker": {
         "arc_what_wakes_beneath": 0,
@@ -14610,13 +14633,13 @@
         "arc_what_wakes_beneath": 0
       },
       "the_two_who_are_one": {
-        "arc_manifestation_storm": 1,
+        "arc_manifestation_storm": 2,
         "arc_block_bleed": 0,
         "arc_the_poles_pull": 0
       },
       "iselde_the_wanderer": {
         "arc_the_poles_pull": 0,
-        "arc_green_schism": 21,
+        "arc_green_schism": 22,
         "arc_block_bleed": 0,
         "arc_manifestation_storm": 0
       },
@@ -14627,14 +14650,14 @@
       "the_hundred_faces": {},
       "the_long_grudge": {},
       "the_archive_that_walks": {
-        "arc_manifestation_storm": 1,
+        "arc_manifestation_storm": 2,
         "arc_block_bleed": 0,
         "arc_the_poles_pull": 0
       },
       "the_bridgewright": {
         "arc_the_poles_pull": 0,
         "arc_block_bleed": 0,
-        "arc_manifestation_storm": 9
+        "arc_manifestation_storm": 10
       },
       "the_war_ender": {
         "arc_the_poles_pull": 0
@@ -14644,8 +14667,8 @@
         "arc_what_wakes_beneath": 0
       },
       "the_pattern_prophet": {
-        "arc_manifestation_storm": 1,
-        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 1,
         "arc_what_wakes_beneath": 0
       },
       "the_unbound_churn": {
@@ -14663,35 +14686,35 @@
         "arc_manifestation_storm": 0
       },
       "person-daf1562a9d614dae": {
-        "arc_manifestation_storm": 4
+        "arc_manifestation_storm": 5
       },
       "person-d9f15497a71b44d7": {
-        "arc_manifestation_storm": 4
+        "arc_manifestation_storm": 5
       },
       "person-efeb8943b0a0dd2b": {
-        "arc_what_wakes_beneath": 3
+        "arc_what_wakes_beneath": 4
       },
       "person-38142c095a11e40d": {
-        "arc_what_wakes_beneath": 1
+        "arc_what_wakes_beneath": 2
       },
       "person-d64cc46f179b367f": {
-        "arc_what_wakes_beneath": 1
+        "arc_what_wakes_beneath": 2
       }
     },
     "careHeld": {
       "sister_alder": {
-        "arc_manifestation_storm": 22,
+        "arc_manifestation_storm": 23,
         "arc_the_poles_pull": 0,
         "arc_what_wakes_beneath": 0
       },
       "halvex_coil": {
-        "arc_what_wakes_beneath": 8,
+        "arc_what_wakes_beneath": 9,
         "arc_manifestation_storm": 0,
         "arc_block_bleed": 0
       },
       "overseer_grael": {
         "arc_the_poles_pull": 0,
-        "arc_block_bleed": 1
+        "arc_block_bleed": 2
       },
       "maren_ossitide": {
         "arc_the_poles_pull": 0,
@@ -14699,7 +14722,7 @@
       },
       "the_hollow_king": {
         "arc_what_wakes_beneath": 0,
-        "arc_the_poles_pull": 11
+        "arc_the_poles_pull": 12
       },
       "cinder_vael": {
         "arc_manifestation_storm": 3,
@@ -14709,23 +14732,23 @@
       "the_last_walker": {
         "arc_the_poles_pull": 0,
         "arc_green_schism": 0,
-        "arc_manifestation_storm": 17
+        "arc_manifestation_storm": 18
       },
       "neth_the_stayed": {
         "arc_the_poles_pull": 0,
         "arc_green_schism": 0,
-        "arc_what_wakes_beneath": 21
+        "arc_what_wakes_beneath": 22
       },
       "morvane_the_harvest": {
-        "arc_what_wakes_beneath": 3,
-        "arc_the_poles_pull": 20
+        "arc_what_wakes_beneath": 4,
+        "arc_the_poles_pull": 21
       },
       "halcyon_the_finished": {
         "arc_manifestation_storm": 1
       },
       "vessa_truename": {
         "arc_the_poles_pull": 0,
-        "arc_block_bleed": 14
+        "arc_block_bleed": 15
       },
       "thornmother_sealed": {
         "arc_green_schism": 7,
@@ -14733,18 +14756,18 @@
       },
       "the_last_choirmistress": {
         "arc_manifestation_storm": 0,
-        "arc_what_wakes_beneath": 13
+        "arc_what_wakes_beneath": 14
       },
       "the_unbodied_choir_master": {
-        "arc_manifestation_storm": 3,
-        "arc_what_wakes_beneath": 3
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
       },
       "sunwrack_valen": {
         "arc_the_poles_pull": 10,
         "arc_what_wakes_beneath": 10
       },
       "ember_who_banks_the_fire": {
-        "arc_manifestation_storm": 17,
+        "arc_manifestation_storm": 18,
         "arc_the_poles_pull": 0
       },
       "the_deep_lantern": {
@@ -14754,15 +14777,15 @@
       "the_starless": {
         "arc_manifestation_storm": 0,
         "arc_green_schism": 0,
-        "arc_the_poles_pull": 23
+        "arc_the_poles_pull": 24
       },
       "the_weeping_archive": {
-        "arc_block_bleed": 14,
+        "arc_block_bleed": 15,
         "arc_the_poles_pull": 0
       },
       "the_raw_chord": {
-        "arc_the_poles_pull": 23,
-        "arc_manifestation_storm": 23
+        "arc_the_poles_pull": 24,
+        "arc_manifestation_storm": 24
       },
       "the_cogitant_ninefold": {
         "arc_block_bleed": 0,
@@ -14774,62 +14797,62 @@
         "arc_manifestation_storm": 0
       },
       "the_last_mercy": {
-        "arc_manifestation_storm": 22,
+        "arc_manifestation_storm": 23,
         "arc_what_wakes_beneath": 0
       },
       "the_scouring_hand": {
         "arc_what_wakes_beneath": 0,
-        "arc_manifestation_storm": 8,
-        "arc_the_poles_pull": 9
+        "arc_manifestation_storm": 9,
+        "arc_the_poles_pull": 10
       },
       "the_edge_that_holds": {
         "arc_green_schism": 0,
-        "arc_block_bleed": 14,
+        "arc_block_bleed": 15,
         "arc_the_poles_pull": 0
       },
       "the_ender_who_forgot": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 20
+        "arc_the_poles_pull": 21
       },
       "keeper_the_unsaid": {
-        "arc_block_bleed": 14,
+        "arc_block_bleed": 15,
         "arc_the_poles_pull": 0
       },
       "the_lidded_calm": {
         "arc_green_schism": 0,
-        "arc_the_poles_pull": 22,
+        "arc_the_poles_pull": 23,
         "arc_what_wakes_beneath": 0
       },
       "the_unbending_witness": {
         "arc_manifestation_storm": 0,
-        "arc_block_bleed": 1,
+        "arc_block_bleed": 2,
         "arc_the_poles_pull": 0
       },
       "the_last_seraph": {
         "arc_the_poles_pull": 0,
-        "arc_what_wakes_beneath": 22
+        "arc_what_wakes_beneath": 23
       },
       "the_burning_certainty": {
-        "arc_the_poles_pull": 20,
-        "arc_what_wakes_beneath": 20
+        "arc_the_poles_pull": 21,
+        "arc_what_wakes_beneath": 21
       },
       "the_clockmother": {
-        "arc_manifestation_storm": 13,
+        "arc_manifestation_storm": 14,
         "arc_block_bleed": 0,
         "arc_what_wakes_beneath": 0
       },
       "the_hour_hoarder": {
-        "arc_what_wakes_beneath": 22,
+        "arc_what_wakes_beneath": 23,
         "arc_manifestation_storm": 0
       },
       "the_hundred_hands": {
-        "arc_the_poles_pull": 1,
+        "arc_the_poles_pull": 2,
         "arc_green_schism": 0,
         "arc_what_wakes_beneath": 0
       },
       "the_appetite": {
         "arc_what_wakes_beneath": 0,
-        "arc_the_poles_pull": 23
+        "arc_the_poles_pull": 24
       },
       "the_ninefold_ascendant": {
         "arc_what_wakes_beneath": 14,
@@ -14841,21 +14864,21 @@
         "arc_what_wakes_beneath": 6
       },
       "the_glad_dissolution": {
-        "arc_block_bleed": 13,
+        "arc_block_bleed": 14,
         "arc_manifestation_storm": 0,
         "arc_the_poles_pull": 0
       },
       "the_still_lattice": {
-        "arc_the_poles_pull": 22,
+        "arc_the_poles_pull": 23,
         "arc_manifestation_storm": 0,
-        "arc_block_bleed": 9
+        "arc_block_bleed": 10
       },
       "the_final_argument": {
-        "arc_the_poles_pull": 22,
+        "arc_the_poles_pull": 23,
         "arc_block_bleed": 0
       },
       "the_kind_liar": {
-        "arc_manifestation_storm": 18,
+        "arc_manifestation_storm": 19,
         "arc_the_poles_pull": 0
       },
       "the_cornerstone": {
@@ -14867,18 +14890,18 @@
       "the_open_figure": {
         "arc_the_poles_pull": 0,
         "arc_block_bleed": 0,
-        "arc_manifestation_storm": 21
+        "arc_manifestation_storm": 22
       },
       "the_farwalker": {
-        "arc_manifestation_storm": 20,
+        "arc_manifestation_storm": 10,
         "arc_what_wakes_beneath": 0
       },
       "the_gate_that_gapes": {
-        "arc_what_wakes_beneath": 13,
+        "arc_what_wakes_beneath": 14,
         "arc_manifestation_storm": 0
       },
       "first_flame_ateph": {
-        "arc_manifestation_storm": 18,
+        "arc_manifestation_storm": 19,
         "arc_the_poles_pull": 0
       },
       "the_first_moot": {
@@ -14886,7 +14909,7 @@
         "arc_the_poles_pull": 0
       },
       "the_oathbreaker_sel": {
-        "arc_what_wakes_beneath": 2,
+        "arc_what_wakes_beneath": 3,
         "arc_the_poles_pull": 0
       },
       "the_nine_year_master": {
@@ -14894,7 +14917,7 @@
       },
       "prodigal_gearheart": {
         "arc_manifestation_storm": 0,
-        "arc_block_bleed": 9,
+        "arc_block_bleed": 10,
         "arc_what_wakes_beneath": 0
       },
       "the_edge_seeker": {
@@ -14902,7 +14925,7 @@
         "arc_manifestation_storm": 4
       },
       "the_lost_chord_seeker": {
-        "arc_what_wakes_beneath": 22,
+        "arc_what_wakes_beneath": 23,
         "arc_manifestation_storm": 0
       },
       "the_undefeated": {
@@ -14918,49 +14941,49 @@
       },
       "the_two_who_are_one": {
         "arc_manifestation_storm": 0,
-        "arc_block_bleed": 1,
+        "arc_block_bleed": 2,
         "arc_the_poles_pull": 0
       },
       "iselde_the_wanderer": {
         "arc_the_poles_pull": 0,
         "arc_green_schism": 0,
         "arc_block_bleed": 0,
-        "arc_manifestation_storm": 21
+        "arc_manifestation_storm": 22
       },
       "the_unravelled_mind": {
-        "arc_the_poles_pull": 22,
+        "arc_the_poles_pull": 23,
         "arc_block_bleed": 0
       },
       "the_hundred_faces": {
-        "arc_manifestation_storm": 23
+        "arc_manifestation_storm": 24
       },
       "the_long_grudge": {
-        "arc_what_wakes_beneath": 23
+        "arc_what_wakes_beneath": 24
       },
       "the_archive_that_walks": {
         "arc_manifestation_storm": 0,
-        "arc_block_bleed": 1,
+        "arc_block_bleed": 2,
         "arc_the_poles_pull": 0
       },
       "the_bridgewright": {
         "arc_the_poles_pull": 0,
-        "arc_block_bleed": 9,
+        "arc_block_bleed": 10,
         "arc_manifestation_storm": 0
       },
       "the_war_ender": {
-        "arc_the_poles_pull": 3
+        "arc_the_poles_pull": 4
       },
       "the_penitent_maw": {
         "arc_the_poles_pull": 0,
-        "arc_what_wakes_beneath": 18
+        "arc_what_wakes_beneath": 19
       },
       "the_pattern_prophet": {
-        "arc_manifestation_storm": 0,
-        "arc_block_bleed": 1,
+        "arc_manifestation_storm": 1,
+        "arc_block_bleed": 0,
         "arc_what_wakes_beneath": 0
       },
       "the_unbound_churn": {
-        "arc_block_bleed": 22,
+        "arc_block_bleed": 23,
         "arc_the_poles_pull": 0
       },
       "the_one_called_zeus": {
@@ -14970,38 +14993,38 @@
         "arc_block_bleed": 4
       },
       "the_one_called_athena": {
-        "arc_what_wakes_beneath": 23
+        "arc_what_wakes_beneath": 24
       },
       "the_one_called_ares": {
-        "arc_the_poles_pull": 20
+        "arc_the_poles_pull": 21
       },
       "person-617fc1f9d32fdabd": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 21
+        "arc_the_poles_pull": 22
       },
       "person-5e7fbd40733ed12e": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 21
+        "arc_the_poles_pull": 22
       },
       "person-daf1562a9d614dae": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 4
+        "arc_the_poles_pull": 5
       },
       "person-d9f15497a71b44d7": {
         "arc_manifestation_storm": 0,
-        "arc_the_poles_pull": 4
+        "arc_the_poles_pull": 5
       },
       "person-efeb8943b0a0dd2b": {
         "arc_what_wakes_beneath": 0,
-        "arc_manifestation_storm": 3
+        "arc_manifestation_storm": 4
       },
       "person-38142c095a11e40d": {
         "arc_what_wakes_beneath": 0,
-        "arc_manifestation_storm": 1
+        "arc_manifestation_storm": 2
       },
       "person-d64cc46f179b367f": {
         "arc_what_wakes_beneath": 0,
-        "arc_manifestation_storm": 1
+        "arc_manifestation_storm": 2
       }
     },
     "figureExposure": {
@@ -15199,19 +15222,7 @@
       "bothKindsLive": true,
       "note": "both kinds reachable — 7 declare, 9 do either"
     },
-    "careShifts": [
-      {
-        "id": "the_hundred_hands",
-        "name": "The Hundred Hands",
-        "changes": [
-          {
-            "kind": "hardened",
-            "arcId": "arc_the_poles_pull",
-            "to": 3
-          }
-        ]
-      }
-    ],
+    "careShifts": [],
     "newsSpread": {
       "char-mr5ns3hh::2026-09-20T03:09:42.247Z": [
         "waystone"
@@ -15280,6 +15291,15 @@
         "mason.weighingyard"
       ],
       "char-mxlyr5pq::2026-12-15T22:57:06.979Z": [
+        "threnodist.griefhouse"
+      ],
+      "char-mxlyr5pq::2026-12-16T04:52:10.913Z": [
+        "threnodist.deep"
+      ],
+      "char-mxlyr5pq::2026-12-16T08:51:36.506Z": [
+        "threnodist.griefhouse"
+      ],
+      "char-mxlyr5pq::2026-12-17T12:25:53.067Z": [
         "threnodist.griefhouse"
       ]
     },
@@ -16099,12 +16119,6 @@
         "sinceDay": 88,
         "winsAt": 1
       },
-      "halvex_coil": {
-        "by": "the_penitent_maw",
-        "byName": "The Penitent Maw",
-        "sinceDay": 101,
-        "winsAt": 9
-      },
       "the_hundred_hands": {
         "by": "the_still_lattice",
         "byName": "The Still Lattice",
@@ -16122,6 +16136,18 @@
         "byName": "Seraphine the Unbending Witness",
         "sinceDay": 164,
         "winsAt": 5
+      },
+      "the_farwalker": {
+        "by": "halcyon_the_finished",
+        "byName": "Halcyon, Who Built One Perfect Thing",
+        "sinceDay": 170,
+        "winsAt": 3
+      },
+      "the_unbodied_choir_master": {
+        "by": "the_last_choirmistress",
+        "byName": "The Last Choirmistress",
+        "sinceDay": 170,
+        "winsAt": 2
       }
     },
     "figureDormant": {
@@ -16200,19 +16226,56 @@
       "sunwrack_valen": {
         "sinceDay": 88,
         "tier": "legendary"
+      },
+      "halvex_coil": {
+        "sinceDay": 170,
+        "tier": "epic"
+      },
+      "the_weeping_archive": {
+        "sinceDay": 170,
+        "tier": "epic"
+      },
+      "the_last_mercy": {
+        "sinceDay": 170,
+        "tier": "epic"
+      },
+      "keeper_the_unsaid": {
+        "sinceDay": 170,
+        "tier": "heroic"
+      },
+      "the_last_seraph": {
+        "sinceDay": 170,
+        "tier": "heroic"
+      },
+      "the_glad_dissolution": {
+        "sinceDay": 170,
+        "tier": "epic"
+      },
+      "the_open_figure": {
+        "sinceDay": 170,
+        "tier": "notable"
       }
     },
     "tierLostFor": {},
-    "figuresDormant": 19,
+    "figuresDormant": 26,
     "dormancyThisPass": {
       "slept": [
-        "the_scouring_hand"
+        "halvex_coil",
+        "halcyon_the_finished",
+        "the_weeping_archive",
+        "the_last_mercy",
+        "keeper_the_unsaid",
+        "the_last_seraph",
+        "the_glad_dissolution",
+        "the_open_figure",
+        "the_farwalker"
       ],
       "woke": [
-        "the_scouring_hand"
+        "halcyon_the_finished",
+        "the_farwalker"
       ]
     },
-    "lastEpicOffscreenDay": 46,
+    "lastEpicOffscreenDay": 170,
     "crusades": {
       "the_last_seraph": {
         "arcId": "arc_what_wakes_beneath",
@@ -16326,7 +16389,9 @@
       "the_hundred_hands": 164,
       "the_nine_year_master": 76,
       "sunwrack_valen": 81,
-      "the_scouring_hand": 169
+      "the_scouring_hand": 169,
+      "halcyon_the_finished": 170,
+      "the_farwalker": 170
     },
     "questOutcomes": {
       "what-the-water-remembers": {
@@ -16351,10 +16416,10 @@
         ]
       }
     },
-    "fatesReadWorldDay": 169,
+    "fatesReadWorldDay": 170,
     "companionWishSeen": {},
     "quarteredAtCount": 4057,
-    "updatesToldTo": "2.39.34",
+    "updatesToldTo": "2.42.3",
     "newsLog": [
       {
         "day": 18,
@@ -18210,6 +18275,154 @@
         "worldDay": 169,
         "text": "The game was updated to v2.39.34 — 64 new, 217 fixed, 68 changed.",
         "loggedAt": "2026-12-16T01:41:46.796Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 169,
+        "text": "The Starless One turned The Last Walker of the Sealed Wood back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_starless",
+        "loserId": "the_last_walker",
+        "outcome": "stopped",
+        "locationId": "the_slow_stair",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Halcyon, Who Built One Perfect Thing turned The Farwalker back at The Long Span. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halcyon_the_finished",
+        "loserId": "the_farwalker",
+        "outcome": "stopped",
+        "abilityId": "weapon_at_hand",
+        "locationId": "the_long_span",
+        "arcId": "arc_manifestation_storm",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: the ones she did not reach in time, whose names she keeps.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Word from Radiant Plateau — Edge District — Overseer Grael of the Edge District: keeping the board tidy.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Hollow King of the Wild Half is spoken of: holding court for no one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_maw",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Halvex Coil, the Rewriter has not been seen at home in a long while — whatever is happening has all of them.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Starless One has not been seen at home in a long while — whatever is happening has all of them.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_slow_stair",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Last Choirmistress and The Choirmaster Who Would Not Return finally met at The Numen. The Last Choirmistress walked away from it; The Choirmaster did not, and will not be seen for a season.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_last_choirmistress",
+        "loserId": "the_unbodied_choir_master",
+        "outcome": "wounded",
+        "abilityId": "plain_seeming",
+        "locationId": "the_numen",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "The Choirmaster Who Would Not Return: In the quiet hours a few sleepers near the world's thin places woke humming the same wordless note, the Choirmaster's first faint call sounding through them.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "the_unbodied_choir_master",
+        "locationId": "the_thinning",
+        "placedBy": "figureId",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "day": 19,
+        "worldDay": 170,
+        "text": "Siol — Elven traveler at the Hub plaza, tall, pale coat, bir has hit trouble — A Hub warden stopped Siol in the plaza and questioned their papers, and now their habitual bench is watched, so the easy routine they cling to is already fraying.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "siol-elven-traveler-at-the-hub-plaza-tal",
+        "locationId": "gen-waygate",
+        "placedBy": "figureId",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.41.3",
+        "worldDay": 170,
+        "text": "The game was updated to v2.41.3 — 10 new, 46 fixed, 23 changed.",
+        "loggedAt": "2026-12-17T15:11:50.758Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.42.1",
+        "worldDay": 170,
+        "text": "The game was updated to v2.42.1 — 2 new, 1 fixed.",
+        "loggedAt": "2026-12-17T15:34:01.387Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.42.3",
+        "worldDay": 170,
+        "text": "The game was updated to v2.42.3 — 2 new.",
+        "loggedAt": "2026-12-17T15:46:34.593Z"
       }
     ],
     "seatsTaken": {
@@ -18225,7 +18438,7 @@
       "Breaking / Building": {
         "by": "cinder_vael",
         "target": "the_last_mercy",
-        "since": 169,
+        "since": 170,
         "why": "The Last Mercy is still in the way"
       }
     },
@@ -18505,10 +18718,6 @@
         "label": "Aldric",
         "kind": "person",
         "facts": [
-          "[d1] Smokehouse operator and village provisioner — runs fixed accounts for preserved fish, has noticed the upstream contamination, wants information about its cause. Struck a provisioning deal with Silas o…",
-          "[d1] Aldric noted boar were working the riverside reed-beds every morning three weeks ago and have since pushed uphill away from the water — correlates exactly with the start of the gray-green discoloratio…",
-          "[d2] Settled the full boar account cleanly — sow at 90, bull at 140, trail parcel advance deducted, Mara's store offset accepted without question. Ninety cord-weight balance in Silas's favor.",
-          "[d2] Accepted thirty cord-weight in standing credit — the provisioning relationship now has a live balance in Silas's favor.",
           "[d2] Briefed on the vault-failure timeline and east-channel surge — connected fish-count decline to the water crisis immediately. Committed to watching the downstream end while Silas searches beyond the va…",
           "[d1] Smokehouse operator, Millbrook",
           "[d14] [while away] Aldric has been tending his smokehouse as usual, no notable change in his situation over the past two days.",
@@ -18526,7 +18735,16 @@
         "aliases": [],
         "createdDay": 1,
         "entityId": "aldric",
-        "updatedDay": 14
+        "updatedDay": 14,
+        "summary": "Aldric is the smokehouse operator and village provisioner in Millbrook, who runs fixed accounts for preserved fish. He noticed boar leaving the riverside reed-beds about three weeks ago, which matches the start of the gray-green discoloration upstream, and he connects the fish-count decline to the water crisis. He settled the boar account with Silas, leaving a ninety cord-weight balance in Silas's favor, and holds thirty cord-weight in standing credit. He has committed to watching the downstream end while Silas searches beyond the vault.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d1] Smokehouse operator and village provisioner — runs fixed accounts for preserved fish, has noticed the upstream contamination, wants information about its cause. Struck a provisioning deal with Silas o…",
+          "[d1] Aldric noted boar were working the riverside reed-beds every morning three weeks ago and have since pushed uphill away from the water — correlates exactly with the start of the gray-green discoloratio…",
+          "[d2] Settled the full boar account cleanly — sow at 90, bull at 140, trail parcel advance deducted, Mara's store offset accepted without question. Ninety cord-weight balance in Silas's favor.",
+          "[d2] Accepted thirty cord-weight in standing credit — the provisioning relationship now has a live balance in Silas's favor."
+        ]
       },
       "pell": {
         "id": "pell",
@@ -18608,18 +18826,6 @@
         "label": "Corvin",
         "kind": "person",
         "facts": [
-          "[d1] A farmer's son from Millbrook's east furlong — visits Pell's forge repeatedly to handle the mid-weight spear-tip without buying. Can't afford it; light point won't serve what he has in mind (boar). Pe…",
-          "[d1] Corvin wants to take a boar from a sounder reportedly working the north wood — his repeated handling of the mid-weight spear-tip confirms the ambition. The light point won't stop a boar at the shoulde…",
-          "[d1] Pell named a specific concern: Corvin will be brave in the wrong moment. She agreed to supply the spear modification at cost only because a capable person will be beside him. His location: east furlon…",
-          "[d1] Pell gave exact directions — east furlong, past the second fence-line, left fork at the willow. He'll be mending something he broke or building something not fully thought through. She expects him to…",
-          "[d1] Found at his east furlong on World-day 13 morning, mid-repair on a downed fence-section — broad-shouldered, compact, weathered. Maintains his ground without ceremony. Has not yet spoken.",
-          "[d1] Committed to the hunt on World-day 14 morning — north gate, before the light gets high. The reframe from 'arrangement' to 'going north together' resolved his hesitation. Modified light spear-tip now i…",
-          "[d1] Confirmed the boar sounder's displacement pattern — driven higher by river smell on low air. Has been watching the north wood ground closely for weeks. Noted it without alarm, the way he notes a fence…",
-          "[d2] Received twenty cord-weight from the hunt proceeds — a small thing, but the first time Silas paid him directly. Departed for his furlong without ceremony.",
-          "[d1] Farmer, east furlong — hunt companion",
-          "[d1] A farmer's son from Millbrook's east furlong — visits Pell's forge repeatedly to handle the mid-weight spear-tip without buying. Can't afford it; light point won't serve what he has in mind (boar). Pe",
-          "[d1] Corvin wants to take a boar from a sounder reportedly working the north wood — his repeated handling of the mid-weight spear-tip confirms the ambition. The light point won't stop a boar at the shoulde",
-          "[d1] Pell named a specific concern: Corvin will be brave in the wrong moment. She agreed to supply the spear modification at cost only because a capable person will be beside him. His location: east furlon",
           "[d1] Pell gave exact directions — east furlong, past the second fence-line, left fork at the willow. He'll be mending something he broke or building something not fully thought through. She expects him to ",
           "[d1] Committed to the hunt on World-day 14 morning — north gate, before the light gets high. The reframe from 'arrangement' to 'going north together' resolved his hesitation. Modified light spear-tip now i",
           "[d1] Confirmed the boar sounder's displacement pattern — driven higher by river smell on low air. Has been watching the north wood ground closely for weeks. Noted it without alarm, the way he notes a fence",
@@ -18640,7 +18846,24 @@
         ],
         "createdDay": 1,
         "updatedDay": 18,
-        "entityId": "corvin"
+        "entityId": "corvin",
+        "summary": "Corvin Teth is a farmer's son from Millbrook's east furlong who has repeatedly handled the mid-weight spear-tip at Pell's forge without buying, intending to hunt a boar from a sounder in the north wood. Pell judges he will be brave in the wrong moment and supplied the modification at cost because a capable companion will be with him. He committed to the hunt for the morning of World-day 14 at the north gate, confirmed the sounder's displacement pattern, and received twenty cord-weight from the hunt proceeds. He is also recorded as a third-circuit relay runner who was rescued after a fever-fracture and now offered runner-coordinator work at the Whistling Woman post.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d1] A farmer's son from Millbrook's east furlong — visits Pell's forge repeatedly to handle the mid-weight spear-tip without buying. Can't afford it; light point won't serve what he has in mind (boar). Pe…",
+          "[d1] Corvin wants to take a boar from a sounder reportedly working the north wood — his repeated handling of the mid-weight spear-tip confirms the ambition. The light point won't stop a boar at the shoulde…",
+          "[d1] Pell named a specific concern: Corvin will be brave in the wrong moment. She agreed to supply the spear modification at cost only because a capable person will be beside him. His location: east furlon…",
+          "[d1] Pell gave exact directions — east furlong, past the second fence-line, left fork at the willow. He'll be mending something he broke or building something not fully thought through. She expects him to…",
+          "[d1] Found at his east furlong on World-day 13 morning, mid-repair on a downed fence-section — broad-shouldered, compact, weathered. Maintains his ground without ceremony. Has not yet spoken.",
+          "[d1] Committed to the hunt on World-day 14 morning — north gate, before the light gets high. The reframe from 'arrangement' to 'going north together' resolved his hesitation. Modified light spear-tip now i…",
+          "[d1] Confirmed the boar sounder's displacement pattern — driven higher by river smell on low air. Has been watching the north wood ground closely for weeks. Noted it without alarm, the way he notes a fence…",
+          "[d2] Received twenty cord-weight from the hunt proceeds — a small thing, but the first time Silas paid him directly. Departed for his furlong without ceremony.",
+          "[d1] Farmer, east furlong — hunt companion",
+          "[d1] A farmer's son from Millbrook's east furlong — visits Pell's forge repeatedly to handle the mid-weight spear-tip without buying. Can't afford it; light point won't serve what he has in mind (boar). Pe",
+          "[d1] Corvin wants to take a boar from a sounder reportedly working the north wood — his repeated handling of the mid-weight spear-tip confirms the ambition. The light point won't stop a boar at the shoulde",
+          "[d1] Pell named a specific concern: Corvin will be brave in the wrong moment. She agreed to supply the spear modification at cost only because a capable person will be beside him. His location: east furlon"
+        ]
       },
       "millbrook-north-wood-boar": {
         "id": "millbrook-north-wood-boar",
@@ -18803,21 +19026,6 @@
         "label": "Dara Holt, the Ditch-Mother",
         "kind": "person",
         "facts": [
-          "[d2] Senior irrigator responsible for the valley's eastern channel network",
-          "[d2] Senior east-channel irrigator, twenty-two years. Lives at the bend before the upper meadow — house with the blue gate-post, on the path north. Shares a water-right with Fen on the east bend. Mara advi…",
-          "[d2] Dara's house is at the bend before the upper meadow — blue gate-post, chimney already smoking at dawn on World-day 14. She's awake. Briefing held until after the site visit per Pell and Mara's advice.",
-          "[d2] Pell's read: Dara has filed no report to the elder panel despite three weeks of sleeve blank failures — either she has no working theory or she has one she won't say aloud until someone else confirms…",
-          "[d2] First meeting: door already open at dawn on World-day 15. Took in Pell, Silas, and Huginn without flinching. Waiting for Pell's date — briefing in progress.",
-          "[d2] Named World-day minus-nine herself before being shown Mara's note — has held an unvoiced theory about the sleeve failures for at least a week; filed nothing because she lacked a mechanism to attach th…",
-          "[d2] Heard World-day minus-eighteen and recognized it rather than learning it fresh — the gap between the two dates is what her unvoiced theory could not account for. Asked whether both failure sites share…",
-          "[d2] Ordered clay pipe-sections six days ago as a precautionary measure — she has been preparing for something without knowing what. Asked how long before the next valve failure, accepting the buried mecha…",
-          "[d2] Her clay pipe-sections are staged longest-to-shortest, largest bore on the bottom — a repair schedule already counted by seat and sequence, prepared in silence before the mechanism was named to her. S…",
-          "[d2] Given the six-week vault-failure window and surge scope on World-day 15 dawn — folded the timeline note into her apron, confirmed the figure to herself as operational, and returned her gaze to the pip…",
-          "[d2] Accepted the division of labor on World-day 15 dawn — she leads east-channel mitigation while Silas and Pell seek a pre-Transition expert. Set a fifth-week arrival deadline. First mitigation target: e…",
-          "[d2] Senior east-channel irrigator, Millbrook",
-          "[d2] Senior east-channel irrigator, twenty-two years. Lives at the bend before the upper meadow — house with the blue gate-post, on the path north. Shares a water-right with Fen on the east bend. Mara advi",
-          "[d2] Pell's read: Dara has filed no report to the elder panel despite three weeks of sleeve blank failures — either she has no working theory or she has one she won't say aloud until someone else confirms ",
-          "[d2] Named World-day minus-nine herself before being shown Mara's note — has held an unvoiced theory about the sleeve failures for at least a week; filed nothing because she lacked a mechanism to attach th",
           "[d2] Heard World-day minus-eighteen and recognized it rather than learning it fresh — the gap between the two dates is what her unvoiced theory could not account for. Asked whether both failure sites share",
           "[d2] Ordered clay pipe-sections six days ago as a precautionary measure — she has been preparing for something without knowing what. Asked how long before the next valve failure, accepting the buried mecha",
           "[d2] Her clay pipe-sections are staged longest-to-shortest, largest bore on the bottom — a repair schedule already counted by seat and sequence, prepared in silence before the mechanism was named to her. S",
@@ -18838,19 +19046,33 @@
         ],
         "createdDay": 2,
         "entityId": "dara-holt-the-ditch-mother",
-        "updatedDay": 16
+        "updatedDay": 16,
+        "summary": "Dara Holt, the Ditch-Mother, is the senior east-channel irrigator of Millbrook with twenty-two years' service, living at the bend before the upper meadow behind a blue gate-post. She held an unvoiced theory about the sleeve failures for at least a week, ordered clay pipe-sections six days before the mechanism was explained to her, and has staged them longest-to-shortest. She accepted leading east-channel mitigation, set a fifth-week deadline for an expert's arrival, and her crew re-graded the first east-channel berm. Pell notes she filed no report to the elder panel despite three weeks of blank-sleeve failures.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d2] Senior irrigator responsible for the valley's eastern channel network",
+          "[d2] Senior east-channel irrigator, twenty-two years. Lives at the bend before the upper meadow — house with the blue gate-post, on the path north. Shares a water-right with Fen on the east bend. Mara advi…",
+          "[d2] Dara's house is at the bend before the upper meadow — blue gate-post, chimney already smoking at dawn on World-day 14. She's awake. Briefing held until after the site visit per Pell and Mara's advice.",
+          "[d2] Pell's read: Dara has filed no report to the elder panel despite three weeks of sleeve blank failures — either she has no working theory or she has one she won't say aloud until someone else confirms…",
+          "[d2] First meeting: door already open at dawn on World-day 15. Took in Pell, Silas, and Huginn without flinching. Waiting for Pell's date — briefing in progress.",
+          "[d2] Named World-day minus-nine herself before being shown Mara's note — has held an unvoiced theory about the sleeve failures for at least a week; filed nothing because she lacked a mechanism to attach th…",
+          "[d2] Heard World-day minus-eighteen and recognized it rather than learning it fresh — the gap between the two dates is what her unvoiced theory could not account for. Asked whether both failure sites share…",
+          "[d2] Ordered clay pipe-sections six days ago as a precautionary measure — she has been preparing for something without knowing what. Asked how long before the next valve failure, accepting the buried mecha…",
+          "[d2] Her clay pipe-sections are staged longest-to-shortest, largest bore on the bottom — a repair schedule already counted by seat and sequence, prepared in silence before the mechanism was named to her. S…",
+          "[d2] Given the six-week vault-failure window and surge scope on World-day 15 dawn — folded the timeline note into her apron, confirmed the figure to herself as operational, and returned her gaze to the pip…",
+          "[d2] Accepted the division of labor on World-day 15 dawn — she leads east-channel mitigation while Silas and Pell seek a pre-Transition expert. Set a fifth-week arrival deadline. First mitigation target: e…",
+          "[d2] Senior east-channel irrigator, Millbrook",
+          "[d2] Senior east-channel irrigator, twenty-two years. Lives at the bend before the upper meadow — house with the blue gate-post, on the path north. Shares a water-right with Fen on the east bend. Mara advi",
+          "[d2] Pell's read: Dara has filed no report to the elder panel despite three weeks of sleeve blank failures — either she has no working theory or she has one she won't say aloud until someone else confirms ",
+          "[d2] Named World-day minus-nine herself before being shown Mara's note — has held an unvoiced theory about the sleeve failures for at least a week; filed nothing because she lacked a mechanism to attach th"
+        ]
       },
       "precursor-signs": {
         "id": "precursor-signs",
         "label": "Precursor Signs in the Valley",
         "kind": "mystery",
         "facts": [
-          "[d13] The cairn-line's interval carries a shape already worn by repeated passage — Pell felt it as a grip pressed into a borrowed tool. She believes Silas's father walked this road many times at the correct interval. The design registered him as more than a casual walker.",
-          "[d13] The buried design reads Pell at every correct interval — persistent and patient, not a single recognition but a continuous one. She reports it as something making a note of her, not as a craft exchange. Veth intends the first lesson at Stillwater's Trouble to be the difference between an ending…",
-          "[d13] The Waymarker's second layer seated cleanly into the Raven's Home post — the bond between holder and post completed without resistance. Veth named that the March felt it register. The design that began with the cairn-line and the accumulation at Stillwater's Trouble now has a living warden bound…",
-          "[d13] The first Ashwarden ending attended at the Raven's Home hollow — the badger's death witnessed plainly by Silas and Huginn in the cold midday rain, the hollow receiving the attention without resistance. The place has been waiting for this.",
-          "[d13] The Raised Thing braided with Order-Sense resists at the join — the motion seats but sentry-logic and the order-thread slip against each other when the subject is moving. The badger patrols the hollow's lower circuit but the warn-component is approximate rather than clean.",
-          "[d13] The warn-thread of the raised sentry can be seated into a place's own structural interval — the cairn-line held the thread where the direct join frayed. The hollow is now carrying the sentry's alert-back to the post through the same interval Silas's father walked many times.",
           "[d13] Marrow's Wings discovered at Stillwater's Trouble — The Shadow Work's persistence braided with The Raised Thing's structural purpose produces sustained open-air flight, carrying the attended-death quality of the hollow's ground into open air. Attended ground strengthens the form; open ground…",
           "[d13] Marrow's Wings tested fully on a second flight — pushing the technique hard, the Shadow Work surged wider than the first flight, the Raised Thing held grain-true through the wings, and the technique held all the way through landing. It is not a discovery anymore; it is a craft.",
           "[d13] Marrow's Wings in their restrained form: drawn from the memory of a held life-string — attending the badger's end without using it — rather than a surge of power. The technique's quietest expression is a release, not a push. Light-Borne blazes; Marrow's Wings simply go. The complement is exact.",
@@ -18870,7 +19092,18 @@
         ],
         "aliases": [],
         "createdDay": 2,
-        "updatedDay": 13
+        "updatedDay": 13,
+        "summary": "The precursor signs in the valley form a design that Pell reads as patient and continuous, reportedly carrying the worn shape of Silas's father's repeated passage along the cairn-line. The Waymarker's second layer seated into the Raven's Home post, and the first Ashwarden ending was attended at the Raven's Home hollow. Marrow's Wings was discovered at Stillwater's Trouble, tested on a second flight, and has a restrained form drawn from attending a death without using it. The soul bond reportedly carries an ashwarden attending-quality to Pell as a teaching aid and shows load-bearing structure at the Boundary-Stone join. The Raised Thing braided with Order-Sense still resists at the join…",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d13] The cairn-line's interval carries a shape already worn by repeated passage — Pell felt it as a grip pressed into a borrowed tool. She believes Silas's father walked this road many times at the correct interval. The design registered him as more than a casual walker.",
+          "[d13] The buried design reads Pell at every correct interval — persistent and patient, not a single recognition but a continuous one. She reports it as something making a note of her, not as a craft exchange. Veth intends the first lesson at Stillwater's Trouble to be the difference between an ending…",
+          "[d13] The Waymarker's second layer seated cleanly into the Raven's Home post — the bond between holder and post completed without resistance. Veth named that the March felt it register. The design that began with the cairn-line and the accumulation at Stillwater's Trouble now has a living warden bound…",
+          "[d13] The first Ashwarden ending attended at the Raven's Home hollow — the badger's death witnessed plainly by Silas and Huginn in the cold midday rain, the hollow receiving the attention without resistance. The place has been waiting for this.",
+          "[d13] The Raised Thing braided with Order-Sense resists at the join — the motion seats but sentry-logic and the order-thread slip against each other when the subject is moving. The badger patrols the hollow's lower circuit but the warn-component is approximate rather than clean.",
+          "[d13] The warn-thread of the raised sentry can be seated into a place's own structural interval — the cairn-line held the thread where the direct join frayed. The hollow is now carrying the sentry's alert-back to the post through the same interval Silas's father walked many times."
+        ]
       },
       "channel-house-near-chamber": {
         "id": "channel-house-near-chamber",
@@ -18972,11 +19205,6 @@
         "label": "Pip Cotter, Mara's Errand-Runner",
         "kind": "person",
         "facts": [
-          "[d2] Child courier and small-task helper for Mara Wells",
-          "[d3] A figure with a cut-cord pack who collects from the optics array on the first and third morning of each week — named by Vash as the person who physically removed Calvar's calibration files from the Ed…",
-          "[d3] A figure with a cut-cord pack who collects from the optics array on the first and third morning of each week — named by Vash as the person who physically removed Calvar's calibration files from the Ed",
-          "[d12] [while away] On the return leg Pip talked her way into carrying a small bundle of waxed cord to a chandler two streets off her route, arriving back to Mara later than expected but plainly satisfied with herself.",
-          "[d12] [while away] On the return leg Pip talked a market-stall keeper into letting her carry a folded note two streets over, which was small and unnecessary and made the whole trip feel properly used.",
           "[d12] [while away] On the return leg Pip talked a street-stall keeper into letting her carry a tied bundle of wax-paper parcels two blocks for a copper, arriving back at Mara's with the errand done and one small coin of her own to show for it.",
           "[d13] [while away] Pip completed the delivery and, on the return leg, talked her way into carrying a folded notice back to Mara's quarter — small, but the journey now has weight in both directions.",
           "[d13] [while away] Pip reached the halfway waypoint ahead of schedule and, while waiting for the gate-keeper to log her passage, talked her way into carrying a sealed reply-note back — the return trip now has its small purpose, and she is quietly pleased with herself.",
@@ -18996,18 +19224,23 @@
         ],
         "createdDay": 2,
         "entityId": "pip-cotter-mara-s-errand-runner",
-        "updatedDay": 16
+        "updatedDay": 16,
+        "summary": "Pip Cotter is a child courier and small-task helper for Mara Wells, recorded as Grael's runner in the file-removal account. Vash named a figure with a cut-cord pack who collects from the optics array on the first and third morning of each week as the one who physically removed Calvar's calibration files from the Edge District archive. The sources identify this figure with Pip, and her routine errands for Mara are recorded as frequently carrying extra small notes or bundles on the return leg.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d2] Child courier and small-task helper for Mara Wells",
+          "[d3] A figure with a cut-cord pack who collects from the optics array on the first and third morning of each week — named by Vash as the person who physically removed Calvar's calibration files from the Ed…",
+          "[d3] A figure with a cut-cord pack who collects from the optics array on the first and third morning of each week — named by Vash as the person who physically removed Calvar's calibration files from the Ed",
+          "[d12] [while away] On the return leg Pip talked her way into carrying a small bundle of waxed cord to a chandler two streets off her route, arriving back to Mara later than expected but plainly satisfied with herself.",
+          "[d12] [while away] On the return leg Pip talked a market-stall keeper into letting her carry a folded note two streets over, which was small and unnecessary and made the whole trip feel properly used."
+        ]
       },
       "sorel": {
         "id": "sorel",
         "label": "Sorel",
         "kind": "person",
         "facts": [
-          "[d2] Spotted at Millbrook's smokehouse on World-day 15 — present in the village after a season of silence. Mara's message urgent enough to send Pip running.",
-          "[d2] Sorel — spice-broker, Edge District contact, not heard from in a season — has returned to Millbrook without announcement and is currently at Aldric's smokehouse on World-day 15 morning.",
-          "[d2] Observed through Order-Sense at Aldric's smokehouse — standing, pack not yet down, in a long circling conversation with Aldric where news is withheld on both ends. Arrived recently. Not armed, not cor…",
-          "[d2] The Attended End (partial) through the smokehouse wall: something is ending for Sorel — texture of a finishing road, a season closing. Something compressed and withheld. Cause and whether it is chosen…",
-          "[d2] Pell's read (unconfirmed): Sorel may have the engineer's name and is filing him as 'reluctant contact' rather than naming him as a witness — to avoid being the one responsible for what Silas does with…",
           "[d2] Spice-broker, old pass circuit — Edge District contact",
           "[d15] [while away] Sorel's contact in the Edge District sent no word back, and the day passed in the ordinary friction of waiting — nothing gained, nothing lost yet.",
           "[d2] Observed through Order-Sense at Aldric's smokehouse — standing, pack not yet down, in a long circling conversation with Aldric where news is withheld on both ends. Arrived recently. Not armed, not cor",
@@ -19029,7 +19262,17 @@
         ],
         "createdDay": 2,
         "updatedDay": 18,
-        "entityId": "sorel"
+        "entityId": "sorel",
+        "summary": "Sorel, also called Sorel Anwen Halloran, is a spice-broker and Edge District contact who had not been heard from in a season. Sorel has returned to Millbrook without announcement and was seen at Aldric's smokehouse on World-day 15, in a circling conversation where news is withheld on both sides, arriving recently and unarmed. Something is ending for Sorel, though the cause and whether it is chosen remain unclear. Pell suspects, unconfirmed, that Sorel has the engineer's name and is filing him as a 'reluctant contact' to avoid responsibility for what Silas does with it.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d2] Spotted at Millbrook's smokehouse on World-day 15 — present in the village after a season of silence. Mara's message urgent enough to send Pip running.",
+          "[d2] Sorel — spice-broker, Edge District contact, not heard from in a season — has returned to Millbrook without announcement and is currently at Aldric's smokehouse on World-day 15 morning.",
+          "[d2] Observed through Order-Sense at Aldric's smokehouse — standing, pack not yet down, in a long circling conversation with Aldric where news is withheld on both ends. Arrived recently. Not armed, not cor…",
+          "[d2] The Attended End (partial) through the smokehouse wall: something is ending for Sorel — texture of a finishing road, a season closing. Something compressed and withheld. Cause and whether it is chosen…",
+          "[d2] Pell's read (unconfirmed): Sorel may have the engineer's name and is filing him as 'reluctant contact' rather than naming him as a witness — to avoid being the one responsible for what Silas does with…"
+        ]
       },
       "unnamed-hydraulic-engineer": {
         "id": "unnamed-hydraulic-engineer",
@@ -19113,20 +19356,6 @@
         "label": "Fendt",
         "kind": "person",
         "facts": [
-          "[d3] Mid-forties filtration engineer — hollow-cheeked, coat slept-in, hand on a latched traveling case. Was expecting someone to come, just not before the council board acted. Came through the back; he not…",
-          "[d3] The paper in Fendt's coat contains his own real filtration readings — three weeks of actual river data. Someone replaced the formal ledger with false figures under his initials after he had already re…",
-          "[d3] Knows Leth and has a copy of her archive breach complaint. Recognized immediately that the two threads — the ledger falsification and the archive removal — are connected. The removed material includes…",
-          "[d3] The Attended End reads his ending: six weeks, one path. Exile via administrative machinery — Grael does not need to move again. One window remains: the paper formally lodged outside the Radiant hierar…",
-          "[d3] Agreed to walk to Millbrook with the dried starfruit as introduction to Mara Wells. Wrote and surrendered a full page of testimony — dates, band designations, nine-day gap, Grael named with the prelim…",
-          "[d5] Aldric extended an informal vouch for Fendt at the Fell Pell gathering — named him as someone who arrived with Silas Weir's name and offered to speak for him to Mara's thread. First foundation of stan…",
-          "[d3] Filtration engineer, Edge District",
-          "[d14] Named as warden of the Threshold Post at the ridge relay node—given charge of the network's sentinel watch and the modest infrastructure that will surround it. A chance to tend something that outlasts the weight he carried.",
-          "[d15] [while away] Fendt spent the evening repeating his account to a dockworker who had no reason to listen, and the man didn't leave — sat with it, nodded once; small, but Fendt held onto it.",
-          "[d1] Someone named Fendt had their name marked in red chalk on the Radiant Plateau Edge District accountability board by their own supervisor. Three weeks of falsified water-purity readings under Fendt's i…",
-          "[d3] The seven removed readings were spread unevenly across three weeks — four in the first two weeks, three in the last, with a nine-day gap between the fifth and sixth. Not random, not consecutive: a pat…",
-          "[d3] Mid-forties filtration engineer — hollow-cheeked, coat slept-in, hand on a latched traveling case. Was expecting someone to come, just not before the council board acted. Came through the back; he not",
-          "[d3] The paper in Fendt's coat contains his own real filtration readings — three weeks of actual river data. Someone replaced the formal ledger with false figures under his initials after he had already re",
-          "[d3] Knows Leth and has a copy of her archive breach complaint. Recognized immediately that the two threads — the ledger falsification and the archive removal — are connected. The removed material includes",
           "[d3] The Attended End reads his ending: six weeks, one path. Exile via administrative machinery — Grael does not need to move again. One window remains: the paper formally lodged outside the Radiant hierar",
           "[d3] Agreed to walk to Millbrook with the dried starfruit as introduction to Mara Wells. Wrote and surrendered a full page of testimony — dates, band designations, nine-day gap, Grael named with the prelim",
           "[d5] Aldric extended an informal vouch for Fendt at the Fell Pell gathering — named him as someone who arrived with Silas Weir's name and offered to speak for him to Mara's thread. First foundation of stan",
@@ -19151,29 +19380,31 @@
         "createdDay": 3,
         "entityId": "fendt",
         "updatedDay": 18,
-        "summarisedAt": 0
+        "summarisedAt": 6,
+        "summary": "Fendt is a mid-forties filtration engineer from the Edge District who holds three weeks of his own real river readings, while the formal ledger under his initials carries falsified figures. Seven readings were removed in an uneven pattern, with a nine-day gap, and he has connected this to Leth's archive breach complaint. The Attended End reads his ending as exile through administrative machinery, with one window left in lodging the paper outside the Radiant hierarchy. He is vouched for informally by Aldric, agreed to walk to Millbrook to meet Mara Wells, and has been named warden of the Threshold Post at the ridge relay. Someone's supervisor, Grael, marked his name in red chalk on the…",
+        "summaryDay": 19,
+        "archive": [
+          "[d3] Mid-forties filtration engineer — hollow-cheeked, coat slept-in, hand on a latched traveling case. Was expecting someone to come, just not before the council board acted. Came through the back; he not…",
+          "[d3] The paper in Fendt's coat contains his own real filtration readings — three weeks of actual river data. Someone replaced the formal ledger with false figures under his initials after he had already re…",
+          "[d3] Knows Leth and has a copy of her archive breach complaint. Recognized immediately that the two threads — the ledger falsification and the archive removal — are connected. The removed material includes…",
+          "[d3] The Attended End reads his ending: six weeks, one path. Exile via administrative machinery — Grael does not need to move again. One window remains: the paper formally lodged outside the Radiant hierar…",
+          "[d3] Agreed to walk to Millbrook with the dried starfruit as introduction to Mara Wells. Wrote and surrendered a full page of testimony — dates, band designations, nine-day gap, Grael named with the prelim…",
+          "[d5] Aldric extended an informal vouch for Fendt at the Fell Pell gathering — named him as someone who arrived with Silas Weir's name and offered to speak for him to Mara's thread. First foundation of stan…",
+          "[d3] Filtration engineer, Edge District",
+          "[d14] Named as warden of the Threshold Post at the ridge relay node—given charge of the network's sentinel watch and the modest infrastructure that will surround it. A chance to tend something that outlasts the weight he carried.",
+          "[d15] [while away] Fendt spent the evening repeating his account to a dockworker who had no reason to listen, and the man didn't leave — sat with it, nodded once; small, but Fendt held onto it.",
+          "[d1] Someone named Fendt had their name marked in red chalk on the Radiant Plateau Edge District accountability board by their own supervisor. Three weeks of falsified water-purity readings under Fendt's i…",
+          "[d3] The seven removed readings were spread unevenly across three weeks — four in the first two weeks, three in the last, with a nine-day gap between the fifth and sixth. Not random, not consecutive: a pat…",
+          "[d3] Mid-forties filtration engineer — hollow-cheeked, coat slept-in, hand on a latched traveling case. Was expecting someone to come, just not before the council board acted. Came through the back; he not",
+          "[d3] The paper in Fendt's coat contains his own real filtration readings — three weeks of actual river data. Someone replaced the formal ledger with false figures under his initials after he had already re",
+          "[d3] Knows Leth and has a copy of her archive breach complaint. Recognized immediately that the two threads — the ledger falsification and the archive removal — are connected. The removed material includes"
+        ]
       },
       "overseer-grael": {
         "id": "overseer-grael",
         "label": "Overseer Grael",
         "kind": "person",
         "facts": [
-          "[d3] Fendt's supervisor in the filtration array hierarchy. Named as the person who received Fendt's preliminary concern notice — three days later the formal ledger was rewritten under Fendt's initials. Whe…",
-          "[d3] Grael received Fendt's preliminary concern notice naming the seventh band by band designation — meaning his subsequent suppression of those exact readings was surgical and deliberate, not approximate…",
-          "[d3] Grael's method requires no second move — the machinery grinds to conclusion on its own once the channel for appeal is closed. The Attended End confirms the design works.",
-          "[d3] Grael's runner is named Rennic (initials R.V.) — appears in the optics array intake collection log at every first-and-third-morning slot for six unbroken weeks, including the week Calvar's calibration…",
-          "[d4] The watch-net has a readable seam: the warden pair on the lower tier runs a fixed loop that turns west at the second lamp-post, giving a ninety-second window of blind coverage at the lane-mouth. Order…",
-          "[d4] Grael holds a third-tier Radiant council overseer appointment, renewable on a five-year cycle. His authority to mark the accountability board is real but procedurally bounded: the mark must be logged…",
-          "[d4] Grael marked Fendt himself — no external order. Fendt asked about the seven-band readings to the wrong person (Grael's keeper); the keeper filed nothing, and Grael put the name on the board the next m…",
-          "[d4] Shadow-residue from Deathsense in the board's shadow-space confirms at least three prior marks using the identical method — keeper's silence pre-arranged, question closed, pattern practiced and refine…",
-          "[d3] Fendt's supervisor in the filtration array hierarchy. Named as the person who received Fendt's preliminary concern notice — three days later the formal ledger was rewritten under Fendt's initials. Whe",
-          "[d3] Grael received Fendt's preliminary concern notice naming the seventh band by band designation — meaning his subsequent suppression of those exact readings was surgical and deliberate, not approximate ",
-          "[d3] Grael's runner is named Rennic (initials R.V.) — appears in the optics array intake collection log at every first-and-third-morning slot for six unbroken weeks, including the week Calvar's calibration",
-          "[d4] The watch-net has a readable seam: the warden pair on the lower tier runs a fixed loop that turns west at the second lamp-post, giving a ninety-second window of blind coverage at the lane-mouth. Order",
-          "[d4] Grael holds a third-tier Radiant council overseer appointment, renewable on a five-year cycle. His authority to mark the accountability board is real but procedurally bounded: the mark must be logged ",
-          "[d4] Grael marked Fendt himself — no external order. Fendt asked about the seven-band readings to the wrong person (Grael's keeper); the keeper filed nothing, and Grael put the name on the board the next m",
-          "[d4] Shadow-residue from Deathsense in the board's shadow-space confirms at least three prior marks using the identical method — keeper's silence pre-arranged, question closed, pattern practiced and refine",
-          "[d16] The Light That Will Not Dim — Radiant leadership has filed formal objection to pole-pull naming. The buried readings in Grael's personal seal-cabinet in Edge District Archive are the only proof the committee will accept. Three days before the convene decides.",
           "[d16] Grael's personal seal-mark guards a cabinet in the Edge District Archive containing the buried water readings. The cabinet is in the third wing.",
           "[d16] Grael's personal seal-cabinet in the Edge District Archive's third wing is sealed with a question-lock keyed to Grael himself. The cabinet holds the deep water readings that prove the water crisis is pole-pull, not conspiracy. The Ashwarden network knows the Archive's layout and the watchers.",
           "[d16] Grael's seal-mark on the Archive cabinet is older than his tenure — he learned the question it carries but did not author it. The question asks what ends. A true answer opens the seal; a false one hardens it permanently.",
@@ -19197,7 +19428,28 @@
         ],
         "createdDay": 3,
         "entityId": "overseer-grael",
-        "updatedDay": 19
+        "updatedDay": 19,
+        "summary": "Overseer Grael is Fendt's supervisor in the filtration array hierarchy and the person who received Fendt's preliminary concern notice, after which the formal ledger was rewritten under Fendt's initials. He holds a renewable third-tier Radiant council overseer appointment, and he is recorded as marking Fendt on the accountability board himself, with no external order, after Fendt's question went to his keeper, who filed nothing. Shadow-residue suggests at least three prior marks used the same method. Grael's runner Rennic (R.V.) is recorded collecting at the optics array intake every first-and-third morning for six weeks. Grael's personal seal-cabinet in the Edge District Archive's third…",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d3] Fendt's supervisor in the filtration array hierarchy. Named as the person who received Fendt's preliminary concern notice — three days later the formal ledger was rewritten under Fendt's initials. Whe…",
+          "[d3] Grael received Fendt's preliminary concern notice naming the seventh band by band designation — meaning his subsequent suppression of those exact readings was surgical and deliberate, not approximate…",
+          "[d3] Grael's method requires no second move — the machinery grinds to conclusion on its own once the channel for appeal is closed. The Attended End confirms the design works.",
+          "[d3] Grael's runner is named Rennic (initials R.V.) — appears in the optics array intake collection log at every first-and-third-morning slot for six unbroken weeks, including the week Calvar's calibration…",
+          "[d4] The watch-net has a readable seam: the warden pair on the lower tier runs a fixed loop that turns west at the second lamp-post, giving a ninety-second window of blind coverage at the lane-mouth. Order…",
+          "[d4] Grael holds a third-tier Radiant council overseer appointment, renewable on a five-year cycle. His authority to mark the accountability board is real but procedurally bounded: the mark must be logged…",
+          "[d4] Grael marked Fendt himself — no external order. Fendt asked about the seven-band readings to the wrong person (Grael's keeper); the keeper filed nothing, and Grael put the name on the board the next m…",
+          "[d4] Shadow-residue from Deathsense in the board's shadow-space confirms at least three prior marks using the identical method — keeper's silence pre-arranged, question closed, pattern practiced and refine…",
+          "[d3] Fendt's supervisor in the filtration array hierarchy. Named as the person who received Fendt's preliminary concern notice — three days later the formal ledger was rewritten under Fendt's initials. Whe",
+          "[d3] Grael received Fendt's preliminary concern notice naming the seventh band by band designation — meaning his subsequent suppression of those exact readings was surgical and deliberate, not approximate ",
+          "[d3] Grael's runner is named Rennic (initials R.V.) — appears in the optics array intake collection log at every first-and-third-morning slot for six unbroken weeks, including the week Calvar's calibration",
+          "[d4] The watch-net has a readable seam: the warden pair on the lower tier runs a fixed loop that turns west at the second lamp-post, giving a ninety-second window of blind coverage at the lane-mouth. Order",
+          "[d4] Grael holds a third-tier Radiant council overseer appointment, renewable on a five-year cycle. His authority to mark the accountability board is real but procedurally bounded: the mark must be logged ",
+          "[d4] Grael marked Fendt himself — no external order. Fendt asked about the seven-band readings to the wrong person (Grael's keeper); the keeper filed nothing, and Grael put the name on the board the next m",
+          "[d4] Shadow-residue from Deathsense in the board's shadow-space confirms at least three prior marks using the identical method — keeper's silence pre-arranged, question closed, pattern practiced and refine",
+          "[d16] The Light That Will Not Dim — Radiant leadership has filed formal objection to pole-pull naming. The buried readings in Grael's personal seal-cabinet in Edge District Archive are the only proof the committee will accept. Three days before the convene decides."
+        ]
       },
       "calvar": {
         "id": "calvar",
@@ -19265,12 +19517,6 @@
         "label": "Find the Engineer",
         "kind": "event",
         "facts": [
-          "[d3] The engineer is Calvar — above the cooperage on the east lane of the Edge District. The removal of his calibration files from Leth's archive has strategically undermined his ability to prove his own a…",
-          "[d4] Calvar extracted from the cooperage with the rolled document intact — party now at the Low Lamp Inn, a safe stopping point. The road to Millbrook is next; the Grael chain remains the immediate open qu…",
-          "[d4] Pell deduced that the seventh-band specification authorship runs backward from Calvar to his teacher — the original council archive filing may name Pell's father as author. This would reveal the shape…",
-          "[d5] Calvar briefed on Millbrook's layout, key people, and the water crisis stakes on the first hour of the road south. He asked one precise question — intake sleeve material — and filed the rest without c…",
-          "[d5] Calvar arrived in Millbrook mid-morning on World-day 18 — he read the drainage cut on the road approach and said nothing. The document roll is intact. The chain is in the valley.",
-          "[d5] Evening gathering called at Pell's forge — Dara, Aldric, Fendt, Mara, and Calvar all summoned. The chain is complete and in the valley; the meeting tonight ends one thread and will open others.",
           "[d5] Valley response formally delegated at the Fell Pell on World-day 18 evening: Calvar leads east-channel repair crews, Dara Holt runs logistics, Mara runs resupply and communications, Aldric anchors dow…",
           "[d3] The engineer is Calvar — above the cooperage on the east lane of the Edge District. The removal of his calibration files from Leth's archive has strategically undermined his ability to prove his own a",
           "[d4] Calvar extracted from the cooperage with the rolled document intact — party now at the Low Lamp Inn, a safe stopping point. The road to Millbrook is next; the Grael chain remains the immediate open qu",
@@ -19290,7 +19536,18 @@
         ],
         "aliases": [],
         "createdDay": 3,
-        "updatedDay": 5
+        "updatedDay": 5,
+        "summary": "The engineer sought is Calvar, found above the cooperage on the east lane of the Edge District, and removing his calibration files from Leth's archive undermined his ability to prove his own work. He extracted from the cooperage with the rolled document intact, stopped at the Low Lamp Inn, and arrived in Millbrook mid-morning on World-day 18. Pell deduces the seventh-band specification authorship may trace back to his teacher, possibly Pell's father. At the Fell Pell on World-day 18 evening the valley response was delegated: Calvar leads east-channel repair crews, Dara Holt runs logistics, Mara runs resupply and communications, and Aldric anchors the downstream effort.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d3] The engineer is Calvar — above the cooperage on the east lane of the Edge District. The removal of his calibration files from Leth's archive has strategically undermined his ability to prove his own a…",
+          "[d4] Calvar extracted from the cooperage with the rolled document intact — party now at the Low Lamp Inn, a safe stopping point. The road to Millbrook is next; the Grael chain remains the immediate open qu…",
+          "[d4] Pell deduced that the seventh-band specification authorship runs backward from Calvar to his teacher — the original council archive filing may name Pell's father as author. This would reveal the shape…",
+          "[d5] Calvar briefed on Millbrook's layout, key people, and the water crisis stakes on the first hour of the road south. He asked one precise question — intake sleeve material — and filed the rest without c…",
+          "[d5] Calvar arrived in Millbrook mid-morning on World-day 18 — he read the drainage cut on the road approach and said nothing. The document roll is intact. The chain is in the valley.",
+          "[d5] Evening gathering called at Pell's forge — Dara, Aldric, Fendt, Mara, and Calvar all summoned. The chain is complete and in the valley; the meeting tonight ends one thread and will open others."
+        ]
       },
       "optics-array-intake-log": {
         "id": "optics-array-intake-log",
@@ -19650,13 +19907,6 @@
         "label": "Leth",
         "kind": "person",
         "facts": [
-          "[d2] Leth is a records-keeper in the Edge District — cross-referenced, annotated, nothing lost. She is not the engineer Silas needs, but she knows one: a difficult man who ran pressurized pre-Transition sy…",
-          "[d2] Leth wrote to Sorel last month reporting that someone had been through the Edge District archive room — not to study but to remove. The absence was specific and targeted. Leth knew the shape of what w…",
-          "[d2] Leth is a records-keeper in the Edge District — cross-referenced, annotated, nothing lost. She is not the engineer Silas needs, but she knows one: a difficult man who ran pressurized pre-Transition sy",
-          "[d2] Leth wrote to Sorel last month reporting that someone had been through the Edge District archive room — not to study but to remove. The absence was specific and targeted. Leth knew the shape of what w",
-          "[d3] Leth filed a formal breach complaint two weeks ago to the district records office. The removed material was historical calibration files — old array-setup records, pre-Transition provenance documentat…",
-          "[d3] Leth is physically present at her archive room in the Edge District — Sorel's letter arrived this morning. She refers to the engineer as 'Grael's engineer', a framing that suggests she knows the polit…",
-          "[d3] Leth dates the breach precisely at six weeks ago. The taker knew the working layout — secondary stack, third tier, east corner — not the public-facing organization. This is insider knowledge or prior…",
           "[d3] Entry was made through a shared rear corridor — an east-wall door flush with the shelving in Leth's room, connecting three rooms in the same row. The intruder knew the building's interior layout: this…",
           "[d3] Archivist, Edge District",
           "[d3] Leth filed a formal breach complaint two weeks ago to the district records office. The removed material was historical calibration files — old array-setup records, pre-Transition provenance documentat",
@@ -19682,7 +19932,19 @@
         ],
         "createdDay": 2,
         "updatedDay": 3,
-        "entityId": "leth"
+        "entityId": "leth",
+        "summary": "Leth is an Edge District archivist who filed a formal breach complaint two weeks ago reporting that historical calibration files, including pre-Transition provenance documents, were removed from her archive six weeks ago. The taker knew the working layout and entered through a shared east-wall rear corridor, suggesting insider knowledge. She wrote to Sorel about the removal and is physically present at her archive room, where Sorel's letter arrived; she calls the engineer 'Grael's engineer.' She is said to know a difficult pre-Transition systems engineer who could help Silas.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d2] Leth is a records-keeper in the Edge District — cross-referenced, annotated, nothing lost. She is not the engineer Silas needs, but she knows one: a difficult man who ran pressurized pre-Transition sy…",
+          "[d2] Leth wrote to Sorel last month reporting that someone had been through the Edge District archive room — not to study but to remove. The absence was specific and targeted. Leth knew the shape of what w…",
+          "[d2] Leth is a records-keeper in the Edge District — cross-referenced, annotated, nothing lost. She is not the engineer Silas needs, but she knows one: a difficult man who ran pressurized pre-Transition sy",
+          "[d2] Leth wrote to Sorel last month reporting that someone had been through the Edge District archive room — not to study but to remove. The absence was specific and targeted. Leth knew the shape of what w",
+          "[d3] Leth filed a formal breach complaint two weeks ago to the district records office. The removed material was historical calibration files — old array-setup records, pre-Transition provenance documentat…",
+          "[d3] Leth is physically present at her archive room in the Edge District — Sorel's letter arrived this morning. She refers to the engineer as 'Grael's engineer', a framing that suggests she knows the polit…",
+          "[d3] Leth dates the breach precisely at six weeks ago. The taker knew the working layout — secondary stack, third tier, east corner — not the public-facing organization. This is insider knowledge or prior…"
+        ]
       },
       "mara-wells": {
         "id": "mara-wells",
@@ -19827,7 +20089,6 @@
         "label": "The Ashwarden Thread",
         "kind": "mystery",
         "facts": [
-          "[d3] Silas named aloud — to Calvar, Pell, and Huginn — that the Ashwarden work is his own track on the road. Huginn acknowledged it without denying it. The bird has not objected to being called his tie to…",
           "[d3] Asked what it sees ending in Silas, Huginn chose one word after three breaths: 'Quiet.' It did not elaborate. The work has begun.",
           "[d3] Silas named aloud — to Calvar, Pell, and Huginn — that the Ashwarden work is his own track on the road. Huginn acknowledged it without denying it. The bird has not objected to being called his tie to ",
           "[d14] Veth named the next lesson plainly at the reclamation bowl at dawn: sit with something dying that cannot be helped. Not to read it, not to fix it — to be the one who stays. Silas has been good at finding the thing that can be turned aside; the lesson he has not yet taken is the one where nothing…",
@@ -19850,7 +20111,13 @@
         ],
         "createdDay": 3,
         "updatedDay": 18,
-        "entityId": "veth-stillwater-ondra"
+        "entityId": "veth-stillwater-ondra",
+        "summary": "The Ashwarden Thread, tied to Huginn and Veth (Stillwater) Ondra, is Silas's own track on the road, which Huginn acknowledged without denying. Asked what it sees ending in Silas, Huginn answered only 'Quiet.' Veth has named the next lesson as sitting with a death that cannot be helped, and has described a Zone-changed creature whose directed purpose only partly took. Veth also reports that Silas moves through the forms correctly without understanding them, and she has not yet found how to open that gap.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d3] Silas named aloud — to Calvar, Pell, and Huginn — that the Ashwarden work is his own track on the road. Huginn acknowledged it without denying it. The bird has not objected to being called his tie to…"
+        ]
       },
       "urgent-courier-whistling-woman": {
         "id": "urgent-courier-whistling-woman",
@@ -19872,7 +20139,8 @@
         "kind": "person",
         "facts": [
           "[d16] [while away] Siol kept to the Hub plaza's edge through the day, watching traffic move without joining it — the world pressed no harder than usual, and Siol gave it no opening.",
-          "[d18] [while away] Siol positioned himself closer to the working's center — not participating, only watching — and what he observed in those two days satisfied him that the hands involved are not yet performing: the hesitation is real, and he is quietly relieved."
+          "[d18] [while away] Siol positioned himself closer to the working's center — not participating, only watching — and what he observed in those two days satisfied him that the hands involved are not yet performing: the hesitation is real, and he is quietly relieved.",
+          "[d19] [while away] A Hub warden stopped Siol in the plaza and questioned their papers, and now their habitual bench is watched, so the easy routine they cling to is already fraying."
         ],
         "links": [],
         "aliases": [
@@ -19880,7 +20148,7 @@
         ],
         "createdDay": 16,
         "entityId": "siol-elven-traveler-at-the-hub-plaza-tal",
-        "updatedDay": 18
+        "updatedDay": 19
       },
       "morvane-the-harvest": {
         "id": "morvane-the-harvest",
@@ -19956,7 +20224,6 @@
         "label": "Deni Cors",
         "kind": "person",
         "facts": [
-          "[d17] Deni Cors reads the moorland and its moods—she noticed the silence growing north and named it to Silas in writing, marking it as her concern but not yet a threat. She carries that weight northward.",
           "[d17] The Moorland North — Deni Cors read the moorland and its moods — the silence growing north of the whistle-marks is not weather or season, but a change the old watchers notice first. Maren recognizes the sign. The moorland is changing.",
           "[d17] Deni Cors reads the moorland and its moods with the precision of someone who has walked it for years. She noticed the silence growing north of the whistle-marks and named it as a concern in her letter to Silas, marking it as something the old watchers notice first—a change in the world's…",
           "[d17] What Wakes Beneath — The moorland north of the Whistling Woman post grows quiet in a way that is not weather or season—a change the old watchers notice first. This silence is connected to something deeper stirring, and Maren Ossitide recognizes it as a sign. The shadows are tearing under some…",
@@ -19976,7 +20243,13 @@
         ],
         "createdDay": 17,
         "entityId": "deni-cors",
-        "updatedDay": 18
+        "updatedDay": 18,
+        "summary": "Deni Cors, a moorland watcher, first noticed and named in writing the silence growing north of the Whistling Woman post, which Maren Ossitide recognizes as a sign the old watchers notice first. That silence has since shifted from quiet to actively moving wrong, in a way that does not fit natural patterns, and the ridge post has felt it. Something is stirring in that direction, though what it is remains unstated.",
+        "summarisedAt": 6,
+        "summaryDay": 19,
+        "archive": [
+          "[d17] Deni Cors reads the moorland and its moods—she noticed the silence growing north and named it to Silas in writing, marking it as her concern but not yet a threat. She carries that weight northward."
+        ]
       },
       "cael": {
         "id": "cael",
@@ -20348,13 +20621,14 @@
         "kind": "person",
         "facts": [
           "[d18] [while away] Whatever stirs in the Last Mercy has not yet found a shape or a direction — the weight is present, but nothing has moved.",
-          "[d18] [while away] Something old and unquiet stirs at the edge of the world's notice, but The Last Mercy has not yet moved — only waited, as it has always known how to do."
+          "[d18] [while away] Something old and unquiet stirs at the edge of the world's notice, but The Last Mercy has not yet moved — only waited, as it has always known how to do.",
+          "[d19] [while away] The Last Mercy kept its long vigil unmoved, though those who speak its name now lower their voices as if it might be listening."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 18,
         "entityId": "the-last-mercy",
-        "updatedDay": 18
+        "updatedDay": 19
       },
       "bryn-calowell": {
         "id": "bryn-calowell",
@@ -20393,6 +20667,32 @@
         "aliases": [],
         "createdDay": 19,
         "entityId": "person-d9f15497a71b44d7",
+        "updatedDay": 19
+      },
+      "the-unbodied-choir-master": {
+        "id": "the-unbodied-choir-master",
+        "label": "The Choirmaster Who Would Not Return",
+        "kind": "person",
+        "facts": [
+          "[d19] [while away] In the quiet hours a few sleepers near the world's thin places woke humming the same wordless note, the Choirmaster's first faint call sounding through them."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 19,
+        "entityId": "the-unbodied-choir-master",
+        "updatedDay": 19
+      },
+      "tane-solr": {
+        "id": "tane-solr",
+        "label": "Tane Solr",
+        "kind": "person",
+        "facts": [
+          "[d19] [while away] Tane Solr sparred twice at the yard and walked away from both bouts unsatisfied, sensing that each partner had held something back."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 19,
+        "entityId": "tane-solr",
         "updatedDay": 19
       }
     },
@@ -21287,7 +21587,7 @@
   ],
   "actionCount": 1002,
   "grantsVersion": 1,
-  "reconcileVersion": 104,
+  "reconcileVersion": 105,
   "gallery": [
     {
       "kind": "moment",
@@ -22477,8 +22777,8 @@
     }
   ],
   "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Pale%20skinned%2C%20dark%20hair%2C%20slight%20framed%20Necromancer%20-%20handsome%20intensity%20in%20the%20eyes%20-%20holding%20the%20Deathbound%20Runic%20Spear%20%22Memory%22%20-%20His%20blacksmith%20lover%20woman%20Pell%20Marsh%20at%20his%20back%2C%20undead%20Raven%20on%20his%20shoulder%20-%20Elder%20%2C%20full-body%20character%20portrait%2C%20named%20Silas%20Weir%2C%20of%20the%20wright%2C%20lineage%20taught%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Belt%20Knife%2C%20You%20took%20the%20short%20way%2C%20and%20the%20short%20way%20was%20wrong.%20The%20air%20here%20tastes%20of%20metal%20and%20the%20light%20falls%20at%20an%20angle%20the%20su%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=13691&nologo=true",
-  "updatedAt": 1797385306827,
-  "rev": 2264,
+  "updatedAt": 1797522394618,
+  "rev": 2281,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -23265,11 +23565,6 @@
           "canonTier": "variant",
           "offscreen": [
             {
-              "worldDay": 23,
-              "note": "Someone at the plaza asked Siol directly where they were going and why, in a tone that made 'nowhere in particular' sound like an accusation — the world pressed in, and for a moment the going-on felt less possible than it had the day before.",
-              "outcome": "problem"
-            },
-            {
               "worldDay": 24,
               "note": "A plaza vendor who had grown used to Siol's quiet presence reported them to a Hub registrar as a loiterer without a declared purpose, and now there is a notice requiring Siol to either state their business in writing or move on by the following morning.",
               "outcome": "problem"
@@ -23303,6 +23598,11 @@
               "worldDay": 71,
               "note": "Siol kept to the Hub plaza's edge through the day, watching traffic move without joining it — the world pressed no harder than usual, and Siol gave it no opening.",
               "outcome": "stall"
+            },
+            {
+              "worldDay": 170,
+              "note": "A Hub warden stopped Siol in the plaza and questioned their papers, and now their habitual bench is watched, so the easy routine they cling to is already fraying.",
+              "outcome": "problem"
             }
           ]
         },
@@ -23555,6 +23855,11 @@
             {
               "worldDay": 35,
               "note": "Tane sparred twice but both bouts were ordinary — partners who held back, and so did she, and the honest center-line stayed out of reach.",
+              "outcome": "stall"
+            },
+            {
+              "worldDay": 170,
+              "note": "Tane Solr sparred twice at the yard and walked away from both bouts unsatisfied, sensing that each partner had held something back.",
               "outcome": "stall"
             }
           ]
@@ -27058,7 +27363,7 @@
       "at": "2026-09-17T02:06:44.247Z"
     }
   ],
-  "syncedAt": 1797385306827,
+  "syncedAt": 1796997890096,
   "teachers": {},
   "regionsKnown": {
     "valley": 707,
@@ -29067,7 +29372,7 @@
       "growthPasses": 8,
       "relayPasses": 8,
       "relayAnnounced": true,
-      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Sunlit%20forest%20clearing%2C%20stone%20shelter%20with%20glowing%20hearth%2C%20cheerful%20woman%20in%20high-packed%20gear%20standing%20near%20a%20wooden%20post%2C%20faint%20magical%20portal%20shimmering%20behind%20trees%2C%20meadow%20beyond%2C%20warm%20firelight%20spilling%20from%20open%20shelter.%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=2654&nologo=true",
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Cozy%20stone%20waystop%20with%20warm%20firelight%2C%20cheery%20woman%20in%20high-pack%20adjusting%20straps%2C%20glowing%20magic%20portal%20shimmering%20in%20wooded%20valley%20behind%2C%20daylight%20filtering%20through%20trees%20onto%20weathered%20message%20post.%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=2652&nologo=true",
       "improvements": [
         {
           "abilityId": "the-declared-threshold",
@@ -29569,7 +29874,8 @@
     "cp3z9hkj": "Cozy stone waystop with warm firelight, cheery woman in high-pack adjusting straps, glowing magic portal shimmering in wooded valley behind, daylight filtering through trees onto weathered message post.",
     "cpdn5uw": "Sunlit forest clearing, stone shelter, cheerful woman with full pack at hearth, glowing portal shimmering behind, weathered standing post marking the waystop, provisions stacked nearby, dappled light filtering through trees.",
     "cpg7lddr": "Sunlit forest clearing, stone shelter with glowing hearth, cheerful woman in high-packed gear standing near a wooden post, faint magical portal shimmering behind trees, meadow beyond, warm firelight spilling from open shelter.",
-    "cp1f43nqv": "Two figures — a grey-haired wanderer in layered road-worn cloth, and a guardian at a breached wall — the wanderer drives through, reeling but upright, ash-grey hair loose, crossing the threshold between worlds at The Unlanded."
+    "cp1f43nqv": "Two figures — a grey-haired wanderer in layered road-worn cloth, and a guardian at a breached wall — the wanderer drives through, reeling but upright, ash-grey hair loose, crossing the threshold between worlds at The Unlanded.",
+    "cp6vwmll": "Weathered woman in a leather apron filing hot metal at a forge, back to the doorway, tidy workbench behind her, focused grip, orange forge glow on her face and tools."
   },
   "composedImages": {
     "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Left%20Branch%20Gate%20Clearing%20%E2%80%94%20The%20left-branch%20clearing%20at%20the%20made%20gate%2C%20evening%20light%20amber%20and%20soft%E2%80%94the%20downed%20tree's%20clearing%20open%20on%20both%20sides%2C%20the%20skeleton%20of%20Logana%20still-standing%20at%20her%20post%2C%20the%20gate%20itself%20frameless%20and%20present.%20The%20Whistling%20Woman%20post%20lies%20north%20through%20the%20gate%3B%20the%20Threshold%20Pos%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=47401&nologo=true": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Amber%20evening%20light%20through%20left-branch%20clearing%2C%20downed%20tree%20opened%20both%20sides%2C%20skeletal%20figure%20standing%20at%20frameless%20gate%2C%20path%20extending%20north%20beyond.%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=47401&nologo=true",
@@ -30251,7 +30557,8 @@
   ],
   "sceneImages": {
     "solo:cap:silas and pell arrive at the whistling woman post—a small moorland waystation built by den": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20small%20stone%20waystation%20built%20into%20moorland%20at%20dusk%E2%80%94smoke%20curling%20from%20a%20chimney%2C%20warm%20light%20spilling%20from%20an%20unshuttered%20window.%20The%20building%20is%20solid%2C%20built%20to%20last%2C%20with%20a%20warded%20threshold%20marked%20by%20cairns.%20Mist%20clings%20to%20the%20grass%20beyond.%20Inside%2C%20the%20glow%20of%20a%20stove%20and%20the%20rough%20comfort%20of%20a%20m%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=50900&nologo=true",
-    "solo:cap:silas weir": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Pale%20skinned%2C%20dark%20hair%2C%20slight%20framed%20Necromancer%20-%20handsome%20intensity%20in%20the%20eyes%20-%20holding%20the%20Deathbound%20Runic%20Spear%20%22Memory%22%20-%20His%20blacksmith%20lover%20woman%20Pell%20Marsh%20at%20his%20back%2C%20undead%20Raven%20on%20his%20shoulder%20-%20Elder%20%2C%20full-body%20character%20portrait%2C%20named%20Silas%20Weir%2C%20of%20the%20wright%2C%20lineage%20taught%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Belt%20Knife%2C%20You%20took%20the%20short%20way%2C%20and%20the%20short%20way%20was%20wrong.%20The%20air%20here%20tastes%20of%20metal%20and%20the%20light%20falls%20at%20an%20angle%20the%20su%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=13691&nologo=true"
+    "solo:cap:silas weir": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Pale%20skinned%2C%20dark%20hair%2C%20slight%20framed%20Necromancer%20-%20handsome%20intensity%20in%20the%20eyes%20-%20holding%20the%20Deathbound%20Runic%20Spear%20%22Memory%22%20-%20His%20blacksmith%20lover%20woman%20Pell%20Marsh%20at%20his%20back%2C%20undead%20Raven%20on%20his%20shoulder%20-%20Elder%20%2C%20full-body%20character%20portrait%2C%20named%20Silas%20Weir%2C%20of%20the%20wright%2C%20lineage%20taught%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Belt%20Knife%2C%20You%20took%20the%20short%20way%2C%20and%20the%20short%20way%20was%20wrong.%20The%20air%20here%20tastes%20of%20metal%20and%20the%20light%20falls%20at%20an%20angle%20the%20su%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=13691&nologo=true",
+    "solo:cap:at the made gate in full night, silas invites hugin": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Tall%20woman%20in%20ash-grey%20facing%20unmarked%20stone%20shrine%20within%20marked%20circle%2C%20four%20cardinal%20poles%2C%20shadow-warded%20gate%20behind%2C%20starlit%20sky%2C%20her%20gaze%20distant%20and%20steadied%20with%20completion.%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=14351&nologo=true"
   },
   "bands": [
     {
@@ -31105,7 +31412,7 @@
       "lastVerb": "quest",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 19
     },
@@ -31116,9 +31423,9 @@
       },
       "lastVerb": "tax",
       "lastVerbDay": 19,
-      "lossFrom": "power_deepwood_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 40
       },
@@ -31135,9 +31442,9 @@
       "winHow": null,
       "grownHeads": 10,
       "grewDay": 18,
-      "lossFrom": "power_scaffold_court",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 22
       },
@@ -31186,9 +31493,9 @@
       "lastVerbDay": 19,
       "wins": 0,
       "winHow": null,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_scouring",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 28
       },
@@ -31229,9 +31536,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 19,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -31249,7 +31556,7 @@
       "lastVerb": "recruit",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "recruit",
       "grownHeads": 9,
       "grewDay": 19
     },
@@ -31265,7 +31572,7 @@
       "lastVerb": "quest",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 19
     },
@@ -31288,7 +31595,9 @@
       "lossHow": null,
       "losses": 0,
       "wins": 2,
-      "winHow": "expand"
+      "winHow": "expand",
+      "grownHeads": 12,
+      "grewDay": 19
     },
     "power_the_scouring": {
       "lastVerb": "feud",
@@ -31297,9 +31606,9 @@
       "winHow": null,
       "grownHeads": 16,
       "grewDay": 18,
-      "lossFrom": "power_the_scour",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 16
       },
@@ -31309,7 +31618,7 @@
       "lastVerb": "recruit",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "recruit",
       "grownHeads": 14,
       "grewDay": 19
     },
@@ -31343,7 +31652,7 @@
       "lastVerb": "recruit",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 19
     },
@@ -31367,7 +31676,7 @@
       "lastVerb": "recruit",
       "lastVerbDay": 19,
       "wins": 0,
-      "winHow": null,
+      "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 19
     },
@@ -31572,5 +31881,9 @@
         "rolled": 19
       }
     }
+  },
+  "sex": "male",
+  "beastImages": {
+    "warpling_hare": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/a%20dangerous%20creature%2C%20a%20warpling%3A%20Was%20a%20hare.%20Is%20now%20too%20many%20legs%20and%20a%20hunger%20that%20doesn't%20match%20its%20size%2C%20moving%20in%20stutters%20the%20eye%20can't%20track.%20%E2%80%94%20dark%20fantasy%20creature%20art%2C%20ominous%2C%20no%20text%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=640&height=512&seed=53919&nologo=true"
   }
 }

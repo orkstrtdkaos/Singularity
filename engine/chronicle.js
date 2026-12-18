@@ -33,7 +33,9 @@ export function majorStateHash(character) {
   const ceilings = Object.entries(c.domainCeilings || {}).map(([k, v]) => `${k}=${v}`).sort().join(",");
   const acquired = (c.domainsAcquired || []).slice().sort().join(",");
   const aim = String(c.bio?.currentAim || c.bio?.motivation || "").slice(0, 48);
-  return `d${majorDeedCount}|b${bonds}|c${ceilings}|q${acquired}|L${c.level || 1}|${aim}`;
+  // ⛔ CCODE-980 (§33.8 step 0, item 1): their own story closing is worth re-telling. Added only when there is one, so no other chronicle goes stale.
+  const fate = c.personalArc?.arcId ? c.worldState?.arcStages?.[c.personalArc.arcId]?.fate : null;
+  return `d${majorDeedCount}|b${bonds}|c${ceilings}|q${acquired}|L${c.level || 1}|${aim}${fate ? `|a${fate}` : ""}`;
 }
 
 /** Is the cached "story so far" paragraph out of date (or absent) vs the current major state? */

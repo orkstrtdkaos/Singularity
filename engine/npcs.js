@@ -142,6 +142,21 @@ function editDistance1(a, b) {                      // ⛑ true iff exactly one 
   return (m - i - j) <= 1 && (n - i - j) <= 1;
 }
 
+/** ⛔ CCODE-975 (Aevi's P169, F399, S70): THE CHARACTER'S OWN NAME, IN THEIR OWN MOUTH. Typed "Maren Tollaway, a mapmaker", told "Marren Tollaway, a mapmaker", and
+ *  "I'm Marren" the turn after, three times. The registry repair above can't see it: the same reply named somebody Ilsabet Marren Quay, so "Marren" was a name
+ *  being minted. So, only where it is theirs: a word one letter off their first name, opening with the same letter, that comes before their own surname, or after
+ *  "I'm", "I am", "my name is", "call me". Never a word that is the first name of somebody they know or somebody this turn brings in. → `{ text, fixed }`. Pure. */
+export function correctOwnName(text, character, { others = [] } = {}) {
+  const src = String(text ?? ""), parts = String(character?.name || "").trim().split(/\s+/).filter(Boolean), first = parts[0] || "", rest = parts.slice(1).join(" ");
+  if (!src || first.length < 4) return { text: src, fixed: [] };
+  const theirs = new Set([...Object.values(character?.npcRegistry || {}).map(p => p?.name), ...others].map(n => String(n || "").trim().split(/\s+/)[0]).filter(Boolean));
+  const near = (w) => w !== first && w[0] === first[0] && !theirs.has(w) && editDistance1(w.toLowerCase(), first.toLowerCase());
+  const fixed = [], put = (w) => { fixed.push({ was: w, now: first }); return first; };
+  let out = src.replace(/\b(I['’]m|I am|[Mm]y name is|[Mm]y name['’]s|[Nn]ame['’]s|[Cc]all me)(\s+)([A-Z][a-z]{2,})\b/g, (m, a, sp, w) => (near(w) ? `${a}${sp}${put(w)}` : m));
+  if (rest) out = out.replace(new RegExp(`\\b([A-Z][a-z]{2,})(\\s+${rest.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "g"), (m, w, tail) => (near(w) ? `${put(w)}${tail}` : m));
+  return { text: out, fixed };
+}
+
 /** ⛑ EVERY NAME-WORD THIS CHARACTER KNOWS, mapped to whoever holds it — the registry first, then the shared pool for
  *  people they have met. A word is a name-word only if it opens capitalised and is long enough to be a name rather than
  *  a sentence's first word. PURE. */
@@ -360,6 +375,30 @@ export function romanceable(person, character = null, { authored = null } = {}) 
     if (mine === s.sex) return { ok: false, why: "romance is between a man and a woman only" };
   }
   return { ok: true, why: null };
+}
+/** ⛔ CCODE-968 (Erik, 12-17 06:52, Aevi's Q51 point 3: "People in play ate open to be romanced. It would be difficult for many that are already married or
+ *  with someone though"): WHO SOMEBODY IS ALREADY WITH, from what the record says and nothing it guesses. In order: what play recorded (`with`, from the
+ *  storyteller's npcUpdates; "" or absent says nobody), what the content wrote (`with`), and an authored tie (`kin` lines, `relationships`) that names a
+ *  husband, wife, spouse, partner or betrothed. A tie that is over (late, widowed, lost, former, dead) or a partner in work is nobody. → { with, by } or null. Pure. */
+const SPOUSE_WORDS = /\b(wife|husband|spouse|married|wed|betrothed|fianc[ée]e?|partner|sweetheart|lover)\b/i;
+const TIE_OVER = /\b(late|widow\w*|lost|former|ex|dead|died|mourn\w*|once)\b|\b(business|trading|sparring|work|working)\s+partner/i;
+export function withSomeone(person, { authored = null } = {}) {
+  if (!person) return null;
+  if (typeof person.with === "string") return person.with.trim() ? { with: person.with.trim(), by: "the story" } : null;
+  const a = authored || {};
+  if (typeof a.with === "string" && a.with.trim()) return { with: a.with.trim(), by: "the record" };
+  const lines = [...(Array.isArray(a.kin) ? a.kin.map(k => (typeof k === "string" ? k : k?.line || "")) : []),
+    ...(a.relationships && typeof a.relationships === "object" ? Object.values(a.relationships).map(v => (typeof v === "string" ? v : "")) : [])];
+  const tie = lines.find(l => SPOUSE_WORDS.test(l) && !TIE_OVER.test(l));
+  return tie ? { with: smartClamp(String(tie).trim(), 80), by: "the record" } : null;
+}
+/** ⛔ CCODE-968: A ROMANTIC STAGE'S FLOOR. With somebody who is already with someone it is half again as high (`rules.bond.withSomeone.floorScale`, 1.5),
+ *  to the top of the scale (10), so it is hard and never barred. Pure. */
+export function stageFloor(stage, { rules = null, taken = false } = {}) {
+  const floors = rules?.bond?.stageFloors || DEFAULT_STAGE_FLOORS, base = Number(floors[stage] ?? 0);
+  if (!taken) return base;
+  const k = Number(rules?.bond?.withSomeone?.floorScale ?? 1.5);
+  return Math.min(10, Math.ceil(base * (k > 0 ? k : 1.5)));
 }
 /** ⛔ SNG-556 — THE GATE HAD NOTHING TO READ. Erik: "you just need an age for any NPC to be the gate." ⚑ MEASURED
  *  THE HOUR HE SAID IT: of 53 known people across his two live saves, ZERO carried a recorded age. So the gate was
@@ -897,8 +936,13 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       if (u.pledge.release) releasePledge(ctx.character || character, n.id, { day: ctx.day ?? null });
       else recordPledge(ctx.character || character, { npcId: n.id, day: ctx.day ?? null, mutual: !!u.pledge.mutual, words: u.pledge.words || null });
     }
+    // ⛔ CCODE-968: who they are married to or with, when the story says so; "" when they no longer are. Read by `withSomeone`, before the bond below.
+    if (typeof u.with === "string") {
+      const w = smartClamp(u.with.trim(), 80), was = typeof n.with === "string" ? n.with : null;
+      if (w !== (was ?? "")) { n.with = w; n.history = [...n.history, `[d${ctx.day ?? "?"}] ${w ? `With ${w}.` : `No longer with ${was || "anyone"}.`}`].slice(-CAPS.history); }
+    }
     if (u.bondType || u.bondStage) {
-      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day, { character: ctx.character || character, authored: ctx.authoredNpc?.(n.id) || null });   // CCODE-960: the gate, in play
+      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day, { character: ctx.character || character, authored: ctx.authoredNpc?.(n.id) || null, pullOf: ctx.pullOf || null });   // CCODE-960: the gate, in play
       // SNG-334 — ⛔ AND A TIE TO A PERSON BECOMES A PINNED FACT, HERE, at the one place a bond changes.
       // Erik: "ones that tie to people should be saved as facts — like my player's mother, or Pell's
       // father." Pinned means it outlives the fact budget AND the Dunbar circle: the two things that
@@ -1261,7 +1305,7 @@ export function npcPortraitTier(n) {
  *  romantic is REFUSED for a minor (same floor as art/romance); a stage may advance at most one step
  *  per beat and only if the relationship score meets that stage's floor (no leaping to "partner" at
  *  relationship 2). Additive + logged; never silently rewrites. Returns {changed, refused?}. */
-export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null, { character = null, authored = null } = {}) {
+export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null, { character = null, authored = null, pullOf = null } = {}) {
   if (!n) return { changed: false };
   const floors = rules?.bond?.stageFloors || DEFAULT_STAGE_FLOORS;
   let changed = false;
@@ -1294,9 +1338,19 @@ export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day =
     const cappedIdx = Math.min(wantIdx, curIdx + 1); // never leap past the next stage
     if (cappedIdx > curIdx) {
       const target = ROMANTIC_STAGES[cappedIdx];
-      if ((n.relationship ?? 0) >= (floors[target] ?? 0)) { // score must support the stage
+      // ⛔ CCODE-968: somebody already with someone is harder: the floor is half again as high (`stageFloor`)
+      const taken = character ? withSomeone(n, { authored }) : null;
+      const floor = taken ? stageFloor(target, { rules, taken: true }) : (floors[target] ?? 0);
+      // ⛔ CCODE-984 (§30c): love is attraction and trust together, so a stage reads both. In play (`pullOf`), attraction on their side has to be there too
+      const pull = typeof pullOf === "function" ? pullOf(n, target, !!taken) : null;
+      if (pull && !pull.ok && (n.relationship ?? 0) >= floor) n.history = [...(n.history || []), `[d${day ?? "?"}] (not yet ${target}: the pull isn't there on their side)`].slice(-CAPS.history);
+      else if ((n.relationship ?? 0) >= floor) { // score must support the stage
         n.bondStage = target; changed = true;
         n.history = [...(n.history || []), `[d${day ?? "?"}] Your bond deepens — ${target}.`].slice(-CAPS.history);
+        // ⛔ …and if it goes ahead anyway, it is strain on their duty to the one they are with (§30g). Version one records it; what that person does is later.
+        if (taken) n.dutyStrain = [...(n.dutyStrain || []), { day: day ?? null, to: taken.with, stage: target }].slice(-6);
+      } else if (taken) {
+        n.history = [...(n.history || []), `[d${day ?? "?"}] (not yet ${target}: they are with ${taken.with}, and it is harder)`].slice(-CAPS.history);
       }
     }
   }
@@ -1429,6 +1483,9 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (desc ? ` ${desc}` : "") +
       (temper ? ` TEMPER: ${temper}.` : "") +
       (note ? ` CURRENT SITUATION: ${note}.` : "") +
+      // ⛔ CCODE-980 (§33.8 step 0, items 2 and 3): where a quest's ending left them, and that they stood with the character to one. Both were written and never read.
+      (n.questState ? ` WHERE A QUEST LEFT THEM: ${smartClamp(String(n.questState), 60)}${n.questNote ? ` (${smartClamp(String(n.questNote), wide ? 200 : 120)})` : ""}.` : "") +
+      (n.ally ? ` STOOD WITH ${String(character.name || "the character").toUpperCase()} TO A QUEST'S END${n.allyNote ? `: ${smartClamp(String(n.allyNote), wide ? 200 : 120)}` : ""}.` : "") +
       (saidNo ? saidNo(n, character.name || "this character") : "") +   // CCODE-806: asked to travel along, and said no
       (n.skillsObserved.length ? ` Skills seen: ${n.skillsObserved.join(", ")}.` : "") +
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +

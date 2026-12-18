@@ -196,6 +196,7 @@ export function resolveLocationId(ref, locations = {}, { here = null } = {}) {
 import { unusablePatterns as unusableTitlePatterns, orderSensitivePatterns } from "./titles.js";
 import { economyCoverage } from "./economy.js";
 import { setSeasonCalendar, seasonCalendar } from "./worldtime.js";
+import { installHungers } from "./hungers.js";   // ⛔ CCODE-1115 (Q53 session (a)): the Fair Hungers, their hidden blocks kept off every record
 import { aestheticFor } from "./art.js";   // SNG-435 §C3: one resolver, tradition then power system   // CCODE-195: the world's calendar is authored, not compiled in   // SNG-302: say at load whether the second price axis is reachable   // SNG-287: report patterns with no slot source
 
 /** ⛔ CCODE-229 (Aevi's §3) — THE LOADER'S TEMPLATE MERGE, EXPORTED, SO A GATE CAN SEE WHAT THE GAME SEES.
@@ -496,6 +497,7 @@ export async function loadContent() {
   if (combinationRecipes) rules.combinationRecipes = combinationRecipes;
   rules.traditionNativeGrants = nativeGrants.traditionNativeGrants || {};
   rules.grantCap = nativeGrants.grantCap ?? 5;
+  rules.senseByDomain = nativeGrants.senseByDomain || {};   // CCODE-1104 (R3): the senses a primary domain offers at creation
   // SNG-263: the craft-mechanics config rides the rules bag so battleRound reads it off a value it already
   // carries — adding it as a battleRound OPTION would have to survive skillBattleRound's hand-built call,
   // and seam_battle_round_options records four separate times an option was silently dropped there.
@@ -1038,6 +1040,8 @@ export async function loadContent() {
   const content = { axisOrder: axisOrder714, craftMechanics, damageFamilies, spectrums, rules, foothills: foothillsDoc, emergence, attributeGates, skillCapacity, locationAffinities, intensity, branchForks, abilities, items, houseWords: houseDoc?.list || [], locations, npcs, challengerPools, events, companions, encounters, randomEncounters, lore, region, substrate, greaterArcs, sovereignMarks: sovereignMarksDoc || null, sovereignSeats: sovereignSeatsDoc || null, genSchemas, legends, traditions, traditionIndex, prologue, origins, backgrounds, quests, traditionArcs, npcQuests, regions, accords, helpText, substrateModel, powerSources: powerSourcesDoc || null, romanceGuidance, skillBattle, functionVocabulary, worldClock, schools, classArchetypes, repairPanelManifest, trait_readouts: traitReadoutsDoc?.readouts || traitReadoutsDoc || {}, traditionVisualAesthetics: traditionAestheticsDoc?.traditions || {}, visualAesthetics: traditionAestheticsDoc || {},   /* SNG-435 §C3: the WHOLE doc — `powerSystems` was flattened away at load */  bestiary, powers, tradeCompanies, traditionMotivations, npcInteriority, encounterFrameContent: frameContentDoc || {}, frameKinds: frameKindsDoc?.frameKinds || {}, receiptLine: receiptLineDoc || {}, consumerContract: consumerMapDoc || { contentTypes: {} }, moveHints: moveHintsDoc || { byKind: {}, default: {} }, ribbonCopy: ribbonCopyDoc || {}, earnedPowerGuidance: earnedPowerDoc || { bands: {} }, theVeil: theVeilDoc || null, regionRules: regionsDoc || null,   /* § the dials beside `regions` */ powerCosmology: powerCosmologyDoc || null, mapStates: locationKindsDoc?.mapStates || null, locationKinds: locationKindsDoc || null, seaLanes: (seaLanesDoc?.lanes || []).map((l) => l.key).filter(Boolean), roadLengths: roadLengthsDoc?.roads || {}, openGround: openGroundDoc || null, opening: openingDoc || null, films: (filmDocs || []).filter(f => f && f.id), startingLocation: valley.startingLocation };
   // SNG-022: bring every loaded record up to current (derive missing additive fields,
   // flag dangling cross-refs). In-memory only — Pages files are static.
+  // ⛔ CCODE-1115 (Aevi's Q53, session (a)): the authored Fair Hungers. What they are goes in `content.hungers`, by the person's id, and never on a record
+  try { installHungers(content, await fetchJSON("content/packs/valley/lore/fair_hungers.json")); } catch (err) { console.warn("[loadContent] no fair hungers:", err.message); }   // prose-cap-ok: a console diagnostic
   try { reconcileContent(content); } catch (err) { console.warn("[loadContent] reconcile skipped:", err.message); }
   return content;
 }

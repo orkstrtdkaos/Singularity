@@ -5087,7 +5087,7 @@ await (async () => {
   // SNG-190 §1.3/§1.1: the sub-place parent is resolved FIRST and, when it hits, the waygate router is
   // skipped and the parent takes destId priority — so a local sub-place can never reach the hub branch.
   check("190: the handler resolves a sub-place parent before (and instead of) the waygate router",
-    /const subParent = findSubPlaceParent\(character, moveRef\)/.test(appSrc165)
+    /const subParent = findSubPlaceParent\(character, moveRef(?:, \{ here: character\.currentLocationId \})?\)/.test(appSrc165)   // CCODE-971: this town's rooms first
     && /const wgRoute = subParentId \? null : routeGmMoveTo/.test(appSrc165)
     && /let destId = subParentId \|\|/.test(appSrc165));
   check("165: landing at the hub is surfaced to the player, never silent", /The gate set you down at/.test(appSrc165));
@@ -8417,7 +8417,7 @@ await (async () => {
         const src = (f) => readFileSync(join(root, f), "utf8");
         const wired = [
           ["engine/journey.js", /roadLeg\(character, u, v, w, \{ content, carts \}\)/],
-          ["engine/journey.js", /gatesUsableBy\(traveller, locations\)\.filter\(\(id\) => gateState\(id\)\.open\)/],
+          ["engine/journey.js", /gatesUsableBy\(traveller, locations(?:, \{ knows, at: fromId \})?\)\.filter\(\(id\) => gateState\(id\)\.open\)/],   // CCODE-988: and what a way-knower finds
           ["engine/caravan.js", /placeAllows\(character, id, \{ content \}\)\.services/],
           ["app.js", /territoryByGround\(holders, CONTENT\.locations, \{\s*\n\s*allows:/],
           ["app.js", /routeBetween\(character\.currentLocationId[^;]*content: CONTENT/],
@@ -16948,7 +16948,7 @@ await (async () => {
     !!departureGateFor({ destId: "edge", name: "Edge District" }, ch424, locs424) && departureGateFor({ destId: "mill", name: "Mill Gate" }, ch424, locs424) === null);
 
   const appSrc424 = readFileSync(join(root, "app.js"), "utf8");
-  check("CCODE-158: the moveTo applier actually consults it, with all four clauses", /const unearnedMove =[\s\S]{0,320}!askedToTravel[\s\S]{0,200}!subParentId[\s\S]{0,60}!wgRoute[\s\S]{0,80}isConsequentialMove/.test(appSrc424));
+  check("CCODE-158: the moveTo applier actually consults it, with all four clauses", /const unearnedMove =[\s\S]{0,320}!askedToTravel[\s\S]{0,200}!sub(?:ParentId|Here)[\s\S]{0,60}!wgRoute[\s\S]{0,80}isConsequentialMove/.test(appSrc424));   // CCODE-971: a sub-place of HERE
   check("CCODE-158: a refused move OFFERS the road (_pendingArrival) instead of stranding the player", /refusedMove = true/.test(appSrc424) && /_pendingArrival = \{ ref: moveRef/.test(appSrc424) && /else if \(!refusedMove\)/.test(appSrc424));
   check("CCODE-158: the refusal is logged as an op outcome, so it is visible and not silent", /logOpOutcome\("moveTo", "refused-unearned"\)/.test(appSrc424));
   check("CCODE-158: the correction aside APPENDS — an aside that can be overwritten vanishes at random", /character\._correctionAside = \[character\._correctionAside, "Set right: "/.test(appSrc424));

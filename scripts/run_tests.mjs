@@ -148,8 +148,13 @@ function heapOptions(given = process.env.NODE_OPTIONS, mb = HEAP_MB) {
   return `${opts.replace(/--max-old-space-size=\d+/g, " ").replace(/\s+/g, " ").trim()} --max-old-space-size=${mb}`.trim();
 }
 const suiteEnv = (env = {}) => ({ ...process.env, ...env, NODE_OPTIONS: heapOptions(env.NODE_OPTIONS ?? process.env.NODE_OPTIONS) });
+// ⛔ CCODE-1109 (Aevi's P9): A SUITE THAT RAN OUT OF MEMORY SAYS SO. On a small machine how_it_works dies at Node's heap limit, or the system kills it
+//  with no word at all, and the run read "FAIL" like any red suite. Either is named now, with what it needs, so nobody goes looking for a broken check.
+const OUT_OF_MEMORY = /JavaScript heap out of memory|Reached heap limit|ERR_WORKER_OUT_OF_MEMORY|Allocation failed - process out of memory/;
+const outOfMemory = (out, signal = null) => OUT_OF_MEMORY.test(String(out || "")) || signal === "SIGKILL";
+const memoryLine = (name) => `      ⛔ ${name}: RAN OUT OF MEMORY (its ceiling here is ${HEAP_MB} MB). Nothing in it failed; it couldn't finish. how_it_works peaks near 6 GB of heap: run it where there is that much room, or set RUN_TESTS_HEAP_MB.\n`;
 const runOne = ([name, cmd, args], env = {}) => new Promise((resolve) => {
-  const t0 = Date.now(); let out = "", said = "", done = false;
+  const t0 = Date.now(); let out = "", said = "", done = false, killedBy = null;
   const finish = (status, err) => {
     if (done) return; done = true;
     if (err) out += "\n" + String(err);
@@ -162,15 +167,15 @@ const runOne = ([name, cmd, args], env = {}) => new Promise((resolve) => {
     // for a suite whose section had died nine checks early, and nothing in the run said the rest were never asked.
     // ⚠️ THE MARKER IS NODE'S OWN STACK FRAME, not a missing report line: several suites legitimately never print
     // a total, so their absence proves nothing, while `    at …:12:34` only appears when something threw uncaught.
-    const crashed = !ok && /^\s+at .+:\d+:\d+\)?\s*$/m.test(out);
-    resolve({ name, ok, fails, lineCount, crashed, ms: Date.now() - t0, out, said });
+    const crashed = !ok && /^\s+at .+:\d+:\d+\)?\s*$/m.test(out), memory = !ok && outOfMemory(out, killedBy);
+    resolve({ name, ok, fails, lineCount, crashed, memory, ms: Date.now() - t0, out, said });
   };
   let p;
   try { p = spawn(cmd, args, { shell: false, windowsHide: true, env: suiteEnv(env) }); } catch (err) { return finish(1, err); }
   p.stdout.setEncoding("utf8"); p.stderr.setEncoding("utf8");   // a letter split between two chunks is one letter
   p.stdout.on("data", (d) => { out += d; said += d; }); p.stderr.on("data", (d) => { out += d; });
   p.on("error", (err) => finish(1, err));
-  p.on("close", (status) => finish(status ?? 1));
+  p.on("close", (status, signal) => { killedBy = signal || null; finish(status ?? 1); });
 });
 const serial = process.env.RUN_TESTS_SERIAL === "1";
 const jobs = serial ? 1 : Math.max(1, Math.min(Number(process.env.RUN_TESTS_JOBS) || 8, run.length));
@@ -187,7 +192,8 @@ if (!serial) {
   };
   await Promise.all(Array.from({ length: jobs }, async () => { while (cursor < run.length) { const i = cursor++; const env = await handed(run[i]); pooled[i] = await runOne(run[i], env); finished.get(run[i][0]).tell(pooled[i]); } }));
   results.push(...pooled);
-  for (const { name, ok, fails, lineCount, crashed, ms } of results) {
+  for (const { name, ok, fails, lineCount, crashed, memory, ms } of results) {
+    if (memory && !quiet) process.stdout.write(memoryLine(name));   // CCODE-1109
     // ⛔ SAID FIRST AND SAID PLAINLY: everything after the throw was never asked, so the count beside it is a floor
     // and not a total.
     if (crashed && !quiet)
@@ -214,6 +220,7 @@ for (const [name, cmd, args] of (serial ? run : [])) {
   const lineCount = (out.match(/^FAIL/gm) || []).length;
   const fails = all.length ? Number(all[all.length - 1][1]) : (ok ? 0 : lineCount || null);
   results.push({ name, ok, fails, lineCount, ms: Date.now() - t0, out });
+  if (!ok && outOfMemory(out, r.signal) && !quiet) process.stdout.write(memoryLine(name));   // CCODE-1109
   // ⛔ AND IF THE SUITE'S TOTAL DISAGREES WITH ITS OWN FAIL LINES, SAY SO rather than picking one.
   if (fails != null && lineCount && fails !== lineCount && !quiet)
     process.stdout.write(`      ⚠ ${name}: reported total ${fails} ≠ ${lineCount} FAIL lines — read the suite directly

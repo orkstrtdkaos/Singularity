@@ -265,6 +265,16 @@ function inWhatWasTold(ref, shown) {
 const WHERE_IN_TOWN = /^(.+?),?\s+(?:above|below|beneath|beside|by|near|nearest|next to|behind|under|underneath|over|past|at|on|off|along|outside|inside|opposite|across from|(?:at|by|near) the (?:foot|top|head|end|back|edge|corner) of)\s+(?:the|your|my|our|his|her|their|its|this|that|[\p{L}'’-]+['’]s)\s+(.+)$/iu;
 const ELSEWHERE = /\b(?:city|town|village|capital|valley|coast|border|pass|island|isle|province|region|kingdom|frontier|mountains?)\s*$/i;
 const nounOf = r => { const m = WHERE_IN_TOWN.exec(r); return m && !ELSEWHERE.test(m[2]) ? m[1].trim() : r; };
+/** ⛔ CCODE-971 (Aevi's P109, F410): WHERE THE FAR WORDS ARE LOOKED FOR. Maren's "One more crossing before my road", said aloud, made the ferry landing a journey:
+ *  a far word anywhere in the act counted. What is in quotation marks is somebody speaking, not where they go; and only the part of the sentence that names
+ *  the place says how far it is. "Take the road to Millbrook" still names a road. Pure. */
+function farPart(words, ref) {
+  const said = String(words || "").replace(/[“"][^”"]*[”"]/g, " ");
+  const key = (String(ref || "").toLowerCase().match(/[\p{L}-]{3,}/gu) || []).filter(x => x !== "the").pop();
+  if (!key) return said;
+  const parts = said.split(/[.;!?\n]+|,\s*(?:and|then|but)\s+|\s+(?:and then|then|before|after)\s+/i);
+  return parts.find(p => wholeWordIn(p, key)) ?? said;
+}
 const FAR_WORDS = /\b(?:ride|road|roads|journey|travel|days?|miles|leagues|sail|fly|set out|leave town|another (?:town|village|city)|next (?:town|village|city))\b/i;
 /** ⛔ CCODE-839 (Aevi's F234) — WHAT IS BESIDE SOMEBODY IN THE SCENE IS IN THE SCENE. "Go to Carol's lamp" raised "Set out for Carol's Lamp? … Travel takes hours on the road", with Carol at the lit end of the same shed. So what belongs to somebody who is here is near,
  *  and so is any plain thing the last telling showed, unless it was told of as far off. A name ("Emberfall") isn't a plain thing: it has to have been written small. */
@@ -279,7 +289,7 @@ function aThingShown(ref, shown) {
 }
 export function isNearStep(ref, words = "", shown = "", people = []) {   // `shown`: the last telling and the setting; `people`: who is in the scene
   const r = String(ref || "").trim(), w = String(words || "");
-  if (!r || FAR_WORDS.test(w)) return false;
+  if (!r || FAR_WORDS.test(farPart(w, r))) return false;
   if ([r, nounOf(r)].some(n => A_BUILDING.test(n) || A_SMALL_PLACE.test(n) || inWhatWasTold(n, shown) || aThingShown(n, shown)) || besideSomebody(r, people)) return true;
   return /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
 }
@@ -430,6 +440,16 @@ export function intentNoteFor(gate, optionId) {
  *  (SNG-145 trigger 3). Ordinary events pass straight through. */
 export function splitLedgerEvents(events) {
   const pass = [], hold = [];
-  for (const e of events || []) (e.impactsLocal ? hold : pass).push(e);
+  for (const e of events || []) (reachesBeyond(e) ? hold : pass).push(e);
   return { pass, hold };
+}
+/** ⛔ CCODE-974 (Aevi's P171): "🌍 This would reach beyond you" came for a name left at a door as surety for a horse. The card is for what somebody else would
+ *  notice. True when the storyteller marked it (`true`, or "true" said as words), unless what it says is an ordinary deal (a promise, hire, purchase, loan,
+ *  debt, surety) with nothing broken, loosed or killed in it: a broken bridge still reaches. Pure. */
+const A_DEAL = /\b(?:promis\w*|hire[sd]?|hiring|rent(?:s|ed)?|bought|buys?|purchas\w*|sold|sells?|paid|pays?|loan\w*|lent|lend\w*|borrow\w*|surety|pledge[sd]?|deposit\w*|bargain\w*|deal|debt\w*|owe[sd]?|wages?|fee|fare|left (?:her|his|their|a|my) name)\b/i;
+const A_CHANGE = /\b(?:broke|broken|break[s]?|destroy\w*|burn\w*|kill\w*|slain|slew|dead|death|died|collaps\w*|flood\w*|plague\w*|war|warband|army|crown\w*|overthr\w*|toppl\w*|ruin\w*|razed|freed|loosed|unleash\w*|curse[sd]?|blight\w*|fell|fallen|drained|poison\w*|closed|sealed|unsealed|opened the|bridge|siege)\b/i;
+export function reachesBeyond(e) {
+  if (!e || !(e.impactsLocal === true || e.impactsLocal === "true")) return false;
+  const what = String(e.what || "");
+  return !(A_DEAL.test(what) && !A_CHANGE.test(what));
 }

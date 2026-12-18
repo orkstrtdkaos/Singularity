@@ -477,6 +477,8 @@ export function endBattle(character, { outcome, def, rules = {}, content = null,
   const xpMap = { opponent_fell: t.winXp, opponent_yielded: t.winXp, fled: t.fleeXp, yielded: t.yieldXp, completed: t.completeXp, abandoned: t.abandonXp, solved: t.solveXp, walked_away: t.walkAwayXp, incapacitated: 0 };
   const xp = Math.max(0, xpMap[outcome] ?? 0);
   character.xp = (Number(character.xp) || 0) + xp;
+  // ⛔ CCODE-995: the fight's end on record. A quest's `resolve` stage and an ending's `resolve` need have read `encounterLog` since they were written, and nothing wrote it
+  character.encounterLog = [...(Array.isArray(character.encounterLog) ? character.encounterLog : []), { id: def?.id || null, name: def?.name || null, won: ["opponent_fell", "opponent_yielded", "completed", "solved"].includes(outcome), outcome: outcome || null, day: worldDay ?? null }].slice(-40);
   const companions = activeCompanions(character, content?.companions || {});
   for (const c of companions) growBond(character, c.id, "encounter", rules, c.stages, { catalog, companions: content?.companions || {}, worldDay });
   character.activeEncounter = null;

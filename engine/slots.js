@@ -104,7 +104,7 @@ export const TIER_ROWS = {
       "availableEncounters", "waygateDetail", "archDetail", "latentArcsDetail", "benchDetail"],
   // Q48 (Aevi's churn finder, 12-16): what is won or lost between scenes is here, so taking the scene again never writes the character or the place again
   4: ["moneyDetail", "standingDetail", "inventoryDetail", "evolvedItemsDetail", "companionsDetail", "toolkitDetail", "worthHereDetail", "newsDetail", "questsDetail", "structuredQuestsDetail", "codexDetail", "placeMemoryDetail", "factsDetail", "claimsDetail",
-      "heldDetail", "npcRegistryDetail", "couldBeHereDetail", "sheetsDetail", "mintedUnmetDetail", "caseDetail", "namesTakenDetail", "choiceWaysDetail", "traditionMotiveDetail",
+      "heldDetail", "npcRegistryDetail", "couldBeHereDetail", "hungerDetail", "sheetsDetail", "passingDetail", "feastDetail", "serviceDetail", "takenDetail", "mintedUnmetDetail", "caseDetail", "namesTakenDetail", "choiceWaysDetail", "traditionMotiveDetail",
       "traditionArcDetail", "npcErrandsDetail", "jobsDetail", "journeyDetail", "journeyUnderwayDetail", "passageDetail", "debtsDetail", "holdingsDetail", "carriedDetail", "assignmentsDetail",
       "caravansDetail", "bandsJoinedDetail", "travelersHereDetail", "reachableDeadDetail", "undeadDetail", "nemesisDetail", "threatToPlayer", "guardiansDetail", "agesMissingDetail",
       "companionLivesDetail", "emergenceDetail", "masteryDetail", "invitationsDetail", "worldMovedOnDetail", "teacherDetail"],
@@ -148,16 +148,16 @@ export function tierChanges(was = [], now = []) {
   const byName = (list) => { const m = new Map(); for (const t of list) { let n = sectionName(t), i = 2; while (m.has(n)) n = `${sectionName(t)} #${i++}`; m.set(n, t); } return m; };
   const w = byName(was), n = byName(now), out = [];
   for (const [name, text] of n) {
-    if (!w.has(name)) { out.push(`### ${name} (new since the scene began)\n${text.split("\n").slice(1).join("\n").trim() || headOf(text)}`); continue; }
+    if (!w.has(name)) { out.push(`### ${name} (new since it was copied)\n${text.split("\n").slice(1).join("\n").trim() || headOf(text)}`); continue; }
     if (w.get(name) === text) continue;
     const lines = sectionChanges(w.get(name), text);
     if (lines.length) out.push(`### ${name}\n${lines.map(l => (/^\s*[-•·*]/.test(l) ? l.trim() : `- ${l.trim()}`)).join("\n")}`);
   }
-  for (const name of w.keys()) if (!n.has(name)) out.push(`### ${name}: gone since the scene began, and what it said no longer holds`);
+  for (const name of w.keys()) if (!n.has(name)) out.push(`### ${name}: gone since it was copied, and what it said no longer holds`);
   return out.join("\n");
 }
 
-export const SINCE_HEAD = "## SINCE THIS SCENE BEGAN (each part above is as it stood at this scene's first beat. This is what has changed since, as it now reads. Where this and the parts above disagree, this wins)";
+export const SINCE_HEAD = "## SINCE THIS SCENE BEGAN (each part above is as it stood when it was copied: at this scene's first beat, or before it for the character. This is what has changed since, as it now reads. Where this and the parts above disagree, this wins)";
 const sizeOf = (list) => list.reduce((s, t) => s + t.length + 2, 0);
 /** A tier is taken again when what changed in it outgrows a quarter of it (and never under 4,000 characters): reading the changes every beat would cost more. */
 export const RETAKE = { floor: 4000, share: 0.25 };
@@ -171,13 +171,18 @@ export function sceneTiers(parts, ctx, rows, held = null, { fresh = false, key =
   for (const text of parts.player || []) { const n = tierOf(text, ctx, rows, "player"); (n === 5 ? player : built[n]).push(text); }
   built[2] = [...built[1], ...built[2]];   // the rules every character shares lead the character's tier, in the order they were built
   const same = !!held && !fresh && held.key === key && held.where === where;
-  const tiers = same ? { ...held.tiers } : { 2: built[2], 3: built[3], 4: built[4] }, since = [], taken = same ? [] : [2, 3, 4];
+  // ⛔ CCODE-1103 (Q55 ask 1, Aevi's scene-order cache asks): A MOVE OR A NEW SCENE KEEPS THE CHARACTER'S TIER. It took 2, 3 and 4 again whenever `where` changed or
+  //  a scene began, so the biggest cached part was written again on every walk. The same character keeps theirs as it was copied; what changed in it is told in
+  //  SINCE, and it is copied again when that outgrows RETAKE, as on any beat. The place and the scene are copied again.
+  const keep = !same && !!held && held.key === key && Array.isArray(held.tiers?.[2]);
+  const tiers = same ? { ...held.tiers } : { 2: keep ? held.tiers[2] : built[2], 3: built[3], 4: built[4] }, since = [], taken = same ? [] : keep ? [3, 4] : [2, 3, 4];
   for (const k of [2, 3, 4]) {
     if (taken.includes(k)) continue;
     const c = tierChanges(tiers[k], built[k]);
-    if (c.length > Math.max(RETAKE.floor, RETAKE.share * sizeOf(tiers[k]))) { for (const j of [2, 3, 4]) if (j >= k) { tiers[j] = built[j]; taken.push(j); } break; }
+    if (c.length > Math.max(RETAKE.floor, RETAKE.share * sizeOf(tiers[k]))) { for (const j of [2, 3, 4]) if (j >= k && !taken.includes(j)) { tiers[j] = built[j]; taken.push(j); } break; }
     if (c) since.push(c);
   }
+  taken.sort((p, q) => p - q);
   const block = since.length ? `${SINCE_HEAD}\n${since.join("\n")}` : "";
   return { character: tiers[2], place: tiers[3], scene: tiers[4], now: [block, ...built[5]].filter(Boolean), player, held: { key, where, tiers }, taken };
 }

@@ -23,7 +23,8 @@
 import { smartClamp } from "./namematch.js";   // a reason is prose, and prose is clamped on a word boundary
 import { sheetFor, tierOf, personRecordFor } from "./npcsheet.js";   // SNG-655: a named raider is a person, and a person has a rung
 import { walkingDays } from "./worldmap.js";    // ⛔ SNG-634 C7 `neighbour`: how close your ground is to theirs
-import { applyMapChange } from "./mapstate.js";   // ✅ SNG-679 S4: a seat broken by force leaves its gate damaged, through the one door
+import { applyMapChange } from "./mapstate.js";
+import { stepVerb, dayDraw, POWER_MIND, joltMind } from "./powerminds.js";   // ⛔ CCODE-1113 (Q54 session (a)): a power's mind leans its verb, and a player's act jolts it   // ✅ SNG-679 S4: a seat broken by force leaves its gate damaged, through the one door
 
 /** ⛔ THE LOADED POWERS, or an empty list. ⚠️ ALWAYS AN ARRAY: every reader below runs on a world with no
  *  powers in it at all and must behave exactly as the game did before them, because for most of the
@@ -425,9 +426,12 @@ export function foesOf(power, all = []) {
 
 /** Which verb a power takes this pass. ⚠️ ROTATED BY THE DAY rather than rolled, so a world tick is
  *  reproducible and a power works through what it does instead of doing one thing five times by luck. */
-export function verbForPass(power, day = 0) {
+export function verbForPass(power, day = 0, mind = null) {
   const vs = Array.isArray(power?.verbs) ? power.verbs.filter(Boolean) : [];
   if (!vs.length) return null;
+  // ⛔ CCODE-1113 (Q54 §3): THE DAILY VERB FOLLOWS THE AIM. On a day its draw falls under `stepWeight`, a power with a mind takes the verb its plan's step names. The draw is
+  //  seeded by the power and the day, and the mind is the shared one, so every game still takes the same verb (SNG-634's reason for rotating stays true).
+  const lean = stepVerb(mind, power); if (lean && dayDraw(power.id, day) < POWER_MIND.stepWeight) return lean;
   const salt = String(power.id || "").length;
   return vs[(((Math.round(Number(day) || 0) + salt) % vs.length) + vs.length) % vs.length];
 }
@@ -569,7 +573,7 @@ export function powerPass(character, { content = null, rules = null, day = null 
 
   for (const p of all) {
     if (!isStanding(character, p)) continue;
-    const verb = verbForPass(p, day);
+    const verb = verbForPass(p, day, character.worldState?.powerMinds?.[p.id] || null);   // CCODE-1113: leaning to its plan's step
     if (!verb) continue;
     const s = st(p.id);
     s.lastVerb = verb; s.lastVerbDay = day ?? null;
@@ -681,6 +685,8 @@ export function movePowerStanding(character, power, delta, { why = null, day = n
   st.standing = before + d;
   st.standingWhy = [...(Array.isArray(st.standingWhy) ? st.standingWhy : []).slice(-3),
                     { d, why: why ? smartClamp(String(why), 120) : null, day: day ?? null }];
+  // ⛔ CCODE-1113 (Q54 §3): a player's act for or against it jolts its shared mind. The standing stays this player's; what happened is the valley's
+  if (character.worldState) joltMind(character.worldState, power.id, `${character.name || "A traveler"} ${d > 0 ? "did it a good turn" : "went against it"}${why ? `: ${why}` : ""}`, { day });
   return { id: power.id, name: power.name || power.id, from: before, to: st.standing, why };
 }
 
@@ -941,6 +947,7 @@ export function breakPower(character, power, { day = null, why = null, content =
   const st = (character.powerState[power.id] = character.powerState[power.id] || {});
   if (st.broken) return null;
   st.broken = true; st.brokenDay = day ?? null;
+  if (character.worldState) joltMind(character.worldState, power.id, `${power.name || power.id} was broken${why ? `: ${why}` : ""}`, { day });   // CCODE-1113
   // ✅ SNG-679 S4: *"when a power takes or loses a seat … a fought gate becomes damaged"* — the seat is a place; where it is a
   // waygate, the arch takes the breaking. ⚠️ The world tick moves no seats today; this is the one seat-loss the engine has.
   const seatLoc = power.seat ? content?.locations?.[power.seat] : null;

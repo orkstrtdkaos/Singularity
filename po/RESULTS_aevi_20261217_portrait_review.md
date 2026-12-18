@@ -22,7 +22,7 @@
 2. **No clothes are sent.** 104 of the 195 send no clothing word. A look that describes a body and nothing worn gets a body: Sona, Archivist Lom, Aro, Bricke, Sable, Maker Orrin, the Ferryman, Windlord Kaelen, King Odran, Veyra.
    - The record's `gear` usually names exactly what they wear (Veyra: "light brigandine, mended at the left shoulder"), and it isn't sent.
    - Neither is the people's dress, which `tradition_visual_aesthetics.json` `people` already holds and the ordinary NPC picture already reads.
-3. **Some looks are behaviour, not appearance.** "He does not set his feet." "Delighted to see you." "You will not agree with anyone else about what they looked like." A painter can't paint a sentence about what someone does. Three records (the High Luminary, the Deep Warden, the Iron Kestrel Buyer) have no look at all, and were sent "A person."
+3. **Some looks are behaviour, not appearance.** "He does not set his feet." "Delighted to see you." "You will not agree with anyone else about what they looked like." A painter can't paint a sentence about what someone does. Three portraits were sent "A person." ⛔ For two of them that isn't a missing look. **The High Luminary and the Deep Warden each have a full look in their own file** (`npcs/the_high_luminary.json`, `npcs/the_deep_warden.json`), and a second record with the same id in `npcs/legends.json` has none. The portrait read the empty one. That's a lookup bug for CCode: one id, two records, and the empty one won. The Iron Kestrel Buyer ("The Concordat") is only in `legends.json`, with no look and no person record.
 4. **Small things the words got wrong:**
    - Champion Vael's own look said "Carries **himself** a half-inch taller than **he** is" for a woman. That's a content error, now fixed in `npcs/champion_vael.json`, and the only one: I checked every look against its sex.
    - "Small" with no age drew a fae adult as a child (the Keeper of Small Debts).
@@ -108,7 +108,7 @@ Order: undressed and sexualised first, since this is a family game and they're t
 - **Veyra:** "a lance-knight of the jousting circuit… holding a long jousting lance upright, taller than she is" gave a knight in plate with a tall lance.
 - **Aro,** in a leather jerkin: right.
 - **Warden Isolde:** man → woman.
-- **Lenten:** a nonbinary record with sex female came out androgynous and female-bodied, as written.
+- **Lenten:** sex female and gender nonbinary; I sent "androgynous, female-bodied" and got that. Erik ruled at 18:30 that the picture follows the sex, so the words now say "a grown woman".
 
 **Every test fixed what it was aimed at.** The two that needed a second round needed a better *look line*, not a different rule.
 
@@ -116,7 +116,7 @@ Order: undressed and sexualised first, since this is a family game and they're t
 
 In this order, after the pose line:
 1. **Who:** "A grown {people} {woman|man}{ of AGE}." Sex comes from the record's `sex`, which is the body, R24; age from `age` where written.
-   - A nonbinary `gender`: "A grown androgynous person, female-bodied" (tested).
+   - ~~A nonbinary `gender`: "a grown androgynous person, female-bodied"~~ **Withdrawn (Erik 18:30: "they look human so they should have a sex").** The picture follows `sex` alone, and `gender` never changes the body. Lenten is drawn as a woman.
    - An Ent: "An Ent." Sex `none`: the people noun.
    - "Grown" goes on every adult. That's what fixed the Keeper; it costs nothing, and a minor never reaches here (`isMinorSubject` already returns null).
 2. **The look,** as written.
@@ -132,12 +132,15 @@ A Python mirror of all of this is `proposed_words.py`, which made every line in 
 - a look's pronouns must match its sex (that's how Vael was found);
 - a look must name a body or something worn, and an empty or behaviour-only look gets a portrait only once a line is written.
 
-## Look lines I've written (content, for Erik's yes before they replace the records)
+## Look lines, now written into the records (Erik's yes, 18:30)
 
-- **Veyra, Aro, the Keeper:** tested above.
-- **Bricke, Marn, Aelith, the Bright Bargain, the Undecided, the High Luminary, the Deep Warden, King Odran, Lucifer:** written, not yet tested.
-
-All are in `redraw_words.json` under `newLook`. The Iron Kestrel Buyer has no person record to put one in.
+- **Ten people's `appearance` is rewritten paintable-first, with the record's own words kept after it.** The old line is kept in `_appearanceWas_20261217`:
+  - Veyra, with Erik's addition: "a visored jousting helm hanging at her belt" ("if Veyra is a lancer she needs a helmet with visor, even if it hangs on her belt");
+  - Aro, the Keeper of Small Debts (now "of forty"), Bricke, Marn, Aelith, the Bright Bargain, the Undecided, King Odran and Lucifer.
+- **The High Luminary and the Deep Warden** keep their own written looks; the fix is the lookup.
+- **The Iron Kestrel Buyer** still has no person record to put a line in.
+- **Champion Vael's** pronouns are fixed.
+- `content_ci` passes, and `redraw_words.json` is regenerated from the records as they now stand.
 
 ## The batch, when it's run
 

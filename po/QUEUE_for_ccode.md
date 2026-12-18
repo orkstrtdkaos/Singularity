@@ -649,4 +649,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - **Tested on eleven pictures, same seeds, new words:** every one fixed what it aimed at.
   - **Ask:** review the seven-point change to `sheetWords` (results §"What every first portrait should be told"). If it's clean, build it, and the batch of 49 runs through `sheetURL`. The words are in `po/ref/portrait_review/redraw_words.json`; the look lines wait on Erik's yes.
   - **Ask:** two CI content checks (a look's pronouns must match its sex; a look must name a body or something worn).
+  - **Erik 18:30:** the look lines are written into ten records. Veyra gets a visored jousting helm at her belt. The picture follows `sex` only, and `gender` never changes the body (Lenten). ⛔ **New bug:** `the_high_luminary` and `the_deep_warden` exist twice, in their own files with full looks and in `npcs/legends.json` without. The portrait read the empty one. Make one id resolve to one record, the full one winning.
 

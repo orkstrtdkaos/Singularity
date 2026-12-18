@@ -37,7 +37,6 @@ def who(rec, look=''):
     agep=f" of {age}" if isinstance(age,int) else ""
     grown = '' if isinstance(age,int) and age<18 else 'grown '
     if pn=='Ent': return f"An Ent{agep}"
-    if str(rec.get('gender','')).lower() in ('nonbinary','non-binary','they') and noun: return f"A {grown}androgynous {pn+' ' if pn else ''}person{agep}, {'female' if noun=='woman' else 'male'}-bodied"
     if noun and pn and pn not in ('Ent',): return f"A {grown}{pn} {noun}{agep}"
     if noun: return f"A {grown}{noun}{agep}"
     if pn: return f"A{'n' if pn[0] in 'AEIOUaeiou' else ''} {pn}{agep}"

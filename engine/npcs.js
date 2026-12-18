@@ -364,6 +364,11 @@ export function romanceable(person, character = null, { authored = null } = {}) 
   // ⚠️ THE MINOR MARKER IS ALREADY WRITTEN AT GENERATION and is a REFUSAL, never a permission —
   // `_gen.romanceEligible === false` means minor. Its absence says nothing either way.
   if ((person._gen && person._gen.romanceEligible === false) || isMinorSubject(person)) return { ok: false, why: "not an adult" };
+  // ⛔ CCODE-1127 (Erik, 12-18: "She can be romanced once she takes her woman shape"): a record that names the shape romance waits for is refused in
+  // any other. Aevi is a constellation of motes until she takes hers. ⚠️ Nothing in play gives anyone a `shape` yet, so for now this refuses.
+  const shape = person.romanceShape ?? authored?.romanceShape;
+  if (shape && String(person.shape || "") !== shape) { const she = /^she/i.test(String(person.pronouns || "")), he = /^he/i.test(String(person.pronouns || ""));
+    return { ok: false, why: `not until ${she ? "she takes her" : he ? "he takes his" : "they take their"} ${shape} shape` }; }
   const said = person.romanceEligible ?? authored?.romanceEligible;
   if (said === false) return { ok: false, why: "not open to romance" };
   const years = person.age == null || person.age === "" ? NaN : Number(person.age);

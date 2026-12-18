@@ -22,6 +22,8 @@ import { smartClamp } from "./namematch.js";
 import { offTheThrone, plainForArt, onlyWhatIs } from "./art.js";   // CCODE-964: the rule moved to art.js, for every picture
 export { onlyWhatIs };
 import { figureLook, powerPhrase } from "./battleprompt.js";
+/** ⛔ CCODE-1127 (Erik, 12-17 20:48: "the Two Who Are One are a man and a woman"): a look that is two people, "two…", "a pair who…" or "a man and a woman…", is two bodies, in a fight and in a portrait. Never "both hands" or "a pair of antlers". Pure. */
+export const twoOf = (line) => /^\s*(?:two|a (?:pair|couple)(?!\s+of)|a (?:man|woman) and a (?:man|woman))\b/i.test(String(line || ""));
 
 /** As many whole pieces of a line as there is room for, the first ones first: who wrote it put what matters most there. Pure. */
 export const wholePieces = (s, n) => { let out = ""; for (const p of String(s || "").split(/,\s+/)) { if (out && out.length + p.length + 2 > n) break; out += `${out ? ", " : ""}${p}`; } return out; };
@@ -41,7 +43,7 @@ export function shortLook(look) {
 /** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
 export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
   const who = (f, mine) => { const look = one(wholePieces(offTheThrone(plainForArt(f?.look || kept?.[f?.id] || "")), 200), 200), from = figureLook(f || {});
-    return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, temper: one([f?.personality, f?.physicality].filter(x => typeof x === "string").join("; "), 160), power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
+    return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: twoOf(look) ? 2 : 1, temper: one([f?.personality, f?.physicality].filter(x => typeof x === "string").join("; "), 160), power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
   return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
 }
 

@@ -20,7 +20,8 @@
 // Pure. The drawing is the picture service's (`worker/src/index.js`), and it costs nothing until somebody presses Draw.
 
 import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf, refKeyOf } from "./art.js";
-import { shortLook } from "./battlescene.js";
+import { shortLook, twoOf } from "./battlescene.js";
+export { twoOf };   // CCODE-1127: a record that is two people is drawn as two figures
 
 const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 }, powerShow: { width: 768, height: 768 } };
 /** ⛔ §31.4: ONE STYLE LINE FOR THE WHOLE FAMILY OF CARDS, last, after the craft's own words, its subjects and its people's place. One line so every card reads as one set. */
@@ -60,26 +61,35 @@ const lookOnly = look => String(look || "").replace(OWN_GROUND, "");
 let _portraitWorld = { aesthetics: {}, locations: {}, items: {} };
 /** The world the words read a people's dress, a place and an item's name from. Set once the content is loaded. */
 export function setPortraitWorld(content = {}) { _portraitWorld = { aesthetics: content?.traditionVisualAesthetics || {}, locations: content?.locations || {}, items: content?.items || {} }; }
-const NOT_DRESSED = /\b(?:ents?|precursors?|constructs?|dragons?|golems?)\b/i;
-const WORN = /\b(?:coat|cloak|robes?|mail|armou?r|leathers|hood|gown|dress|tunic|boots|cap|hat|mantle|veil|apron|vest|shirt|gloves|sash|jerkin|scarf|surcoat|tabard|breeches|trousers|skirt|habit|cassock|furs|helm|helmet|brigandine|gambeson|vestments?|livery|uniform|shawl|cowl)\b/i;
-const HELD = /\b(?:sword|blade|knife|dagger|staff|spear|bow|axe|hammer|mace|club|crossbow|lantern|lamp|ledger|book|quill|tongs|chisel|pick|scythe|sickle|crook|wand|rod|shield|flail|hook|net|whip|lute|harp|drum|flute|pipe|censer|scales|abacus)\b/i;
+const NOT_DRESSED = /\b(?:ents?|precursors?|constructs?|dragons?|golems?|sovereigns?|gorgons?|unbodied)\b/i;
+const PAIR_BODIES = /^\s*a (man|woman) and a (man|woman)\b/i;   // two people in one record have no one sex: the look names both bodies
+const WORN = /\b(?:coat|cloak|robes?|mail|hauberk|lamellar|cape|kilt|smock|jacket|armou?r|leathers|hood|gown|dress|tunic|boots|cap|hat|mantle|veil|apron|vest|shirt|gloves|sash|jerkin|scarf|surcoat|tabard|breeches|trousers|skirt|habit|cassock|furs|helm|helmet|brigandine|gambeson|vestments?|livery|uniform|shawl|cowl)\b/i;
+const HELD = /\b(?:sword|blade|knife|dagger|staff|spear|lance|harpoon|sabre|bow|axe|hammer|maul|mace|club|crossbow|lantern|lamp|ledger|book|quill|tongs|chisel|pick|scythe|sickle|crook|wand|rod|shield|flail|hook|net|whip|lute|harp|drum|flute|pipe|censer|scales|abacus)\b/i;
 const CLOTHES = /\b(?:wear\w*|worn|dress\w*|cloth\w*|robe\w*|coat\w*|cloak\w*|mantle\w*|hood\w*|tunic\w*|leather\w*|silk\w*|linen\w*|wool\w*|garment\w*|boot\w*|sash\w*|veil\w*|armou?r\w*|mail|jewel\w*|ornament\w*|embroider\w*|stitch\w*|sleeve\w*|collar\w*)\b/i;
-const cutName = (t) => String(t || "").split(/\s[—–-]\s|,|—/)[0].split(/\s(?:that|which|who|whose|without|never|with no|not|no|nobody|none)\b/i)[0].trim();   // the thing itself: a painter paints every word, a "never" too (§519)
+const cutName = (t) => String(t || "").split(/\s[—–-]\s|,|—/)[0].split(/\s(?:that|which|who|whose|he|she|they|without|never|with no|not|no|nobody|none)\b/i)[0].trim().replace(/(?:\s+(?:of|what|and|or|to|for|the|a|an|with|from|in|on|at|by))+$/i, "");   // the thing itself: a painter paints every word, a "never" too (§519); "…he mastered before he could grow a beard" too (CCODE-1127)
 const gearName = (g) => cutName(typeof g === "string" ? (_portraitWorld.items?.[g]?.name || g) : (g?.name || _portraitWorld.items?.[g?.id || g?.item]?.name || g?.id || ""));
 /** Who is in the picture, in one line: "A grown human woman of 45." Empty when the record says nothing of a body. Pure. */
 export function whoSaid(fig) {
   const people = String(fig?.people || "").replace(/\s*\([^)]*\)/g, "").trim(), sex = String(fig?.sex || "").toLowerCase();
   if (/^ents?$/i.test(people)) return "An Ent.";
   const noun = people && !/^(?:person|people)$/i.test(people) ? `${people} ` : "", age = fig?.age != null && String(fig.age).trim() ? ` of ${String(fig.age).trim()}` : "";
+  // CCODE-1127: the Two Who Are One ("a man and a woman…", then Aevi's "two singers… husband and wife"). Two people with no one sex never read as one
+  const look = String(fig?.look || ""), two = twoOf(look);
+  const pair = /^(?:female|male)$/.test(sex) ? null : PAIR_BODIES.exec(look) || (two && /\b(?:husband and wife|wife and husband)\b/i.test(look) ? [null, "man", "woman"] : null);
+  if (pair) return `A grown ${noun}${pair[1].toLowerCase()} and a grown ${noun}${pair[2].toLowerCase()}${age}.`;
+  if (two && !/^(?:female|male|none)$/.test(sex)) return "";   // the look says who they are
   const body = sex === "female" ? "woman" : sex === "male" ? "man" : "";
   // ⛔ CCODE-1126 (Erik, 12-17 18:30, Lenten): the picture follows `sex` only, and `gender` never changes the body. (The proposal's "androgynous, female-bodied" is gone.)
-  if (!body) return sex === "none" || noun ? `A grown ${noun.trim() || "person"}${age}.` : "";
+  // CCODE-1127 (Erik, 12-17 20:48: "the Undecided is sexless"): `sex: none` is said, so a painter doesn't pick one
+  if (!body) return sex === "none" ? `A grown sexless ${noun.trim() || "person"}${age}.` : noun ? `A grown ${noun.trim()}${age}.` : "";
   return `A grown ${noun}${body}${age}.`;
 }
 /** What they wear, how their people dress, and what they hold, each a line or empty. Pure (but for the world set at load). */
 export function dressSaid(fig) {
   const gear = (Array.isArray(fig?.gear) ? fig.gear : []).map(gearName).filter(Boolean), people = String(fig?.people || "");
-  const worn = gear.filter(g => WORN.test(g)).slice(0, 3), held = gear.find(g => HELD.test(g) && !WORN.test(g)) || null;
+  // ⛔ CCODE-1127 (Aevi, 12-17 20:48): an Ent's gear is its own body (heartwood plate, limbs like a maul), so nothing worn or held; the unbodied hold nothing
+  const ent = /^\s*ents?\s*$/i.test(people), handless = ent || /\bunbodied\b/i.test(people);
+  const worn = ent ? [] : gear.filter(g => WORN.test(g)).slice(0, 3), held = handless ? null : gear.find(g => HELD.test(g) && !WORN.test(g)) || null;
   const a = NOT_DRESSED.test(people) ? null : _portraitWorld.aesthetics?.[fig?.tradition] || _portraitWorld.aesthetics?.[fig?.domains?.primary] || null;
   const said = String(a?.people || "").split(/(?<=[.!?])\s+/).filter(s => CLOTHES.test(s) && !/\b(?:no|without|nobody|never|not)\b/i.test(s)).slice(0, 2).join(" ").replace(/[.\s]+$/, "");
   return { wearing: worn.length ? `Wearing ${worn.join(", ")}.` : "", dressed: said ? `Dressed the way ${a?.name || "their people"} dress: ${said}.` : "", holding: held ? `Holding ${held}.` : "" };
@@ -95,12 +105,12 @@ export function sheetWords(kind, fig, { from = null } = {}) {
     : kind === "sheet" ? (String(fig?.figureWords || "").trim().replace(/[.\s]+$/, "") || figureSaid(line))   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
     : kind === "show" && nothingToSee(fig) ? placeSaid(fig)   // CCODE-1125: there's nobody to see, so their place, empty
     : kind === "show" ? showSaid(fig, line)   // CCODE-1125: who, the look, what they wear, how their people dress, what they hold, the style, and hand-made
-    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
+    : `${twoOf(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
 }
 /** ⛔ CCODE-1125: a portrait's words, in Aevi's order after the pose: who, the look, what they wear, how their people dress, what they hold, the style, hand-made. Pure. */
 function showSaid(fig, line) {
-  const pose = `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}`;
+  const pose = `${twoOf(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}`;
   const style = fig?.sheetStyle ? String(fig.sheetStyle).replace(/[.\s]+$/, "") : "low light from one side, plain dark ground", d = dressSaid(fig);
   return `${pose}, ${style}. ${[whoSaid(fig), `${line}.`, d.wearing, d.dressed, d.holding].filter(Boolean).join(" ")}${fig?.sheetStyle ? "" : " A fantasy oil painting, rich brushwork."} Everything worn is hand-made.`;
 }
@@ -125,7 +135,7 @@ function showcaseWords(fig) {
 /** CCODE-965: the card's one style line for a craft painted in its people's manner: the same, without the brushwork the manner replaces. */
 export const POWER_CARD_IN_A_MANNER = POWER_CARD_STYLE.replace("rich colour, painterly brushwork, ", "");
 /** What a figure is told to keep of the portrait it is made from, when nobody has changed it. Pure. */
-const figureSaid = (line) => `${/^two\b/i.test(line) ? "The same two figures as in image 1, alone together" : "The same figure as in image 1, alone"}, whole from head to feet, standing, facing the viewer, with exactly the same face, build and colours and everything worn and carried. Plain dark ground, low light from one side. The same painting style`;
+const figureSaid = (line) => `${twoOf(line) ? "The same two figures as in image 1, alone together" : "The same figure as in image 1, alone"}, whole from head to feet, standing, facing the viewer, with exactly the same face, build and colours and everything worn and carried. Plain dark ground, low light from one side. The same painting style`;
 /** ⛔ §28.1 (Erik, 2026-12-15: "I would want a way to add or alter the prompt... a couple things needed a slight tweak") — THE WORDS SOMEBODY MAY CHANGE BEFORE IT IS DRAWN:
  *  the record's own line, and for a portrait its style (empty: the plain painted figure); for the figure, what it keeps of the portrait. The pose and the floors stay the game's. Pure. */
 export function sheetLine(kind, fig) {

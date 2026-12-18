@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 import { loadContentHeadless } from "../tests/headless_content.mjs";
 import { personOpponentFor } from "../engine/battle_turn.js";
 import { derivedLevel, tierFromRole } from "../engine/npcsheet.js";
+import { twoOf } from "../engine/battlescene.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outArg = process.argv.indexOf("--out");
@@ -56,9 +57,15 @@ const add = (id, name, file, kind, rec) => {
 const dupes = [];
 
 // 1a · single people, and the two pools that live beside them
+// ⛔ CCODE-1127: the pools are read AFTER every single file. `npcs/legends.json` sorts before most people's own files, so an id in both showed the
+// pool's thin copy (no schemaVersion, spectrum or fears: it fails npc.schema) as the record, when the engine loads the full one from its own file.
+const pools = [];
 for (const f of readdirSync(join(root, V + "npcs")).filter(x => x.endsWith(".json")).sort()) {
   const j = rj(V + "npcs/" + f);
   if (j.id && !Array.isArray(j.challengers) && j.kind !== "challenger_pool") { add(j.id, j.name, "npcs/" + f, "person", j); continue; }
+  pools.push([f, j]);
+}
+for (const [f, j] of pools) {
   for (const l of (j.legends || [])) add(l.id, l.name, "npcs/" + f, "pooled legend", l);
   for (const c of (j.challengers || [])) add(c.id, c.name, "npcs/" + f, "challenger", c);
 }
@@ -104,9 +111,11 @@ const rows = records.map(r => {
   const derived = loaded ? derivedLevel(loaded, { day: 100, cfg }) : null;
   // ⚑ derived-vs-authored, so a rung the engine guessed can be argued with rather than assumed (Aevi's ask)
   const tierGuess = (!rec.tier && rec.level == null && loaded) ? tierFromRole(loaded, { cfg }) : null;
-  const hooks = (rec.questSeeds || rec.hooks || []).length;
+  // ⛔ CCODE-1127: a companion's `hooks` is TEXT (companion.schema), and so is a pooled legend's: their length was counted as seeds (240, 287)
+  const seeds = rec.questSeeds || rec.hooks, hooks = Array.isArray(seeds) ? seeds.length : (typeof seeds === "string" && seeds.trim() ? 1 : 0);
+  const sex = rec.sex ?? loaded?.sex ?? null;
   const portrait = !!(rec.image || rec.portrait || rec.imageSeedKey || loaded?.image);
-  return { ...r, tier, level, derived, abilities, domains, primArray, notOpp, loaded: !!loaded, reach, kit, why, hooks, portrait, fallbackOnly, tierGuess,
+  return { ...r, tier, level, derived, abilities, domains, primArray, notOpp, loaded: !!loaded, reach, kit, why, hooks, portrait, fallbackOnly, tierGuess, sex,
     interior: !!interior[r.id] };
 });
 
@@ -124,6 +133,10 @@ const badDomains = rows.filter(r => r.primArray);
 const hingeMissing = [];
 for (const a of Object.values(C.greaterArcs?.arcs || C.greaterArcs || {})) for (const h of (a?.hingeNpcs || [])) if (!inMap[h]) hingeMissing.push(`${h} (${a.id})`);
 const interiorOrphans = Object.keys(interior).filter(id => !seen.has(id));
+// ⛔ CCODE-1127: a portrait draws the body from `sex` alone (Erik, 12-17 18:30, CCODE-1126), and no person schema requires it yet. A challenger pool has no
+// portrait, and a companion's is told from its gender (§438, F33): Coil has no sex by Erik's ruling, and that is an answer, not a gap
+// Two people in one record (the Two Who Are One) have no one sex: their look names both bodies, as the portrait reads it
+const noSex = rows.filter(r => r.kind !== "challenger" && r.kind !== "companion" && !["female", "male", "none"].includes(String(r.sex || "")) && !twoOf(r.rec.look || inMap[r.id]?.look));
 
 /* ── 4 · THE TABLE ── */
 const out = [];
@@ -144,6 +157,7 @@ out.push(`| ⚑ tier DERIVED from the role string, not authored | ${guessed.leng
 out.push(`| ⛔ **authored on disk, NEVER loaded into \`CONTENT.npcs\`** | **${dropped.length}** | ${dropped.map(r => `\`${r.id}\` (${r.file})`).join(" · ") || "—"} |`);
 out.push(`| ⛔ **\`hingeNpcs\` on a greater arc that resolve to NO record** | **${hingeMissing.length}** | ${hingeMissing.join(" · ") || "—"} |`);
 out.push(`| ⛔ \`domains.primary\` is an ARRAY (the Pell/Veth shape) | ${badDomains.length} | ${badDomains.map(r => `\`${r.id}\``).join(" · ") || "—"} |`);
+out.push(`| ⛔ **no \`sex\` on file** (a portrait draws the body from \`sex\` alone, CCODE-1126) | **${noSex.length}** | ${noSex.slice(0, 10).map(r => `\`${r.id}\``).join(" · ")}${noSex.length > 10 ? ` · +${noSex.length - 10}` : ""} |`);
 out.push(`| ⚠️ interiority rows over people no file carries | ${interiorOrphans.length} | ${interiorOrphans.join(" · ") || "—"} |`);
 out.push(`| ⚠️ one id in two files | ${dupes.length} | ${dupes.map(d => `\`${d.id}\` (${d.first} + ${d.again})`).join(" · ") || "—"} |`);
 out.push("");

@@ -218,15 +218,22 @@
    "type": "string",
    "description": "present on 66 of 70"
   },
+  "sex": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "male",
+    "female",
+    "none",
+    null
+   ],
+   "description": "CCODE-1127 (Erik, 12-17 20:39): the body a portrait draws, as on a person (R24, CCODE-1126). A pair has none: their look names both"
+  },
   "gender": {
    "type": "string",
-   "enum": [
-    "he",
-    "she",
-    "male",
-    "they"
-   ],
-   "description": "present on 66 of 70"
+   "description": "present on 66 of 70. CCODE-1127: a free string, as on a person (SNG-143): \"female\", \"a man and a woman\""
   },
   "pronouns": {
    "type": "string",

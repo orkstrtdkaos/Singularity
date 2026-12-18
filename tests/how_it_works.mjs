@@ -38801,7 +38801,8 @@ console.log("\n── §438 · who your companion is ──");
   const q = C.companionAs(all.quill, me), texts = JSON.stringify([q.appearance, q.persona, q.voiceHints, q.knowledge, q.boundaries, q.stages]);
   check("§438: ⛔ SAY QUILL IS A MAN AND EVERY LINE ABOUT HIM AGREES — the name, the card, the stages, what the GM reads", q.name === "Ink" && q.gender === "male" && q.sex === "male" && q.pronouns === "he/him" && !/\b(she|her|hers|herself)\b/i.test(texts) && /\bhe\b/.test(texts) && /Gender: male, he\/him/.test(C.companionsForGM([q])), (texts.match(/.{30}\b(she|her|hers)\b.{20}/i) || [])[0]);
   check("§438: …and nobody else's Quill changes, nor his id, his tags or the name he is filed under", JSON.stringify(all.quill) === asWritten && q.id === "quill" && q.canonicalName === "Quill" && q.assistTags.join() === all.quill.assistTags.join() && C.companionAs(all.quill, {}).gender === "female");
-  check("§438: …the two Erik ruled to have no sex are given none by a word about gender", ["aevi", "coil"].every(id => C.companionAs(all[id], { companionGenders: { [id]: "male" } }).sex === null && C.companionAs(all[id], { companionGenders: { [id]: "male" } }).gender === "male"));
+  // widened by CCODE-1127 (Erik, 12-18: "Aevi is a woman", and "in this game sex and gender are the same"): Coil alone has no sex now; Aevi's follows a chosen gender
+  check("§438: …the one Erik ruled to have no sex is given none by a word about gender, and Aevi, a woman now, follows the word like anyone", C.companionAs(all.coil, { companionGenders: { coil: "male" } }).sex === null && C.companionAs(all.coil, { companionGenders: { coil: "male" } }).gender === "male" && all.aevi.sex === "female" && C.companionAs(all.aevi, { companionGenders: { aevi: "male" } }).sex === "male");
   const n = C.companionAs(all.quill, { companionGenders: { quill: "neither" } });
   check("§438: …'neither' is told to the GM as the player's word over the text, which is left with its verbs whole", n.persona === all.quill.persona && /Gender: neither, they\/them\. This is the player's choice and outranks/.test(C.companionsForGM([n])));
   const prompt = c => A.npcPromptSeed({ name: c.name, role: c.role, gender: c.gender, appearance: c.appearance }, {}, {});
@@ -42836,7 +42837,8 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: ⛔ every legend has one line for how they look and one for what their power looks like, and no two are alike", all.length === 70 && all.every(f => f.look && f.look.length <= 400 && f.powerLook && f.powerLook.length <= 170) && new Set(all.map(f => f.look)).size === 70 && new Set(all.map(f => f.powerLook)).size === 70, all.filter(f => !f.look || !f.powerLook || f.look.length > 400 || f.powerLook.length > 170).map(f => f.id).join());
   const bad = all.filter(f => { const t = `${f.look} ${f.powerLook}`, names = String(f.name).split(/[\s,]+/).filter(w => /^[A-Z]/.test(w) && w.length > 3 && !["The", "Last", "With", "From", "Called", "Master", "Keeper", "Hand", "Deep", "Lantern", "Light", "Edge", "Holds", "Who", "Walks"].includes(w)); return /\b(?:no|not|never|without|nothing|skeletal)\b/i.test(t) || names.some(n => new RegExp(`\\b${n}\\b`).test(t)); });
   check("§514: they say only what is there, and name nobody: a painter paints every word", !bad.length, bad.map(f => f.id).join());
-  const wrong = all.filter(f => (/^she/i.test(f.pronouns || "") && /\b(?:man|his|him|he)\b/i.test(f.look)) || (/^he/i.test(f.pronouns || "") && /\b(?:woman|matriarch|her|she)\b/i.test(f.look)) || (/^they/i.test(f.pronouns || "") && /\b(?:woman|man|his|her)\b/i.test(f.look)));
+  // widened by CCODE-1127 (Erik, 12-17 20:48): "they" who are a man and a woman (the Two Who Are One) say so in their look
+  const wrong = all.filter(f => (/^she/i.test(f.pronouns || "") && /\b(?:man|his|him|he)\b/i.test(f.look)) || (/^he/i.test(f.pronouns || "") && /\b(?:woman|matriarch|her|she)\b/i.test(f.look)) || (/^they/i.test(f.pronouns || "") && !/^\s*a (?:man|woman) and a (?:man|woman)\b/i.test(f.look) && /\b(?:woman|man|his|her)\b/i.test(f.look)));
   check("§514: …and they agree with the pronouns on the record", !wrong.length, wrong.map(f => `${f.id} ${f.pronouns}`).join());
   check("§514: a portrait of a legend leads with the same words", Art.assembleImagePrompt("npc", of("the_starless"), {}).startsWith(of("the_starless").look));
 
@@ -43188,7 +43190,8 @@ console.log("\n── §520 · every legend says what they are (CCODE-835) ─�
 {
   const { loadContentHeadless } = await import("./headless_content.mjs"), S = await import("../engine/sheets.js"), B = await import("../engine/battlescene.js"), W = await import("../engine/whois.js"), L = await import("../engine/legends.js"), P = await import("../engine/presence.js"), ART = await import("../engine/art.js"), AF = await import("../engine/affiliation.js"), A = rd("app.js").replace(/\r\n/g, "\n");
   const C = await loadContentHeadless(), roster = C.legends.roster, of = (id) => roster.find(f => f.id === id), king = of("the_hollow_king"), first = (f) => String(f.look).split(",")[0];
-  const SAYS = { ent: /\bEnt\b/, fae: /\bfae\b/, "horned folk": /\bhorned\b/, dwarven: /\bdwarf\b/, "part-machine": /\bpart-machine\b/, seraph: /\bseraph\b/, "half-present": /\bhalf-present\b/, unbodied: /\bunbodied\b/ }, other = roster.filter(f => f.people !== "human");
+  // widened by CCODE-1127 (Erik, 12-17 20:48): the Unbodied is "a ghost more than a woman", and a ghost says unbodied to a painter
+  const SAYS = { ent: /\bEnt\b/, fae: /\bfae\b/, "horned folk": /\bhorned\b/, dwarven: /\bdwarf\b/, "part-machine": /\bpart-machine\b/, seraph: /\bseraph\b/, "half-present": /\bhalf-present\b/, unbodied: /\b(?:unbodied|ghost)\b/ }, other = roster.filter(f => f.people !== "human");
   check("§520: ⛔ every legend's record says what they are, human too, and no record can be filed without it", roster.length === 70 && roster.every(f => f.people) && rj("schemas/legend.schema.json").required.includes("people"), roster.filter(f => !f.people).map(f => f.id).join());
   check("§520: ⛔ …and whoever isn't human says so in the first words of how they look, which is all a painter is given", other.length === 20 && other.every(f => SAYS[f.people]?.test(first(f))), other.filter(f => !SAYS[f.people]?.test(first(f))).map(f => `${f.id}: ${f.people} / ${first(f)}`).join("; "));
   const KINDRED = { rootkin: ["ent"], abyssal: ["fae", "horned folk"], churnfolk: ["fae"], mason: ["dwarven"], enginewright: ["part-machine"], seraphic: ["seraph"], numinous: ["half-present"] }, off = roster.filter(f => KINDRED[f.tradition] && !KINDRED[f.tradition].includes(f.people));
@@ -50187,9 +50190,10 @@ console.log("\n── §760 · what a portrait is told (CCODE-1125) ──");
   const { loadContentHeadless: lch760 } = await import("./headless_content.mjs");
   const C = await lch760(), S = await import("../engine/sheets.js"), ART = await import("../engine/art.js");
   S.setPortraitWorld(C);
+  // widened by CCODE-1127 (Erik 20:48, the Undecided): `sex: none` is now said, "sexless"
   check("§760: ⛔ who is in the picture, from the record's sex (the body), people and age, and gender never changes the body (Erik 18:30, CCODE-1126); an Ent is an Ent",
     S.whoSaid({ sex: "female", people: "human", age: 45 }) === "A grown human woman of 45." && S.whoSaid({ sex: "male", people: "rootkin" }) === "A grown rootkin man."
-    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown construct." && S.whoSaid({}) === "");
+    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown sexless construct." && S.whoSaid({}) === "");
   const quell = S.personFig(C.npcs.master_quell), w = S.sheetWords("show", quell) || "";
   check("§760: ⛔ …and what they wear, how their people dress, and what they hold, from their gear and their people's look, ending hand-made (Master Quell)",
     /A grown human man of 45\./.test(w) && /Wearing a good coat\./.test(w) && /Holding a ledger\./.test(w) && !/\bno pages\b/.test(w) && /Everything worn is hand-made\.$/.test(w) && /^One figure, full body from head to feet, standing, facing the viewer/.test(w), w);
@@ -50216,6 +50220,44 @@ console.log("\n── §761 · a portrait's body is its sex alone (CCODE-1126) �
   check("§761: ⛔ gender never changes the body in the picture: a woman of any gender is drawn as a woman", S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ sex: "male", gender: "woman", people: "human" }) === "A grown human man." && !/androgynous/.test(S.whoSaid({ sex: "male", gender: "nonbinary", people: "rootkin" })));
 }
 
+/* ═════ §762 — TWO PEOPLE, NO SEX, AND AN ENT'S OWN BODY, IN A PORTRAIT'S WORDS (CCODE-1127; Erik 12-17 20:39 and 20:48, Aevi's redraw words) ═════
+ * The batch of redraws runs through `sheetURL`, so the game's words must say what Aevi's final words say. The Two Who Are One are a man and a woman, so two figures and
+ * both bodies; the Undecided is sexless, and the words say so; an Ent's gear is its own body, so nothing is "worn" or "held", and the unbodied hold nothing. A gear name
+ * stops before a clause about who has it ("a lantern she has" was a lantern). */
+console.log("\n── §762 · two people, no sex, an Ent's own body (CCODE-1127) ──");
+{
+  const { loadContentHeadless: lch762 } = await import("./headless_content.mjs");
+  const C = await lch762(), S = await import("../engine/sheets.js");
+  S.setPortraitWorld(C);
+  check("§762: ⛔ a record that is two people is two figures: \"two\", \"a pair who\", \"a man and a woman\"; never \"both hands\", \"a pair of antlers\" or a word that only starts with two",
+    S.twoOf("A man and a woman who move as one") && S.twoOf("Two sisters") && S.twoOf("A pair who keep the gate") && !S.twoOf("A pair of antlers, and a man under them") && !S.twoOf("Both hands scarred") && !S.twoOf("Twofold in her reasons") && !S.twoOf("A man of forty"));
+  check("§762: ⛔ …and both bodies are said from the look when the record has no one sex (\"a man and a woman\", \"husband and wife\"); a record's own sex still wins",
+    S.whoSaid({ look: "a man and a woman who move as one", people: "human" }) === "A grown human man and a grown human woman."
+    && S.whoSaid({ look: "two singers who move as one, husband and wife", people: "human" }) === "A grown human man and a grown human woman." && S.whoSaid({ look: "two sisters", people: "human" }) === ""
+    && S.whoSaid({ look: "a man and a woman who move as one", people: "human", sex: "female" }) === "A grown human woman.");
+  const two = S.personFig(C.npcs.the_two_who_are_one), tw = S.sheetWords("show", two) || "", tf = S.sheetWords("sheet", two) || "";
+  check("§762: ⛔ the Two Who Are One are drawn as two, a man and a woman (Erik 20:48)", /^Two figures, full body/.test(tw) && /A grown human man and a grown human woman\./.test(tw) && /^The same two figures/.test(tf), tw);
+  check("§762: ⛔ `sex: none` is said, so the painter doesn't choose one (Erik 20:48: the Undecided is sexless)",
+    S.whoSaid({ sex: "none", people: "fae" }) === "A grown sexless fae." && /A grown sexless fae\./.test(S.sheetWords("show", S.personFig(C.npcs.the_undecided)) || ""));
+  const ent = S.dressSaid({ people: "ent", gear: ["a cloak of moss", "a heartwood staff"] }), ghost = S.dressSaid({ people: "unbodied", gear: ["a quill"] });
+  const green = S.sheetWords("show", S.personFig(C.npcs.the_slow_green)) || "";
+  check("§762: ⛔ an Ent's gear is its own body, so nothing is worn or held; the unbodied hold nothing (Aevi, 20:48)",
+    !ent.wearing && !ent.holding && !ghost.holding && / An Ent\. /.test(green) && !/\b(?:Wearing|Holding)\b/.test(green), green);
+  const said = (g) => S.dressSaid({ people: "human", gear: [g] });
+  check("§762: a gear name stops before a clause about who has it, and loses the small words left hanging",
+    said("a lantern she has carried for years").holding === "Holding a lantern." && said("the Rewriter's ledger of what he has changed").holding === "Holding the Rewriter's ledger."
+    && said("a duelling sabre he mastered before he could grow a beard").holding === "Holding a duelling sabre." && said("a mason's maul, two-handed").holding === "Holding a mason's maul.");
+  const words = Object.values(C.npcs).map(p => S.sheetWords("show", S.personFig(p)) || ""), loose = words.flatMap(w => w.match(/(?:Holding|Wearing) [^.]*\b(?:of|what|and|or|to|the|a|with|he|she|they)\./g) || []);
+  check("§762: ⛔ CONTENT: no portrait holds or wears a thing whose name trails off", loose.length === 0, loose.slice(0, 6).join(" | "));
+  // ⛔ Erik, 12-18: "In this game sex and gender are the same, so fill those in." Every person the game loads has a sex that agrees with their gender, but two in one record
+  const people = Object.values(C.npcs), unsexed = people.filter(p => !["female", "male", "none"].includes(String(p.sex || "")) && !S.twoOf(p.look || p.appearance));
+  const FEM = /^(?:female|woman|she)$/i, MAL = /^(?:male|man|he)$/i, crossed = people.filter(p => (p.sex === "female" && (MAL.test(p.gender || "") || /^he\//.test(p.pronouns || ""))) || (p.sex === "male" && (FEM.test(p.gender || "") || /^she\//.test(p.pronouns || ""))));
+  check("§762: ⛔ CONTENT: every person has a sex, and it agrees with their gender (Erik 12-18: they are the same in this game)", unsexed.length === 0 && crossed.length === 0, `${unsexed.map(p => p.id).join(", ")} | ${crossed.map(p => p.id).join(", ")}`);
+  // ⛔ Erik, 12-18: "Aevi is a woman." "She can be romanced once she takes her woman shape." Both her records; and the shape is asked in the one place romance is
+  const N = await import("../engine/npcs.js"), K = await import("../engine/companions.js"), aeviC = K.companionAs(C.companions.aevi, {}), aeviP = C.npcs.aevi_the_watcher, man = { name: "X", sex: "male" };
+  check("§762: ⛔ Aevi is a woman in both her records, and romance waits for her woman shape, then opens",
+    aeviC.sex === "female" && aeviP.sex === "female" && N.romanceable(aeviC, man).why === "not until she takes her woman shape" && N.romanceable(aeviP, man, { authored: aeviP }).ok === false
+    && N.romanceable({ ...aeviC, shape: "woman" }, man).ok === true && N.romanceable({ ...aeviP, shape: "woman" }, man, { authored: aeviP }).ok === true && N.romanceable({ ...aeviC, shape: "woman" }, { name: "Y", sex: "female" }).ok === false);
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

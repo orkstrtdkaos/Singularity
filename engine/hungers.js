@@ -30,6 +30,7 @@ export const idOfName = (name) => String(name || "").toLowerCase().normalize("NF
 export function maskPersonRecord(legend, mp, { domains = null } = {}) {
   if (!mp?.name) return null;
   return { schemaVersion: 1, id: idOfName(mp.name), name: mp.name, role: mp.role || "", homeLocation: legend.homeLocation || null, tier: "notable", people: "human", spectrum: {}, fears: [], domains: mp.domains || domains || { primary: "valleyfolk" },
+    ...(mp.sex ? { sex: mp.sex } : {}), ...(mp.gender ? { gender: mp.gender } : {}), ...(mp.pronouns ? { pronouns: mp.pronouns } : {}),   // CCODE-1127: a portrait draws the body from `sex`
     ...(mp.appearance ? { appearance: mp.appearance, description: mp.appearance } : {}), ...(mp.voiceHints ? { voiceHints: mp.voiceHints } : {}), ...(Array.isArray(mp.knowledge) ? { knowledge: mp.knowledge } : {}),
     ...(mp.personality ? { personality: mp.personality } : {}), ...(mp.imagePrompt ? { imagePrompt: mp.imagePrompt } : {}), ...(mp.placing ? { placing: mp.placing } : {}), ...(Array.isArray(mp.personalVerbs) ? { personalVerbs: mp.personalVerbs } : {}) };
 }

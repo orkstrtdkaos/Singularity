@@ -14713,8 +14713,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797629730623,
-  "rev": 611,
+  "updatedAt": 1797629734895,
+  "rev": 613,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18685,7 +18685,7 @@
         "costed": 19,
         "plain": 116526,
         "kept": 395073,
-        "checked": 18,
+        "checked": 19,
         "read": 1144426,
         "midCosted": 17,
         "midKept": 236074
@@ -19824,15 +19824,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 29,
+    "asked": 30,
     "failed": 0,
-    "ms": 36744,
-    "read": 95196,
-    "wrote": 1356,
+    "ms": 38067,
+    "read": 99217,
+    "wrote": 1455,
     "against": 0,
     "out": 1,
     "untold": 0,
-    "dropped": 6,
+    "dropped": 7,
     "log": [
       {
         "day": 6,
@@ -19908,6 +19908,14 @@
         "words": "Then a single tap answers from deeper in the hollow, not the four-and-two pattern this time, but the same count you gave it, returned to you.",
         "thread": "m6",
         "so": "A faint whistling came from deep in the root-hollow and stopped"
+      },
+      {
+        "day": 6,
+        "at": "2026-12-18T21:35:31.730Z",
+        "kind": "new",
+        "words": "Boo makes a low sound, not a whistle, and does not look away from it.",
+        "thread": "m6",
+        "so": "A faint whistling came from deep in the root-hollow and stopped"
       }
     ],
     "refused": [
@@ -19946,13 +19954,19 @@
         "kind": "new",
         "words": "a faint whistling answers, once, and stops. It is not Boo's voice you know.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "Boo is pressed against the back wall, one forepaw dragged up under its chest.",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 8
+    "new": 9
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
     "cut": 0,
     "mystery": 4,
@@ -19968,9 +19982,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 33007,
-    "read": 43243,
-    "wrote": 4508,
+    "ms": 37280,
+    "read": 51005,
+    "wrote": 5174,
     "log": [
       {
         "day": 5,
@@ -20174,6 +20188,30 @@
             "is": "mood",
             "chars": 140,
             "clues": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:35:34.895Z",
+        "day": 6,
+        "wrote": 666,
+        "ms": 4273,
+        "asked": 3,
+        "chars": 1788,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1696,
+            "clues": 3
+          },
+          {
+            "n": 2,
+            "is": "same",
+            "chars": 26
           }
         ]
       }

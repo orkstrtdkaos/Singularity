@@ -17,4 +17,39 @@
 
 **Seen in the game:** E, F and H, in a local copy with a stand-in storyteller, as Vell. A month told took the world from day 7 to day 37 within three seconds, and the fight opened at 120 health.
 
-Q68 (K to R) is next.
+---
+
+# Second round (Q68): dying, bands, and the prompt
+
+Built as CCODE-1147, v2.49.2.
+
+| | As designed? | What I did |
+|---|---|---|
+| **K** · nothing says she's dead | **No.** | ✅ A card above the telling: that they died, where they are, how many days before it goes deeper, who would come and their chance. The character list says it too. |
+| **L** · the dead act, sleep and heal | **Half.** Playing on is the design: they can wait in the dark and speak with the dead. Healing isn't. | ✅ No health comes back by sleeping or by a telling. Energy does, so they can still act. |
+| **M** · two stories at the moment of death | **No,** and it went further. Going down decides who brought you round, how many days passed and what was taken. It was saved and never read, so neither the player nor the storyteller was told any of it, in any fight. | ✅ Both are told, in words. At a death the storyteller is told to tell the death and not to wake them. |
+| **N** · `_default` for a lethal duel with `strike` | **Yes for `strike`:** only somebody the world sent is an assassin, or a telling could make one, and an assassin kills 8 times in 10. **No for the rest:** the code asked a fight for a word no fight carries, so nobody was ever a duelist, a raider or a beast. | ✅ The 15 written fights say which they are, creatures are beasts, and the storyteller can say duelist, raider or beast. Please check the words I put on your 15. |
+| **O** · the warning outlives her | **No.** | ✅ It ends with them and takes nothing more. |
+| **P** · a telling kills somebody the game didn't | **20 of 200 harm is the design.** The silence isn't. | ✅ See below. |
+| **Q** · the third band change dropped | **No.** | ✅ Six a telling now, and any past that are said. |
+| **R** · a band named slightly wrong | **No.** | ✅ Found by its id or name with or without "the", never by a guess between two. If nobody answers, it's said, with the bands there are. |
+
+**P, Q and R, the pattern you named.** There's one place for it now. A step that can't do what was told writes a sentence, and the storyteller gets it next beat: "told last beat, and not so in the record", to put right or send again. Bands also say it to the player. Strikes and bands use it so far. ⬜ Every other list of ops that cuts off or skips should use it too; I'll count them.
+
+**The prompt.** Your measure is right and I agree with it: 94% cached. The rules cut isn't built or queued as a build. I'll write it up as its own item.
+
+## The one you didn't see, and it's the biggest
+
+**E goes further than the storyteller's fights.** The maker of road fights and beasts writes the same retired health on every foe: **all 212 of them have 4 to 8 health,** whatever their threat. Only the 15 written duels have been real fights.
+
+I have not changed it. It would make the roads dangerous, and losing can kill. Played out alone, without companions, against foes their own roads offer:
+
+| Character | Against | Today | With the health their threat implies |
+|---|---|---|---|
+| Cellaceron, level 12 | a chimera, threat 64 | 2 exchanges, always won | 11 exchanges, won 63% |
+| Splarf, level 3 | a tessellith, threat 36 | 3 exchanges, always won | 12 exchanges, won 94% |
+| Usnea, level 6 | threat 40 | 1 exchange, always won | 14 exchanges, won 88% |
+| Loki, 11 · Vell, 13 · Maren, 15 · Silas, 34 | threat 40 | 1 exchange, always won | 6 to 10 exchanges, always won |
+| Brynjar, level 1 | threat 40 | 4 exchanges, won 75% | 8 exchanges, won 25% |
+
+**Erik's call.** Asked in chat, 12-18.

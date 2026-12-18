@@ -1255,7 +1255,10 @@ export function lastSceneForGM(character) {
   return [was.did ? `YOU: "${smartClamp(String(was.did), 300)}"` : null, `GM: ${smartClamp(String(told), 1400)}`, there.length ? `There at the end: ${there.join("; ")}.` : null].filter(Boolean).join("\n");
 }
 export function restateForGM(character) {
-  const lt = character?.activeScene?.lastTurn;
+  const lt = character?.activeScene?.lastTurn, undone = (Array.isArray(lt?._notDone) ? lt._notDone : []).slice(0, 4);
+  // ⛔ CCODE-1147 (Aevi's Q68, P, Q and R): a telling said a thing had happened and the record doesn't have it. Nobody was told, so the story went on from something that isn't so.
+  const unsaid = undone.length ? `TOLD LAST BEAT, AND NOT SO IN THE RECORD: ${undone.join(" ")} Put it right in the telling, plainly and in passing, or send the op again correctly. Do not go on as if it had happened.` : null;
+  if (unsaid && !lt._applyFailed) return { failedSteps: [], error: null, touched: [], instruction: unsaid };
   if (!lt || !lt._applyFailed) return null;
   const steps = String(lt._applyFailedOp || "unknown").split(",").map(s => s.trim()).filter(Boolean);
   const err = character?._turnApplyError?.message ? String(character._turnApplyError.message).slice(0, 120) : null;
@@ -1268,7 +1271,7 @@ export function restateForGM(character) {
     failedSteps: steps, error: err, touched,
     instruction: `LAST BEAT'S BOOKKEEPING DID NOT LAND: the ${steps.join(", ")} step failed${err ? ` (${err})` : ""}. The prose stood; the state change did not. ` +
       `RESTATE that step's changes THIS beat, in full and as facts already true in the fiction — not as new events${touched.length ? `: ${touched.join(", ")}` : ""}. ` +
-      `Emit the same op group again with everything it should carry (names, aliases, facts learned, bonds, status).`,
+      `Emit the same op group again with everything it should carry (names, aliases, facts learned, bonds, status).${unsaid ? ` ${unsaid}` : ""}`,
   };
 }
 

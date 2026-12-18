@@ -673,6 +673,13 @@ export function bandReady(character, { cfg = {}, renownBand = null } = {}) {
 /** Raise one. ⚠️ A BAND IS `{count, quality}` PLUS PROVENANCE, because that is exactly what `legionClash`
  *  consumes — the record and the resolver were designed against each other rather than bolted together.
  *  ⛑ CCODE-510: NAMING IS ALWAYS ALLOWED (Erik's ruling). What a band can DO is gated by `bandReady`. */
+const bandWord = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/^the-/, "");
+/** CCODE-1147 (Aevi's Q68, R): the band a telling means: its id, or its id or name said a little differently ("the-fellowship-of-the-fell-pell"). Only ever one; null when none or two answer. Pure. */
+export function bandNamed(bands = [], ref = "", name = null) {
+  const all = (bands || []).filter(b => b?.id), exact = all.find(b => b.id === String(ref || "")); if (exact) return exact;
+  const want = [ref, name].map(bandWord).filter(w => w.length > 2), hit = all.filter(b => want.some(w => w === bandWord(b.id) || w === bandWord(b.name)));
+  return hit.length === 1 ? hit[0] : null;
+}
 export function raiseBand(character, { id, name = null, count = 20, quality = 1, from = null, day = 0 } = {}) {
   if (!id) return { ok: false, why: "a band needs a name to be called by" };
   const list = character.bands || (character.bands = []);

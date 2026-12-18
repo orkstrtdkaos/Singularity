@@ -695,6 +695,17 @@ export function fallenSelfForGM(character, { comers = [], oddsFor = null, curren
     "⛔ The engine settles a rescue, a failed reach and the seal. Tell only what it reports: nobody arrives, succeeds or fails because the story wants it. The player can still speak with the dead and wait in the dark.",
   ].filter(Boolean).join("\n");
 }
+/** ⛔ CCODE-1147 (Aevi's Q68, K) — THE PLAYER IS TOLD, TOO: the same facts as the storyteller's block, in words on the page. `{ title, where, who, now }`, or null while they live. Pure. */
+export function fallenSelfCard(character, { comers = [], oddsFor = null, currentDay = null, rules = {}, place = null } = {}) {
+  if (character?.status !== "dead") return null;
+  const st = deathStandingFor(character, { currentDay, rules }), me = character.name || "Your character", days = (n) => `${n} day${n === 1 ? "" : "s"}`;
+  const where = `${me} fell${place ? ` at ${place}` : ""}${st.cause ? `: ${st.cause}` : ""}.`;
+  if (st.sealed) return { title: `${me} is dead`, where, who: "", now: "That road is closed now. Their story is over." };
+  const would = (comers || []).filter(r => (r?.pledge || r?.would) && r.canAtAll).slice(0, 4).map(r => { const p = oddsFor ? oddsFor(r, st.depth) : null; return `${r.name}${p ? ` (${p}%)` : ""}`; });
+  return { title: `${me} is dead`, where: `${where} They are ${st.depth ? "in" : "at"} ${st.depthName}${st.daysLeft != null ? `, with ${days(st.daysLeft)} before it goes deeper` : ""}.`,
+    who: would.length ? `Who would come, and their chance of bringing them back: ${would.join(", ")}.` : "Nobody who would come can reach that deep yet.",
+    now: "A rescue is settled as the world's days go by. Until then you can go on in the dark, and speak with the dead." };
+}
 /** ⛔ THE STORYTELLER, IN EVERY OTHER GAME: the fallen of the one world who can still be reached, the most recent first, at most three; never this
  *  character's own. Null when there are none or the mode isn't live. Pure. */
 export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, rules = {} } = {}) {

@@ -31,7 +31,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 ### Q68 · 🎲 2026-12-18 · SIMULATOR, SECOND ROUND: DYING, BANDS AND HOLDINGS, AND THE PROMPT'S SIZE (Erik, 14:09). `po/REVIEW_aevi_sim_complex_20261218.md` §5 to §7
 
 Told Erik: 2026-12-18 15:3x, in chat: the prompt is 94% cached and cheap per turn, and the rules cut was never built; a dead player isn't told; band changes past two are dropped.
-Review: none (not a spec: a playtest by script, with questions for CCode)
+Review: answered, `po/REPLY_ccode_sim_complex.md` (CCode, 12-18), second half. K, M, O, Q, R were bugs, L and N half; fixed in CCODE-1147, v2.49.2. P has one place to be said now. One finding there is Erik's call: all 212 road and beast foes have 4 to 8 health.
 
 Erik, 14:09: "Try the dying things. And band and holdings things. Plus, why is the prompt so huge when we've done all that work on reducing it and caching things?!" [E]
 

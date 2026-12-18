@@ -115,7 +115,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
 import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, correctOwnName, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable, withSomeone } from "./engine/npcs.js";   // R45c: a person can hold a thing
-import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
+import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, fallSaid, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
 // ⚠️ ONE OWNER OF "HOW DEEP IS THIS DEATH". `incapacitation.js` asks `death.js` rather than keeping a
@@ -257,7 +257,7 @@ import { championsFor, resolveChampion, creditChampion, championLine, sendingIsG
 // ⛔ CCODE-404 (Erik) — `addContingent` and `musteredFrom` are new; `unitComposition` and `bandGaps` had NO caller outside the tests.
 // ⛔ CCODE-405 (Erik's legion ruling): formed of bands that keep their identity, placed and postured once CALLED, and free until then.
 // ⚠️ ONE LINE ON PURPOSE — `import_integrity` reads an import statement per line, and a comment inside the braces hides what follows it.
-import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
+import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandNamed, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
 import { groupCapability, loadBearing } from "./engine/group.js";   // CCODE-317/322: what your line covers, and who holds it alone
 import { characterPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
 import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overWords, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
@@ -272,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.1";
+const APP_VERSION = "2.49.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5735,6 +5735,7 @@ function renderRoster() {
         ${rosterFace(c)}
         <div class="roster-who">
         <div class="roster-name"><strong>${esc(c.name)}</strong> <span class="hint">${esc(c.origin)} · level ${c.level}</span></div>
+        ${(() => { const dead = loadCharacter(c.id); return dead?.status === "dead" ? `<div class="hint">☠ ${esc(deathLine(dead, absoluteWorldDay(), CONTENT.rules || {}))}</div>` : ""; })()}
         ${(() => {
           // ⛔ WHERE ERIK WOULD HAVE SEEN IT ON HIS PHONE. A device that is carrying this character nowhere, or
           // that has failed to send a copy up, says so HERE — before a session is played on a stale copy and
@@ -13159,6 +13160,13 @@ async function maybeAskLivedStages() {
   } finally { _livedAsking = false; }
 }
 /** The card itself, in the slot a story's endings use. */
+/** ⛔ CCODE-1147 (Aevi's Q68, K): nothing on the player's page said their character had died. */
+function deadStripHtml() {
+  if (character?.status !== "dead") return "";
+  let card = null; try { const { rows, oddsAt } = deathComersNow(); card = DeathModel.fallenSelfCard(character, { comers: rows, oddsFor: oddsAt, currentDay: absoluteWorldDay(), rules: CONTENT.rules }); } catch (err) { console.warn("[death] the card could not be drawn:", err?.message); }
+  if (!card) return "";
+  return `<div class="enc-frame enc-strip enc-frame-decision" id="dead-strip"><div class="enc-frame-top"><span class="enc-frame-title">☠ ${esc(card.title)}</span></div>${[card.where, card.who, card.now].filter(Boolean).map(x => `<div class="enc-frame-win">${esc(x)}</div>`).join("")}</div>`;
+}
 function livedStripHtml() {
   const a = activeEnc() ? null : livedAhead(character);
   if (!a) return "";
@@ -15196,7 +15204,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   _applyPhase = "characterDeltas";
   const d = turn.characterDeltas || {};
   if (settled) for (const k of ["health", "energy"]) if (d[k] && (settled === "all" || d[k] < 0)) { console.info(`[turn] the GM moved ${k} by ${d[k]} in a fight the engine had already settled — not taken`); delete d[k]; }   // CCODE-799
-  if (d.health) character.health = Math.max(0, Math.min(character.maxHealth, character.health + clampInt(d.health, -20, 15)));
+  if (d.health && !(d.health > 0 && character.status === "dead")) character.health = Math.max(0, Math.min(character.maxHealth, character.health + clampInt(d.health, -20, 15)));
   // ⛔ CCODE-746 (Aevi's F20): A CRAFT THAT SAID "2 ENERGY" TOOK SIX. The engine took its two and the GM, never told, took four more for the same act —
   // on most turns, on two models. It is told now; and a charge on an action already paid for, with no cause of its own named, is not taken.
   if (d.energy) {
@@ -15821,11 +15829,18 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // was owed happens now: the guard's deed and name, and — if the one sent talked — who sent them.
   applyStep("strikeOps", () => {
     let day = null; try { day = absoluteWorldDay(); } catch { day = null; }
-    for (const op of (Array.isArray(turn.strikeOps) ? turn.strikeOps : []).slice(0, 2)) resolvePlayerStrike(character, op, { worldDay: day, content: CONTENT });
+    for (const op of (Array.isArray(turn.strikeOps) ? turn.strikeOps : []).slice(0, 2)) {
+      const r = resolvePlayerStrike(character, op, { worldDay: day, content: CONTENT });
+      if (r?.ok === false) (turn._notDone ||= []).push(`Nobody the world sent was there to be ${String(op?.outcome || "dealt with").replace(/_/g, " ")}, so ${character.name || "the character"} is as the sheet says${character.status === "dead" ? "" : `, alive at ${character.health} health`}.`);   // CCODE-1147
+    }
   });
   applyStep("bandOps", () => {
     let day = 0; try { day = absoluteWorldDay(); } catch { day = character.clock?.day ?? 0; }
-    for (const op of (Array.isArray(turn.bandOps) ? turn.bandOps : []).slice(0, 2)) {
+    // ⛔ CCODE-1147 (Aevi's Q68, Q and R): two were applied and the rest dropped, and a band named a little differently was passed over, both without a word: a battle was told and never happened
+    const asked1147 = Array.isArray(turn.bandOps) ? turn.bandOps : [], not1147 = (s) => { (turn._notDone ||= []).push(s); character._stepAsides = [...(character._stepAsides || []), s].slice(-4); };
+    if (asked1147.length > 6) not1147(`${asked1147.length - 6} more change${asked1147.length === 7 ? "" : "s"} to a band than one telling can carry ${asked1147.length === 7 ? "was" : "were"} not made.`);
+    const bandFor = (op) => { const b = bandNamed(character.bands || [], op.id, op.name); if (!b) not1147(`No band answers to "${String(op.id || op.name || "").slice(0, 60)}", so its ${op.op === "clash" ? "battle was not fought" : "muster was not taken"}.${(character.bands || []).length ? ` The bands are: ${character.bands.map(x => `${x.name} (${x.id})`).slice(0, 6).join(", ")}.` : ""}`); return b; };
+    for (const op of asked1147.slice(0, 6)) {
       const kind = String(op?.op || "");
       if (kind === "raise") {
         // ✅ CCODE-510 · ERIK, IN PLAY 2026-09-25: "I want players to be able to form and name a band... but just
@@ -15848,7 +15863,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // ⚠️ WHAT A BAND IS WORTH, ASKED AND ANSWERED IN THE GAME'S OWN UNITS. Erik: "what threat level do
         // they add up to". `bandThreat` reads against the same ladder `threatBand` uses for a foe, so the
         // narrator can say "these forty are above you" and mean the same thing it means anywhere else.
-        const band = (character.bands || []).find(b => b.id === String(op.id || ""));
+        const band = bandFor(op);
         if (!band) continue;
         // ⛔ CCODE-405/406 — THE RESOLVED UNIT. A legion owns no contingents, so the stored object reads as no threat at all, and a
         // leader's bonus lives in the resolved contingents' quality. ⚠️ My first pass at this left a COMMENT here claiming `t` was
@@ -15867,7 +15882,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         character._bandNotes = [...(character._bandNotes || []).slice(-2),
           `${band.name}: ${t.effective} effective · ${rung?.label || "unmeasured"} · can ${t.can.join(", ")}`];
       } else if (kind === "clash") {
-        const band = (character.bands || []).find(b => b.id === String(op.id || ""));
+        const band = bandFor(op);
         if (!band || band.condition === "broken") continue;
         // ⛔ SNG-634 C5 — AND THE THING ON THE OTHER SIDE CAN BE SOMEBODY'S. This op has fought
         // `op.against | 0 || 20` since it shipped: an abstract count with nobody behind it, which is the
@@ -19552,7 +19567,7 @@ function restBody(kind) {
   // night's own health again stands in. A breather is not a night, so an hour in the infirmary is only an hour.
   const infirmary = kind !== "breather" ? healingAt(character, character.currentLocationId, holdCfgNow()) : null;
   const infirmaryHealth = infirmary ? Math.max(0, Number(rec.infirmaryHealth ?? r.health) || 0) : 0;
-  character.health = Math.min(character.maxHealth, character.health + r.health + infirmaryHealth);
+  if (character.status !== "dead") character.health = Math.min(character.maxHealth, character.health + r.health + infirmaryHealth);   // CCODE-1147 (Aevi's Q68, L): the dead don't mend by sleeping
   // ✅ R35: a full night's rest lifts the seal a kill left (the_cut_thread's authored bound).
   if (kind !== "breather") { if (character.craftSealedUntilRest) delete character.craftSealedUntilRest; }
   // ⛔ A NIGHT CLEARS WHAT A NIGHT CAN, AND THE PLAYER IS TOLD WHAT IT COULD NOT. `persisted` is the whole
@@ -33669,6 +33684,7 @@ async function sbEndInner(rr) {
   const brkNeeded = rr?.state?.breakAt?.opponent ?? brkAt;   // R34b: half their level, not the flat dial
   const brokeOnPressure = (rr?.pressure?.opponent || 0) >= brkNeeded;
   const why = brokeOnPressure ? ` They have been driven back ${brkNeeded} times and will not come again.` : "";
+  const fell1147 = rr.outcome === "incapacitated" ? fallSaid(character) : null;   // CCODE-1147: what going down did, to the player and to the storyteller
   const outLine = {
     opponent_fell: `You have beaten ${nm} — they go down.`,
     opponent_yielded: `${nm} yields to you.${why}`,
@@ -33676,7 +33692,7 @@ async function sbEndInner(rr) {
     fled: `You break away from the fight.`,
     player_overcome: `${nm} overcomes you.`,
     stalemate: `Neither of you can finish it — you both break, spent.`,
-    incapacitated: `You fall, overcome.`
+    incapacitated: fell1147?.line || `You fall, overcome.`
   }[rr.outcome] || "The contest ends.";
   // SNG-246 (Erik: "ended inexplicably"): surface WHY. The deciding round's receipt + the reason the meter tipped,
   // shown as a persistent aside AND fed to the GM so the aftermath prose describes the real finishing exchange
@@ -33705,9 +33721,10 @@ async function sbEndInner(rr) {
   const fightStory = transcript.length > 1
     ? `\n\nTHE FIGHT, ROUND BY ROUND (the engine already resolved every exchange — this is what HAPPENED, and it is not negotiable):\n${transcript.map(t => `- ${t}`).join("\n")}\n\nNarrate the WHOLE fight as one continuous scene, start to finish — every round above in order, each exchange given its own physical beat, the momentum swinging as the record says it swung, ending in the outcome below. The player watched this resolve as bare numbers; the prose is where they finally SEE it. Do not summarize it as "you fought and won" and do not narrate only the last exchange.`
     : "";
+  const ended1147 = fell1147 ? `${character.status === "dead" ? "killed" : "beaten down"}. ${fell1147.tell}` : `${rr.outcome}. ${outLine}`, after1147 = character.status === "dead" ? "End in the dark." : "End by returning to the scene.";
   const ask = transcript.length > 1
-    ? `(The skill-battle with ${nm} is over — outcome: ${rr.outcome}. ${outLine}${finisherNote}${fightStory}\n\nEnd by returning to the scene.)`
-    : `(The skill-battle with ${nm} has resolved — outcome: ${rr.outcome}. ${outLine}${mechForGM}${finisherNote} Narrate the aftermath in one beat, describing how that final exchange landed, and return to the scene.)`;
+    ? `(The skill-battle with ${nm} is over — outcome: ${ended1147}${finisherNote}${fightStory}\n\n${after1147})`
+    : `(The skill-battle with ${nm} has resolved — outcome: ${ended1147}${mechForGM}${finisherNote} Narrate the aftermath in one beat, describing how that final exchange landed. ${after1147})`;
   // ⚠️ AND THE TELLING CANNOT HOLD THE ENDING HOSTAGE. This await had no deadline and no catch, and `sbEnd` is called
   // without one — so a failed narration became an unhandled rejection and everything after it was skipped. The fight
   // is already over and saved by now; the worst this can cost is prose, and it says so.
@@ -33739,8 +33756,8 @@ async function beginChaseFromFight(fightDef) {
   // the same event and made a whole category of foe behave wrongly — a thing GUARDING something has no
   // reason to leave it, and something already hurt enough has no reason to follow you into the dark.
   const st = activeEnc()?.state || {};
-  const hurt = Number.isFinite(st.opponentHealth) && Number.isFinite(fightDef.opponent?.health)
-    && st.opponentHealth <= (fightDef.opponent.health / 2);
+  const full1147 = Number(st.opponentMaxHealth || st.opponentSheet?.maxHealth || st.opponentSheet?.health || fightDef.opponent?.health) || 0;   // CCODE-1147: of what they came with; a fight names no health of its own
+  const hurt = full1147 > 0 && Number.isFinite(st.opponentHealth) && st.opponentHealth <= full1147 / 2;
   const verdict = wouldPursue(withKind(fightDef.opponent, fightDef), {
     cfg: CONTENT.rules?.encounters?.duel || {}, hurt, wasLosing: (st.momentum ?? 0) < 0 });
   if (!verdict.pursues) {
@@ -34429,7 +34446,7 @@ function renderPlay(turn, opts = {}) {
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
         <div class="dec-roads">${roads}${av993.closed.map(o => `<span class="dec-road dec-road-shut" aria-disabled="true" style="opacity:.45;cursor:default"><span class="dec-road-name">${esc(o.name)}</span><span class="dec-road-hint">${esc(o.why || "")}</span></span>`).join("")}</div>${more}</div>`;
-    })()}${livedStripHtml()}<div class="transcript">`;
+    })()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
     // so "your steward finished the forge" sat between a distant arc and a stranger's deed reading exactly

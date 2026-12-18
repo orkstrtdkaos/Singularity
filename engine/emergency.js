@@ -74,7 +74,9 @@ export function loseStake(character, e, { day = null } = {}) {
 /** ⛔ One telling passes. A live fight holds the clock (it has its own); otherwise it counts down, and at nought the emergency is lost. Changes `character`.
  *  → the close when it closed, else null. */
 export function emergencyTick(character, { fightLive = false, opened = false, day = null, beat = null } = {}) {
-  const e = character?.plotBoard?.emergency; if (!e || opened) return null;
+  const e = character?.plotBoard?.emergency; if (!e) return null;
+  if (character.status === "dead") return closeEmergency(character, "lost", { day, beat, paid: true });   // CCODE-1147 (Aevi's Q68, O): nothing of theirs is still at stake in it
+  if (opened) return null;
   if (e.fresh) { delete e.fresh; return null; }   // the telling that opened it doesn't count down
   if (fightLive) return null;
   e.left = Math.max(0, (Number(e.left) || 0) - 1);

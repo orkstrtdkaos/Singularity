@@ -951,6 +951,8 @@ export function sanitizeNewEncounter(raw) {
     // with no exit rule, which is worse than being a fight.
     ...(["standoff", "chase"].includes(String(raw.flavor || "")) ? { flavor: String(raw.flavor) } : {}),
     lethal: !!raw.lethal,
+    // CCODE-1147 (Aevi's Q68, N): what they came to do decides what going down means. An assassin is only ever the one the world sent, so that is not a word the storyteller can use
+    ...(["duelist", "raider", "beast"].includes(String(raw.aggressorKind || "")) ? { aggressorKind: String(raw.aggressorKind) } : {}),
     // ⛔ SNG-598: THIS FIGHT IS THE STRIKE ON THE PLAYER — only ever `true`, never a string a prompt can bend.
     ...(raw.strike === true ? { strike: true } : {}),
     // ⛔ CCODE-1146 (Aevi's Q67, E): NO HEALTH OF ITS OWN. This gave every foe the storyteller started a fight with 2 to 8, the scale retired on 09-05, and the sheet took it over the level's. All ten such fights in the

@@ -90,7 +90,7 @@ function pick(weights, rng) {
 export function aggressorKind(aggressor = {}, encounter = {}) {
   const explicit = aggressor.aggressorKind || encounter.aggressorKind || null;
   if (explicit && DEFAULT_WEIGHTS[explicit]) return explicit;
-  if (aggressor.kind === "beast" || aggressor.beast || encounter.kind === "hunt") return "beast";
+  if (aggressor.kind === "beast" || aggressor.beast || encounter.kind === "hunt" || encounter.creatureId) return "beast";   // CCODE-1147: a fight with a creature says which
   if (encounter.kind === "hazard" || encounter.unopposed) return "hazard";
   if (aggressor.strike || aggressor.assassin) return "assassin";
   if (encounter.kind === "duel" || encounter.kind === "challenge") return "duelist";
@@ -165,6 +165,23 @@ export function incapacitationOutcome({
   };
 }
 
+/** ⛔ CCODE-1147 (Aevi's Q68, K and M) — WHAT GOING DOWN DID, SAID. The plan decided who brought you round, how many days went by and what was taken, and nothing ever read it: the player saw "You fall, overcome" whether they
+ *  lived or died, and the storyteller was told to return to the scene beside a block saying the character was dead. → `{ line, tell }`: the player's words, and the storyteller's. Null with no plan. Pure. */
+export function fallSaid(character, plan = character?.lastIncapacitation) {
+  if (!plan?.outcome) return null;
+  const me = character?.name || "The character", list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`), n = Number(plan.daysDown) || 0;
+  const later = n ? (n === 1 ? "a day" : `${n} days`) : "", gone = (plan.gearTaken || []).length ? ` Taken from you: ${list(plan.gearTaken)}.` : "";
+  const line = plan.slain ? `You fall, and you don't get up. ${me} is dead.${gone}`
+    : plan.outcome === "revived" ? `You fall, overcome. ${plan.reviver || "Somebody"} brings you round${later ? `, ${later} on` : ""}.${gone}`
+    : plan.outcome === "spared" ? `You fall, overcome, and are let live.${later ? ` You come round ${later} on.` : ""}${gone}`
+    : `You fall, overcome, and are left where you lie.${later ? ` You come round ${later} on.` : ""}${gone}`;
+  const took = (plan.gearTaken || []).length ? ` What they carried that is gone: ${list(plan.gearTaken)}.` : "", reason = plan.why ? ` (${plan.why})` : "";
+  const tell = plan.slain ? `${me} was KILLED here${reason}. They are dead, not hurt. Tell the death itself, then where they are now: in the dark, at the threshold. Do not wake them and do not return them to the scene. Nobody brings them back in this telling; the engine settles that.${took}`
+    : plan.outcome === "revived" ? `${me} went down and lived${reason}: ${plan.reviver || "a companion"} brought them round${later ? `, and ${later} have gone by on the clock already` : ""}. Tell that.${took}`
+    : `${me} went down and lived${reason}: ${plan.outcome === "spared" ? "they were let live" : "they were left where they fell"}${later ? `, and ${later} have gone by on the clock already` : ""}. Tell the waking too.${took}`;
+  return { line, tell };
+}
+
 /** ⚠️ IS THIS CHARACTER'S STORY ACTUALLY OVER? Only if the death SEALED.
  *
  *  The roster used to refuse to load anyone with `character.dead`, which made every death final and
@@ -188,7 +205,7 @@ export function deathLine(character, currentDay = null, rules = {}) {
   const name = character?.name || "They";
   if (depth >= 3) return `${name} is sealed. That road is closed now — their story is over.`;
   const where = ["at the threshold", "in the near dark", "in the deep dark"][depth] || "in the dark";
-  return `${name} fell in the valley and is ${where}. Someone can still reach them.`;
+  return `${name} is dead, ${where}. Someone can still reach them.`;
 }
 
 // ⚠️ THE DEPTH RULE IS `death.js`'s AND MUST NOT BE RE-DERIVED HERE. A second copy of "how deep is this

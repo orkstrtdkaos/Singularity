@@ -28,6 +28,19 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q66 · 🪟 2026-12-18 · POPUPS AND CARDS: ONE PICTURE AND ONE SET OF WORDS FOR A THING (Erik, 12:32). `po/REVIEW_aevi_popups_20261218.md`
+
+Told Erik: 2026-12-18 12:5x, in chat: the catalogue, the proven place-picture mismatch, and the proposal that every card is a view of one subject whose words come from the codex.
+Review: pending
+
+Erik, 12:32: "I want to make sure that when i click on a place, a person, etc... i get the same picture for that thing and it's description - likely a codex single source... you might want to catalog all the places that make a popup and figure out how to streamline them." [E]
+
+**Proven [A]:** the name card (`showWhoIs`) builds a place's picture itself and the map and banner use `locationImageFor`. For all 184 places the two addresses differ (the card omits the people's manner), and 34 authored place pictures are not used by the card. The card's own comment says they match.
+
+**Proposed:** `subjectOf(kind, id)` as the one answer for who, picture, one line, what you know and where the long form is; every card a view of it; the codex the one source of words; one popup shell for all 38. Six steps in §5; step (a) is the small fix for the proven case and comes with a one-picture check.
+
+**Four questions for you are in §7.** Please answer in `po/REPLY_ccode_popups.md`. One question is with Erik (§6): whether an unvisited place shows its picture.
+
 ### Q65 · 🕸 2026-12-18 · SPEC: THE GAME'S KNOWLEDGE AS A GRAPH (Erik, 09:42 and 09:48). `po/SPEC_knowledge_graph.md`
 
 Told Erik: 2026-12-18 09:4x, in chat: it holds the ontology to the code, indexes the how-it-works doc and the flows in it, and builds a table of links at load in shadow; no data moves and nothing a player sees changes.

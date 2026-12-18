@@ -50452,6 +50452,27 @@ console.log("\n── §768 · is main red, since when, and whose (CCODE-1133) �
   check("§768: it only reads, from GitHub, and never runs git; it reports and never blocks", !/spawnSync\("git"/.test(src) && /process\.exit\(0\)/.test(src) && !/process\.exit\(1\)/.test(src) && /author\?\.name/.test(src) && !/author\?\.email/.test(src));
 }
 
+/* ═════ §769 — THE ONTOLOGY HELD TO THE CODE, FIRST RULES: EVERY MODEL TASK HAS A ROW, A CALLER AND AN AGENT (CCODE-1134; Aevi's `po/SPEC_knowledge_graph.md` O1, O3) ═════
+ * Erik, 12-18 09:42: "I want to make sure the ontology is kept up to date." Four tasks were called with no row in the model table and ran on whatever the
+ * default was (`gambit-extract`, `nemesis-choose`, `describe-build`, `suggest-next-crafts`); one row had no caller (`chronicle-compress`). Now the table is
+ * the whole truth both ways, and every task the code calls is named by a row in the agents list (`docs/agents/agents.json`), so a new task can't arrive
+ * unlisted. §590 already holds the ontology's own agents to their files and every relation to the fields its writer writes (her O2 for those, and O4). */
+console.log("\n── §769 · every model task has a row, a caller and an agent (CCODE-1134) ──");
+{
+  const claude = rd("engine/claude.js"), map = claude.slice(claude.indexOf("const MODEL_MAP = {"), claude.indexOf("};", claude.indexOf("const MODEL_MAP = {")));
+  const rows = new Set([...map.matchAll(/"([a-z0-9-]+)"\s*:/g)].map(m => m[1]));
+  const { readdirSync: rds769 } = await import("node:fs");
+  const files = ["app.js", ...rds769(join(root, "engine")).filter(f => f.endsWith(".js") && f !== "claude.js" && f !== "atwork.js").map(f => `engine/${f}`)], srcs = files.map(f => rd(f));
+  const called = new Set(srcs.flatMap(s => [...s.matchAll(/\btask:\s*([^,}\n]{0,200})/g)].flatMap(m => [...m[1].matchAll(/["`]([a-z][a-z0-9-]+)["`]/g)].map(x => x[1]))));
+  const hasCaller = (t) => srcs.some(s => s.includes(`"${t}"`) || s.includes(`\`${t}\``) || s.includes(`'${t}'`));
+  const noRow = [...called].filter(t => !rows.has(t)), noCaller = [...rows].filter(t => !hasCaller(t));
+  check("§769: ⛔ every task the code calls has a row in the model table, so none runs on the default by accident (O3)", called.size >= 30 && noRow.length === 0, noRow.join(", "));
+  check("§769: ⛔ …and every row in the model table has a caller (O3)", noCaller.length === 0 && !rows.has("chronicle-compress"), noCaller.join(", "));
+  const agents = rj("docs/agents/agents.json").agents || [], named = new Set(agents.flatMap(a => String(a.task || "").split("·").map(x => x.trim()).filter(Boolean)));
+  const unlisted = [...new Set([...called, ...[...rows].filter(hasCaller)])].filter(t => !named.has(t));
+  check("§769: ⛔ every task the code calls, or picks by a condition, is named by a row in the agents list, so a new one can't arrive unlisted (O1)", agents.length >= 50 && unlisted.length === 0, unlisted.join(", "));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

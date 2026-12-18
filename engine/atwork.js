@@ -12,7 +12,10 @@ export const WORKERS = {
   "gm-narrate": TELLS, "gm-narrate-fast": TELLS, "gm-narrate-rich": TELLS, "party-round": TELLS, "gm-retell": { icon: "✒️", name: "Telling it again" }, "gm-meta": { icon: "💬", name: "An answer" }, "combat-quick-beat": { icon: "⚔️", name: "The round" },
   continuity: { icon: "🧷", name: "Continuity" }, "power-mind": { icon: "🏰", name: "A power's mind" }, "party-recall": { icon: "📜", name: "Recall" }, "npc-sex": { icon: "⚧", name: "Who is who" }, "feed-gentle": { icon: "🕊️", name: "The gentle line" }, "npc-step": { icon: "🕰️", name: "Their own wants" }, "how-it-ended": { icon: "⌛", name: "How it came out" }, "ask-answer": { icon: "🤝", name: "What they said to coming along" }, "person-crafts": { icon: "🛠️", name: "Their own skills" }, regard: { icon: "⚖️", name: "What they make of it" }, "case-file": { icon: "🗝️", name: "What lies behind it" }, "world-tick": { icon: "⏳", name: "The world" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" }, "story-lived": { icon: "🧵", name: "Their story" },
   "image-prompt": { icon: "🖼️", name: "A picture" }, "battle-scene": { icon: "🖼️", name: "A picture of the fight" }, "picture-check": { icon: "🔎", name: "Looking at a picture" }, "moment-check": { icon: "🔎", name: "Looking at a moment's picture" }, generate: { icon: "🧬", name: "Somebody or something new" }, "bio-gen": { icon: "🧬", name: "A biography" },
-  chronicle: SCRIBE, "chronicle-compress": SCRIBE, "codex-summarise": CODEX, "codex-adjudicate": CODEX,
+  chronicle: SCRIBE, "codex-summarise": CODEX, "codex-adjudicate": CODEX,
+  // CCODE-1134: the four tasks that now have rows of their own, by the names in docs/agents/agents.json
+  "gambit-extract": { ...READS, name: "A plan from the talk" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" },
+  "describe-build": { icon: "🛠️", name: "A build from a description" }, "suggest-next-crafts": { icon: "🛠️", name: "What to learn next" },
 };
 /** How many calls of one turn are kept. */
 export const KEPT = 24;

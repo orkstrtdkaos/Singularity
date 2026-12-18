@@ -40,7 +40,6 @@ const MODEL_MAP = {
   "fight-move": "claude-haiku-5-5",   // CCODE-799: which move on the fight's list a player's own words are. One number back
   "story-lived": "claude-sonnet-5-5",   // CCODE-760: has this stage of their own story already been played? Judgement, a yes or no each, rarely asked
   "codex-adjudicate": "claude-sonnet-5-5",   // SNG-153: identity judgement — worth Sonnet, one batched call
-  "chronicle-compress": "claude-haiku-5-5",
   "codex-summarise": "claude-haiku-5-5",   // SPEC_codex §3a: compression, not judgement — cheap, one batched call on codex open
   // CCODE-190 (Erik): "wire it. Do this for every image because i think it will be hugely valuable."
   // ⛔ THE DETERMINISTIC BUILDER CANNOT COMPOSE. Measured on 269 real fights: median 14 comma clauses,
@@ -54,10 +53,16 @@ const MODEL_MAP = {
   "moment-check": "claude-haiku-5-5",   // CCODE-985 (§34.3 point 8): the same look at a moment, and its reference when it has one. Its own task, so the door can leave it out at lean and minimal
   "picture-check": "claude-haiku-5-5",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
   "chronicle": "claude-sonnet-5-5",
+  // ⛔ CCODE-1134 (Aevi's knowledge-graph spec, rule O3): four tasks were called with no row and ran on the default. Written down here as the model they already
+  //  used, so nothing changes in play and the table is the whole truth: a task the code calls has a row, and a row has a caller (`chronicle-compress` had none)
+  "gambit-extract": "claude-sonnet-5-5",   // a plan out of the talk, when the plan builder opens
+  "nemesis-choose": "claude-sonnet-5-5",   // one name from code's shortlist of recorded reasons
+  "describe-build": "claude-sonnet-5-5",   // what a character's crafts make of them, asked for by the player
+  "suggest-next-crafts": "claude-sonnet-5-5",   // the next crafts, asked for by the player
   _default: "claude-sonnet-5-5"
 };
 
-const BUDGETS = { "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

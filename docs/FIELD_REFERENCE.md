@@ -664,7 +664,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `powerSystem` | 434 | `root`×432 `tree`×2 | ✅ READ | `art.js`, `backfill.js`, `braids.js` |
 | `attribute` | 432 | `root`×432 | ✅ READ | `affinities.js`, `battle_turn.js`, `braids.js` |
 | `axes` | 432 | `root`×432 | ✅ READ | `affinities.js`, `armory.js`, `borncontract.js` |
-| `description` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `art.js`, `authormode.js` |
+| `description` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `art.js`, `atwork.js` |
 | `id` | 432 | `root`×432 | ✅ READ | `activecrafts.js`, `affiliation.js`, `affinities.js` |
 | `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
 | `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |

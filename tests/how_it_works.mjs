@@ -50186,9 +50186,9 @@ console.log("\n── §760 · what a portrait is told (CCODE-1125) ──");
   const { loadContentHeadless: lch760 } = await import("./headless_content.mjs");
   const C = await lch760(), S = await import("../engine/sheets.js"), ART = await import("../engine/art.js");
   S.setPortraitWorld(C);
-  check("§760: ⛔ who is in the picture, from the record's sex (the body), people and age; androgynous and the body's sex for a nonbinary gender; an Ent is an Ent",
+  check("§760: ⛔ who is in the picture, from the record's sex (the body), people and age, and gender never changes the body (Erik 18:30, CCODE-1126); an Ent is an Ent",
     S.whoSaid({ sex: "female", people: "human", age: 45 }) === "A grown human woman of 45." && S.whoSaid({ sex: "male", people: "rootkin" }) === "A grown rootkin man."
-    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown androgynous human person, female-bodied." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown construct." && S.whoSaid({}) === "");
+    && S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ people: "ent" }) === "An Ent." && S.whoSaid({ sex: "none", people: "construct" }) === "A grown construct." && S.whoSaid({}) === "");
   const quell = S.personFig(C.npcs.master_quell), w = S.sheetWords("show", quell) || "";
   check("§760: ⛔ …and what they wear, how their people dress, and what they hold, from their gear and their people's look, ending hand-made (Master Quell)",
     /A grown human man of 45\./.test(w) && /Wearing a good coat\./.test(w) && /Holding a ledger\./.test(w) && !/\bno pages\b/.test(w) && /Everything worn is hand-made\.$/.test(w) && /^One figure, full body from head to feet, standing, facing the viewer/.test(w), w);
@@ -50206,6 +50206,13 @@ console.log("\n── §760 · what a portrait is told (CCODE-1125) ──");
   // ⚑ A RATCHET, NOT A WALL: 18 looks name neither on 12-18 (after Aevi's ten new lines), and the rest are hers to write. It may only go down.
   check("§760: ⛔ CONTENT: a look names a body or something worn; the ones that don't may only grow fewer (18 on 12-18)", bare.length <= 18, `${bare.length}: ${bare.map(p => p.id).join(", ")}`);
   check("§760: the game sets the world the words read from once its content is loaded", /applyDevDials\(\);[^\n]*\r?\n\s*setPortraitWorld\(CONTENT\);/.test(rd("app.js")));
+}
+
+/* ═════ §761 — A PORTRAIT'S BODY IS ITS SEX ALONE (CCODE-1126; Erik, 12-17 18:30, Lenten: "the picture follows sex only, and gender never changes the body") ═════ */
+console.log("\n── §761 · a portrait's body is its sex alone (CCODE-1126) ──");
+{
+  const S = await import("../engine/sheets.js");
+  check("§761: ⛔ gender never changes the body in the picture: a woman of any gender is drawn as a woman", S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ sex: "male", gender: "woman", people: "human" }) === "A grown human man." && !/androgynous/.test(S.whoSaid({ sex: "male", gender: "nonbinary", people: "rootkin" })));
 }
 
 /* ══════════ REPORT ══════════ */

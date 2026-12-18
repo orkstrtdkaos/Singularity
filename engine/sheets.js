@@ -54,7 +54,8 @@ const lookOnly = look => String(look || "").replace(OWN_GROUND, "");
  *  and nothing else of the body: 77 of 178 people with a sex on their record had none in the words, and seven came back in underwear, because no clothes were sent.
  *  Now, after the pose: WHO (a grown person of their people, their sex from `sex`, the body, R24; their age where written; androgynous and the body's sex for a nonbinary
  *  gender; "An Ent."); the look as written; what they WEAR from their gear; how their people DRESS (the clothing sentences of their people's aesthetic, the layer the
- *  ordinary picture already reads; never for bodies that don't dress); what they HOLD; and the style line with "Everything worn is hand-made." Nobody who may be a child
+ *  ordinary picture already reads; never for bodies that don't dress); what they HOLD; and the style line with "Everything worn is hand-made." The body is `sex` alone
+ *  (Erik 18:30, CCODE-1126: gender never changes it). Nobody who may be a child
  *  reaches here. One the record says there's nothing to see of is drawn as their place, empty. Nothing negative is said: a painter paints every word (§519). ═════ */
 let _portraitWorld = { aesthetics: {}, locations: {}, items: {} };
 /** The world the words read a people's dress, a place and an item's name from. Set once the content is loaded. */
@@ -67,11 +68,11 @@ const cutName = (t) => String(t || "").split(/\s[—–-]\s|,|—/)[0].split(/\s
 const gearName = (g) => cutName(typeof g === "string" ? (_portraitWorld.items?.[g]?.name || g) : (g?.name || _portraitWorld.items?.[g?.id || g?.item]?.name || g?.id || ""));
 /** Who is in the picture, in one line: "A grown human woman of 45." Empty when the record says nothing of a body. Pure. */
 export function whoSaid(fig) {
-  const people = String(fig?.people || "").replace(/\s*\([^)]*\)/g, "").trim(), sex = String(fig?.sex || "").toLowerCase(), gender = String(fig?.gender || "").toLowerCase();
+  const people = String(fig?.people || "").replace(/\s*\([^)]*\)/g, "").trim(), sex = String(fig?.sex || "").toLowerCase();
   if (/^ents?$/i.test(people)) return "An Ent.";
   const noun = people && !/^(?:person|people)$/i.test(people) ? `${people} ` : "", age = fig?.age != null && String(fig.age).trim() ? ` of ${String(fig.age).trim()}` : "";
   const body = sex === "female" ? "woman" : sex === "male" ? "man" : "";
-  if (/non-?binary|androgyn|agender|genderqueer/.test(gender) && body) return `A grown androgynous ${noun}person${age}, ${sex}-bodied.`;
+  // ⛔ CCODE-1126 (Erik, 12-17 18:30, Lenten): the picture follows `sex` only, and `gender` never changes the body. (The proposal's "androgynous, female-bodied" is gone.)
   if (!body) return sex === "none" || noun ? `A grown ${noun.trim() || "person"}${age}.` : "";
   return `A grown ${noun}${body}${age}.`;
 }

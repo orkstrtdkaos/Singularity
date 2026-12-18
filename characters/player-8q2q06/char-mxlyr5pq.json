@@ -2582,7 +2582,7 @@
         "worldDay": 171
       },
       "mintedWorldDay": 171,
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d11] Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee."
       ],
@@ -2605,7 +2605,24 @@
         "day": 11
       },
       "met": 1,
-      "regard": {}
+      "regard": {
+        "days": [
+          11
+        ],
+        "log": [
+          {
+            "day": 11,
+            "scene": "24:11",
+            "turn": 182,
+            "did": "served",
+            "by": 1,
+            "how": "you asked for nothing and mended her net until the light went",
+            "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
+            "from": "mind",
+            "took": "you came up my stair to sit with my sister and work my net"
+          }
+        ]
+      }
     }
   },
   "placeMemory": {
@@ -12422,8 +12439,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797574997521,
-  "rev": 1083,
+  "updatedAt": 1797574999096,
+  "rev": 1085,
   "corrections": [
     {
       "kind": "purse",
@@ -18480,24 +18497,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 201,
+    "asked": 202,
     "failed": 1,
-    "ms": 300336,
-    "read": 709808,
-    "wrote": 17051,
+    "ms": 301664,
+    "read": 715132,
+    "wrote": 17111,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 118,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T10:52:08.022Z",
-        "kind": "new",
-        "words": "I won't promise to read it at the water. I'll promise to bring it.",
-        "thread": "m79",
-        "so": "what Motet will do with the leaf and strap now that the road has ended"
-      },
       {
         "day": 8,
         "at": "2026-12-16T10:53:50.427Z",
@@ -18731,6 +18740,14 @@
         "words": "It felt like being a doorway, with everyone coming through at once and no way to ask them to wait.",
         "thread": "m34",
         "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 11,
+        "at": "2026-12-18T06:23:18.528Z",
+        "kind": "new",
+        "words": "the thin woman at the window shifts her head half an inch toward the sound of your knots",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
       }
     ],
     "refused": [
@@ -18795,7 +18812,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 57,
+    "new": 58,
     "error": "the answer had no list in it"
   },
   "braids": [
@@ -20190,7 +20207,7 @@
         "costed": 27,
         "plain": 223028,
         "kept": 724928,
-        "checked": 25,
+        "checked": 26,
         "read": 1586124,
         "midCosted": 20,
         "money": 1,
@@ -23844,29 +23861,17 @@
     },
     "n": 182,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 186,
-    "asked": 180,
+    "beats": 187,
+    "asked": 181,
     "failed": 0,
-    "ms": 289312,
-    "read": 262919,
-    "wrote": 21917,
-    "up": 37,
+    "ms": 290875,
+    "read": 265047,
+    "wrote": 22062,
+    "up": 38,
     "down": 34,
     "held": 32,
     "talk": 14,
     "moves": [
-      {
-        "day": 7,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 0,
-        "now": -4,
-        "want": "to understand what has been kept and tended here",
-        "how": "you knelt and felt what holds the keeping from ending",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 7,
         "id": "sol-tidewell-old-counts",
@@ -24342,6 +24347,18 @@
         "how": "you met, and it went well",
         "held": "",
         "from": "face"
+      },
+      {
+        "day": 11,
+        "id": "merrin-tallows-sister",
+        "name": "Dorrin Tallow Haske",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
+        "how": "you asked for nothing and mended her net until the light went",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [

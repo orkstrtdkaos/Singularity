@@ -12412,8 +12412,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797589296901,
-  "rev": 1121,
+  "updatedAt": 1797589299454,
+  "rev": 1124,
   "corrections": [
     {
       "kind": "purse",
@@ -18682,24 +18682,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 208,
+    "asked": 209,
     "failed": 1,
-    "ms": 310347,
-    "read": 745179,
-    "wrote": 17354,
+    "ms": 312313,
+    "read": 750394,
+    "wrote": 17420,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 120,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T10:53:50.427Z",
-        "kind": "new",
-        "words": "Motet breathes out beside you, long and unsteady. She does not take out the leaf.",
-        "thread": "m79",
-        "so": "what Motet will do with the leaf and strap now that the road has ended"
-      },
       {
         "day": 8,
         "at": "2026-12-16T10:53:50.427Z",
@@ -18933,6 +18925,14 @@
         "words": "the thin woman at the window shifts her head half an inch toward the sound of your knots",
         "thread": "m34",
         "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 12,
+        "at": "2026-12-18T10:21:38.533Z",
+        "kind": "new",
+        "words": "Merrin reads it off your mouth to the end. Her thumb stops moving on the corner of your page.",
+        "thread": "m47",
+        "so": "Aubade will ferry you over but not carry you back"
       }
     ],
     "refused": [
@@ -18997,7 +18997,7 @@
         "why": "that is a clue on its file"
       }
     ],
-    "new": 58,
+    "new": 59,
     "error": "the answer had no list in it"
   },
   "braids": [
@@ -20410,7 +20410,7 @@
         "costed": 33,
         "plain": 272136,
         "kept": 808981,
-        "checked": 32,
+        "checked": 33,
         "read": 2007424,
         "midCosted": 25,
         "money": 1,
@@ -23565,7 +23565,8 @@
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
-      "seen": 12
+      "seen": 12,
+      "is": "mood"
     }
   ],
   "_caseNo": 105,
@@ -23749,13 +23750,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 61,
+    "asked": 62,
     "failed": 0,
     "cut": 4,
     "mystery": 45,
     "back": 22,
     "owed": 8,
-    "mood": 12,
+    "mood": 13,
     "same": 16,
     "clues": 30,
     "loose": 4,
@@ -23764,16 +23765,10 @@
     "left": 0,
     "cold": 3,
     "moved": 12,
-    "ms": 1061075,
-    "read": 388316,
-    "wrote": 90184,
+    "ms": 1063490,
+    "read": 396454,
+    "wrote": 90301,
     "log": [
-      {
-        "day": 9,
-        "id": "m88",
-        "ask": "whether Corvane will hand over sheets for copying and what he will ask in return",
-        "is": "mood"
-      },
       {
         "day": 9,
         "id": "m87",
@@ -23988,29 +23983,16 @@
         "ask": "Merrin has asked to hear Maren's name again, slowly, and is waiting",
         "is": "same",
         "to": "m103"
+      },
+      {
+        "day": 12,
+        "id": "m105",
+        "ask": "Merrin has said she counted on past where it was safe and may say more or may not",
+        "is": "mood"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-17T10:24:08.587Z",
-        "day": 11,
-        "wrote": 116,
-        "ms": 1146,
-        "asked": 1,
-        "chars": 254,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "owed",
-            "chars": 206,
-            "clues": 0
-          }
-        ]
-      },
       {
         "at": "2026-12-17T12:25:56.964Z",
         "day": 11,
@@ -24110,6 +24092,25 @@
             "chars": 31
           }
         ]
+      },
+      {
+        "at": "2026-12-18T10:21:39.454Z",
+        "day": 12,
+        "wrote": 117,
+        "ms": 2415,
+        "asked": 1,
+        "chars": 251,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 203,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
@@ -24169,12 +24170,12 @@
     },
     "n": 189,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 192,
-    "asked": 186,
+    "beats": 193,
+    "asked": 187,
     "failed": 0,
-    "ms": 297038,
-    "read": 274803,
-    "wrote": 22554,
+    "ms": 298292,
+    "read": 276747,
+    "wrote": 22616,
     "up": 39,
     "down": 34,
     "held": 32,

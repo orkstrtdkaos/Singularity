@@ -14871,8 +14871,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797630108740,
-  "rev": 621,
+  "updatedAt": 1797630114338,
+  "rev": 624,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18923,7 +18923,7 @@
         "costed": 21,
         "plain": 132002,
         "kept": 395073,
-        "checked": 20,
+        "checked": 21,
         "read": 1309850,
         "midCosted": 19,
         "midKept": 236074
@@ -18948,12 +18948,12 @@
     },
     "n": 32,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 28,
-    "asked": 28,
+    "beats": 29,
+    "asked": 29,
     "failed": 0,
-    "ms": 40188,
-    "read": 40481,
-    "wrote": 2261,
+    "ms": 41544,
+    "read": 42296,
+    "wrote": 2377,
     "up": 0,
     "down": 2,
     "held": 7,
@@ -19821,7 +19821,8 @@
       "at": "the_crossing",
       "on": true,
       "seen": 6,
-      "tries": 1
+      "tries": 1,
+      "is": "mood"
     }
   ],
   "_caseNo": 11,
@@ -20036,15 +20037,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 31,
+    "asked": 32,
     "failed": 0,
-    "ms": 39337,
-    "read": 103486,
-    "wrote": 1473,
+    "ms": 41209,
+    "read": 107240,
+    "wrote": 1577,
     "against": 0,
     "out": 1,
     "untold": 0,
-    "dropped": 7,
+    "dropped": 8,
     "log": [
       {
         "day": 6,
@@ -20172,19 +20173,25 @@
         "kind": "new",
         "words": "Boo is pressed against the back wall, one forepaw dragged up under its chest.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "against",
+        "words": "Boo is in the root-hollow, pinned against the back wall",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 9
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
     "cut": 0,
     "mystery": 4,
     "back": 1,
     "owed": 0,
-    "mood": 0,
+    "mood": 1,
     "same": 2,
     "bent": 0,
     "clues": 2,
@@ -20194,9 +20201,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 41760,
-    "read": 58819,
-    "wrote": 5859,
+    "ms": 47360,
+    "read": 66739,
+    "wrote": 6850,
     "log": [
       {
         "day": 5,
@@ -20276,40 +20283,15 @@
         "ask": "whatever is in the hollow is keeping the four-and-two rhythm",
         "is": "same",
         "to": "m6"
+      },
+      {
+        "day": 6,
+        "id": "m9",
+        "ask": "Boo is wounded and pinned; the threshold-keeper is still and undecided about the party; the tapping has resumed",
+        "is": "mood"
       }
     ],
     "shapes": [
-      {
-        "at": "2026-12-18T19:52:46.383Z",
-        "day": 6,
-        "wrote": 822,
-        "ms": 4865,
-        "asked": 1,
-        "chars": 2154,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1613,
-            "clues": 3
-          },
-          {
-            "n": 2,
-            "is": "owed",
-            "chars": 204,
-            "clues": 0
-          },
-          {
-            "n": 3,
-            "is": "mood",
-            "chars": 204,
-            "clues": 0
-          }
-        ]
-      },
       {
         "at": "2026-12-18T21:24:42.789Z",
         "day": 6,
@@ -20418,6 +20400,47 @@
             "is": "mystery",
             "chars": 1806,
             "clues": 3
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:41:54.338Z",
+        "day": 6,
+        "wrote": 991,
+        "ms": 5600,
+        "asked": 1,
+        "chars": 2502,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 134,
+            "clues": 0
+          },
+          {
+            "n": 2,
+            "is": "mystery",
+            "chars": 987,
+            "clues": 1
+          },
+          {
+            "n": 3,
+            "is": "same",
+            "chars": 26
+          },
+          {
+            "n": 4,
+            "is": "mystery",
+            "chars": 1191,
+            "clues": 3
+          },
+          {
+            "n": 5,
+            "is": "same",
+            "chars": 26
           }
         ]
       }

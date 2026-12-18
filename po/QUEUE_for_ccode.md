@@ -691,3 +691,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - §8 is the dead are come for, session (a) first. The simulator covers singing the name and keeping the body (Erik 06:48).
   - §9 is pictures: one format per painter (Erik 06:49). Measure first, then the formatter, then the duplicate-record bug, the CI checks and the redraw batch.
   - §10 is the skill glass (Q61): CCode reviews the code first (no one has), then connects it: plans into the save, buying, the advisor's pick, arcs and mysteries from the save, the jewels, Marches and the chooser, and the old map retired. (Erik 06:49)
+  - §11 is the Creator and the makers (Erik 07:05): one door for anything new. The Creator plans the parts, a maker per kind makes them, and the Registrar files them into the one world and tells everyone who reads them. It's built on `generate.js`; CCode shapes and times it alongside §8.
+  - Two authored quests for §8's play test are in (2bc756a1): `before_the_salt` and `the_salt_for_the_tithe_lord`.

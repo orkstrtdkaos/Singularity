@@ -36,7 +36,8 @@ The list went stale within a day: CCode stopped writing versions beside items, a
    2. **§9, pictures: one format per painter,** then the redraw batch.
    3. **§8 sessions (b) to (f),** in order.
    4. **§10, the skill glass in the game (Q61),** first CCode's review of the code an Aevi session put in at 22:03, then its connections to the game.
-   5. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
+   5. **§11, the Creator and the makers:** one door for everything new in the game. CCode shapes and times it with §8, since rescue missions and seal quests are its first customers.
+   6. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
 
 **Parked by this order:**
 - §2.4, plain words layer 2: its approval batches need Erik's sittings.
@@ -349,4 +350,87 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 **Done when:** a test character opens the glass and sees their own crafts and their next steps, plans one, buys one at the Library's price, and the save shows both after a reload. The arcs and the mysteries come from that save. The old map's button is gone, and the suite says why.
 
 ✅ **[E] Ruled 2026-12-18 06:55: yes,** the older map goes once 1 to 3 work (plan into the save, buy, the advisor's pick).
+
+---
+
+## 11 · The Creator and the makers: one door for everything new (Erik 2026-12-18 07:05)
+
+> *"We need a creator and generator agents. When something new is needed in the game. Person, object, place, skill, quest, ripple the creator figures out what it is, what it needs (maybe multiple new things) and passes it to the creators who create those things then back to the others who need to know they exist and are tracked and used."*
+
+**What exists** (none of it rebuilt):
+- `engine/generate.js` mints **one thing at a time** (`GEN_TYPES`: npc, location, arc, creature, item). It resolves before minting so nothing is duplicated, and validates against the schema, with repair or a stub on failure. The born-whole gate is `borncontract.js`, and `persistGenerated` writes the result to the character's save.
+- The storyteller asks for things through `generateRequest` (gm.js), and the minted thing goes into the character's save.
+- The architecture spec has the layers this belongs in: the People forge (§11b), the Makers (§8), and the Canon and its keeper (§12).
+
+**What's missing is the planning and the telling-back:**
+- Nothing works out that one new thing **needs other new things.** A quest needs a giver, a place, a foe and an object.
+- Skills, quests and ripples have no maker.
+- Nothing tells the rest of the game that the thing exists.
+- What's minted lives in **one save**, not in the one world (Erik, 12-17).
+
+This morning's two quests (`before_the_salt`, `the_salt_for_the_tithe_lord`) show it by hand. Two quests needed four new people, a craft each had to use, three places that already existed, and a manifest entry for every one. Then the list here had to be told.
+
+**The shape:**
+```
+need ("a quest: seal a villain at the Last Cairn")
+  → CREATOR: what is it, what does it need? A plan: a list of parts, each existing (by id) or new (by kind + brief)
+  → MAKERS, one per kind, each making its part whole: person · object · place · skill · quest · ripple
+     (new parts first, in the order the plan says; resolve-before-mint on every one)
+  → REGISTRAR: checks every part against its schema and its links, files the set into the world as one change
+  → TOLD: everyone who has to know, by kind
+```
+
+- **The Creator** (Haiku first, Sonnet only for a quest or ripple plan) writes a **plan, not prose**: `{need, parts:[{key, kind, existing?: id, brief, links:[key…]}], order}`.
+  - It reuses before it makes. A plan that invents a person when a fitting one exists fails the check: the resolve-before-mint rule, applied a level up.
+  - It names what each part is *for* in the need, so a maker knows which details matter.
+- **The makers** (one per kind, on the existing `generate` where it has the type):
+  - **Person** and **Place:** `generate("npc" | "location")` as today.
+  - **Object:** `generate("item")`.
+  - **Skill** (new): makes a craft inside a tradition's lanes and gate, from that tradition's own records. ⛔ It **never** makes a new tradition. A new craft is marked `madeInPlay` and waits for Erik's approval before any other world can learn it.
+  - **Quest** (new): writes the quest shape this morning's two use: stages, real ids, and outcomes with durable effects. It must pass the content CI's quest checks.
+  - **Ripple** (new): a world event in `changes` (§7c) with its salience, the people and places it touches, and its delay. It's how a made thing reaches the rest of the world.
+- **The Registrar** files the set **as one change** into the shared world (§9's one world), not into one save. Each part carries `{madeFor: need, madeBy, madeAt, plan}`. It's the Canon's keeper (§12) at the door.
+- **Told**, by kind:
+  - People go to the People agent (names, §9) and the storyteller's registry.
+  - Places go to the map and the Cartographer.
+  - Objects go to the Artificer.
+  - Skills go to the glass (§10) and the advisor.
+  - Quests go to the quest board, givers' `questSeeds` and the news.
+  - Ripples go to the world tick.
+  - Pictures go to the Portraitist, in §9's format.
+
+  Nothing made goes unused: a thing nobody reads after 30 world days is reported.
+
+**Who asks:**
+- the storyteller (a `generateRequest` becomes a need, not a mint);
+- the world tick (a rescue or seal mission needing allies, §8);
+- power minds (a mission needing a place);
+- people with wants (§11b);
+- and Aevi, for authored content (this morning's quests, made through the same door).
+
+**⛔ Rules that hold:**
+- Nothing made decides an outcome.
+- Every person is grown (the minor floor in `generate`).
+- Every picture follows sex, never gender.
+- Names are checked against everyone's (§9, the Dace and Sela collision).
+- A made part that fails its schema is repaired or stubbed, never shipped broken.
+- The turn never waits: making runs off the turn path, and the storyteller narrates with what's ready.
+
+**Sessions, one goal each:**
+
+| | Goal | Done when |
+|---|---|---|
+| (a) | **The plan and the Registrar,** for the three kinds `generate` already has (person, place, object). Shadow first: plans logged, nothing filed. | Given the need "seal a villain at the Last Cairn", the Creator plans the parts this morning's quest used: villain, follower, retriever, place by id, craft by id. It reuses the place. |
+| (b) | **Filed into the one world, and told.** | A person made in Maren's world shows in a second test player's registry and on the People list, with `madeFor`. |
+| (c) | **Quest and ripple makers.** | A made quest passes content CI's quest checks unchanged; a made ripple lands in `changes` and moves on the world tick. |
+| (d) | **The skill maker,** waiting on Erik's approval. | A made craft sits inside its tradition's lanes, is marked `madeInPlay`, and can't be learned in another world until approved. |
+| (e) | **`generateRequest` goes through the Creator;** §8's rescues and seals ask it for allies and sealers. | A storyteller asking for "a tollhand at the lower gate" gets one person, by the same door, told to everyone. |
+
+**Rollback:** `rules.create.door` = `off` | `shadow` | `live`. Off is today's `generate`, exactly.
+
+**Cost:** one Creator call per need, then one maker call per *new* part (reused parts cost nothing). Haiku everywhere but the quest and ripple plans. The door rows (`singularity:creator`, `singularity:maker-*`) are mine to add when (a) lands.
+
+⬜ **Erik:**
+1. Must every made **skill** wait for your yes before it spreads to other worlds? (Lean [A]: yes. A craft changes what everyone can do; a person doesn't.)
+2. Should made **quests** reach other players' boards, or only the world they were made in? (Lean [A]: everyone's, by one world, with the giver where they live.)
 

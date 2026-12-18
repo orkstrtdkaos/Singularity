@@ -388,7 +388,7 @@ need ("a quest: seal a villain at the Last Cairn")
   - **Person** and **Place:** `generate("npc" | "location")` as today.
   - **Object:** `generate("item")`.
   - **Skill** (new): makes a craft inside a tradition's lanes and gate, from that tradition's own records. ⛔ It **never** makes a new tradition. A new craft is marked `madeInPlay` and waits for Erik's approval before any other world can learn it.
-  - **Quest** (new): writes the quest shape this morning's two use: stages, real ids, and outcomes with durable effects. It must pass the content CI's quest checks.
+  - **Quest:** not a separate maker. **The Quest Keeper (§12) makes quests** (Erik 07:35). The Creator asks it for one, and it hands back a quest plus the list of parts the quest still needs, which the Creator then has made.
   - **Ripple** (new): a world event in `changes` (§7c) with its salience, the people and places it touches, and its delay. It's how a made thing reaches the rest of the world.
 - **The Registrar** files the set **as one change** into the shared world (§9's one world), not into one save. Each part carries `{madeFor: need, madeBy, madeAt, plan}`. It's the Canon's keeper (§12) at the door.
 - **Told**, by kind:
@@ -472,6 +472,19 @@ Neither is a door.
    - **Others hear about it.** A quest someone is on makes news and rumours (Herald, the world tick) and opens person-doors ("you know who went up to the Last Cairn?"). That's how plot travels between players.
 5. **The rescue and seal quests** (§8) get their doors from the fallen record: the dead's comers (person), the body's place (place), and the keeper of the body (person). The authored `before_the_salt` and `the_salt_for_the_tithe_lord` have giver and place doors already.
 
+**The keeper's library, and making quests** (Erik 2026-12-18 07:35: *"the quest owner agent should have a library of quest types, and they should know what the current written out quests are, and all those hooks… the creator agent tells the quest owner, I need a new quest, and the quest owner knows all the formats, and all the current quests, and finds the right one, to adapt and generate, and then hand back over to the creator."*)
+- **The library has three things:**
+  1. **The formats:** `content/packs/core/rules/quest_structure.json` and SYSTEM_SPEC §14's six tiers (world-arc, tradition and player arcs, augmenting, regional, local, errand). Each has its schema and its rule: if you can't name the cost of ignoring it, it isn't a quest.
+  2. **Quest types:** the recurring shapes, each with its typical stages, routes, outcomes, doors and roles. They're drawn from the written quests, not invented: rescue from the dark (`before_the_salt`), sealing a foe (`the_salt_for_the_tithe_lord`), the missing record (`the_edge_district_ledger`), the deal in front of witnesses (`the_take_that_stops_her`), and so on through the written ones. ⛑ Each type names its exemplar quest.
+  3. **Every current quest,** with its doors, its state in the one world (who's on it, which stage), and its hooks.
+- **Making one** (the Creator asks, the keeper makes, the keeper hands back):
+  1. The Creator sends the need ("a quest that brings the river poisoner into the open, near the Echo Bridge").
+  2. The keeper checks whether a current quest already answers it. If one does, it hands that quest back with a new door, rather than making a second.
+  3. Otherwise it picks the nearest type and its exemplar, adapts it to the need, the place and the people, and validates against the format.
+  4. It hands back to the Creator: the quest, its doors, and the parts it still needs (a giver, a villain, an object), each marked as an existing id or as new with a brief.
+  5. The Creator has the new parts made, the Registrar files the whole set, and the keeper takes the quest into its library as a current quest.
+- **The library can be handed over on demand:** the Creator, or Aevi when writing by hand, can ask the keeper for the formats, the types and the current quests. It's how this morning's two quests should have been made.
+
 **Sessions, one goal each:**
 
 | | Goal | Done when |
@@ -481,6 +494,7 @@ Neither is a door.
 | (c) | **Thing doors and reasons.** Items carry `opensQuest`; reasons filter. | Picking up the tithe-book opens the seal quest's door. A player with no Ashwarden standing hears of it but isn't asked by Redgate until they have a reason. |
 | (d) | **The storyteller sees only open doors.** The registry row `structuredQuestsDetail` is fed by the keeper. | The GM prompt names only quests whose door is open in this scene. |
 | (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. |
+| (g) | **The library and making quests:** the types drawn from the written quests, each with its exemplar; the Creator asks, the keeper reuses or adapts, and hands back the quest and its missing parts. | Asked for "a quest that brings the river poisoner into the open near the Echo Bridge", the keeper picks the missing-record type, reuses Castellan Brannoch as a door, and hands back a quest that passes content CI plus one new part to make (the poisoner). |
 | (f) | **One quest, one record, in the one world.** Shared, `oneAtATime` and `unique`; news to others; a second player enters the quest as it stands. | Player A reaches stage 3 of `the_salt_for_the_tithe_lord`; Player B hears of it from Redgate, takes it up at stage 3, and the Tithe-Men already know B's name. A `unique` quest turns B away with its reason. |
 
 **Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.

@@ -964,6 +964,112 @@
       "startedAt": "2026-12-18T19:45:15.385Z",
       "startedWorldDay": 171,
       "stageStartedAt": 96
+    },
+    {
+      "id": "the-tenth-season",
+      "title": "The Tenth Season",
+      "structured": true,
+      "status": "active",
+      "premise": "Orrun Shieldbreaker has been voted back nine times and the tenth vote is coming. One of the old landings on the reach has been taken by something that is not people, and a captain who cannot open the reach he feeds his crew from is a captain they do not re-swear. ⚑ He needs a second ship and a second band, and he is asking rather than hiring, which for him is the same as respect.",
+      "stakes": "⛔ THE LESSON IS THE REWARD. Orrun's authority is CONFERRED EVERY SEASON — the crew re-swears or they do not — and he is the only authored person who teaches the band-scale set. ⚠️ A player who fights this well gets a landing. A player who asks what HIS people get out of it gets taught.",
+      "axis": "violence_peace",
+      "traditions": [
+        "marcher",
+        "horizon",
+        "stillhold"
+      ],
+      "giver": "orrun_shieldbreaker",
+      "legend": null,
+      "region": "foothill_longshore",
+      "tier": "heroic",
+      "arcId": null,
+      "locationId": "longshore",
+      "boundToCharacter": null,
+      "boundToPlayer": null,
+      "legendNpc": null,
+      "stages": [
+        {
+          "id": "s1",
+          "locationId": "longshore",
+          "there": "Orrun, and the question he asks first.",
+          "title": "What your people get",
+          "objective": "Take the meeting, and answer the question he asks first.",
+          "condition": "⚑ HIS TELL IS THE GATE: 'he asks what your people get out of it before he asks what you want.' ⚠️ Answer that badly and the conversation ends politely and completely.",
+          "change": "Codex: Orrun Shieldbreaker asks about your people before your terms, and means it."
+        },
+        {
+          "id": "s2",
+          "locationId": "longshore",
+          "site": "the taken landing, down the reach",
+          "there": "The old landing, and the thing that holds it.",
+          "title": "The taken landing",
+          "objective": "Reach the landing and find out what holds it.",
+          "condition": "⛔ It is not people. ⚠️ A manifestation, a warped beast, or something the Churn put there — the bestiary has three classes that fit and the GM should pick for the region.",
+          "change": "World: the landing is held by something that does not negotiate."
+        },
+        {
+          "id": "s3",
+          "locationId": "longshore",
+          "site": "the taken landing, down the reach",
+          "there": "The landing, and both crews.",
+          "title": "Who falls first",
+          "objective": "Take the landing without losing his crew.",
+          "condition": "⛑ THE ACTUAL TEST. Orrun's r3 craft is `who_falls_first` and his fear is 'coming back with fewer.' ⚠️ A player who wins by spending Orrun's people has failed this stage while succeeding at the fight.",
+          "change": "⚑ The landing is open, and the count of who came back is the thing that mattered."
+        }
+      ],
+      "routes": {},
+      "outcomes": [
+        {
+          "id": "taught",
+          "name": "Taught",
+          "summary": "⚑ He teaches you. `break_the_line`, `who_falls_first`, `small_company` — ⛔ THE CLOSEST THING THE GAME HAS TO COMMAND, and he gives it to you because you brought his people home.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "world_fact",
+              "text": "Orrun Shieldbreaker taught the band-set to someone who was not of his crew.",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED — reviewed 2026-09-14, not defaulted. Nothing here is a contestable condition of a named record: it is a thing that happened, and it stays true whatever anyone does next."
+            }
+          ]
+        },
+        {
+          "id": "landing_at_cost",
+          "name": "Landing At Cost",
+          "summary": "⚠️ You have the landing and he has a name to add to the two he can already recite. ⛔ He does not blame you. He does not teach you either.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "world_fact",
+              "text": "A landing on the Longshore reach was opened and paid for.",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED — reviewed 2026-09-14, not defaulted. Nothing here is a contestable condition of a named record: it is a thing that happened, and it stays true whatever anyone does next."
+            }
+          ]
+        },
+        {
+          "id": "tenth_refused",
+          "name": "Tenth Refused",
+          "summary": "⛔ The crew does not re-swear. ⚠️ Nine seasons end, and Orrun is on the beach with a reputation and no ship — WHICH MAKES HIM AVAILABLE, and that is either the worst outcome or the best one.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "world_fact",
+              "text": "Orrun Shieldbreaker was not re-sworn for a tenth season.",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED — reviewed 2026-09-14, not defaulted. Nothing here is a contestable condition of a named record: it is a thing that happened, and it stays true whatever anyone does next."
+            }
+          ]
+        }
+      ],
+      "stageIndex": 0,
+      "completedStages": [],
+      "progress": [],
+      "aliases": [],
+      "startedAt": "2026-12-18T19:46:56.421Z",
+      "startedWorldDay": 171,
+      "stageStartedAt": 96
     }
   ],
   "npcRegistry": {
@@ -2073,7 +2179,7 @@
     ],
     "unseenNews": [],
     "lastGenCount": 4123,
-    "lastSharedReadAt": "2026-12-18T19:41:28.689Z",
+    "lastSharedReadAt": "2026-12-18T19:48:37.766Z",
     "lastTickWorldDay": 171,
     "lastCanonWorldDay": 171,
     "pressureQueue": [
@@ -14142,8 +14248,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797623115385,
-  "rev": 511,
+  "updatedAt": 1797623317250,
+  "rev": 513,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15025,7 +15131,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797622997022,
+  "syncedAt": 1797623115385,
   "corrections": [
     {
       "kind": "gender",

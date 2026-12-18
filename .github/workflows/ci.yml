@@ -71,6 +71,8 @@ jobs:
           node scripts/roster.mjs --write > /dev/null || true
           node scripts/npc_pipeline.mjs --write > /dev/null || true
           node scripts/substrate_atlas.mjs --write > /dev/null || true
+          node scripts/tasks_feed.mjs --write > /dev/null || true   # CCODE-1135: the model jobs, for the models page
+          git add docs/agents/tasks.json 2>/dev/null || true
           if git diff --quiet; then echo "the generated docs were already fresh"; exit 0; fi
           git diff --stat
           git config user.name "github-actions[bot]"

@@ -50473,6 +50473,23 @@ console.log("\n── §769 · every model task has a row, a caller and an agent
   check("§769: ⛔ every task the code calls, or picks by a condition, is named by a row in the agents list, so a new one can't arrive unlisted (O1)", agents.length >= 50 && unlisted.length === 0, unlisted.join(", "));
 }
 
+/* ═════ §770 — THE GAME SAYS WHAT MODEL JOBS IT HAS, AND THE MODELS PAGE READS IT (CCODE-1135; Erik 12-18) ═════
+ * "I need to be able to change agents, add ontology etc without running a huge risk of breaking the system... we need to make sure the model assessment page
+ * is tied into this too." One fact about a model job lived in five places, and the models page's copy had drifted (an old model for every job, a job nothing
+ * called, jobs missing). The model table stays the one place a job's model is set; `docs/agents/tasks.json` is generated from the code for the page to read,
+ * refreshed by CI like the other generated docs, and this fails when it is stale or a job is missing a part. And "if Haiku can handle the jobs with decent
+ * quality, then yes, move to Haiku": the three that read and choose are on Haiku; the one that composes a whole character stays on Sonnet until it is tried. */
+console.log("\n── §770 · the game's model jobs, as one feed for the models page (CCODE-1135) ──");
+{
+  const F = await import("../scripts/tasks_feed.mjs"), feed = await F.buildFeed(), onDisk = rj("docs/agents/tasks.json"), tasks = Object.entries(feed.tasks);
+  check("§770: ⛔ the feed on disk is the one the code makes now (CI rewrites it on every content push; run node scripts/tasks_feed.mjs --write)", JSON.stringify(onDisk) === JSON.stringify(feed));
+  const lacking = tasks.filter(([k, t]) => !t.calledFrom.length || !t.name || t.name === k || !t.takes || !t.gives || !/^claude-/.test(t.model)).map(([k]) => k);
+  check("§770: ⛔ every model job in it has a caller, a name a person reads, and what it takes and gives, so a new job says at once what it lacks", tasks.length >= 35 && lacking.length === 0 && feed.defaultModel === "claude-sonnet-5-5", lacking.join(", "));
+  check("§770: Erik's \"move to Haiku\": a plan from the talk, a nemesis from the shortlist and what to learn next are Haiku's kind of work; a whole character from a description stays on Sonnet until tried",
+    ["gambit-extract", "nemesis-choose", "suggest-next-crafts"].every(k => feed.tasks[k]?.model === "claude-haiku-5-5") && feed.tasks["describe-build"]?.model === "claude-sonnet-5-5");
+  check("§770: CI refreshes the feed with the other generated docs", /node scripts\/tasks_feed\.mjs --write/.test(rd(".github/workflows/ci.yml")));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

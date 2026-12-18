@@ -53,12 +53,14 @@ const MODEL_MAP = {
   "moment-check": "claude-haiku-5-5",   // CCODE-985 (§34.3 point 8): the same look at a moment, and its reference when it has one. Its own task, so the door can leave it out at lean and minimal
   "picture-check": "claude-haiku-5-5",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
   "chronicle": "claude-sonnet-5-5",
-  // ⛔ CCODE-1134 (Aevi's knowledge-graph spec, rule O3): four tasks were called with no row and ran on the default. Written down here as the model they already
-  //  used, so nothing changes in play and the table is the whole truth: a task the code calls has a row, and a row has a caller (`chronicle-compress` had none)
-  "gambit-extract": "claude-sonnet-5-5",   // a plan out of the talk, when the plan builder opens
-  "nemesis-choose": "claude-sonnet-5-5",   // one name from code's shortlist of recorded reasons
-  "describe-build": "claude-sonnet-5-5",   // what a character's crafts make of them, asked for by the player
-  "suggest-next-crafts": "claude-sonnet-5-5",   // the next crafts, asked for by the player
+  // ⛔ CCODE-1134 (Aevi's knowledge-graph spec, rule O3): four tasks were called with no row and ran on the default. A task the code calls has a row, and a
+  //  row has a caller (`chronicle-compress`, a placeholder from the first table, never had one). CCODE-1135 (Erik, 12-18: "if Haiku can handle the jobs with
+  //  decent quality, then yes, move to Haiku"): three are reading and choosing, Haiku's kind of work; the fourth composes a whole character and stays on Sonnet
+  //  until it is tried on Haiku from the models page (feedback.orkstrtdkaos.com/models can move one task without a release)
+  "gambit-extract": "claude-haiku-5-5",   // a plan out of the talk, when the plan builder opens: reading what was said into a goal and steps
+  "nemesis-choose": "claude-haiku-5-5",   // one name from code's shortlist of recorded reasons
+  "describe-build": "claude-sonnet-5-5",   // a whole character composed from a description: kept on Sonnet until tried
+  "suggest-next-crafts": "claude-haiku-5-5",   // the next crafts, chosen from the list the gate allows, each with its reason
   _default: "claude-sonnet-5-5"
 };
 

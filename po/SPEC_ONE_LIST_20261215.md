@@ -349,6 +349,12 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 8. **The chooser across peoples:** "everything in the world that heals, that I could learn next".
 9. **Retire the older energy map** once 1 to 3 work (Erik ruled yes, 12-18 06:55). Say what §535 and §541 assert after.
 
+**Aevi's look, 12-18 07:40** (one look in the built-in browser, not a review):
+- The glass is right: arcs hang outside it like weather, the peoples' plates sit as land, and Vell's road lights a trail through it.
+- **It spins under the pointer.** It kept turning while I tried to click a plate, and I missed twice. It should hold still until it's dragged.
+- **The middle is crowded from the front:** labels knot together, and the far side blurs.
+- **It shows the world as written, not as played.** *What Wakes Beneath* hangs as an arc still coming, when the world (§13) has it Awake. The arcs' sheen and stage should come from the digest.
+
 **Done when:** a test character opens the glass and sees their own crafts and their next steps, plans one, buys one at the Library's price, and the save shows both after a reload. The arcs and the mysteries come from that save. The old map's button is gone, and the suite says why.
 
 ✅ **[E] Ruled 2026-12-18 06:55: yes,** the older map goes once 1 to 3 work (plan into the save, buy, the advisor's pick).
@@ -538,5 +544,5 @@ Neither is a door.
 | (c) | **Arcs, one state per world.** | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
 | (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. |
 
-⬜ **Erik, one canon question.** Silas answered the crisis on day 26 by rewriting the works' instruction, and the presence below **sleeps on**. Cellaceron's world later woke it on day 84; the ledger says it *walked into the world, cleansed the river, and remembers who woke it*. In one world, the later act stands. So the river is clean either way, and the presence is **awake and walking**. Is that the canon? (Lean [A]: yes. It's the later act, it fits "I don't know if it'll start back up", and it makes the presence a figure in the world, not a quest that's done.)
+✅ **Canon, [E] ruled 2026-12-18 07:41 ("Absolutely").** Silas answered the crisis on day 26 by rewriting the works' instruction, and the river runs clean. Cellaceron's world later woke the presence below (day 84). In one world the later act stands: **the presence is awake and walking**, it remembers who woke it, and *What Wakes Beneath* stands at its last stage, Awake. Session (c) writes that as the arc's one state, and the digest tells every mind. Whether it starts back up is for later.
 

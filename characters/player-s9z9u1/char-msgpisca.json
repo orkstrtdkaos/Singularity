@@ -1252,6 +1252,17 @@
             "want": "Whatever she plainly needs here: to feel steady and keep her pace while something below stays undecided",
             "from": "mind",
             "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)"
+          },
+          {
+            "day": 6,
+            "scene": "9:6",
+            "turn": 25,
+            "did": "served",
+            "by": 0,
+            "how": "you asked me to back you up as I see fit, and I took it",
+            "want": "Cevaine's own pace and her standing as the one who holds the watch from the ledge",
+            "from": "mind",
+            "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)"
           }
         ],
         "days": [
@@ -1284,7 +1295,8 @@
         "self-audit mid-intimacy without withdrawing": 168,
         "reads unseen forces by their patterns.": 170,
         "holds a steady watch while openly naming her worry": 171,
-        "holds a steady watch under pressure.": 171
+        "holds a steady watch under pressure.": 171,
+        "held the watch above while sending splarf down alone": 171
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -14676,8 +14688,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797629077887,
-  "rev": 585,
+  "updatedAt": 1797629082843,
+  "rev": 589,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18508,7 +18520,7 @@
         "costed": 14,
         "plain": 83192,
         "kept": 355786,
-        "checked": 13,
+        "checked": 14,
         "read": 771503,
         "midCosted": 12,
         "midKept": 196787
@@ -18533,15 +18545,15 @@
     },
     "n": 25,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 22,
-    "asked": 22,
+    "beats": 23,
+    "asked": 23,
     "failed": 0,
-    "ms": 32460,
-    "read": 30211,
-    "wrote": 1751,
+    "ms": 33844,
+    "read": 32025,
+    "wrote": 1857,
     "up": 0,
     "down": 2,
-    "held": 6,
+    "held": 7,
     "talk": 5,
     "moves": [
       {
@@ -18642,6 +18654,18 @@
         "now": 8,
         "want": "Whatever she plainly needs here: to feel steady and keep her pace while something below stays undecided",
         "how": "you held still and listened until the dark gave up its shape, and her arm settled",
+        "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
+        "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "Cevaine's own pace and her standing as the one who holds the watch from the ledge",
+        "how": "you asked me to back you up as I see fit, and I took it",
         "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
         "from": "mind"
       }
@@ -19277,7 +19301,38 @@
       "beats": 0,
       "at": "the_crossing",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "The slow knocking in the hollow is a trapped, injured forest animal, a hollow-dweller that fell into a cracked root-cavity while fleeing the thing below and cannot climb out. Boo went down to free it and is kneeling in the mud beside it. The creature was panicked and frightened by the threshold-keeper's presence and wedged itself into a hole, and Boo, drawn by its distress, went to help rather than read the thing below.",
+      "clues": [
+        {
+          "what": "Fresh scratches and clumped grey fur on the lip of a hollow tree root, with a smear of blood.",
+          "where": "The dark hollow past the second bend."
+        },
+        {
+          "what": "A faint, weak thrashing and rhythmic knocking from inside the cavity, slowing as it tires.",
+          "where": "Beneath the exposed roots of the fallen tree."
+        },
+        {
+          "what": "Boo's small pale handprints in the damp mud around the root-mouth, crouched close.",
+          "where": "The mud at the hollow's edge."
+        },
+        {
+          "what": "A soft whistling cry answering each knock, then fading.",
+          "where": "Inside the root-cavity."
+        }
+      ],
+      "why": "Its own small ordinary accident, with no tie to the threshold-keeper's watch or the quests.",
+      "herring": "The knocking sounds deliberate and patterned, like a signal sent up the slope to the threshold-keeper.",
+      "really": "It is an animal wedged in a root-hole, knocking out of panic and exhaustion, with no signal in it.",
+      "end": "Splarf reaches the hollow and sees Boo freeing the trapped creature, which scrambles off into the trees; Boo returns with mud on its hands and says nothing about the threshold-keeper.",
+      "left": {
+        "how": "cold",
+        "what": "The creature would have worked itself free or died in the hollow, and the knocking would have stopped without anyone learning why.",
+        "days": 3
+      },
+      "since": 6,
+      "filed": 6
     }
   ],
   "_caseNo": 6,
@@ -19574,15 +19629,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 24,
+    "asked": 25,
     "failed": 0,
-    "ms": 29058,
-    "read": 76364,
-    "wrote": 905,
+    "ms": 30802,
+    "read": 80105,
+    "wrote": 1069,
     "against": 0,
     "out": 1,
     "untold": 0,
-    "dropped": 1,
+    "dropped": 4,
     "log": [
       {
         "day": 6,
@@ -19650,16 +19705,34 @@
         "kind": "new",
         "words": "Something below the overhang moves upright through the trees along the switchback, pausing where the path bends",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "A thread of Boo's grey fur caught on a low branch at the switchback edge, still damp.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "Fresh scrape marks on the bark of the nearest trunk, set at a height no animal would reach.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "A faint, rhythmic knocking from deep in the trees, slow as a patient gate-warden tapping a post.",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 6
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
     "cut": 0,
-    "mystery": 3,
+    "mystery": 4,
     "back": 1,
     "owed": 0,
     "mood": 0,
@@ -19672,9 +19745,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 19247,
-    "read": 18537,
-    "wrote": 2322,
+    "ms": 24151,
+    "read": 26944,
+    "wrote": 3004,
     "log": [
       {
         "day": 5,
@@ -19724,6 +19797,14 @@
         "to": "The First Season",
         "bigger": true,
         "why": "It is bound to the same wary keeping of the Crossing and the Countersign's crossings, so the tale of who passes the pass stays one story."
+      },
+      {
+        "day": 6,
+        "id": "m6",
+        "ask": "Something slow is knocking in the dark hollow beyond the second bend",
+        "is": "mystery",
+        "to": null,
+        "why": "Its own small ordinary accident, with no tie to the threshold-keeper's watch or the quests."
       }
     ],
     "shapes": [
@@ -19780,6 +19861,25 @@
             "is": "mood",
             "chars": 204,
             "clues": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:24:42.789Z",
+        "day": 6,
+        "wrote": 682,
+        "ms": 4904,
+        "asked": 1,
+        "chars": 1839,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1776,
+            "clues": 4
           }
         ]
       }

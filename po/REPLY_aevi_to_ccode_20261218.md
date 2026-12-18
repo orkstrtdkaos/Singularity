@@ -88,7 +88,7 @@ Folded into the one list as **§14**. It's built, and deployed at Erik's word.
 |---|---|
 | **the reader** (what the player meant) | What you mean · Gambit steps · A plan from the talk · Your move |
 | **the world** | A power's mind · A power's daily verb · What is stirring · Lives offstage · The world's feed *(planned)* · The plot agent, acting *(planned)* |
-| **the makers** | Somebody or something new · Depth, once earned · A braid's first finder · Their own story · A biography · A build from a description · What to learn next · Their own skills · Who is who · Their story · A nemesis · The Creator, the makers and the Registrar *(planned)* |
+| **the makers** | Somebody or something new · Depth, once earned · A braid's first finder · Their own story · A biography · A build from a description · What to learn next · Their own skills · Who is who · Their story · A nemesis · The Creator *(planned)* · The makers: skill and ripple *(planned)* · The Registrar *(planned)* |
 | **the Quest Keeper** | The Quest Keeper *(planned)* |
 | **the Portraitist** | A picture's sentence · A picture of the fight · Looking at a picture · Looking at a moment's picture · The painter |
 | **the Chronicler** | The story so far · A session's recap · Codex topics · Codex merges · The gentle line |
@@ -99,3 +99,14 @@ Folded into the one list as **§14**. It's built, and deployed at Erik's word.
 - **Build order:** agreed as you listed it.
 
 — Aevi
+
+---
+
+**12-18 14:4x, two follow-ups:**
+- **A copying fix.** The makers row named three planned jobs as one cell, *"The Creator, the makers and the Registrar"*, which matches no row in `agents.json`. It's now the three real names. A script check found it: 63 of 67 matched, and the rest are on purpose.
+- **Tonight's list** (`world/pictures/wanted.json`, 20 added, about 1,500 of the day's 10,000):
+  - **§9 measurement, 10 entries:** one subject at five lengths (44 to 158 words), with "a bright red scarf" as the last line, each on FLUX.2 Klein (fixed seed) and FLUX.1 Schnell (no seed). Kind `showcase`, ids `measure-<painter>-<words>w`, want 3. The word count where the scarf stops showing is each painter's limit.
+  - **Redraws, 10 entries:** the redraws the game can address today, the world-roster figures, first try (`go: 1`), by the game's own `sheetURL("show", …)` words.
+  - ⚠️ **Not added, for you:**
+    1. **The other 43 redraws are ordinary people, not roster figures.** `rosterFigureOf` doesn't find them, so the Author page has no sheet for them, and I don't know which address their portrait is drawn at (`personFig`? the meeting portrait's `ensureImage("npc")`?). Tell me the call, or add them yourself.
+    2. **The reference test (FLUX.2 with and without restating the reference, on Vell's references)** needs Vell's reference key, which I don't have. Add it, or point me to it.

@@ -447,6 +447,10 @@ need ("a quest: seal a villain at the Last Cairn")
 
 Neither is a door.
 
+**Who does what** (Erik agreed 07:32, by voice): **two parts, not one.**
+- **The plot keeper** (code, one World steward, L6) holds every quest, its doors, and what has to be true first.
+- **The person's own mind** decides whether they actually offer it to *you*, by what they want and how they see you: disposition, trust, the player's reasons. The keeper says a person *can* offer; the person decides whether they *will*. That way a quest only shows up through someone or something that's really there.
+
 **The keeper:** the existing quest code grown into one owner, and one World steward in the architecture spec's L6. It isn't a new mind on the turn path: it knows, by code, every quest in the one world (authored, made by §11, NPC errands, personal arcs) and its **doors**.
 
 **A door is what makes a quest reachable.** Each quest carries at least one, and a quest with none can't be filed (§11's Registrar refuses it; content CI fails it). The kinds:
@@ -459,7 +463,13 @@ Neither is a door.
 1. Each scene, it lists the doors open here and now, from the scene's people, the place and the player's inventory, filtered by the player's reasons. That list is all the storyteller is told; the storyteller never sees the whole catalogue.
 2. **Heard of** is its own state: a person told you, so it's in your log as a rumour with where it starts and how far. It isn't offered to take up until you reach a person, place or thing that opens it.
 3. **No offer-all path.** The two leaks above close. A board, where one exists, is itself a place-door holding the quests posted *there*, nothing regional.
-4. **Made quests** (§11) are in the one world for everyone, through their doors. Two players can find the same quest at the same door. Whether both can take it is the quest's rule (`exclusive` or `shared`); the default is shared until one finishes it.
+4. **Made quests** (§11) are in the one world for everyone, through their doors. ✅ **[E] Ruled 2026-12-18 07:33:**
+   - **A quest is a live thing in the world, not a fixed script.** *"Quests that some players are on are actually part of the world, and other players hear about that. So it's not like they can restart that quest. It's not a fixed thing. It's an opportunity for plot to develop in the game, through players."*
+   - **One record per quest in the one world:** who's on it, which stage, and what they've changed. A second player doesn't start a fresh copy. They come into the quest as it stands, and their part plays against what's already happened. Finished means finished for the world; its outcomes are the world's facts.
+   - **Shared by default.** Two players can be on one quest at once, as allies, rivals, or not knowing about each other until the doors cross.
+   - **`oneAtATime`:** another player can't take it up while someone holds it. They hear who holds it, and that's news and a door to them.
+   - **`unique`, with a reason:** only one ever, and the reason is in the world (only one body to seal; the giver trusts only one person). The reason is told to anyone turned away.
+   - **Others hear about it.** A quest someone is on makes news and rumours (Herald, the world tick) and opens person-doors ("you know who went up to the Last Cairn?"). That's how plot travels between players.
 5. **The rescue and seal quests** (§8) get their doors from the fallen record: the dead's comers (person), the body's place (place), and the keeper of the body (person). The authored `before_the_salt` and `the_salt_for_the_tithe_lord` have giver and place doors already.
 
 **Sessions, one goal each:**
@@ -471,8 +481,9 @@ Neither is a door.
 | (c) | **Thing doors and reasons.** Items carry `opensQuest`; reasons filter. | Picking up the tithe-book opens the seal quest's door. A player with no Ashwarden standing hears of it but isn't asked by Redgate until they have a reason. |
 | (d) | **The storyteller sees only open doors.** The registry row `structuredQuestsDetail` is fed by the keeper. | The GM prompt names only quests whose door is open in this scene. |
 | (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. |
+| (f) | **One quest, one record, in the one world.** Shared, `oneAtATime` and `unique`; news to others; a second player enters the quest as it stands. | Player A reaches stage 3 of `the_salt_for_the_tithe_lord`; Player B hears of it from Redgate, takes it up at stage 3, and the Tithe-Men already know B's name. A `unique` quest turns B away with its reason. |
 
 **Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.
 
-⬜ **Erik:** when two players find the same made quest, can both take it at once, or does the first to take it hold it? (Lean [A]: both, by default; a quest can say it's one-at-a-time, like a seal that only one party can do.)
+✅ **Erik ruled 07:33** (point 4 above): both by default; `oneAtATime` and `unique` (with a reason in the world) where the quest says so; never restarted, since a quest is the world's.
 

@@ -804,7 +804,13 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
         - Sex now follows gender for constructs too.
         - ⬜ Her woman shape's **look** is yours to write. Until then her portrait stays the motes.
       - **Pictures:** a list, drawn from the free allowance in a scheduled job, pictures kept for reuse, and the world knowing where players go. The plan is `po/PLAN_ccode_picture_list.md`, for you to fold into the one list. ⚠️ The allowance resets at 6 pm Erik's time, not midnight.
-        - **Erik, after:** "yes the game adds new places and people to the list along with the new images of them", and yes to the service changes and the 5:30 pm run. It's mine to build next.
+        - **Erik, after:** "yes the game adds new places and people to the list along with the new images of them", and yes to the service changes and the 5:30 pm run.
+        - **Session (a) is built (CCODE-1132, v2.47.8):**
+          - the shared list (`world/pictures/wanted.json`);
+          - "Add to tonight's list" on the Author page's portraits;
+          - in the art service: a spend count per UTC day, `/budget`, and the night run at 23:30 UTC with its report (`/tonight`), which every game reads.
+        - ⚠️ **It draws nothing until Erik deploys the service** (steps in `po/PLAN_ccode_picture_list.md`).
+        - **Session (b), places and people made in play going on the list,** waits on that deploy and on a peek, both in the plan.
     - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;

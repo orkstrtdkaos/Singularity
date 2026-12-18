@@ -50388,6 +50388,52 @@ console.log("\n── §766 · the type check is a gate, and a clone with no hoo
     /git\(\["rev-parse", "--git-path", "hooks"\]/.test(K) && /if \(hooksOn\(\) === false\) out\.unshift\("this clone · hooks · /.test(K) && !/from "node:fs"/.test(K));
 }
 
+/* ═════ §767 — THE PICTURE LIST, DRAWN AT THE 5:30 PM RUN (CCODE-1132; Erik 12-18: "For the pictures we should start a list. In one of the scheduled events,
+ *  late night, the turn checks the list and how many free pictures we have left and uses them. We can pick which ones we want through the day.") ═════
+ * The list is shared (`world/pictures/wanted.json`) and holds each picture by its exact address, so the one drawn at night is the one the game finds. The
+ * art service counts what every drawing costs in its UTC day, and at 23:30 UTC (before the free allowance resets) asks for each waiting address as the game
+ * would, most wanted first, while the day has room; it keeps a report (`/tonight`) every game reads, and says what the day spent (`/budget`). */
+console.log("\n── §767 · the picture list, and the 5:30 pm run (CCODE-1132) ──");
+{
+  const P = await import("../engine/picturelist.js"), WK = await import("../worker/src/index.js"), worker = WK.default, app = rd("app.js"), toml = rd("worker/wrangler.toml");
+  const a = P.wantedEntry({ kind: "portrait", id: "x", url: "https://s/prompt/a?seed=1", at: "2026-12-18T01:00", want: 1 }), b = P.wantedEntry({ kind: "portrait", id: "y", url: "https://s/prompt/b?seed=1", at: "2026-12-18T02:00", want: 3 });
+  const a2 = { ...a, url: "https://s/prompt/a2?seed=1", at: "2026-12-18T03:00" }, done = { ...a, done: { day: "2026-12-18" } };
+  check("§767: ⛔ the list merges by key: a drawn one wins, changed words (a new address) asked later win, and the same address asked twice stays the first",
+    P.mergeWanted({ [a.key]: a }, { [a.key]: done })[a.key].done && P.mergeWanted({ [a.key]: a2 }, { [a.key]: a })[a.key].url === a2.url && P.mergeWanted({ [a.key]: { ...a, at: "9" } }, { [a.key]: a })[a.key].at === a.at
+    && P.wantedEntry({ kind: "portrait", id: "x" }) === null);
+  const list = { [a.key]: a, [b.key]: b, z: { ...done, key: "z" } };
+  check("§767: the night run's order: waiting only, the most wanted first, then the oldest", P.tonightOrder(list).map(e => e.id).join() === "y,x");
+  const drawnNow = P.markDrawn(list, { day: "2026-12-18", drawn: [{ url: b.url, ok: true }, { url: a.url, ok: false }] });
+  check("§767: what the service says it drew is marked done, and a try that failed stays waiting; drawn ones go after two weeks",
+    drawnNow.length === 1 && list[b.key].done?.day === "2026-12-18" && !list[a.key].done && P.pruneWanted(list, { today: "2027-01-10" }) === 2 && !list[b.key] && !!list[a.key]);
+  // the service, on a pretend store and painter
+  const store = new Map(), KV = { async get(k) { const v = store.get(k); return v == null ? null : typeof v.value === "string" ? v.value : null; }, async put(k, v, o) { store.set(k, { value: v, metadata: o?.metadata }); },
+    async getWithMetadata(k) { const v = store.get(k); return v ? { value: v.value, metadata: v.metadata } : { value: null, metadata: null }; } };
+  let painted = 0; const AI = { async run() { painted++; return { image: Buffer.from(new Uint8Array(4000).fill(7)).toString("base64") }; } };
+  const env = (o = {}) => ({ PICTURES_KV: KV, AI, DRAW: "game", ALLOWANCE: "10000", MARGIN: "500", ...o });
+  const pic = (w) => `https://singularity-art.orkstrtdkaos.workers.dev/prompt/${encodeURIComponent(`a test picture ${w}`)}?width=1024&height=1024&seed=7&nologo=true&with=flux-2-klein-4b`;
+  const wanted = { wanted: { p1: { key: "p1", url: pic(1), want: 1, at: "1" }, p2: { key: "p2", url: pic(2), want: 3, at: "2" }, p3: { key: "p3", url: pic(3), want: 1, at: "0", done: { day: "x" } } } };
+  const fetchList = async () => ({ ok: true, json: async () => wanted }), now = new Date("2026-12-18T23:30:00Z");
+  const first = await WK.nightRun(env(), { now, fetchList }), budget = await (await worker.fetch(new Request("https://s/budget"), env())).json();
+  check("§767: ⛔ the night run draws the waiting ones, most wanted first, counts each at what the game's table says it costs, and keeps its report for every game",
+    first.drawn.map(d => d.url).join() === [pic(2), pic(1)].join() && first.drawn.every(d => d.ok && d.how === "drawn") && painted === 2 && Math.abs(first.spent - 2 * P.costOfURL(pic(1))) < 0.01
+    && budget.spent === first.spent && budget.left === Math.round((10000 - 500 - first.spent) * 100) / 100 && (await (await worker.fetch(new Request("https://s/tonight"), env())).json()).drawn.length === 2, JSON.stringify({ first, budget }));
+  const again = await WK.nightRun(env(), { now, fetchList });
+  check("§767: …and a picture already kept costs nothing and is not drawn again", painted === 2 && again.drawn.every(d => d.ok && d.how === "kept") && again.spent === first.spent);
+  store.clear(); painted = 0;
+  const tight = await WK.nightRun(env({ ALLOWANCE: "700", MARGIN: "500" }), { now, fetchList });
+  check("§767: ⛔ it stops when the day's allowance, less the margin, is used, and says so", painted === 1 && tight.drawn.length === 1 && /allowance is used/.test(tight.stopped || ""), JSON.stringify(tight));
+  store.clear(); painted = 0;
+  const day = await worker.fetch(new Request(pic(9), { headers: { referer: "https://orkstrtdkaos.github.io/" } }), env()), left = await (await worker.fetch(new Request("https://s/budget"), env())).json();
+  check("§767: a picture the game draws in the day is counted too, so the night uses only what's left", day.ok && painted === 1 && Math.abs(left.spent - P.costOfURL(pic(9))) < 0.01);
+  check("§767: the service runs it at 23:30 UTC, before the allowance resets, and reads the game's own list from the public repo",
+    /\[triggers\]\r?\ncrons = \["30 23 \* \* \*"\]/.test(toml) && /WANTED_URL = "https:\/\/raw\.githubusercontent\.com\/orkstrtdkaos\/Singularity\/main\/world\/pictures\/wanted\.json"/.test(toml)
+    && P.WANTED_FILE === "world/pictures/wanted.json" && /ALLOWANCE = "10000"/.test(toml) && typeof worker.scheduled === "function");
+  check("§767: the Author page can put a portrait on the list, by the address the next Draw would use; and what was drawn comes back as a try to approve",
+    /data-sheet-want="show">Add to tonight's list<\/button>/.test(app) && /url = sheetURL\("show", fig, go, portrait\(\)\);/.test(app) && /sheet: \{ kind: "show", at, go \}/.test(app)
+    && /if \(e\?\.done && e\.sheet\?\.at && \(sheetTries\(\)\[e\.sheet\.at\] \|\| 0\) < e\.sheet\.go\) sheetTries\(e\.sheet\.at, e\.sheet\.go\);/.test(app) && /setTimeout\(\(\) => syncPictureList\(\), 7500\)/.test(app));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

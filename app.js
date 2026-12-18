@@ -129,6 +129,8 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
+import { ART_SERVICE } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
@@ -265,7 +267,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.7";
+const APP_VERSION = "2.47.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1925,8 +1927,15 @@ function sheetsHtml(fig) {
     const at = lookKey(kind, fig.id), go = tries[at] || 0, s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go, from, own: ownFor(at, go) });
     if (!s.words) return "";
     return `<div class="sheet-cell sheet-${kind}"><div class="hint">${SHEET_SAID[kind]}</div>${s.approved ? shot(s.approved, kind, !s.stale ? (s.ownKept ? "Approved, drawn from its own words" : "Approved") : kind === "sheet" ? "In use, but made from an earlier portrait" : "Approved, but the record has changed since") : ""}${s.waits ? shot(s.waits, kind, s.ownWaits ? "Not approved yet: drawn from words changed for this picture" : "Not approved yet") : ""}
-      ${kind === "sheet" && !from ? `<div class="hint">Made from the portrait when you approve it.</div>` : `<div class="sheet-doors">${approveDoors("data-sheet-yes", kind, s)}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>`}</div>`;
+      ${kind === "sheet" && !from ? `<div class="hint">Made from the portrait when you approve it.</div>` : `<div class="sheet-doors">${approveDoors("data-sheet-yes", kind, s)}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button>${kind === "show" ? wantDoor(fig) : ""}</div>`}</div>`;
   }).join("")}</div><div class="hint">Drawn from: ${esc([peopleSaid(fig), fig.look].filter(Boolean).join(": "))}.${esc(changed)}</div><div class="hint sheet-said" role="status"></div></div>`;
+}
+/** CCODE-1132: the Author page's door to the list: a portrait waiting there says so; otherwise it can be put on it. */
+function wantDoor(fig) {
+  const e = _wantedNow?.[`portrait:${fig.id}`];
+  if (!e || e.done) return ` <button class="btn secondary" data-sheet-want="show">Add to tonight's list</button>`;
+  const order = tonightOrder(_wantedNow), at = order.findIndex(x => x.key === e.key) + 1;   // where it stands in tonight's order, the most wanted first
+  return ` <span class="hint">On tonight's list${at ? `, ${at} of ${order.length}` : ""}.</span>`;
 }
 /** The picture service's answer for one sheet: the key it is kept under, or why there is none. */
 async function askSheet(url) {
@@ -1952,6 +1961,13 @@ function wireSheets(root) {
       return why ? { said: `The portrait is kept, but its figure for fights isn't in use yet: ${why}.` } : null;
     };
     // ⛔ §28.1: Draw it and Redraw open the words first
+    // ⛔ CCODE-1132 (Erik, 12-18: "We can pick which ones we want through the day"): the portrait the next Draw would make, by its exact address, onto the
+    //  shared list; the 5:30 pm run draws it if the day's allowance lasts, and the next time this page is opened it waits here to be approved
+    for (const b of box.querySelectorAll("[data-sheet-want]")) b.onclick = () => doing(b, "Putting it on tonight's list…", async () => {
+      const at = lookKey("show", fig.id), go = (sheetTries()[at] || 0) + 1, url = sheetURL("show", fig, go, portrait());
+      const why = await wantPicture(wantedEntry({ kind: "portrait", id: fig.id, url, why: "picked on the Author page", by: character?.playerKey || getPlayerKey(), at: new Date().toISOString(), want: 2, sheet: { kind: "show", at, go } }));
+      return why || { said: `On tonight's list. It's drawn at the 5:30 pm run if the day's free pictures last (it costs about ${Math.round(costOfURL(url))} of the day's 10,000), and then it waits here to be approved.` };
+    });
     for (const b of box.querySelectorAll("[data-sheet-draw]")) b.onclick = () => { const kind = b.dataset.sheetDraw, at = lookKey(kind, fig.id); openWords(b.closest(".sheet-cell"), kind, fig, at, (words) => doing(b, "Drawing…", async () => {
       const why = await drawSheetTry({ kind, fig, at, words, urlFor: (f, go) => sheetURL(kind, f, go, portrait()) });
       return why ? tooBig(why) : null;
@@ -9416,6 +9432,30 @@ async function syncFallen({ now = false } = {}) {
   } catch (err) { console.warn("[fallen] the one world's fallen were not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _fallenSyncing = false; }
 }
+/* ═════ ⛔ CCODE-1132 (Erik, 12-18) — THE PICTURE LIST: shared (`world/pictures/wanted.json`), drawn at the art service's 5:30 pm run. Once a day this reads what
+ *  the run drew (`/tonight`), marks those done for everyone, and turns an Author-page pick that was drawn into a try waiting to be approved in this
+ *  browser. Never holds up a beat; with sync off, there is no list. ═════ */
+let _wantedNow = {}, _picturesSyncing = false;
+async function wantPicture(entry) {
+  if (!entry) return "Not added: nothing to draw.";
+  if (!syncEnabled()) return "Not added: the list is in the shared world, and sync is off.";
+  try {
+    await pushMergedFile(WANTED_FILE, (fresh) => { const l = mergeWanted({ [entry.key]: entry }, fresh?.wanted || {}); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: new Date().toISOString() }; }, `pictures: ${entry.kind} ${entry.id} wanted`);
+    return null;
+  } catch (err) { return `Not added: ${err?.message || "the shared world could not be reached"}.`; }
+}
+async function syncPictureList() {
+  if (_picturesSyncing || !syncEnabled()) return;
+  _picturesSyncing = true;
+  try {
+    const tonight = await fetch(`${ART_SERVICE}/tonight`, { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const list = (await fetchRepoJSON(WANTED_FILE).catch(() => null))?.wanted || {}, drawn = markDrawn(list, tonight);
+    for (const e of Object.values(list)) if (e?.done && e.sheet?.at && (sheetTries()[e.sheet.at] || 0) < e.sheet.go) sheetTries(e.sheet.at, e.sheet.go);   // drawn: there to approve
+    if (drawn.length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = fresh?.wanted || {}; markDrawn(l, tonight); pruneWanted(l, { today: tonight?.day || null }); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: new Date().toISOString() }; }, `pictures: ${drawn.length} drawn at the night run`);
+    else _wantedNow = list;
+  } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _picturesSyncing = false; }
+}
 /** CCODE-1128: a fight that killed the player keeps who did it, and writes the fall into the one world at once. */
 function fallenAfterBattle(opp) {
   if (character?.status !== "dead") return;
@@ -9496,7 +9536,8 @@ async function maybeTick() {
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
-  if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
+  if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);
+  if (!_fireTestDry) setTimeout(() => syncPictureList(), 7500);   // CCODE-1132: what last night's run drew   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
   if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });

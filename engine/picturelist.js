@@ -1,0 +1,73 @@
+// engine/picturelist.js — the picture list (CCODE-1132).
+//
+// ⛔ ERIK, 2026-12-18: "For the pictures we should start a list. In one of the scheduled events, late night, the turn checks the list and how many free
+// pictures we have left and uses them. We can pick which ones we want through the day." And, on the plan (po/PLAN_ccode_picture_list.md): yes to the
+// service changes and the 5:30 pm run.
+//
+// THE LIST IS SHARED (`world/pictures/wanted.json`), like the fallen and the power minds. An entry is a picture the game will ask for, BY ITS EXACT
+// ADDRESS, so the one the art service draws at night is the one the game finds the next day, from its store, with nothing drawn twice. The service's
+// scheduled run (worker/src/index.js, 23:30 UTC, before the free allowance resets at midnight UTC, which is 6 pm Erik's time) draws them in order while
+// what is left of the day's allowance lasts, and says what it drew (`/tonight`); every game reads that and marks them done.
+//
+// ⚠️ PURE. No fetch, no storage: app.js does the reading and writing.
+
+export const WANTED_FILE = "world/pictures/wanted.json";
+
+/** One picture wanted: what it is (`kind`: portrait, figure, power, showcase, place, person), whose (`id`), its exact address (`url`), why, who asked
+ *  and when, how much it is wanted (1 to 3), and for an Author-page sheet, the try it becomes once drawn (`sheet: { kind, at, go }`). */
+export function wantedEntry({ kind, id, url, why = "", by = null, at = null, want = 1, sheet = null } = {}) {
+  if (!kind || !id || !url) return null;
+  return { key: `${kind}:${id}`, kind: String(kind), id: String(id), url: String(url), why: String(why || "").slice(0, 160), by, at,
+    want: Math.max(1, Math.min(3, Number(want) || 1)), sheet: sheet && typeof sheet === "object" ? { kind: sheet.kind, at: sheet.at, go: Number(sheet.go) || 1 } : null, done: null };
+}
+
+/** Two games' lists made one, by key: a drawn one wins over a waiting one; for two waiting with different addresses (the words were changed), the
+ *  later asking wins; for the same address, the first asked stays. Pure. */
+export function mergeWanted(mine = {}, theirs = {}) {
+  const out = { ...(theirs || {}) };
+  for (const [k, e] of Object.entries(mine || {})) {
+    const t = out[k];
+    if (!e) continue;
+    if (!t) { out[k] = e; continue; }
+    if (t.done && !e.done) continue;
+    if (e.done && !t.done) { out[k] = e; continue; }
+    if (e.url !== t.url) out[k] = String(e.at || "") > String(t.at || "") ? e : t;
+  }
+  return out;
+}
+
+/** What the night run draws, in order: the waiting ones, the most wanted first, then the oldest asked. Pure. */
+export function tonightOrder(list = {}) {
+  return Object.values(list || {}).filter(e => e && !e.done && e.url).sort((a, b) => (b.want || 1) - (a.want || 1) || String(a.at || "").localeCompare(String(b.at || "")));
+}
+
+/** Marks drawn what the service says it drew (`/tonight`: `{ day, drawn: [{ url, ok }] }`). → the entries that changed. Changes `list`. */
+export function markDrawn(list = {}, tonight = null) {
+  const drawn = new Map((Array.isArray(tonight?.drawn) ? tonight.drawn : []).filter(d => d?.ok && d.url).map(d => [d.url, d]));
+  const changed = [];
+  for (const e of Object.values(list || {})) if (e && !e.done && drawn.has(e.url)) { e.done = { day: tonight.day || null }; changed.push(e); }
+  return changed;
+}
+
+/** Drawn entries older than `keepDays` go, so the list stays a list. The day is a UTC date (YYYY-MM-DD). Changes `list`; → how many went. */
+export function pruneWanted(list = {}, { today = null, keepDays = 14 } = {}) {
+  if (!today) return 0;
+  const cut = new Date(`${today}T00:00:00Z`).getTime() - keepDays * 86400000;
+  let gone = 0;
+  for (const [k, e] of Object.entries(list || {})) if (e?.done?.day && new Date(`${e.done.day}T00:00:00Z`).getTime() < cut) { delete list[k]; gone++; }
+  return gone;
+}
+
+/** ⛔ ABOUT WHAT A PICTURE COSTS, in neurons, from its address: Cloudflare's published rates (Workers AI pricing). FLUX.2 Klein 4B is 26.05 a 512 by 512
+ *  output tile and 5.37 an input tile (each reference is under 512, so one tile); FLUX.1 Schnell is 4.8 a tile and 9.6 a step, at 4 steps; the old
+ *  SDXL path is not published per tile, so it is counted as the dearest. The service keeps its own copy of this table (`costOf`); §767 holds them equal. */
+export function costOfURL(url) {
+  let u; try { u = new URL(url, "https://x/"); } catch { return 0; }
+  const w = Math.max(256, Math.min(1024, Number(u.searchParams.get("width")) || 1024)), h = Math.max(256, Math.min(1024, Number(u.searchParams.get("height")) || 320));
+  const tiles = Math.ceil(w / 512) * Math.ceil(h / 512), refs = u.searchParams.getAll("ref").filter(Boolean).length;
+  const flux2 = u.searchParams.get("with");
+  if (flux2 === "flux-2-klein-4b") return Math.round((tiles * 26.05 + refs * 5.37) * 100) / 100;
+  if (flux2 === "flux-2-klein-9b") return Math.round((1363.64 + refs * 181.82) * 100) / 100;
+  if (refs) return 600;
+  return Math.round((tiles * 4.8 + 4 * 9.6) * 100) / 100;
+}

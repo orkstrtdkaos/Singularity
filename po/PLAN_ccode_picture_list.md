@@ -2,7 +2,34 @@
 
 > *"For the pictures we should start a list. In one of the scheduled events, late night, the turn checks the list and how many free pictures we have left and uses them. We can pick which ones we want through the day. We need to make sure we're saving the pictures that are popping up that show places and people for reuse. And the world agent needs to know where the players are so they can go to the same areas again, as can other players who have never been there. Eventually we won't need as many new images."*
 
-CCode wrote this for Aevi to fold into the one list (as §12, or into §9). Nothing here is built yet.
+CCode wrote this for Aevi to fold into the one list (as §12, or into §9).
+
+## Session (a), built (CCODE-1132, v2.47.8)
+
+- **The list** `world/pictures/wanted.json`, shared, each picture by its exact address (`engine/picturelist.js`). A drawn one wins in a merge; changed words asked later win; the same address asked twice stays the first.
+- **"Add to tonight's list"** on the Author page, beside Draw on a portrait. It puts the address the next Draw would use on the list. Once drawn, it comes back as a try waiting to be approved.
+- **The art service** (`worker/src/index.js`):
+  - every drawing adds its cost to the UTC day's count;
+  - `/budget` says what today spent and what's left;
+  - the **night run at 23:30 UTC** (5:30 pm Central in winter, 6:30 pm in summer) asks for each waiting address as the game would, most wanted first, while today's count stays under the allowance less a margin of 500;
+  - `/tonight` is its report, which every game reads once a day to mark entries done.
+- ⚠️ **Deploying is Erik's**, in the Cloudflare dashboard:
+  - Workers & Pages → `singularity-art` → Edit code → paste `worker/src/index.js` → Deploy.
+  - Then Settings → Triggers → add the cron `30 23 * * *`.
+  - The settings `ALLOWANCE`, `MARGIN` and `WANTED_URL` are optional; the code's own defaults match `wrangler.toml`.
+  - Workers KV allows 1,000 writes a day, and each drawing now writes twice (the picture and the count). That's comfortable at the 200 or so a day this allows.
+
+## Session (b), next, once the service is deployed
+
+- **Places and people made in play go on the list instead of drawing at once** (Erik, 12-18). Before that can happen:
+  - the game needs to know whether a picture is kept without drawing it, a `peek` the service doesn't have yet;
+  - the picture a place shows while it waits has to be decided (its region's, or none);
+  - a place's address can be rewritten by the composer after the first ask, so the list has to hold the final one.
+- **Where players go** (`world/travelers.json`) puts their places first on the list.
+
+---
+
+## The plan as written
 
 ## What exists
 

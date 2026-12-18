@@ -49,8 +49,27 @@ const REF_MAX = 512, REF_FIT = 504, FLUX2_MIN = 256, FLUX2_MAX = 1024;
  *  tap. Set the `DRAW` var to "anyone" to open it, "off" to close it entirely. */
 const GAME_ORIGINS = ["orkstrtdkaos.github.io", "localhost", "127.0.0.1"];
 
-export default {
+/* ═════ ⛔ CCODE-1132 (Erik, 12-18: "In one of the scheduled events, late night, the turn checks the list and how many free pictures we have left and uses
+ *  them"; yes to the 5:30 pm run) — THE NIGHT RUN AND WHAT A DAY HAS SPENT. Every drawing adds what it cost to the day's count (a UTC day: the free
+ *  allowance resets at 00:00 UTC). At 23:30 UTC the scheduled run reads the game's list (`world/pictures/wanted.json`, public, read-only) and asks for each
+ *  waiting address exactly as the game would, most wanted first, while the day's count stays under the allowance with a margin; what it drew is kept
+ *  where the game reads it (`/tonight`). `/budget` says what today has spent. Nothing here draws anything the game itself could not ask for. ═════ */
+const WANTED_URL = "https://raw.githubusercontent.com/orkstrtdkaos/Singularity/main/world/pictures/wanted.json";
+const worker = {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/budget") return said(await budgetOf(env));
+    if (request.method === "GET" && url.pathname === "/tonight") return said(JSON.parse((await ledgerGet(env, "tonight:last")) || "{}"));
+    const res = await worker.answer(request, env);
+    const how = res.headers.get("x-picture") || "";
+    if (how === "drawn" || how === "drawn-from") await spend(env, costOf(url));
+    return res;
+  },
+  async scheduled(event, env, ctx) {
+    const run = nightRun(env);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(run); else await run;
+  },
+  async answer(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
     if (request.method !== "GET" && request.method !== "HEAD") return refuse(405, "this address answers GET");
@@ -187,6 +206,61 @@ export default {
     }
   },
 };
+export default worker;
+
+/** What a picture costs, in neurons, from its address: Cloudflare's published rates. The game keeps the same table (`costOfURL` in engine/picturelist.js). */
+function costOf(url) {
+  const u = typeof url === "string" ? new URL(url, "https://x/") : url;
+  const w = Math.max(256, Math.min(1024, Number(u.searchParams.get("width")) || 1024)), h = Math.max(256, Math.min(1024, Number(u.searchParams.get("height")) || 320));
+  const tiles = Math.ceil(w / 512) * Math.ceil(h / 512), refs = u.searchParams.getAll("ref").filter(Boolean).length, flux2 = u.searchParams.get("with");
+  if (flux2 === "flux-2-klein-4b") return Math.round((tiles * 26.05 + refs * 5.37) * 100) / 100;
+  if (flux2 === "flux-2-klein-9b") return Math.round((1363.64 + refs * 181.82) * 100) / 100;
+  if (refs) return 600;
+  return Math.round((tiles * 4.8 + 4 * 9.6) * 100) / 100;
+}
+/** The day's count and the night's report live beside the pictures: in KV when it is bound, else in R2. */
+async function ledgerGet(env, key) {
+  if (env.PICTURES_KV && typeof env.PICTURES_KV.get === "function") return env.PICTURES_KV.get(`ledger:${key}`);
+  if (env.PICTURES && typeof env.PICTURES.get === "function") { const o = await env.PICTURES.get(`ledger/${key}`); return o ? o.text() : null; }
+  return null;
+}
+async function ledgerPut(env, key, text) {
+  if (env.PICTURES_KV && typeof env.PICTURES_KV.put === "function") return env.PICTURES_KV.put(`ledger:${key}`, text);
+  if (env.PICTURES && typeof env.PICTURES.put === "function") return env.PICTURES.put(`ledger/${key}`, text);
+}
+const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
+async function spentOn(env, day) { return Number(await ledgerGet(env, `spend:${day}`)) || 0; }
+/** ⚠️ An estimate, from the published rates, and the count is not atomic: two drawings at the same moment can count once. The margin covers it. */
+async function spend(env, cost) { try { const day = utcDay(); await ledgerPut(env, `spend:${day}`, String(Math.round(((await spentOn(env, day)) + Number(cost || 0)) * 100) / 100)); } catch { /* a count is never worth a picture */ } }
+async function budgetOf(env, day = utcDay()) {
+  const allowance = Number(env.ALLOWANCE) || 10000, margin = Number(env.MARGIN) || 500, spent = await spentOn(env, day);
+  return { day, spent, allowance, margin, left: Math.max(0, Math.round((allowance - margin - spent) * 100) / 100) };
+}
+const said = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "no-store", ...cors() } });
+/** ⛔ THE NIGHT RUN: the list's waiting addresses, most wanted first then oldest, each asked for as the game asks (so a picture already kept costs
+ *  nothing and is not drawn again), while today's count plus the next one's cost stays under the allowance less the margin. → the report it keeps. */
+export async function nightRun(env, { now = new Date(), fetchList = null } = {}) {
+  const day = utcDay(now), b = await budgetOf(env, day), out = { day, at: now.toISOString(), drawn: [], stopped: null };
+  let list = null;
+  try { const r = await (fetchList || fetch)(env.WANTED_URL || WANTED_URL); list = r && r.ok ? await r.json() : null; } catch { list = null; }
+  const waiting = Object.values(list?.wanted || {}).filter(e => e && !e.done && typeof e.url === "string")
+    .sort((a, c) => (c.want || 1) - (a.want || 1) || String(a.at || "").localeCompare(String(c.at || "")));
+  let spent = b.spent;
+  for (const e of waiting) {
+    let u; try { u = new URL(e.url); } catch { continue; }
+    if (!u.pathname.startsWith("/prompt/")) continue;
+    const cost = costOf(u);
+    if (spent + cost > b.allowance - b.margin) { out.stopped = `the day's allowance is used: ${Math.round(spent)} of ${b.allowance}`; break; }
+    const res = await worker.fetch(new Request(`https://night.run${u.pathname}${u.search}`, { headers: { referer: `https://${GAME_ORIGINS[0]}/` } }), env);
+    const how = res.headers.get("x-picture") || "";
+    if (how === "drawn" || how === "drawn-from") spent += cost;
+    out.drawn.push({ url: e.url, key: res.headers.get("x-picture-key") || null, ok: res.ok, how: how || null, why: res.ok ? null : (await res.text()).trim().slice(0, 160) });
+    if (out.drawn.length >= 400) break;
+  }
+  out.spent = Math.round(spent * 100) / 100;
+  await ledgerPut(env, "tonight:last", JSON.stringify(out));
+  return out;
+}
 
 /** ⛔ CCODE-834 — ONE DRAWING WITH FLUX.2, kept under its key. The body is the documented one: a form with the words, the size, the seed and the
  *  numbered pictures (`input_image_0` … `input_image_3`), handed over as a stream with its own content type. */

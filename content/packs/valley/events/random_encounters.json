@@ -10,6 +10,11 @@
   "chase",
   "fight"
  ],
+ "newcomers": {
+   "note": "CCODE-1149 (Erik, 12-18, yes to real health for beasts and road foes, with new characters kept to what they can stand up to). Below level `under`, no fight above `threat` comes for a character or is offered. Measured alone: level 1 and up win 85 in 100 or better at 28; at 36, levels 1 and 2 win a quarter to a half, and level 4 wins 90.",
+   "under": 4,
+   "threat": 28
+ },
  "groupBoldness": {
    "note": "CCODE-876 (Erik, S19: no stat scaling; a lone foe is less likely to attack a group, and a group draws what can threaten its size). A foe weighs the whole group: you plus everyone here and able beside you, each at the power of their own fight sheet. Under canWinAt of that power (0.8 is the even rung), it comes (ratio / canWinAt) ^ exponent as often, never under floor; at or over it, as often as ever. Alone, nothing changes.",
    "canWinAt": 0.8,

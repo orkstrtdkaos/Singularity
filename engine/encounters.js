@@ -933,7 +933,7 @@ function yieldShare(raw) {
 }
 /** An offer made before CCODE-1146 and still standing in a save, brought to the same scale. Pure. */
 export function onLiveScale(def) {
-  if (def?.type !== "duel" || !String(def.id || "").startsWith("gm-") || !(Number(def.opponent?.health) <= 8) || def.opponent.opponentHealthOverride != null) return def;
+  if (def?.type !== "duel" || !/^(?:gm|re)-/.test(String(def.id || "")) || !(Number(def.opponent?.health) <= 8) || def.opponent.opponentHealthOverride != null) return def;
   const { health, yieldAt, ...rest } = def.opponent; return { ...def, opponent: { ...rest, yieldAtFraction: rest.yieldAtFraction ?? yieldShare(def) } };
 }
 export function sanitizeNewEncounter(raw) {

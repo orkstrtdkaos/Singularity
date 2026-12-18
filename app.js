@@ -227,7 +227,7 @@ import { noteHeard, noteParty, unheardOf, unheardBeat, partyBondOf, playerCalled
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
 import { locationAffinity, affinityReceipt } from "./engine/affinities.js";
-import { rollTrigger, pickEncounter, buildOffer, rollNarrativeTime, classifyNarrativeKind, canIncapacitate, resolvePacing, beatHours, deriveDangerLevel, eligibleEncountersFor, generatedCreatureEncounters, synthesizeDuelDef, synthesizeChallengeDef, synthesizeStandoffDef, synthesizePuzzleDef, foundLevelCapFor, dangerOf, knowsStoryRule, learnStoryRule } from "./engine/random_encounters.js"; // SNG-225: mint/backfill a real dangerLevel so the encounter pool isn't starved; SNG-231: eligibleEncountersFor = the offerable pool the GM can invite
+import { rollTrigger, pickEncounter, buildOffer, rollNarrativeTime, classifyNarrativeKind, canIncapacitate, resolvePacing, beatHours, deriveDangerLevel, eligibleEncountersFor, tooMuchFor, generatedCreatureEncounters, synthesizeDuelDef, synthesizeChallengeDef, synthesizeStandoffDef, synthesizePuzzleDef, foundLevelCapFor, dangerOf, knowsStoryRule, learnStoryRule } from "./engine/random_encounters.js"; // SNG-225: mint/backfill a real dangerLevel so the encounter pool isn't starved; SNG-231: eligibleEncountersFor = the offerable pool the GM can invite
 import { renownScore, bandForRenown, challengersForBand, findPrestigeArc, challengerPoolFor, pickChallenger, challengerToDuelEntry, challengeDeedWeight, challengeLossWeight, shouldFireChallenger, challengeCooldown } from "./engine/recurrence.js";
 import { isEventfulTurn, pressureTier, pressureDirective, drivenPressureDirective, roomForAnOffer, roomForATeacherOffer, tenderIntent, roomForAnInvitation, invitationDirective } from "./engine/pacing.js";
 import { ensurePressureQueue, enqueuePressure, pullTopPressure, npcWantPressures, threatAttackPressure, invitationPressures, pressureApplies, nextInvitation, invitationSaid } from "./engine/pressure.js"; // SNG-245: the pressure queue — the world DRIVES
@@ -259,7 +259,7 @@ import { championsFor, resolveChampion, creditChampion, championLine, sendingIsG
 // ⚠️ ONE LINE ON PURPOSE — `import_integrity` reads an import statement per line, and a comment inside the braces hides what follows it.
 import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandNamed, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
 import { groupCapability, loadBearing } from "./engine/group.js";   // CCODE-317/322: what your line covers, and who holds it alone
-import { characterPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
+import { characterPower, groupPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
 import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overWords, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
 
 // CCODE-07: MUST match index.html's `?v=` cache stamp — tests/wiring_audit.mjs fails the build on
@@ -272,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.3";
+const APP_VERSION = "2.49.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7107,6 +7107,7 @@ function listAvailableEncounters() {
   // Hand-authored, curated per-location seeds (a signature ambush at a signature place) — kept.
   const seedLines = (loc.encounterSeeds || []).map(seed => {
     const def = CONTENT.encounters?.[seed.encounterId];
+    if (def?.type === "duel" && tooMuchFor(def.opponent?.threat, character.level, encounterTable()?.newcomers)) return null;   // CCODE-1149
     return def ? `- id "${def.id}" (${def.type}): ${def.name} — ${seed.hint}. Setup: ${def.setup}` : null;
   }).filter(Boolean);
   // SNG-231 §3 (the keystone): ADD the eligible random POOL (SNG-225, danger-gated) + the bestiary (SNG-229
@@ -7116,7 +7117,7 @@ function listAvailableEncounters() {
   const seeded = new Set((loc.encounterSeeds || []).map(s => s.encounterId));
   // CCODE-52: the pool the GM is offered revolves around THIS character's power — the region supplies the cast,
   // the player's power supplies the mean, and a foe they have outgrown drops out unless it is special.
-  const poolLines = eligibleEncountersFor(encounterTable(), loc, { power: groupNow().power, ownerOf: ownerFilterHere(loc?.id) })   // CCODE-876 (S19): what can threaten the GROUP
+  const poolLines = eligibleEncountersFor(encounterTable(), loc, { power: groupNow().power, level: character.level, ownerOf: ownerFilterHere(loc?.id) })   // CCODE-876 (S19): what can threaten the GROUP
     .filter(e => !seeded.has(e.id))                              // don't duplicate a hand-seeded encounter
     .map(e => `- id "${e.id}" (${e.routing}${e.flavor ? "/" + e.flavor : ""}): ${smartClamp(String(e.seed || e.look || e.id), 150)}`);
   const lines = [...seedLines, ...poolLines];
@@ -7174,7 +7175,7 @@ function groupNow() {
       let p = 0; try { p = Number(powerOf(sheetOf(a.record || a))) || 0; } catch { p = 0; }
       if (p > 0) with_.push({ id: a.id, name: a.name, power: p });
     }
-    return { size: 1 + with_.length, solo, power: solo + with_.reduce((s, x) => s + x.power, 0), with: with_ };
+    return { size: 1 + with_.length, solo, power: groupPower(solo, with_.length, CONTENT.rules?.threat || {}), with: with_ };   // CCODE-1149: what they're good for in a fight, as measured, and not the sum of them
   } catch { return { size: 1, solo, power: solo, with: [] }; }
 }
 
@@ -16127,7 +16128,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // fresh NPC) threw. This is the "the duel won't start" fix: before the isolation, an npcUpdates throw aborted
     // applyTurn here, so the invented encounter was never registered and the choice referencing it did nothing.
     let nd = null;
-    applyStep("newEncounter", () => { nd = sanitizeNewEncounter(turn.newEncounter); if (nd) { character.customEncounters = character.customEncounters || {}; character.customEncounters[nd.id] = nd; } });
+    applyStep("newEncounter", () => { nd = sanitizeNewEncounter(turn.newEncounter); if (nd) { const nc = encounterTable()?.newcomers; if (tooMuchFor(nd.opponent.threat, character.level, nc)) nd.opponent.threat = Number(nc?.threat ?? 28);   // CCODE-1149: somebody new meets what they can stand up to
+      character.customEncounters = character.customEncounters || {}; character.customEncounters[nd.id] = nd; } });
     if (nd?.strike && !ask) applyStep("emergencyOps", () => openEmergency(character, { what: `${nd.opponent?.name || nd.name || "Somebody"} came for ${character.name}`, by: nd.opponent?.name || null, stake: { kind: "health" }, fight: true, from: "strike" }, { day: readClock(character.clock).day }));   // ⛔ CCODE-996: a strike is an emergency
     // CCODE-19: registering the def is necessary but NOT sufficient — a fight only STARTS when a choice carries
     // its encounterId (onChoice path A, ~4368). The GM invents the def yet rarely wires a matching choice, so the
@@ -18115,7 +18117,7 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
   const table = encounterTable();
   if (!table) return false;
   const entry = typeof entryOrFlavor === "string"
-    ? pickEncounter(table, hereNow(), Math.random, { flavor: entryOrFlavor, ignoreDanger: dev, arcBias: encounterBias(arcEffectsNow()), group: groupNow() })
+    ? pickEncounter(table, hereNow(), Math.random, { flavor: entryOrFlavor, ignoreDanger: dev, arcBias: encounterBias(arcEffectsNow()), group: groupNow(), level: character.level })
     : entryOrFlavor;
   if (!entry) { if (dev) renderPlay(character.activeScene?.lastTurn || null, { aside: `No ${entryOrFlavor} encounter fits here.` }); return false; }
   const offer = buildOffer(entry, character, fullCatalog(), CONTENT.rules, { aggressor });
@@ -18189,7 +18191,7 @@ async function maybeRandomEncounter(trigger, news = [], { onFire = null } = {}) 
   const challenger = challengerOfferFor(trigger, pace.mult);
   if (challenger) { onFire?.(); return fireEncounter(challenger, { news }); }
   if (!rollTrigger(trigger, hereNow(), table, Math.random, pace.mult)) return false;
-  const entry = pickEncounter(table, hereNow(), Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow() });
+  const entry = pickEncounter(table, hereNow(), Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow(), level: character.level });
   if (!entry) return false;
   onFire?.();
   return fireEncounter(entry, { news });
@@ -18243,7 +18245,7 @@ function maybeNarrativeEncounter(turn, resolution) {
     : kind === "travel" ? rollTrigger("onTravel", loc, table, Math.random, pace.mult)
     : rollNarrativeTime(hoursPassed, loc, table, Math.random, pace.mult);
   if (!fired) return;
-  const entry = pickEncounter(table, loc, Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow() });
+  const entry = pickEncounter(table, loc, Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow(), level: character.level });
   if (!entry) return;
   // SNG-236 fix A: a STRUCTURED pick (duel/challenge → a real fireable def, SNG-231 fire path) is a
   // RECOGNIZABLE encounter — offer it HARD (a framed choice the GM MUST present), not woven invisibly.
@@ -18308,7 +18310,7 @@ function runPressureProducers() {
   // a framed defend-encounter when the queue fires. Rolls on danger × the aggression pref, so a safe place is
   // rarely troubled and a dangerous one often is.
   const loc = hereNow();
-  const pool = (() => { try { return eligibleEncountersFor(encounterTable(), loc, { cap: 8, ownerOf: ownerFilterHere(loc?.id) }); } catch { return []; } })();
+  const pool = (() => { try { return eligibleEncountersFor(encounterTable(), loc, { cap: 8, level: character.level, ownerOf: ownerFilterHere(loc?.id) }); } catch { return []; } })();
   // ⛔ CCODE-410 (Erik: "remove the swarm attack for now") — A PAUSE, NOT A DELETION. This producer re-rolls on every refresh, so
   // removing one swarm would have lasted until the next roll. `threatsPaused` is set for one character by a reconcile step (v65).
   const threat = character.worldState?.threatsPaused ? null

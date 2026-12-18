@@ -38,18 +38,25 @@ Built as CCODE-1147, v2.49.2.
 
 **The prompt.** Your measure is right and I agree with it: 94% cached. The rules cut isn't built or queued as a build. I'll write it up as its own item.
 
-## The one you didn't see, and it's the biggest
+## The one you didn't see, and it was the biggest
 
-**E goes further than the storyteller's fights.** The maker of road fights and beasts writes the same retired health on every foe: **all 212 of them have 4 to 8 health,** whatever their threat. Only the 15 written duels have been real fights.
+**E went further than the storyteller's fights.** The maker of road fights and beasts wrote the same retired health on every foe, so all 88 fights in the table fell in a blow or two. (I first said 212. That was every entry, caches and weather too.) Only the 15 written duels had been real.
 
-I have not changed it. It would make the roads dangerous, and losing can kill. Played out alone, without companions, against foes their own roads offer:
+**Erik, 12-18: "on the real health.. absolutely."** Built as CCODE-1149, v2.49.4:
 
-| Character | Against | Today | With the health their threat implies |
-|---|---|---|---|
-| Cellaceron, level 12 | a chimera, threat 64 | 2 exchanges, always won | 11 exchanges, won 63% |
-| Splarf, level 3 | a tessellith, threat 36 | 3 exchanges, always won | 12 exchanges, won 94% |
-| Usnea, level 6 | threat 40 | 1 exchange, always won | 14 exchanges, won 88% |
-| Loki, 11 · Vell, 13 · Maren, 15 · Silas, 34 | threat 40 | 1 exchange, always won | 6 to 10 exchanges, always won |
-| Brynjar, level 1 | threat 40 | 4 exchanges, won 75% | 8 exchanges, won 25% |
+- **Their threat sets their health,** as for everybody else, and they give in at a share of it.
+- **Somebody new is kept to what they can stand up to.** Below level 4, no fight above threat 28 comes for a character, is offered, or is brought by the storyteller. Alone, everybody from level 1 wins 85 in 100 or better up to 28. At 36, levels 1 and 2 win a quarter to a half.
+- **Your ladder's words are true now.** They were written for a scale where power 55 is an even fight with threat 55. With real health the fight was even at 0.64 of that, so "an even match" was one nobody won. Power is put on that scale, and your words needed no change. Played out over every saved character:
 
-**Erik's call.** Asked in chat, 12-18.
+| The card says | Won | Costs |
+|---|---|---|
+| beneath notice | 100 in 100 | 13% of their health |
+| modest | 96 | 31% |
+| an even match | 49 | 84% |
+| serious | 9 | all of it |
+| dangerous | 0 | all of it |
+
+- **What usually comes is one they should win and will feel:** 0.7 of an even fight. The long tail above it stays.
+- **A group is sized at what it's good for in a fight.** It was everybody's power added up, so Loki and ten companions were sized at 1,238, when he is even with a threat of 70.
+
+⬜ **For you and Erik: companions hardly help in a fight.** Measured over the saves, having one to ten people along makes a character last 1.0 to 1.5 times as long, and for most exactly as long as alone. Erik's S19 says "lone enemies that would be very hard by yourself are now easy because you have help." That isn't so in the numbers, and real health will show it.

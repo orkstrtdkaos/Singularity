@@ -386,7 +386,16 @@ export function classifyNarrativeKind({ intentTags = [], why = "", hoursPassed =
  *  synthesize a real def, incl. the SNG-229 beast_ duels) are offerable by id; loose narrative/opposed rows have
  *  no def to start, so they stay ambient narration (not offered). Weight-ordered + capped so the prompt isn't
  *  flooded. Pure. */
-export function eligibleEncountersFor(table, location, { cap = 8, power = null, rng = Math.random, threatCfg = {}, ownerOf = null } = {}) {
+/** ⛔ CCODE-1149 (Erik, 12-18) — A NEW CHARACTER MEETS WHAT THEY CAN STAND UP TO. Played out alone with real health, everybody from level 1 wins at least 85 in 100 up to threat 28; at 36 a level-1 or -2 character wins a
+ *  quarter to a half, and by level 4 it is 90 again. So below `under`, nothing above `threat` comes for them or is offered. The dials are the table's own (`newcomers`). Pure. */
+export function tooMuchFor(threat, level, cfg = null) {
+  const t = Number(threat) || 0, l = Number(level), under = Number(cfg?.under ?? 4), most = Number(cfg?.threat ?? 28);
+  return Number.isFinite(l) && l > 0 && l < under && t > most;
+}
+/** What a table's foe would be in a fight: a duel with no threat written is made at 40. Only a duel can hurt you this way. */
+const duelThreat = (e) => (e?.routing === "duel" ? Math.max(10, Number(typeof e.opponent?.threat === "number" ? e.opponent.threat : 0) || 40) : 0);
+export function eligibleEncountersFor(table, location, { cap = 8, power = null, level = null, rng = Math.random, threatCfg = {}, ownerOf = null } = {}) {
+  if (level != null) table = { ...table, encounters: (table?.encounters || []).filter(e => !tooMuchFor(duelThreat(e), level, table?.newcomers)) };
   // ⚠️ `power` HERE IS THE CHARACTER'S LEVEL, not a power record — the word means two things in this
   // codebase and this signature is where they meet. SNG-634's owner check comes in as `ownerOf`.
   const danger = dangerOf(location);
@@ -438,8 +447,8 @@ export function boldnessAgainst(threat, group = null, cfg = {}) {
   return r >= at ? 1 : Math.max(floor, Math.pow(r / at, k));
 }
 
-export function pickEncounter(table, location, rng = Math.random, { flavor = null, ignoreDanger = false, arcBias = null, group = null } = {}) {
-  let pool = (table?.encounters || []).filter(e => isEligible(e, location, { ignoreDanger }));
+export function pickEncounter(table, location, rng = Math.random, { flavor = null, ignoreDanger = false, arcBias = null, group = null, level = null } = {}) {
+  let pool = (table?.encounters || []).filter(e => isEligible(e, location, { ignoreDanger }) && (ignoreDanger || level == null || !tooMuchFor(duelThreat(e), level, table?.newcomers)));
   if (flavor) pool = pool.filter(e => e.flavor === flavor);
   if (!pool.length) return null;
   const danger = dangerOf(location);
@@ -490,8 +499,9 @@ export function synthesizeDuelDef(entry) {
   // ✅ SNG-249 (Erik): "the CEILINGS are gone". The sheet dropped its cap; this builder still clamped threat to 70, so every
   // synthesized DUEL foe was level 35 or below — the world's upper tail existed on the sheet and not on the road to it.
   const threat = Math.max(10, o.threat | 0 || 40);
-  const health = Math.max(3, Math.min(8, 3 + Math.round(threat / 15)));
-  const yieldAt = Math.max(0, Math.min(health - 1, Math.round(health * (o.yieldAt || 0.2))));
+  // ⛔ CCODE-1149 (Erik, 12-18: "on the real health.. absolutely"): NO HEALTH OF ITS OWN. Every beast and road foe had 3 to 8, the scale retired on 09-05, and the sheet took it over the level's, so all 88 of them fell in a
+  // blow or two whatever their threat. The threat says how much they can take, as for everybody else, and they give in at a share of it.
+  const share = Number(o.yieldAt) > 0 && Number(o.yieldAt) < 1 ? Math.min(0.9, Number(o.yieldAt)) : 0.2;
   return {
     schemaVersion: 1, id: "re-" + entry.id, type: "duel", name: titleFromFlavor(entry),
     // CCODE-23: carry the CREATURE's tier/minDanger so the SNG-230 finisher/collapse is judged by the FOE, not
@@ -510,13 +520,13 @@ export function synthesizeDuelDef(entry) {
     // SNG-138: a prestige-challenge entry carries these so the resolved duel can feed renown (harmless when absent)
     _challengeBand: entry._challengeBand || undefined, _challenger: entry._challenger || undefined,
     opponent: {
-      name: o.name || "the aggressor", health, threat, yieldAt,
+      name: o.name || "the aggressor", threat, yieldAtFraction: share,
       fleeDifficulty: Math.max(0, Math.min(30, o.fleeDifficulty | 0 || 15)),
       spectrum: o.spectrum || { violence_peace: -0.3, chaos_order: -0.3 },
       tacticTags: (o.tacticTags || ["press-in", "circle", "feint"]).slice(0, 4),
       notes: "Fights for gain or ground, not to kill — yields when badly hurt, honors a yield."
     },
-    stakes: "Losing means waking bruised and lighter, not dead. Victory or a clean break keeps everything."
+    stakes: "Losing can mean waking bruised and lighter, or left where you fell; now and then it is the end of you. Victory or a clean break keeps everything."
   };
 }
 

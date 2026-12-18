@@ -24,7 +24,10 @@ const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
  *  from what the character actually IS — their sharpest attribute, their breadth, and the depth of their craft —
  *  not from their XP total. Two level-6 characters who built differently are different threats to take on, and the
  *  readout should say so. Returns a number on the THREAT scale, so power 55 ≈ an even fight with a threat-55 foe.
+ *  ⛔ CCODE-1149 (Erik, 12-18, on real health: "absolutely"): AND IT IS ONE NOW. With foes at their true health the fight was even at 0.64 of the old sum (seventeen characters, level 1 to 34, played out alone), so "an even match"
+ *  was one nobody won. `EVEN_AT` puts the sum on the scale its name promised, and every rung written for the ladder came true: modest is won 85 in 100 or better, even is a coin, dangerous is lost.
  *  Pure; every weight is a content dial. */
+export const EVEN_AT = 0.6;
 export function characterPower(character = {}, cfg = {}) {
   const w = cfg.powerWeights || {};
   const attrs = Object.values(character.attributes || {}).map(num).filter(n => n > 0);
@@ -38,7 +41,13 @@ export function characterPower(character = {}, cfg = {}) {
     + attrRest * (w.attributeBreadth ?? 1.5)
     + tierPeak * (w.craftPeak ?? 6)
     + tierRest * (w.craftDepth ?? 2);
-  return Math.max(cfg.powerFloor ?? 8, Math.round(raw));
+  return Math.max(cfg.powerFloor ?? 8, Math.round(raw * (cfg.evenAt ?? EVEN_AT)));
+}
+
+/** ⛔ CCODE-1149: WHAT A GROUP IS GOOD FOR IN A FIGHT, on the same scale. It was the sum of everybody's power, so Loki and ten companions were sized at 1,238 when he is even with a threat of 70. Played out, the others add to a
+ *  blow and little to how long you last (1.0 to 1.5 times, for one to ten of them). Each counts a tenth of you, up to half again. Pure. */
+export function groupPower(solo, others = 0, cfg = {}) {
+  return Math.round(num(solo) * (1 + Math.min(cfg.groupMost ?? 0.5, Math.max(0, num(others)) * (cfg.groupEach ?? 0.1))));
 }
 
 // ---------- the band: how this foe reads AGAINST YOU ----------
@@ -107,7 +116,8 @@ export function isRelevantThreat(power, threat, { special = false, cfg = {} } = 
  *  epic villain taking an interest to be a thing that HAPPENS. Pure. */
 export function sampleThreat(power, rng = Math.random, cfg = {}) {
   const p = Math.max(1, num(power));
-  const spread = cfg.spreadRatio ?? 0.45;          // the body: power × (1 ± spread)
+  const mean = cfg.meanRatio ?? 0.7;               // CCODE-1149: what usually comes is one you should win and will feel; an even match is a coin, and falling can be the end
+  const spread = cfg.spreadRatio ?? 0.45;          // the body: mean × power × (1 ± spread)
   const tailChance = cfg.upperTailChance ?? 0.12;  // how often the world sends something above your weight
   const tailMin = cfg.upperTailMinRatio ?? 1.4, tailMax = cfg.upperTailMaxRatio ?? 3.2;
   const floor = cfg.relevanceFloorRatio ?? 0.35;
@@ -117,7 +127,7 @@ export function sampleThreat(power, rng = Math.random, cfg = {}) {
     return { threat: Math.round(p * t), tail: "upper", ratio: Math.round(t * 100) / 100 };
   }
   const bell = (rng() + rng()) / 2;                 // 0..1, centred on 0.5
-  const ratio = clamp(1 + (bell - 0.5) * 2 * spread, floor, 1 + spread);
+  const ratio = clamp(mean * (1 + (bell - 0.5) * 2 * spread), floor, mean * (1 + spread));
   return { threat: Math.round(p * ratio), tail: null, ratio: Math.round(ratio * 100) / 100 };
 }
 

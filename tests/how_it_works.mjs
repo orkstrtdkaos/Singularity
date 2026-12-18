@@ -7018,8 +7018,8 @@ console.log("\n── §71 · the harness drives the production path (engine/bat
   const pc71 = RG71.characterFromPerson(pell71, { catalog: C71.abilities, cfg: cfg71, day: 1 });
   const old71 = sdd71({ id: "x", flavor: "fight", seed: "", opponent: BT71.personOpponentFor(veth71, { catalog: C71.abilities, cfg: cfg71, day: 1 }) });
   const { def: def71, oppSheet: os71, state: st71 } = BT71.duelFromTarget(pc71, { id: "veth-ondra", name: veth71.name }, { catalog: C71.abilities, npcs: C71.npcs, cfg: cfg71, day: 1, sb: sb71, here: null });
-  check("§71: ⛔ `synthesizeDuelDef` alone DROPS a person — a handful of health and no crafts (the defect, kept measurable)",
-    old71.opponent.health <= 8 && !(old71.opponent.skills || []).length, JSON.stringify({ health: old71.opponent.health, skills: (old71.opponent.skills || []).length }));
+  check("§71: ⛔ `synthesizeDuelDef` alone DROPS a person — no health and no crafts of theirs (the defect, kept measurable)",
+    old71.opponent.health === undefined && !(old71.opponent.skills || []).length, JSON.stringify({ health: old71.opponent.health, skills: (old71.opponent.skills || []).length }));
   check("§71: ⛔ …`duelFromTarget` keeps the body on the def — Veth enters play at her own health, level and kit, and the sheet is AUTHORED",
     def71.opponent.health === os71.health && def71.opponent.health > 100 && (def71.opponent.skills || []).length >= 30 && def71.opponent.level === 33 && os71.authored === true && st71.opponentHealth === def71.opponent.health && st71.mode === "skill_battle",
     JSON.stringify({ h: def71.opponent.health, k: (def71.opponent.skills || []).length, lvl: def71.opponent.level, authored: os71.authored, stH: st71.opponentHealth }));
@@ -44911,10 +44911,10 @@ console.log("\n── §562 · Who comes for a group (CCODE-876) ──");
     alone > 0.2 && withThree < alone / 2);
   const A = rd("app.js");
   check("§562: ⛔ THE GROUP IS EVERYONE HERE AND ABLE, at the power of the sheet a fight would give them, read by the same kit the champions panel uses",
-    /function groupNow\(\) \{/.test(A) && /return \{ size: 1 \+ with_\.length, solo, power: solo \+ with_\.reduce/.test(A)
+    /function groupNow\(\) \{/.test(A) && /return \{ size: 1 \+ with_\.length, solo, power: groupPower\(solo, with_\.length/.test(A)
     && /a\.present === false \|\| a\.canAct === false\) continue;/.test(A) && /const \{ allies, sheetOf, powerOf \} = allyKit\(\);\s*return championsFor\(/.test(A));
   check("§562: …and every door uses it: the three rolls on the road, the pool the GM is offered, and both pre-fight cards",
-    (A.match(/arcBias: encounterBias\(arcEffectsNow\(\)\), group: groupNow\(\) \}\)/g) || []).length === 3
+    (A.match(/arcBias: encounterBias\(arcEffectsNow\(\)\), group: groupNow\(\), level: character\.level \}\)/g) || []).length === 3
     && /eligibleEncountersFor\(encounterTable\(\), loc, \{ power: groupNow\(\)\.power,/.test(A)
     && (A.match(/group: groupNow\(\), forecast: fc880 \}\);   \/\/ CCODE-876: sized against the group/g) || []).length === 2);   /* CCODE-880: and the forecast rides in */
   const { loadContentHeadless: lch562 } = await import("./headless_content.mjs");
@@ -51072,6 +51072,32 @@ console.log("\n── §783 · a player's clock is their own, and the world's is
   const own = who(); own.deeds = [{ description: "Pulled two children from the channel", tags: ["child-rescuer"], weight: 3, communityId: C.locations.millbrook.communityId, day: 3, spread: [] }]; const r0 = () => 0; await W.runWorldTick({ character: own, content: C, currentDay: 33, worldDay: 100, advanceAssignments: null, rng: r0 });
   check("§783: what is theirs still goes by their own days: word of what they did has travelled", own.deeds[0].spread.length === 1 && own.worldState.lastTickDay === 33 && stage(own) === 2);
   check("§783: ⛔ a telling moves the player's clock and never the world's: no turn of the world follows one", !/worldHasItsDays|_toldTick|daysOwed/.test(app) && !("daysOwed" in W) && !/maybeTick\(/.test(app.slice(app.indexOf("\nfunction applyTurn("), app.indexOf("\nfunction applyTurn(") + 90000).split("\n}\n")[0]) && !/maybeTick\(/.test((app.match(/\nasync function runGM\([\s\S]*?\n\}\n/) || [""])[0]));
+}
+
+/* ═════ §784 — BEASTS AND ROAD FOES HAVE REAL HEALTH (CCODE-1149; Erik 12-18) ═════
+ * "on the real health.. absolutely." Every beast and road foe had 3 to 8 health whatever its threat, the scale retired on 09-05, so all 88 fights in the table were over in a blow or two. Their threat sets it
+ * now, as it does for a person and for a foe the storyteller brings (§781). And a character below level 4 meets nothing above threat 28, the last rung everybody wins at least 85 in 100 of. */
+console.log("\n── §784 · beasts and road foes have real health (CCODE-1149) ──");
+{
+  const R = await import("../engine/random_encounters.js"), E = await import("../engine/encounters.js"), B = await import("../engine/battle_turn.js"), fs784 = await import("node:fs");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), table = C.randomEncounters, duels = table.encounters.filter(e => e.routing === "duel"), st0 = C.rules.npcStanding, due = (t) => st0.healthBase + Math.max(1, Math.round(t * 0.5)) * st0.healthPerLevel;
+  const open = (d) => E.startEncounter(d, { oppSheet: E.contestSheetFor(d, { content: C }) }), all = duels.map(e => { const d = R.synthesizeDuelDef(e); return { d, st: open(d) }; });
+  check("§784: ⛔ every fight on the road and every beast has the health its threat makes it, and gives in at a share of it", all.length > 60 && all.every(({ d, st }) => st.opponentHealth === due(d.opponent.threat) && d.opponent.health === undefined && st.opponentYieldAt === Math.round(st.opponentHealth * d.opponent.yieldAtFraction) && st.opponentYieldAt > 0));
+  check("§784: …so a stronger one takes more beating, and a written share or a nonsense one is kept to a share", (() => { const of = (t, y) => open(R.synthesizeDuelDef({ id: "x", opponent: { threat: t, yieldAt: y } })); return of(64).opponentHealth > 2 * of(16).opponentHealth && of(40, 0.5).opponentYieldAt === Math.round(due(40) * 0.5) && of(40, 3).opponentYieldAt === Math.round(due(40) * 0.2); })());
+  const saved = { ...R.synthesizeDuelDef({ id: "beast_chimera", opponent: { threat: 64 } }), opponent: { name: "a chimera", health: 7, threat: 64, yieldAt: 1 } }; check("§784: …an offer already standing in a save is brought to it too", open(saved).opponentHealth === due(64));
+  const at = new URL("./fixtures/saves/", import.meta.url), who = fs784.readdirSync(at).filter(f => /json$/.test(f)).map(f => { const s = JSON.parse(fs784.readFileSync(new URL(f, at), "utf8")); return s.character || s; }).sort((a, b) => a.level - b.level), odds = (c, t) => { const c2 = { ...structuredClone(c), health: c.maxHealth, energy: c.maxEnergy }, d = R.synthesizeDuelDef({ id: "x", opponent: { threat: t, yieldAt: 0.25 } }); return B.forecastFight(c2, d, { content: C, rules: C.rules, sb: C.skillBattle.engine, catalog: C.abilities, oppSheet: E.contestSheetFor(d, { content: C }), runs: 12, maxExchanges: 30 }); };
+  const low = who.filter(c => c.level < 4).map(c => odds(c, table.newcomers.threat)).filter(Boolean), mid = odds(who.find(c => c.level >= 8 && c.level <= 13), 44);
+  check("§784: ⛔ it's a fight now, and the hardest thing a new character can meet is one they win", low.length >= 2 && low.every(f => f.won >= 0.75 && f.exchanges.median >= 4) && mid.exchanges.median >= 5 && mid.won > 0.5);
+  const loc = { id: "x", dangerLevel: 5, tags: [] }, T = { ...table, encounters: [{ id: "big", routing: "duel", flavor: "fight", minDanger: 0, weight: 50, opponent: { threat: 64 } }, { id: "small", routing: "duel", flavor: "fight", minDanger: 0, weight: 1, opponent: { threat: 16 } }, { id: "bare", routing: "duel", flavor: "fight", minDanger: 0, weight: 5, opponent: {} }, { id: "door", routing: "challenge", flavor: "dangerous", minDanger: 0, weight: 1 }] };
+  const met = (level, o = {}) => { const s = new Set(); for (let i = 0; i < 400; i++) s.add(R.pickEncounter(T, loc, () => (i + 0.5) / 400, { level, ...o })?.id); return [...s].sort().join(); }, offered = (level) => R.eligibleEncountersFor(T, loc, { level }).map(e => e.id).sort().join();
+  check("§784: ⛔ below level 4 nothing above threat 28 comes for them or is offered, one with no threat written among them; a hazard still can", met(1) === "door,small" && met(3) === "door,small" && offered(2) === "door,small" && met(4) === "bare,big,door,small" && offered(4) === "bare,big,door,small" && met(null) === "bare,big,door,small" && met(1, { ignoreDanger: true }).includes("big"));
+  const app = rd("app.js").replace(/\r\n/g, "\n"); check("§784: …at every door in the game: the road, the offers, a place's own, and what the storyteller brings", (app.match(/group: groupNow\(\), level: character\.level \}\)/g) || []).length === 3 && (app.match(/eligibleEncountersFor\([^\n]*level: character\.level/g) || []).length === 2 && /if \(def\?\.type === "duel" && tooMuchFor\(def\.opponent\?\.threat, character\.level/.test(app) && /if \(tooMuchFor\(nd\.opponent\.threat, character\.level, nc\)\) nd\.opponent\.threat =/.test(app));
+  check("§784: and the card doesn't promise what the dice don't: losing can be the end of you", !/not dead/.test(R.synthesizeDuelDef({ id: "x", opponent: {} }).stakes) && /now and then it is the end of you/.test(R.synthesizeDuelDef({ id: "x", opponent: {} }).stakes));
+  // the yardstick
+  const TH = await import("../engine/threat.js"), bands = C.skillBattle.engine.appraisal.threatBands, all2 = {}; for (const c of who) { const p = TH.characterPower(c, {}); for (const r of [0.5, 0.7, 0.95, 1.1, 1.45, 1.9]) { const t = Math.max(10, Math.round(p * r)), f = odds(c, t); if (f) (all2[TH.threatBand(p, t, bands).key] ||= []).push(f.won); } } const won = (k) => all2[k].reduce((a, b) => a + b, 0) / all2[k].length;
+  check("§784: ⛔ the card's words are true of the fights: modest is won, an even match is in doubt, serious is mostly lost, dangerous is lost", won("trivial") >= 0.85 && won("even") > 0.2 && won("even") < 0.75 && won("hard") < 0.3 && won("dire") < 0.1);
+  check("§784: ⛔ a group is sized at what it's good for in a fight, and not the sum of everybody in it", TH.groupPower(100, 0) === 100 && TH.groupPower(100, 3) === 130 && TH.groupPower(100, 10) === 150 && /power: groupPower\(solo, with_\.length/.test(app));
+  const draws = [...Array(400).keys()].map(i => { let n = 0; const seq = [0.5, ((i * 37) % 400) / 400, ((i * 91) % 400) / 400]; return TH.sampleThreat(100, () => seq[n++ % 3]); }); check("§784: what usually comes is one they should win and will feel", Math.abs(draws.reduce((a, d) => a + d.threat, 0) / draws.length - 70) < 4 && draws.every(d => d.threat >= 35 && d.threat <= 102));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

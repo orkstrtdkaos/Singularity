@@ -1513,8 +1513,9 @@ check("fresh character: no phantom xp or levels", fsum.xpGained === 0 && fresh.l
     const td2 = synthesizeDuelDef({ id: "y", flavor: "brawl", seed: "s", opponent: {} });
     check("CCODE-23: an entry with no tier stays clean (no phantom tier field)", !("tier" in td2) && !("minDanger" in td2));
   }
-  check("duel opponent health in 3..8", dd.opponent.health >= 3 && dd.opponent.health <= 8);
-  check("duel yieldAt below full health", dd.opponent.yieldAt >= 0 && dd.opponent.yieldAt < dd.opponent.health);
+  // ⛔ CCODE-1149: these held every road foe to 3..8 health, the scale retired on 09-05, and so held the defect in place. §784 has the rule
+  check("a duel foe names no health of its own: its threat says it", dd.opponent.health === undefined && dd.opponent.threat >= 10);
+  check("duel yields at a share of its health", dd.opponent.yieldAtFraction > 0 && dd.opponent.yieldAtFraction < 1);
 
   // HARD guardrail: every lethal-capable encounter's offer carries a decline path
   for (const e of table.encounters.filter(canIncapacitate)) {

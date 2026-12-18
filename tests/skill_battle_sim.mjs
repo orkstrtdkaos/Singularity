@@ -898,9 +898,9 @@ const p5 = characterPower(lvl5, {}), p20 = characterPower(lvl20, {});
 check("CCODE-52: built power, not level — a character who built deep reads as a bigger threat-taker",
   p20 > p5 * 2 && characterPower({ attributes: { physical: 9 }, abilities: [{ level: 5 }] }, {}) > characterPower({ attributes: { physical: 3 }, abilities: [{ level: 5 }] }, {}));
 check("CCODE-52 (the one that matters): the SAME foe reads differently at two levels — the band is relative",
-  threatBand(p5, 45).key === "even" && threatBand(p20, 45).key === "beneath");
+  threatBand(p5, 27).key === "even" && threatBand(p20, 27).key === "beneath");   // CCODE-1149: 45 on the old scale, where an even fight was really at 0.6 of it
 check("CCODE-52: Erik's Millbrook arc — the thing you fled at 5 is a real fight at 20, and there is STILL something beyond you",
-  threatBand(p5, 180).key === "flee" && threatBand(p20, 180).key === "even" && threatBand(p20, 900).key === "flee");
+  threatBand(p5, 108).key === "flee" && threatBand(p20, 108).key === "even" && threatBand(p20, 540).key === "flee");
 check("CCODE-52: the ceilings are GONE — a threat-300 foe is genuinely harder than a threat-70 one",
   (() => {
     const a = synthesizeOpponentSheet({ threat: 70 }, sb), b = synthesizeOpponentSheet({ threat: 300 }, sb);
@@ -923,7 +923,8 @@ check("CCODE-52: the draw is a DISTRIBUTION with both tails — mostly a real fi
     const keys = {};
     for (let i = 0; i < 3000; i++) { const k = threatBand(p20, sampleThreat(p20, rng, {}).threat).key; keys[k] = (keys[k] || 0) + 1; }
     const flee = (keys.flee || 0) + (keys.dire || 0);
-    return (keys.even || 0) / 3000 > 0.4 && flee / 3000 > 0.02 && flee / 3000 < 0.30;   // a real tail, not a treadmill
+    // CCODE-1149: "even" is a true coin now, so what usually comes is one they should win and will feel, with a fair share of coins and the tail above
+    return ((keys.even || 0) + (keys.trivial || 0)) / 3000 > 0.7 && (keys.even || 0) / 3000 > 0.15 && flee / 3000 > 0.02 && flee / 3000 < 0.30;   // a real tail, not a treadmill
   })());
 check("CCODE-52: the appraisal COUNSEL escalates on the hard rungs — the line that stops a walk into a death",
   (() => {

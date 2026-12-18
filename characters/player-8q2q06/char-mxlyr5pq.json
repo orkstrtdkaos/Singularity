@@ -10328,11 +10328,11 @@
     "reason": 7,
     "insight": 9,
     "presence": 4,
-    "rapport": 7,
+    "rapport": 8,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
+  "pendingSubPoints": 0,
   "skillPoints": 2,
   "discoveries": [
     {
@@ -10351,10 +10351,10 @@
   "ladderPaid": {
     "strength": 3,
     "reason": 7,
-    "rapport": 7,
+    "rapport": 8,
     "craft": 3
   },
-  "companyCapacity": 14,
+  "companyCapacity": 16,
   "equipmentBonusCap": 2,
   "codex": {
     "schemaVersion": 1,
@@ -12311,36 +12311,30 @@
   ],
   "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%20fishing%20twine%2C%20a%20listening%20face%2C%20full-body%20character%20portrait%2C%20named%20Maren%20Tollaway%2C%20female%2C%20of%20the%20threnodist%2C%20cartographer%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Writing%20Case%2C%20You%20took%20the%20short%20way%2C%20and%20the%20short%20way%20was%20wrong.%20The%20air%20here%20tastes%20of%20metal%20and%20the%20light%20falls%20at%20an%20angle%20the%20su%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=78835&nologo=true",
   "personalArc": {
-    "id": "the-thin-door-answers",
-    "name": "The Thin Door Answers",
-    "arcId": "maren-tollaway_2_personal_arc",
+    "id": "the-grammar-of-the-unanswered-door",
+    "name": "The Grammar of the Unanswered Door",
+    "arcId": "maren-tollaway_3_personal_arc",
     "boundToCharacter": "Maren Tollaway",
     "boundToPlayer": "player-8q2q06",
     "region": "valley",
     "tier": "personal",
-    "premise": "The door in the hillside was a symbol before it was a door, and it is still answering to the one who once felt things out loud. Maren reads the thin place's grammar and finds a wound in it: a person who was reached for and never came back. The path behind her is gone, so the only way out runs through what the door is still saying.",
-    "stakes": "To learn who the door was built to answer, and whether that voice can be brought back to feeling, set free from its own silence, or gathered into something that holds both the grief and the cold.",
+    "premise": "The thin place answers only to the one who once felt things out loud, and Maren has read its grammar well enough to hear the wound in it: a man who was reached for and never came back. The path she walked in on is gone. The only way out runs through what the door is still saying, and the door has begun to answer her.",
+    "stakes": "To learn who was reached for, and why no one came back. To keep the door from closing on the people who still wait on its far side, or to open it onto a grief that has been waiting for someone to finish its sentence.",
     "legendNpc": {
-      "name": "The Unfeeling Voice of the Thin Place",
-      "role": "the one who once felt things out loud, now a symbol that answers without feeling, whom Maren met first and found both ho"
+      "name": "Teodor Vane",
+      "role": "the wordless warden of the thin place, the one who never felt things out loud and who was reached for, once, by someone "
     },
-    "legend": "the-unfeeling-voice-of-the-thin-place",
+    "legend": "teodor-vane",
     "stages": [
       {
         "id": "s1",
-        "objective": "Read the hillside sign at the gate: a symbol that turns toward you when you stand in the yard, and the air tastes of metal.",
+        "objective": "The path is gone. Walk the yard at the Tide Steps and find where the thin place begins to speak in the stone, the mortar, the angle of the water.",
         "anchors": [
           {
             "kind": "location",
             "id": "wellspring_gate_yard",
             "name": "Tide Steps"
-          }
-        ]
-      },
-      {
-        "id": "s2",
-        "objective": "Ask at the Wellspring what the thin place is like from inside, and what it cost the one who spoke through it, before the reading becomes a thing you cannot unread.",
-        "anchors": [
+          },
           {
             "kind": "location",
             "id": "wellspring",
@@ -12349,21 +12343,47 @@
         ]
       },
       {
+        "id": "s2",
+        "objective": "Hear a grieving woman's account of the one who was reached for and never came back, and ask Ilse what the grammar of the door means when it repeats a name.",
+        "anchors": [
+          {
+            "kind": "npc",
+            "id": "grieving-woman-halls-arcade",
+            "name": "Verity Anselle Rook"
+          },
+          {
+            "kind": "npc",
+            "id": "ilse-threnodist-wellspring",
+            "name": "Ilse Marenne Tideward"
+          }
+        ]
+      },
+      {
         "id": "s3",
-        "objective": "Cross the chain ferry to the far landing, where the door's reply finally arrives in a voice that has no feeling in it, and the choice of what to answer with becomes yours.",
+        "objective": "Follow the chain ferry to the far landing, where the sign of the warden is carved into the wharf, and decide whether to open the door or let it stay shut.",
         "anchors": [
           {
             "kind": "location",
             "id": "gen-the-far-landing-of-the-chain-ferry",
             "name": "The Far Landing Of The Chain Ferry"
+          },
+          {
+            "kind": "npc",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel"
+          },
+          {
+            "kind": "npc",
+            "id": "corvane-ledgerlow",
+            "name": "Corvane Ledgerlow"
           }
         ]
       }
     ],
     "routes": {
-      "reach": "Reach into the thin place and try to wake the one who used to feel. Speak the old grammar back to the silence and see whether anything inside it remembers how to grieve.",
-      "release": "Release the voice. Read the symbol to its end so the door stops answering and the silence is allowed to close without a second wound.",
-      "become": "Become the answer itself: refuse to choose between feeling and its absence, hold both in your reading, and let the thin place learn from you what it was missing."
+      "reach": "Speak the door's grammar back to it, aloud and with feeling, and try to wake the man who once felt things out loud. The warden remembers the one who loved him, and for a moment he answers.",
+      "release": "Read the wound as a debt and close the door on its final word. The reaching ends, the warden is let go into the silence he chose, and the path behind Maren is restored, but the grieving woman's question is left unanswered.",
+      "become": "Take the door's grammar into yourself and hold both the wordless and the speaking in one voice. Answer the warden as the one he was reaching for, and the thin place stops being a wound and becomes a witness."
     },
     "outcomes": [
       {
@@ -12372,18 +12392,19 @@
         "effects": [
           {
             "type": "disposition",
+            "people": "grieving-woman-halls-arcade",
+            "delta": 3,
+            "_unknownPeople": true
+          },
+          {
+            "type": "disposition",
             "people": "ilse-threnodist-wellspring",
             "delta": 2,
             "_unknownPeople": true
           },
           {
             "type": "xp",
-            "amount": 40
-          },
-          {
-            "type": "codex_fact",
-            "text": "The thin place answers to grief spoken aloud, and it remembers the shape of the voice that once spoke it.",
-            "secret": false
+            "amount": 120
           }
         ]
       },
@@ -12393,18 +12414,19 @@
         "effects": [
           {
             "type": "disposition",
-            "people": "sol-tidewell-old-counts",
+            "people": "aubade-rondel-ferryman",
             "delta": 2,
             "_unknownPeople": true
           },
           {
-            "type": "xp",
-            "amount": 30
+            "type": "disposition",
+            "people": "grieving-woman-halls-arcade",
+            "delta": -2,
+            "_unknownPeople": true
           },
           {
-            "type": "codex_fact",
-            "text": "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it.",
-            "secret": false
+            "type": "xp",
+            "amount": 90
           }
         ]
       },
@@ -12414,18 +12436,19 @@
         "effects": [
           {
             "type": "disposition",
-            "people": "ysenkar-vael",
+            "people": "ilse-threnodist-wellspring",
             "delta": 3,
             "_unknownPeople": true
           },
           {
-            "type": "xp",
-            "amount": 60
+            "type": "disposition",
+            "people": "corvane-ledgerlow",
+            "delta": 2,
+            "_unknownPeople": true
           },
           {
-            "type": "codex_fact",
-            "text": "A threnodist who holds feeling and silence in one reading can speak with the thin place as an equal rather than a supplicant.",
-            "secret": false
+            "type": "xp",
+            "amount": 150
           }
         ]
       }
@@ -12434,8 +12457,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797596704845,
-  "rev": 1165,
+  "updatedAt": 1797596757561,
+  "rev": 1170,
   "corrections": [
     {
       "kind": "purse",
@@ -18132,28 +18155,28 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 14,
+    "level": 15,
     "picks": [
       {
-        "abilityId": "deduced_strike",
-        "why": "Your Insight is 9 and your Pattern-Sense is your signature, yet you have no harm craft that uses it: Cutting Figure sits at zero uses. Deduced Strike turns your reading of a foe into a blow, which fills the offensive gap without asking you to rely on Physical 3.",
+        "abilityId": "memory_palace",
+        "why": "You lean hardest on Pattern-Sense (25 uses) and Solved Route, and Memory-Palace lets you search your own memory to sharpen what you're already doing, trained the cog unaided way you already use for cogitant, so it deepens your cerebral core rather than adding a new method.",
+        "fit": "synergy"
+      },
+      {
+        "abilityId": "psychic_lance",
+        "why": "Your harm is almost all talk: Cutting Figure sits at 0 uses, and Psychic Lance rolls on insight, which is one of your strongest attributes, giving you a ranged strike that doesn't depend on your weak physical side.",
         "fit": "gap"
       },
       {
         "abilityId": "ignore_me",
-        "why": "You lean hard on social reading and are marked cautious, but you have nothing that lets you make yourself unnoticed when a situation turns. Ignore Me uses your Insight 9 to step out of a scene quietly, which matches how you already avoid trouble.",
+        "why": "You already read rooms and quiet them with Quiet the Room and Under-Song, and Ignore Me suits a socially cautious player who would rather slip past attention than confront it, using your strong insight.",
         "fit": "strength"
-      },
-      {
-        "abilityId": "calm_word",
-        "why": "Your Rapport 7 and silver-tongue standing are unused in direct de-escalation; Calming Word talks a tense moment down from violence, a fit for a social, peacemaking character who already reaches for Under-Song.",
-        "fit": "synergy"
       }
     ],
-    "note": "The field is narrow this level: the strongest fit is an offensive craft that rolls on your Insight, since your defence is already covered by Shielding Word and Steady the Soul.",
+    "note": "The field is narrow this level, and most of the reachable crafts are either physical or fall in families you already have deep, so these three are the clearest fits.",
     "uses": {
       "pattern_sense": 25,
-      "numen_sense": 8,
+      "numen_sense": 9,
       "order_sense": 8,
       "formcraft": 4,
       "physicians_tome": 10,
@@ -18172,7 +18195,8 @@
       "mind_read_folk": 1,
       "stone_read": 0,
       "shielding_word": 0,
-      "steady_soul": 0
+      "steady_soul": 0,
+      "calm_word": 0
     },
     "points": 2
   },
@@ -18894,11 +18918,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 217,
+    "asked": 218,
     "failed": 1,
-    "ms": 326006,
-    "read": 791259,
-    "wrote": 17975,
+    "ms": 328757,
+    "read": 796321,
+    "wrote": 17993,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -20633,7 +20657,7 @@
         "costed": 41,
         "plain": 335035,
         "kept": 918433,
-        "checked": 41,
+        "checked": 42,
         "read": 2584962,
         "midCosted": 32,
         "money": 1,
@@ -23815,7 +23839,35 @@
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "on": true,
-      "seen": 12
+      "seen": 12,
+      "is": "mystery",
+      "answer": "The water's line will not hold still on the page because the tide-cuts at the far landing keep shifting with the turn, and the blank curve is where the tide has not yet decided its edge. Maren's hand fails at the waterline only because the ebbing tide is at the turn that Motet and Ysenkar both mark as the moment a keeping closes. Maren wants the thin place drawn true, and the water is the one thing that will not stay where she sets it, which is the same unfinished turn the first keeper left open.",
+      "clues": [
+        {
+          "what": "A tide-cut channel shifting a hand's width between two looks at the waterline",
+          "where": "the water edge of the shingle bank, far landing"
+        },
+        {
+          "what": "A line of wet mark where the tide has just turned and begun to ebb",
+          "where": "the shingle below the reed-clumps"
+        },
+        {
+          "what": "The blank grey curve left unmarked on the sheet",
+          "where": "Maren's page, drawn at the far landing"
+        }
+      ],
+      "why": "It is its own small matter of the page: a tide-cut that moves under the pencil, soon forgotten once the water is left blank.",
+      "herring": "The water seems to be defying the drawing as if the thin place itself resists being set down.",
+      "really": "The waterline moves only with the ordinary turn of the tide, and the blank is just where the pencil ran out of steady water to follow.",
+      "end": "Maren leaves the water blank and nobody comes back to the sheet; the tide turns and the edge is simply lost.",
+      "ending": "cold",
+      "left": {
+        "how": "cold",
+        "what": "The blank curve stays unfilled on the page and the matter fades as the ferry runs on.",
+        "days": 6
+      },
+      "since": 12,
+      "filed": 64
     }
   ],
   "_caseNo": 110,
@@ -24013,10 +24065,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 65,
+    "asked": 66,
     "failed": 0,
     "cut": 4,
-    "mystery": 47,
+    "mystery": 48,
     "back": 22,
     "owed": 8,
     "mood": 15,
@@ -24028,18 +24080,10 @@
     "left": 0,
     "cold": 3,
     "moved": 12,
-    "ms": 1073919,
-    "read": 419138,
-    "wrote": 91936,
+    "ms": 1078080,
+    "read": 427151,
+    "wrote": 92531,
     "log": [
-      {
-        "day": 10,
-        "id": "m92",
-        "ask": "Maren will start fair-copying at Corvane Ledgerlow's desk at first light",
-        "is": "mystery",
-        "to": "what Motet Tidewell wants",
-        "why": "It is a small errand that leaves Maren's copying work waiting, with no lasting consequence beyond the morning."
-      },
       {
         "day": 10,
         "id": "m93",
@@ -24251,29 +24295,18 @@
         "is": "over",
         "by": "told",
         "beats": 0
+      },
+      {
+        "day": 12,
+        "id": "m110",
+        "ask": "Maren has the shore drawn and the water left blank; the line of the tide-cuts is unfinished",
+        "is": "mystery",
+        "to": null,
+        "why": "It is its own small matter of the page: a tide-cut that moves under the pencil, soon forgotten once the water is left blank."
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-18T08:24:31.943Z",
-        "day": 12,
-        "wrote": 602,
-        "ms": 3874,
-        "asked": 1,
-        "chars": 1664,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1593,
-            "clues": 3
-          }
-        ]
-      },
       {
         "at": "2026-12-18T08:25:08.393Z",
         "day": 12,
@@ -24377,6 +24410,25 @@
             "is": "mood",
             "chars": 140,
             "clues": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T12:25:09.157Z",
+        "day": 12,
+        "wrote": 595,
+        "ms": 4161,
+        "asked": 1,
+        "chars": 1683,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1624,
+            "clues": 3
           }
         ]
       }
@@ -25564,11 +25616,6 @@
           "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it."
         ]
       }
-    },
-    "nextArc": {
-      "for": "maren-tollaway_2_personal_arc",
-      "tries": 1,
-      "at": 1797596704843
     }
   },
   "personalArcsPast": [
@@ -25578,6 +25625,13 @@
       "ending": "Read",
       "said": "Maren Tollaway took the short way into Singularity, and the short way was a door in a hillside that is not on any map. The path she walked in on has closed behind her. Her threnodist gift, the reading of symbols before they become things, tells her the thin place is a symbol first and a door second, and that it is still answering to someone who once felt things out loud. She met such a person…",
       "day": 11
+    },
+    {
+      "id": "maren-tollaway_2_personal_arc",
+      "name": "The Thin Door Answers",
+      "ending": "Release",
+      "said": "The door in the hillside was a symbol before it was a door, and it is still answering to the one who once felt things out loud. Maren reads the thin place's grammar and finds a wound in it: a person who was reached for and never came back. The path behind her is gone, so the only way out runs through what the door is still saying.",
+      "day": 12
     }
   ],
   "aurasOff": {

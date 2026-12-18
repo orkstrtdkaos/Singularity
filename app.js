@@ -25654,7 +25654,8 @@ function renderLevelUp(status = "") {
       const usesTop = Object.entries(usesMap).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${cat[k]?.name || k} ${v}`).join(", ");
       const usesUnused = (character.abilities || []).filter(a => (usesMap[a.abilityId] || 0) <= 1).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${usesMap[a.abilityId] || 0}`).slice(0, 5).join(", ");   // CCODE-794 (P38): with its number, or "at most once" was read as never
       const asp = (character.practice?.aspirations || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${a.progress ?? 0}/10`).join(", ");
-      const schoolsStr = Object.entries(character.schools || {}).map(([dom, sch]) => `${dom}→${sch}`).join(", ");
+      const schoolNames = Object.fromEntries(Object.values(CONTENT.schools?.traditionSchools || {}).flatMap(t => (t.schools || []).map(s => [s.id, s.name])));   // F445 (S75): handed `cog_unaided`, the advisor told a player about "the cog unaided way"
+      const schoolsStr = Object.entries(character.schools || {}).map(([dom, sch]) => `${dom}→${schoolNames[sch] || sch}`).join(", ");
       const ownPeople = String(character.origin || "").toLowerCase(), poolCosts = [];   // ⛔ CCODE-903 (P38): whose a craft is, by the character's own people; what each costs, counted here
       const pool = reachableNow.slice(0, 40).map(ab => {
         const fam = (familiesOfAbility(ab, FN_INDEX) || []).join("/") || (ab.functions || []).join("/") || "—";
@@ -25666,7 +25667,7 @@ function renderLevelUp(status = "") {
         // ⛔ CCODE-976 (Aevi's P172): verb by verb when its verbs roll on different hands, first verb first, and the chance its first verb lands here
         const hands = handsFor(character, craftRollsOf(ab)), here = (() => { try { return craftChanceHere(ab, null)?.chance; } catch { return null; } })();
         const rolls = (hands.length > 1 ? `rolls ${hands.map(h => `${h.verbs.length ? `${h.verbs.map(plainId).join(", ")}: ` : ""}${said(h)}`).join("; ")}` : hand ? `rolls ${said(hand)}` : "rolls —") + (Number.isFinite(here) ? ` · ${here}% here` : "");
-        return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
+        return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${schoolNames[ab.schoolAffinity] || ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
         // Aevi's F435 (S73): with no hand named, the advisor told Maren that no harm craft of hers used her Insight, and Cutting Figure rolls nothing else first
@@ -28743,7 +28744,8 @@ function renderStructuredQuestDetail(q) {
         const oc = q.outcomes.find(o => o.id === q.outcomeId) || {};
         const list = (x) => (Array.isArray(x) ? x : []).filter(v => typeof v === "string" && v.trim());
         // F284: a story of your own has no written ending, so what closed each of its parts comes first, and the plan's own words after
-        const own = list(q.progress).filter(x => x.startsWith("↳ ")).map(x => x.slice(2));
+        const closed = list(q.progress).filter(x => x.startsWith("↳ ")).map(x => x.slice(2));
+        const own = closed.length ? closed : list(q.progress).slice(-4);   // F446 (S75): parts marked met by hand leave no "↳", and "What you did" printed the plan over eight lines of what she had done
         const lines = list(oc.narration).length ? list(oc.narration) : list(oc.consequences).length ? list(oc.consequences)
           : list([...own, oc.summary, ...(Array.isArray(oc.effects) ? oc.effects : []).filter(e => e && e.type === "codex_fact" && !e.secret).map(e => e.text)]);
         return lines.map(c => `<div class="codex-fact">${esc(c)}</div>`).join("");

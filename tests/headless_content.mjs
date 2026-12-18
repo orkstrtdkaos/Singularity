@@ -44,11 +44,34 @@ export function installDiskFetch() {
   return () => { globalThis.fetch = real; };   // restore
 }
 
+/** [Aevi] 2026-12-18 (po/REVIEW_aevi_test_suites_20261218.md §2C; Erik: "this seems important, let's get it done"). ONE BAG FOR A SUITE THAT ONLY READS IT.
+ *  Measured: `how_it_works` built the whole bag 305 times and its top-level names kept every one: 89 s and 4.7 GB. A suite that calls
+ *  `shareContent()` first gets the same bag at every `loadContentHeadless()` after that. A section that WRITES to the bag asks for its own with
+ *  `loadContentHeadless({ fresh: true })`, and `sharedContentWrittenBy()` names any section that wrote without asking.
+ *  Nothing changes for a suite that never calls `shareContent()`. ⚠ NOT YET REVIEWED: Q63. */
+let sharing = false, shared = null, sharedPrint = null, trail = [];
+const printOf = (c) => { const seen = new WeakSet(); return JSON.stringify(c, (k, v) => { if (v instanceof Map) return ["Map", ...v]; if (v instanceof Set) return ["Set", ...v]; if (typeof v === "function") return "fn"; if (v && typeof v === "object") { if (seen.has(v)) return "seen"; seen.add(v); } return v; }); };
+const caller = () => { const l = (new Error().stack || "").split("\n").find(x => /tests\//.test(x) && !/headless_content/.test(x)); return l ? l.trim().replace(/^at\s+/, "").replace(/^.*\/(tests\/[^)]*)\)?$/, "$1") : "?"; };
+export function shareContent(on = true) { sharing = !!on; if (!on) { shared = null; sharedPrint = null; trail = []; } }
+/** Who wrote to the shared bag. Empty when nobody did. With HEADLESS_TRACE=1 each entry names the two loads the write fell between; without it,
+ *  one entry says only that a write happened (the trace costs a full print of the bag at every load, so it is asked for, not always on). */
+export function sharedContentWrittenBy() {
+  if (!shared) return [];
+  if (trail.length) return trail;
+  return printOf(shared) === sharedPrint ? [] : ["some section wrote to the shared content: run again with HEADLESS_TRACE=1 to name it, then give it loadContentHeadless({ fresh: true })"];
+}
+
 /** The app's real CONTENT bag, assembled from disk. */
-export async function loadContentHeadless() {
+export async function loadContentHeadless({ fresh = false } = {}) {
+  if (sharing && !fresh && shared) {
+    if (process.env.HEADLESS_TRACE) { const now = printOf(shared); if (now !== sharedPrint) { trail.push(`written between the load at ${shared.__lastLoadAt || "?"} and the one at ${caller()}`); sharedPrint = now; } Object.defineProperty(shared, "__lastLoadAt", { value: caller(), enumerable: false, writable: true, configurable: true }); }
+    return shared;
+  }
   const restore = installDiskFetch();
   try {
     const { loadContent } = await import("../engine/state.js");
-    return await loadContent();
+    const c = await loadContent();
+    if (sharing && !fresh) { shared = c; sharedPrint = printOf(c); if (process.env.HEADLESS_TRACE) Object.defineProperty(shared, "__lastLoadAt", { value: caller(), enumerable: false, writable: true, configurable: true }); }
+    return c;
   } finally { restore(); }
 }

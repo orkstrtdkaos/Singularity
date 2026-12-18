@@ -10,6 +10,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+# [Aevi] 2026-12-18 (po/REVIEW_aevi_test_suites_20261218.md §2A, §2B; Erik: "this seems important, let's get it done"). ⚠ NOT YET REVIEWED: Q63.
+# ONE RUNS TO ITS END; THE NEWEST OF THOSE WAITING GOES NEXT. Measured 12-11 to 12-18: 2,500 runs in a week, one for every push, and 1,593 of that
+# week's 4,139 commits were saves. A run that is replaced while it waits loses nothing: the next run checks everything since the last GREEN run.
+concurrency:
+  group: suite-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # the generated docs are committed back (the step below)
+  actions: read     # the lane step asks which commit the last green run was on
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,8 +39,55 @@ jobs:
       - name: the process keeper, over the pull request's own range
         if: github.event_name == 'pull_request'
         run: node scripts/process_keeper.mjs --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      # WHICH LANE. Everything is compared with the commit the last GREEN run was on, not with the push before this one: a run replaced while it
+      # waited never ran, and a red run proved nothing about what came after it. Any doubt (no green run found, history rewritten, a pull request,
+      # a run started by hand) is the full suite.
+      - name: which lane, by what changed since the last green run
+        id: lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          lane=full
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            base=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha' || true)
+            if [ -n "$base" ] && [ "$base" != "$GITHUB_SHA" ] && git cat-file -e "$base^{commit}" 2>/dev/null && git merge-base --is-ancestor "$base" HEAD; then
+              changed=$(git diff --name-only "$base" HEAD | wc -l)
+              other=$(git diff --name-only "$base" HEAD | grep -v -e '^characters/' -e '^data/dev/' | head -1 || true)
+              if [ "$changed" -gt 0 ] && [ -z "$other" ]; then lane=saves; fi
+              echo "since the last green run ($base): $changed file(s) changed; first outside the save folders: ${other:-none}"
+            else
+              echo "no usable last green run (${base:-none found}): the full suite"
+            fi
+          fi
+          echo "lane=$lane" >> "$GITHUB_OUTPUT"
+          echo "lane: $lane"
+      # THE GENERATED DOCS ARE WRITTEN BY THE MACHINE THAT CHECKS THEM. docs/ROSTER.md and docs/NPC_PIPELINE.md are made from the content by a
+      # script, and main went red every time somebody added a person without running it (12-18 07:05, among others). Each script writes the
+      # same file twice running (checked 12-18), so this commits only when the content moved. A push made with the workflow's own token starts
+      # no new run. If main moves three times while this tries, it gives up and the `--check` suites say so, as before.
+      - name: generated docs, refreshed from the content
+        if: steps.lane.outputs.lane == 'full' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          node scripts/roster.mjs --write > /dev/null || true
+          node scripts/npc_pipeline.mjs --write > /dev/null || true
+          node scripts/substrate_atlas.mjs --write > /dev/null || true
+          if git diff --quiet; then echo "the generated docs were already fresh"; exit 0; fi
+          git diff --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -am "[bot] Generated docs refreshed from the content (roster, people pipeline, power atlas)"
+          for n in 1 2 3; do
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            git fetch -q origin main && git rebase -q origin/main || { git rebase --abort; break; }
+          done
+          echo "could not push the refreshed docs; the suite below runs on them all the same"
       # ⚠️ --ratchet compares against tests/suite_baseline.json and fails only on a REGRESSION. The suite
       # carries ~23 known-red assertions that are the project's tracked open gaps; a CI that is red from
       # day one is a CI everybody stops reading, which is worse than none.
       - name: the whole suite, ratcheted
+        if: steps.lane.outputs.lane != 'saves'
         run: node scripts/run_tests.mjs --ratchet
+      # The pre-push hook has skipped a saves-only push since 09-12; this lane still runs the three quick suites that read the live saves.
+      - name: only saves changed since the last green run, so the suites that read saves
+        if: steps.lane.outputs.lane == 'saves'
+        run: node scripts/run_tests.mjs --ratchet save_fixtures dev_world world_drive_audit

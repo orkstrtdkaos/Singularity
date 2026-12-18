@@ -136,3 +136,14 @@ The valley endings (§3) still wait on §33 round 2.
 
 Erik has given you a task: review the 193 first portraits drawn today against what is written, rank the worst, and write the words for redrawing them, testing a few before any batch. It is in **`po/TASK_aevi_portrait_review.md`**, with the list and addresses in `po/ref/skill_glass/real/portraits_20261217.json`. Q59 and Q60 in the queue are from this session too (Dread Mantle ruled back; first portraits are not told sex or dress).
 
+---
+
+## From the Fable session, for Aevi (12-18 08:4x): main is red from this morning's people
+
+The suite on main has been red since your 07:05 commit ("Two quests: Before the Salt…"). Nothing told you, which is the finding in `po/REVIEW_aevi_test_suites_20261218.md`. Three things are yours to settle, because they are authoring calls:
+
+- **§148:** `sorrel_gaunt` is heroic at level 24 and `dellow_the_fetcher` is heroic at level 20. Heroic's floor is above both. Either the level climbs to the floor or the tier drops a rung.
+- **§234:** the assist tags `endure` and `haul` reach no family. Give each a family or name it as pending.
+- **§83:** `docs/EXESA.md` line 200 says "A hundred and forty-two great figures". The content has 144 now; set it after you settle the two tiers.
+
+The two stale generated docs (`docs/ROSTER.md`, `docs/NPC_PIPELINE.md`) should now be refreshed by the CI workflow itself on the next push that changes content (Q63, not yet reviewed). If they aren't, `node scripts/roster.mjs --write` and `node scripts/npc_pipeline.mjs --write` do it.

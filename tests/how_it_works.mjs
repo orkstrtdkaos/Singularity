@@ -23,6 +23,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+(await import("./headless_content.mjs")).shareContent();   // [Aevi] 12-18: one content bag for every section that only reads it (see headless_content.mjs). The last check in this file asks whether anybody wrote to it.
 /** ⛔ EVERY FILE THIS SUITE READS, WITH ITS LINE ENDINGS NORMALISED — and that is a fix, not a convenience.
  *
  *  This repo is `core.autocrlf = true`: a fresh checkout holds CRLF and my working copy holds LF, so a gate that
@@ -10311,7 +10312,7 @@ console.log("\n── §97 · a place found in play is somewhere, exactly a day 
 {
   const WM97 = await import("../engine/worldmap.js");
   const { loadContentHeadless: lch97 } = await import("./headless_content.mjs");
-  const C97 = await lch97();
+  const C97 = await lch97({ fresh: true });   // [Aevi] 12-18: this section writes to the content, so it has its own
   const at = (colatitude, longitude) => ({ colatitude, longitude, depth: 0 });
   const days = (a, b) => WM97.walkingDays({ worldPos: a }, { worldPos: b });
 
@@ -23850,7 +23851,7 @@ console.log("\n── §297 · a gate leads to the hub through the network, and 
   const J297 = await import("../engine/journey.js");
   const W297 = await import("../engine/waygate.js");
   const { loadContentHeadless: lch297 } = await import("./headless_content.mjs");
-  const CT297 = await lch297();
+  const CT297 = await lch297({ fresh: true });   // [Aevi] 12-18: this section writes to the content, so it has its own
   const L297 = CT297.locations;
 
   /* ---- 1 · ⛔ THE ROAD BACK, MADE — AND NOTHING ELSE ---- */
@@ -37447,7 +37448,7 @@ console.log("\n── §423 · generation makes whole things ──");
 {
   const GEN = await import("../engine/generate.js");
   const { loadContentHeadless: lch423 } = await import("./headless_content.mjs");
-  const C423 = await lch423();
+  const C423 = await lch423({ fresh: true });   // [Aevi] 12-18: this section writes to the content, so it has its own
   const contract423 = JSON.parse(rd("content/packs/core/rules/consumer_required_subfields.json"));
   const locSchema = JSON.parse(rd("schemas/location.schema.json"));
   const atlas423 = JSON.parse(rd("content/packs/valley/lore/world_node_atlas.json"));
@@ -49336,7 +49337,7 @@ console.log("\n── §683 · an aura says what it does, and a tap stills it (C
 {
   const AU = await import("../engine/aura.js"), SU = await import("../engine/substrate.js"), CO = await import("../engine/companions.js"), RC = await import("../engine/reconcile.js"), GE = await import("../engine/generate.js");
   const { loadContentHeadless: lch683 } = await import("./headless_content.mjs");
-  const C = await lch683(), A = rd("app.js"), dials = AU.auraDials(C.rules);
+  const C = await lch683({ fresh: true }), A = rd("app.js"), dials = AU.auraDials(C.rules);   // [Aevi] 12-18: this section writes to the content, so it has its own
   const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
   const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json");
   const ground = (at) => ({ schools: C.schools, substrate: C.substrateModel, location: C.locations[at], locations: C.locations, powerSources: C.powerSources, foothills: C.foothills });
@@ -50213,6 +50214,14 @@ console.log("\n── §761 · a portrait's body is its sex alone (CCODE-1126) �
 {
   const S = await import("../engine/sheets.js");
   check("§761: ⛔ gender never changes the body in the picture: a woman of any gender is drawn as a woman", S.whoSaid({ sex: "female", gender: "nonbinary", people: "human" }) === "A grown human woman." && S.whoSaid({ sex: "male", gender: "woman", people: "human" }) === "A grown human man." && !/androgynous/.test(S.whoSaid({ sex: "male", gender: "nonbinary", people: "rootkin" })));
+}
+
+/* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
+   A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
+console.log("\n── the shared content was only read ──");
+{
+  const wrote = (await import("./headless_content.mjs")).sharedContentWrittenBy();
+  check("shared content: ⛔ no section wrote to the content bag the others read. One that must write asks for its own with loadContentHeadless({ fresh: true })", wrote.length === 0, wrote.slice(0, 8).join("\n      "));
 }
 
 /* ══════════ REPORT ══════════ */

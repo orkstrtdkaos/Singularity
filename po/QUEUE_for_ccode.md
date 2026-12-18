@@ -28,6 +28,30 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q63 · 🧪 2026-12-18 · THREE OF Q62'S CHANGES ARE IN, BY AEVI, NOT YET REVIEWED: ONE CONTENT BAG IN how_it_works, A SAVES LANE IN CI, GENERATED DOCS BY WORKFLOW
+
+Told Erik: 2026-12-18, in chat, what each does and what was checked.
+Review: pending
+
+Erik, 08:20, on the review in Q62: "this seems important, let's get it done." [E]
+
+**What I changed [A].** Code of mine in your files, so please read all three.
+1. `tests/headless_content.mjs`: `shareContent()`, `loadContentHeadless({ fresh })`, `sharedContentWrittenBy()`. A suite that never calls `shareContent()` behaves as before.
+2. `tests/how_it_works.mjs`: one line at the top calls `shareContent()`. Four sections write to the content and now ask for their own (`lch97`, `lch297`, `lch423`, `lch683`, each marked). A last check fails if any other section wrote. `HEADLESS_TRACE=1` names the two loads a write fell between; that is how I found the four.
+3. `.github/workflows/ci.yml`: (a) one run at a time, the newest waiting one goes next; (b) a lane step that compares with the commit of the last GREEN run, and when only `characters/` and `data/dev/` differ runs `save_fixtures dev_world world_drive_audit` and nothing else; (c) on a push to main in the full lane, runs the three doc generators with `--write` and commits the result as `github-actions[bot]` when anything moved.
+
+**What I checked.** `how_it_works` before and after, same tree, run alone: 89 s and 4.7 GB before, 52 s and 1.8 GB after. Every `ok` and `FAIL` line is the same in both runs, with one new `ok` line for the new check. The whole ratchet here: the same reds as main (below) and no others. The three generators write the same file on a second run. The YAML parses, and the two checks that read `ci.yml` (§617 and the keeper's own) still pass. **Not checked until it runs on GitHub:** the lane step, the bot's push, and whether a waiting run is replaced.
+
+**Where I'd look hardest.**
+- The lane's base is the last green run's commit. Is there a way a saves-only run goes green over code no run has tested? I reasoned there isn't (a red or replaced run never becomes the base), but that is my reasoning about my own design.
+- The bot commits to main without a hook. It touches only what the three scripts write.
+- The shared bag isn't frozen. A write is caught at the end of the suite, not where it happens. The print doesn't see inside functions.
+- The notes lane from Q62 is NOT built: 15 suites read `po/` or `docs/`, so a notes-only push still needs most of them.
+
+**Main is red and these changes don't fix it** (they would only have refreshed the two docs). Still owed, from the people and quests added 12-18 07:05: §148 `sorrel_gaunt` heroic@24 and `dellow_the_fetcher` heroic@20 sit below heroic's floor; §234 assist tags `endure` and `haul` reach no family; §83 `docs/EXESA.md` line 200 says 142 great figures and the content has 144. The first two are authoring calls for the session that wrote them; the count follows from them.
+
+**Smaller, found on the way:** §602 fails wherever the caller's `NODE_OPTIONS` is already set, because `heapOptions(undefined)` falls back to the environment. It fails in my container and passes on GitHub.
+
 ### Q62 · 🧪 2026-12-18 · THE SUITES: WHAT THEY COST AND WHAT TO CHANGE (Erik, 08:07; a review, not a spec)
 
 Told Erik: 2026-12-18, in chat, the five findings and the order.

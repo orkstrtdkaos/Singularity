@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 14,
-  "xp": 1307,
+  "xp": 1312,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -128,10 +128,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.06138907507201757,
+    "emotional_logical": -0.028319621318416685,
     "falsehood_truth": 0.2901109199453786,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.08443504855390532,
+    "death_life": 0.07021329612621005,
     "violence_peace": 0.05984631282275391,
     "body_mind": -0.009292026312480472,
     "dark_light": 0.07696155601562499,
@@ -406,54 +406,69 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I keep my face to Merrin and tell her about Sol and Motet, two women I know who sit on the sill of the Brine Stair. \"They keep a count between them. It stops at the fourth band, and they don't fill what comes after. They sit in it, the two of them. I think it's your room. I think somebody's been leaving the lamp on in it.\"",
+        "summary": "Maren told Merrin Tallow about Sol and Motet keeping a count that stops at the fourth band; Merrin answered that she had counted on past where it was safe, thinking somebody had to.",
+        "narration": "You keep your face square to Merrin and give it slowly, each word shaped for her eyes. \"There are two women I know, Sol and Motet. They sit on the sill of the Brine Stair and keep a count between them. It stops at the fourth band, and they don't fill what comes after. They sit in it, the two of them. I think it's your room. I think somebody's been leaving the lamp on in it.\"\n\nMerrin reads it off your mouth to the end. Her thumb stops moving on the corner of your page. For a moment her face does nothing at all, and then her chin drops and her lips press flat. \"Stops,\" she says, too loud, and then again, quieter than she means to. \"They stop. They don't go on.\" She looks at the black net by the stove, at the new cord ending where the old one ended. \"I counted on, every night. Past where it was safe. I thought somebody had to.\"\n\nBy the door Dorrin has put the shuttle down on the sill without seeming to notice. Her sister's eyes find hers across the loft, and Dorrin lifts one hand off her belt and turns it palm up, nothing in it, nothing asked. Rain ticks off the eaves. Above the float-lines Marrow shifts its feet on the rafter, then goes still again. Merrin folds your page once along its middle and slips it inside her shawl.",
+        "degree": "success",
+        "at": "2026-12-18T10:21:36.900Z",
+        "day": 12,
+        "names": [
+          {
+            "k": "p",
+            "id": "merrin-tallows-sister",
+            "name": "Dorrin Tallow Haske",
+            "said": "Dorrin",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You write MAREN in the corner of a clean page, the letters square and plain, and hold it out so the lamp falls across it and across your mouth. Merrin takes it in both hands. Her thumb finds the edge of the paper and stays there. \"Marren,\" she says, too loud, tasting it. Behind her, Dorrin has not moved from the door, but the shuttle in her fist has gone slack.\n\nYou keep your face to her and say it slowly, the way you'd set down something that could spill. \"Ilsabet at the Halls told me the worst of it was the quiet, after. Nobody's asked you about the quiet, have they? What was it like, from inside?\"\n\nMerrin reads it off your lips, then looks down at the page. For a while there is only the rain dripping from the eaves and the small tick of the stove. When she speaks she pitches her voice low and careful, a woman placing each word where she can't hear it land. \"A door stands open all day,\" she says. \"Everyone comes through. Then it is shut, and you are still the shape of a door. The quiet is the room you are left in. You wait for someone to need passing through, and you cannot tell whether no one is coming or you have stopped hearing them.\" Her thumb creases the corner of the page. \"No one has asked me that. They ask what the drowned said.\"\n\n*You feel it settle into you — a new steadiness. (Level 14: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "sceneSummary": "Maren wrote her name for Merrin Tallow and asked what the quiet after the thin place was like from inside; Merrin answered, the first person to be asked it.",
+      "narration": "You keep your face square to Merrin and give it slowly, each word shaped for her eyes. \"There are two women I know, Sol and Motet. They sit on the sill of the Brine Stair and keep a count between them. It stops at the fourth band, and they don't fill what comes after. They sit in it, the two of them. I think it's your room. I think somebody's been leaving the lamp on in it.\"\n\nMerrin reads it off your mouth to the end. Her thumb stops moving on the corner of your page. For a moment her face does nothing at all, and then her chin drops and her lips press flat. \"Stops,\" she says, too loud, and then again, quieter than she means to. \"They stop. They don't go on.\" She looks at the black net by the stove, at the new cord ending where the old one ended. \"I counted on, every night. Past where it was safe. I thought somebody had to.\"\n\nBy the door Dorrin has put the shuttle down on the sill without seeming to notice. Her sister's eyes find hers across the loft, and Dorrin lifts one hand off her belt and turns it palm up, nothing in it, nothing asked. Rain ticks off the eaves. Above the float-lines Marrow shifts its feet on the rafter, then goes still again. Merrin folds your page once along its middle and slips it inside her shawl.",
+      "sceneSummary": "Maren told Merrin Tallow about Sol and Motet keeping a count that stops at the fourth band; Merrin answered that she had counted on past where it was safe, thinking somebody had to.",
       "choices": [
         {
-          "label": "Tell her the quiet you heard on the sill at the Brine Stair, and ask if it is the same room",
+          "label": "Tell her she can stop counting, and that nobody on the Brine Stair will think less of her for it",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "emotional_logical": -0.3
+            "emotional_logical": -0.4
           },
           "difficulty": "normal",
           "against": null,
           "intentTags": [
             "comfort",
-            "negotiate"
+            "calm"
           ],
+          "abilityId": null,
+          "spend": "standard",
           "trivial": false,
-          "craftOff": "steady_soul",
           "_n": 0
         },
         {
-          "label": "Ask her, face-on and slowly, whether the quiet ever answers back, or whether it only waits",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "hard",
+          "label": "Offer to carry a word from her to Sol and Motet on the Brine Stair",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
           "against": null,
           "intentTags": [
-            "study",
-            "careful"
+            "help",
+            "negotiate"
           ],
-          "trivial": false,
-          "craftOff": "the_true_feeling",
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": true,
           "_n": 1
         },
         {
-          "label": "Say nothing, and let her hold the page while you finish your bread where she can hear you",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "easy",
+          "label": "Say nothing more, get up, and fold the loaf cloth, leaving the quiet to her",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
           "against": null,
           "intentTags": [
             "careful"
@@ -464,17 +479,17 @@
           "_n": 2
         },
         {
-          "label": "Ask Marrow, quietly, what it makes of the quiet she describes",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "death_life": 0.1
-          },
+          "label": "Take your leave of both sisters and go down to saddle the grey mare for the strand road",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "against": null,
           "intentTags": [
-            "study"
+            "travel"
           ],
+          "abilityId": null,
+          "spend": "standard",
           "trivial": true,
           "_n": 3
         }
@@ -483,32 +498,31 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 3
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door-answers",
-          "note": "Maren asked Merrin Tallow about the quiet after the thin place, written and face-on; Merrin answered, the first time anyone has asked it of her."
+          "note": "Maren told Merrin Tallow of the count Sol and Motet keep, stopped at the fourth band; Merrin said she had counted on past where it was safe, because somebody had to."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned to face Merrin so the lamp lights her mouth.",
+        "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned so the lamp lights her mouth, facing Merrin.",
         "room": "The Net-Lofts",
         "npcsPresent": [
           {
             "name": "Merrin Tallow",
-            "state": "seated on the stool by the stove, holding Maren's written page in both hands, having just answered"
+            "state": "seated on the stool by the stove, the folded page now inside her shawl, her eyes on the black net"
           },
           {
             "name": "Dorrin Tallow Haske",
-            "state": "standing by the door, shuttle slack in her fist, watching her sister"
+            "state": "by the door, shuttle set down on the sill, one hand turned palm up toward her sister"
           },
           {
             "name": "Marrow",
-            "state": "perched on a rafter above the float-lines, silent"
+            "state": "perched on a rafter above the float-lines, still"
           }
         ],
         "objects": [
@@ -516,10 +530,10 @@
           "folded black cord net by the stove",
           "float-lines hanging from the rafters",
           "low lamp",
-          "page with MAREN written in the corner"
+          "shuttle on the sill"
         ],
         "threads": [
-          "Merrin has answered about the quiet and may say more or may not",
+          "Merrin has said she counted on past where it was safe and may say more or may not",
           "The grey mare is still at the horse yard waiting to be saddled at first light and returned",
           "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find"
         ]
@@ -529,27 +543,22 @@
           "op": "update",
           "npcId": "merrin-tallow",
           "here": true,
-          "note": "Answered Maren's question about the quiet after the thin place, face-on; holds the page with her name.",
+          "note": "Told by Maren about Sol and Motet's count that stops at the fourth band; answered that she counted on past where it was safe because somebody had to.",
           "learned": [
-            "Maren is the first to ask her about the quiet and not about what the drowned said"
-          ],
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "to be asked about what she lived through rather than what she carried for others",
-            "did": "you asked her face-on what the quiet was like and gave her your name to keep"
-          }
+            "Knows two women on the Brine Stair sill keep a count that stops at the fourth band"
+          ]
         },
         {
           "op": "update",
-          "npcId": "merrin-tallows-sister",
+          "npcId": "merrins-sister",
           "here": true,
-          "note": "Watched Maren ask her sister the question nobody had; the shuttle went slack in her hand."
+          "note": "Set down her shuttle and turned a palm up toward her sister, asking nothing, while Maren told Merrin of the count."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren wrote her name on a page and gave it to Merrin Tallow, and asked what the quiet after the thin place was like from inside. Merrin answered: that the door is shut and you are still the shape of one, and you cannot tell whether no one is coming or you have stopped hearing them. No one has asked her that before.",
+          "text": "Maren told Merrin Tallow that Sol and Motet keep a count on the Brine Stair sill that stops at the fourth band and is not filled past it; Merrin answered that she counted on every night past where it was safe, because she thought somebody had to.",
           "by": "Maren Tollaway",
           "to": "Merrin Tallow",
           "at": "The Net-Lofts",
@@ -561,11 +570,23 @@
           ]
         }
       ],
-      "placeUpdates": [],
-      "codexUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Merrin Tallow counted on past the safe stopping point every night after the thin place, believing someone had to; Sol and Motet's count stops at the fourth band by choice.",
+          "links": [
+            "wellspring",
+            "sol-tidewell-old-counts",
+            "motet-tidewell-brine-stair",
+            "merrin-tallow"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short, quiet exchange"
+        "why": "a quiet exchange"
       },
       "sceneEnded": false,
       "names": [
@@ -575,40 +596,33 @@
           "name": "Dorrin Tallow Haske",
           "said": "Dorrin",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "hall-keeper-wellspring-door",
-          "name": "Ilsabet Marren Quay",
-          "said": "Ilsabet",
-          "card": "npc"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 2,
-        "said": 3,
+        "tagged": 1,
+        "said": 2,
         "bare": [
-          "Maren"
+          "Motet"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned to face Merrin so the lamp lights her mouth.",
+      "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned so the lamp lights her mouth, facing Merrin.",
       "room": "The Net-Lofts",
       "npcsPresent": [
         {
           "name": "Merrin Tallow",
-          "state": "seated on the stool by the stove, holding Maren's written page in both hands, having just answered"
+          "state": "seated on the stool by the stove, the folded page now inside her shawl, her eyes on the black net"
         },
         {
           "name": "Dorrin Tallow Haske",
-          "state": "standing by the door, shuttle slack in her fist, watching her sister"
+          "state": "by the door, shuttle set down on the sill, one hand turned palm up toward her sister"
         },
         {
           "name": "Marrow",
-          "state": "perched on a rafter above the float-lines, silent"
+          "state": "perched on a rafter above the float-lines, still"
         }
       ],
       "objects": [
@@ -616,15 +630,15 @@
         "folded black cord net by the stove",
         "float-lines hanging from the rafters",
         "low lamp",
-        "page with MAREN written in the corner"
+        "shuttle on the sill"
       ],
       "threads": [
-        "Merrin has answered about the quiet and may say more or may not",
+        "Merrin has said she counted on past where it was safe and may say more or may not",
         "The grey mare is still at the horse yard waiting to be saddled at first light and returned",
         "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-net-lofts",
       "name": "The Net-Lofts",
@@ -634,9 +648,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 12,
-    "hour": 7,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 8,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -982,14 +995,14 @@
         "s2"
       ],
       "progress": [
-        "Learned from Ilsabet Quay what speaking through the thin place cost the Halls' earlier door-keeper: a winter of naming the drowned left her hoarse, then unable to hear a loved name without her knees failing, and the line in the record simply stops.",
         "Learned the earlier door-keeper's name, Merrin Tallow, and that speaking through the thin place felt like being a doorway with everyone coming through at once and no way to ask them to wait.",
         "Learned that Merrin Tallow, the Halls' earlier door-keeper who spoke through the thin place, is still living in her sister's net-loft in the fishers' quarter, and that she avoids anyone who comes asking for a voice.",
         "Maren found Merrin Tallow in her sister's net-loft and sat mending net in the same room, asking nothing of her.",
         "Maren mended net beside Merrin Tallow all afternoon, asking nothing, and left without a word; Merrin's hearing turned toward her work.",
         "Maren returned to Merrin Tallow's loft with bread, asking nothing; Merrin drew the curtain and let herself be seen.",
         "Maren answered Merrin Tallow face-on, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear her name again.",
-        "Maren asked Merrin Tallow about the quiet after the thin place, written and face-on; Merrin answered, the first time anyone has asked it of her."
+        "Maren asked Merrin Tallow about the quiet after the thin place, written and face-on; Merrin answered, the first time anyone has asked it of her.",
+        "Maren told Merrin Tallow of the count Sol and Motet keep, stopped at the fourth band; Merrin said she had counted on past where it was safe, because somebody had to."
       ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
@@ -2532,7 +2545,8 @@
         "[d12] Maren faced her, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear the name again.",
         "[d12] Went still by the door as Maren answered her sister face-on and Merrin sat to listen.",
         "[d12] Answered Maren's question about the quiet after the thin place, face-on; holds the page with her name.",
-        "[d12] Watched Maren ask her sister the question nobody had; the shuttle went slack in her hand."
+        "[d12] Watched Maren ask her sister the question nobody had; the shuttle went slack in her hand.",
+        "[d12] Told by Maren about Sol and Motet's count that stops at the fourth band; answered that she counted on past where it was safe because somebody had to."
       ],
       "knownFacts": [
         "Guards Merrin from anyone coming for a voice",
@@ -2540,7 +2554,8 @@
         "Merrin knows the net by the stove was mended by someone who asked her for nothing",
         "Maren's net is tied left over right in the old way and she did it on purpose",
         "Maren came about the thin place but asked nothing of her",
-        "Maren is the first to ask her about the quiet and not about what the drowned said"
+        "Maren is the first to ask her about the quiet and not about what the drowned said",
+        "Knows two women on the Brine Stair sill keep a count that stops at the fourth band"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -2556,7 +2571,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 12
       },
-      "met": 8,
+      "met": 9,
       "regard": {
         "days": [
           11,
@@ -5503,7 +5518,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 21,
+    "turnsSinceOffer": 22,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -11050,22 +11065,23 @@
           "[d11] Speaking through the thin place has a price the Halls know: the earlier door-keeper who voiced a winter's drowned lost her hearing for a loved name and the record of her stops without a word, so a voice put to use and put down is safe and one kept going empties the person.",
           "[d11] Merrin Tallow, the Halls' door-keeper before Ilsabet, described speaking through the thin place as being a doorway with everyone coming through at once and no way to ask them to wait; the worst was the quiet after, when she could not tell which voices had been hers.",
           "[d11] Merrin Tallow, who once voiced the drowned through the thin place, is still living, in her sister's net-loft up the east stair in the fishers' quarter; she avoids anyone who comes asking for a voice.",
-          "[d11] Merrin Tallow, former door-keeper who spoke the drowned through the thin place, lives with her sister in a net-loft up the east stair and hears visitors on the stair from far off; she does not answer those who come asking for a voice."
+          "[d11] Merrin Tallow, former door-keeper who spoke the drowned through the thin place, lives with her sister in a net-loft up the east stair and hears visitors on the stair from far off; she does not answer those who come asking for a voice.",
+          "[d12] Merrin Tallow counted on past the safe stopping point every night after the thin place, believing someone had to; Sol and Motet's count stops at the fourth band by choice."
         ],
         "links": [
-          "sol-tidewell-old-counts",
           "motet-tidewell-brine-stair",
           "wellspring-gate-yard",
           "aubade-rondel-ferryman",
           "wellspring",
           "ysenkar-vael",
           "corvane-ledgerlow",
-          "hall-keeper-wellspring-door"
+          "hall-keeper-wellspring-door",
+          "merrin-tallow"
         ],
         "aliases": [],
         "createdDay": 1,
         "entityId": "the-thin-door",
-        "updatedDay": 11,
+        "updatedDay": 12,
         "summary": "The sealed slot on the hillside parts fully to the stone gap's wind, opening onto a smooth stone floor under grey light with a metal taste rising from it. Thirty paces in, the light turns from a blank wall and shadows lie back toward the doorway. The held thing ahead is described by Marrow as slow, made, and not natural, and it will not say whether it is a person; its patience reads as both held and holding, and it does not treat asking what it wants lightly, so it is best kept company and asked again rather than freed or left. Its keepers and the rings disagree on the record: Motet Tidewell names Ysenkar as the one who tied the closed ring and kept the shut count, and says the held thing…",
         "summarisedAt": 8,
         "summaryDay": 12,
@@ -12087,18 +12103,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.858830646824774,
-    "risky": 0.49746341588087195,
-    "social": 38.59037863452118,
-    "cautious": 12.963631252022036,
-    "strategic": 3.2325460473133467,
-    "generous": 15.253187841736215,
-    "craft": 1.2164874279298779,
-    "carousing": 0.018300036891233714,
-    "patient": 1.5701964181971688,
-    "devotion": 0.05615391792439906,
-    "amorous": 0.3473709143175638,
-    "physical": 0.05721653767308363
+    "cerebral": 19.387359880654156,
+    "risky": 0.48502683048385015,
+    "social": 38.62561916865815,
+    "cautious": 12.639540470721485,
+    "strategic": 3.151732396130513,
+    "generous": 15.87185814569281,
+    "craft": 1.186075242231631,
+    "carousing": 0.017842535968952872,
+    "patient": 1.5309415077422395,
+    "devotion": 0.05475006997628908,
+    "amorous": 1.3386866414596246,
+    "physical": 0.055786124231256534
   },
   "aptitudes": [
     "silver_tongue",
@@ -12110,7 +12126,7 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 246,
+  "actionCount": 247,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12396,8 +12412,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797589232596,
-  "rev": 1120,
+  "updatedAt": 1797589296901,
+  "rev": 1121,
   "corrections": [
     {
       "kind": "purse",
@@ -16150,6 +16166,19 @@
         "merrin-tallows-sister",
         "marrow"
       ]
+    },
+    {
+      "id": "f238",
+      "text": "Maren told Merrin Tallow that Sol and Motet keep a count on the Brine Stair sill that stops at the fourth band and is not filled past it; Merrin answered that she counted on every night past where it was safe, because she thought somebody had to.",
+      "day": 12,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Merrin Tallow",
+      "at": "The Net-Lofts",
+      "saw": [
+        "merrin-tallows-sister",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -16953,13 +16982,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T08:25:42.560Z",
+      "lastAt": "2026-12-18T10:21:36.638Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 13
+      "beats": 14
     }
   ],
-  "_sincePair": 53,
+  "_sincePair": 54,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16968,23 +16997,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I walk Verity down the stair at her own pace and see her onto the flat. I don't step aboard. \"This part's yours. I'd only be somebody standing in it.\" I ask Aubade to put her ashore gently, and I stay on the apron with Marrow and the mare till the chain goes slack.",
-      "summary": "Maren walked Verity Rook down to the chain-ferry flat, left her to cross alone in Aubade's care, and waited on the apron with Marrow and the mare.",
-      "narration": "You keep to Verity's pace down the last stair, one slow step to each of hers, and the wet boards give back the sound of both of you. At the foot the flat has come round against the apron, and Aubade is already standing at the ramp with one hand on the rail. You stop at the edge of the planks. \"This part's yours,\" you tell her. \"I'd only be somebody standing in it.\" She looks at you for a moment, nods once, and does not argue.\n\nYou ask Aubade to put her ashore gently. He says nothing to that, only gives you a short look that says he heard the whole of it. His hand goes out and Verity takes it. He walks her up the ramp the way he would walk anyone who has to be steadied without being told so, then eases her down onto the bench beside the winch-post and sets her shawl back on her shoulder. She sits with her hands in her lap and her face toward the far landing.\n\nYou stay on the apron with Marrow on the rail and the mare's rope looped round your wrist. The grey mare shifts her weight and blows at the spray. Aubade takes the winch-bar, leans, and the chain begins to sing through its guides. The flat slides out from the apron, Verity small and upright on her bench, and you watch until the chain has gone slack behind it and the far shore has taken her.\n\n*✦ Your own story has begun: The Thin Door Answers. It has its place in your quest log, and how it ends is yours to choose.*",
-      "degree": "success",
-      "at": "2026-12-18T04:24:31.290Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Go back up to the Halls and ask Ilsabet Quay what else the desk holds on the strand road before you leave",
       "summary": "Maren returned to the Halls' desk before leaving and learned from Ilsabet Quay's ledger that the strand road's cairn above the second river-mouth is taken on the high side, the low side flooding on a making tide.",
@@ -17078,20 +17090,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 248,
-    "choices": 247,
-    "characterDeltas": 214,
-    "scene": 247,
-    "npcUpdates": 217,
-    "codexUpdates": 116,
+    "sceneSummary": 249,
+    "choices": 248,
+    "characterDeltas": 215,
+    "scene": 248,
+    "npcUpdates": 218,
+    "codexUpdates": 117,
     "placeUpdates": 54,
-    "timeOps": 219,
-    "sceneEnded": 221,
-    "questUpdates": 90,
+    "timeOps": 220,
+    "sceneEnded": 222,
+    "questUpdates": 91,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 196,
+    "factUpdates": 197,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -17100,11 +17112,11 @@
     "moveTo": 37,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 201,
+    "_tags": 202,
     "ledgerEvents": 7,
     "_beats": 21,
-    "_order": 197,
-    "names": 153,
+    "_order": 198,
+    "names": 154,
     "debtOps": 1,
     "threadOps": 41,
     "_suggest": 35,
@@ -17114,7 +17126,7 @@
     "narration_full": 1,
     "_drains": 2
   },
-  "_opTurns": 248,
+  "_opTurns": 249,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -17230,7 +17242,7 @@
     "scout": 25,
     "travel": 58,
     "help": 50,
-    "rapport": 38,
+    "rapport": 39,
     "craft": 6,
     "plan": 20,
     "obey": 1,
@@ -17238,9 +17250,9 @@
     "defend": 1,
     "negotiate": 25,
     "heal": 2,
-    "give": 11,
+    "give": 12,
     "rescue": 2,
-    "investigate": 55,
+    "investigate": 56,
     "discipline": 2,
     "gamble": 2,
     "risky": 8,
@@ -17251,7 +17263,7 @@
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
-    "romantic": 3,
+    "romantic": 4,
     "prepare": 1,
     "climb": 1,
     "gift": 1,
@@ -17610,7 +17622,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 251,
+    "read": 252,
     "found": 2,
     "last": [
       {
@@ -17906,15 +17918,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
-  "_safeFor": 0,
+  "_ideaAgo": 4,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 228,
-    "choices": 861,
-    "fitting": 566,
-    "hardestFits": 184,
+    "turns": 229,
+    "choices": 865,
+    "fitting": 567,
+    "hardestFits": 185,
     "hard": 185,
-    "withCompany": 228,
+    "withCompany": 229,
     "theirs": 52,
     "reach": 6,
     "against": 8,
@@ -20061,16 +20073,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 1,
-      "said": 4,
-      "bad": 0,
-      "bare": [
-        "Ysenkar",
-        "Aubade",
-        "Motet"
-      ]
-    },
-    {
       "tagged": 0,
       "said": 2,
       "bad": 0,
@@ -20360,6 +20362,14 @@
       "bare": [
         "Maren"
       ]
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -20396,7 +20406,7 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 33,
+        "turns": 34,
         "costed": 33,
         "plain": 272136,
         "kept": 808981,
@@ -23013,7 +23023,7 @@
       "day": 9,
       "beats": 0,
       "at": "wellspring",
-      "on": true,
+      "on": false,
       "seen": 12,
       "is": "mood"
     },
@@ -23543,11 +23553,24 @@
       ],
       "since": 12,
       "filed": 61
+    },
+    {
+      "id": "m105",
+      "ask": "Merrin has said she counted on past where it was safe and may say more or may not",
+      "asks": [
+        "Merrin has said she counted on past where it was safe and may say more or may not"
+      ],
+      "day": 12,
+      "beats": 0,
+      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "room": "The Net-Lofts",
+      "on": true,
+      "seen": 12
     }
   ],
-  "_caseNo": 104,
+  "_caseNo": 105,
   "_wordsTold": {
-    "tellings": 197,
+    "tellings": 198,
     "said": 11,
     "bare": 11,
     "words": {
@@ -24112,7 +24135,7 @@
     },
     "unasked": 4
   },
-  "syncedAt": 1797582434916,
+  "syncedAt": 1797589232596,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
@@ -24141,10 +24164,10 @@
         "over": true
       },
       "the-thin-door-answers": {
-        "n": 1
+        "n": 2
       }
     },
-    "n": 188,
+    "n": 189,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 192,
     "asked": 186,
@@ -24803,11 +24826,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 3,
       "odd": [
         "the ferry landing",
@@ -24940,6 +24958,11 @@
       "odd": [
         "Wellspring"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -25039,7 +25062,7 @@
       }
     }
   },
-  "_lastToldAt": 1797582342410,
+  "_lastToldAt": 1797589296435,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -25059,11 +25082,11 @@
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 13,
+    "beat": 14,
     "seen": {
       "arc:maren-tollaway_2_personal_arc": {
-        "sig": "q1|1",
-        "at": 3,
+        "sig": "q2|2",
+        "at": 14,
         "from": 2
       },
       "tradition:ashwarden": {
@@ -25133,7 +25156,7 @@
       }
     },
     "swirl": {
-      "n": 1,
+      "n": 0,
       "place": "gen-the-far-landing-of-the-chain-ferry",
       "with": "dorrin tallow haske|marrow|merrin tallow"
     },
@@ -25152,10 +25175,6 @@
       "promise:due-22"
     ],
     "weights": [
-      {
-        "at": 2,
-        "w": "ordinary"
-      },
       {
         "at": 3,
         "w": "ordinary"
@@ -25199,10 +25218,16 @@
       {
         "at": 13,
         "w": "ordinary"
+      },
+      {
+        "at": 14,
+        "w": "ordinary"
       }
     ],
-    "moved": [],
-    "at": "2026-12-18T08:25:42.797Z",
+    "moved": [
+      "moved: The Thin Door Answers"
+    ],
+    "at": "2026-12-18T10:21:36.896Z",
     "ledger": [
       {
         "at": 4,
@@ -25235,16 +25260,5 @@
   ],
   "aurasOff": {
     "marrow": true
-  },
-  "_placeSlip": {
-    "id": "wellspring",
-    "name": "Wellspring",
-    "days": 1.6
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

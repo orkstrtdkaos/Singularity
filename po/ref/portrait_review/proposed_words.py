@@ -53,8 +53,8 @@ def words(rec, look, style="A fantasy oil painting, rich brushwork"):
     parts.append(f"{lead}. {look[0].upper()+look[1:]}.")
     if worn: parts.append("Wearing "+", ".join(worn)+".")
     if dress: parts.append(f"Dressed the way the {people} dress: {dress}")
-    if not worn and not dress and not re.search(r"\b(armou?r|mail|plate|cuirass|robes?|coat|cloak|apron|tunic|gown|dress|vestments|tabard|jerkin|smock|leathers|wool|linen|furs?|jacket|trousers|wrapped in)\b",look,re.I) and (rec.get('people') or 'human') not in ('ent','precursor','merfolk'): parts.append("Fully dressed in hand-made working clothes.")
-    if held: parts.append(f"Holding {held[0]}.")
+    if not worn and not dress and not re.search(r"\b(armou?r|mail|plate|cuirass|robes?|coat|cloak|apron|tunic|gown|dress|vestments|tabard|jerkin|smock|leathers|wool|linen|furs?|jacket|trousers|wrapped in)\b",look,re.I) and (rec.get('people') or 'human') not in ('ent','precursor','merfolk','unbodied','construct','sovereign'): parts.append("Fully dressed in hand-made working clothes.")
+    if held and (rec.get('people') or '') not in ('unbodied',): parts.append(f"Holding {held[0]}.")
     parts.append(style)
     return ' '.join(parts)
 if __name__=='__main__':

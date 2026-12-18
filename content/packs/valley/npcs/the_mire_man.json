@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "id": "the_mire_man",
+ "name": "The Mire-Man",
+ "title": "the Mire-Man of the Southern Marsh",
+ "fullName": "Osric Fen Wendle",
+ "nameKnown": "few",
+ "role": "A man the southern marsh drowned long ago and kept: he walks the black water under Greywater's stilts at night",
+ "homeLocation": "greywater_stilts",
+ "communityId": "echo_vale.greywater_stilts",
+ "personality": {
+  "warmth": 0.05,
+  "trust": 0.0,
+  "candor": 0.6,
+  "patience": 1.0
+ },
+ "spectrum": {
+  "death_life": -0.8,
+  "dark_light": -0.6,
+  "violence_peace": -0.3
+ },
+ "voiceHints": "Almost never speaks. When he does it is slow and wet, the old marsh dialect, one word at a time, and every word is a name: the names of the people the marsh has taken.",
+ "knowledge": [
+  "Every path through the southern marsh, and which ones the water has moved",
+  "The names of everyone the marsh has drowned since he did",
+  "What was put in the peat with him, and by whom"
+ ],
+ "wants": "To be pulled out of the water and buried properly, under his own name, by someone who knows it.",
+ "fears": "Rope. A knot pulled tight.",
+ "reactsToReputation": {
+  "any": "rises out of the black water and watches you from below the rope-walk",
+  "knows-his-name": "stops, and lets you pass",
+  "deathworker": "follows you, a long way back, as if asking for something"
+ },
+ "appearance": "A lean, leathery man-shape the colour of old peat, skin tanned to hide by centuries in the bog, every sinew and rib showing, hairless and dark-faced, a knotted cord still at his throat, bare marsh-black feet. Water runs off him and does not stop.",
+ "physicality": "NOT HUMAN NOW. A bog body that walks. WHAT CATCHES THE EYE: the cord at his throat, and that the water never stops running off him.",
+ "intimacyNotes": "⛔ NOT AVAILABLE.",
+ "romanceEligible": false,
+ "age": 800,
+ "people": "revenant",
+ "sex": "male",
+ "gender": "male",
+ "pronouns": "he/him",
+ "domains": {
+  "primary": "umbral",
+  "secondary": "ashwarden",
+  "tertiary": "rootkin"
+ },
+ "assistTags": [
+  "track",
+  "endure",
+  "conceal"
+ ],
+ "vocation": "WALKER",
+ "tier": "notable",
+ "level": 18,
+ "gear": [
+  "a knotted cord at his throat",
+  "peat and black water"
+ ],
+ "questSeeds": [
+  "Greywater's rope-walk loses someone to the water every winter; the stilt-folk say the Mire-Man takes them, and they are only half right",
+  "Someone at Greywater knows his whole name, and has kept it quiet for a reason"
+ ],
+ "_whyMade": "Erik 2026-12-17 20:39, on the neither-sex sheet: the Undecided's first portrait \"i like the image but it's not for what is described. redo the image but repurpose this one to be some sort of bogman monster.\" Aevi wrote the bog-man to fit the picture (a near-nude, leathery, dark figure) and placed him under Greywater Stilts, the town over the southern marsh. The picture is filed as his `show` in world/canon/valley.json."
+}

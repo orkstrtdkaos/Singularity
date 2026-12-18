@@ -1573,6 +1573,11 @@
           "abilityId": "own-force-pattern-sensing",
           "level": 1,
           "gainedDay": 6
+        },
+        {
+          "abilityId": "own-steady-watch",
+          "level": 1,
+          "gainedDay": 6
         }
       ]
     },
@@ -2072,13 +2077,6 @@
     "news": [
       {
         "day": 6,
-        "worldDay": 170,
-        "text": "Cevaine has taken up Force-Pattern Sensing — the story showed it, and now it is theirs.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 6,
         "worldDay": 171,
         "text": "The Deep Lantern, Who Walks Where Light Won't broke The One Who Walks Toward the Edge — a stranger, and now an enemy. The One is out of the reckoning while the wound holds.",
         "tier": "event",
@@ -2273,11 +2271,21 @@
         "arcId": "arc_manifestation_storm",
         "locationId": "thornwake_glade",
         "placedBy": "arcHinge"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Steady Watch — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine"
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4123,
-    "lastSharedReadAt": "2026-12-18T19:48:37.766Z",
+    "lastGenCount": 4124,
+    "lastSharedReadAt": "2026-12-18T20:18:47.218Z",
     "lastTickWorldDay": 171,
     "lastCanonWorldDay": 171,
     "pressureQueue": [
@@ -9938,7 +9946,7 @@
       }
     },
     "fatesReadWorldDay": 171,
-    "updatesToldTo": "2.48.5",
+    "updatesToldTo": "2.48.6",
     "newsLog": [
       {
         "day": 4,
@@ -11997,6 +12005,25 @@
         "worldDay": 171,
         "text": "The game was updated to v2.48.5 — 1 new.",
         "loggedAt": "2026-12-18T19:48:43.983Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Steady Watch — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine",
+        "loggedAt": "2026-12-18T20:18:52.867Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.48.6",
+        "worldDay": 171,
+        "text": "The game was updated to v2.48.6 — 1 fixed.",
+        "loggedAt": "2026-12-18T20:18:52.867Z"
       }
     ],
     "seatsTaken": {
@@ -12805,6 +12832,14 @@
         "wins": 0,
         "losses": 0
       }
+    },
+    "lately": {
+      "person:cevaine": [
+        {
+          "text": "Cevaine has taken up Steady Watch — the story showed it, and now it is theirs.",
+          "worldDay": 171
+        }
+      ]
     }
   },
   "domains": {
@@ -14651,8 +14686,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797623566480,
-  "rev": 525,
+  "updatedAt": 1797625132878,
+  "rev": 528,
   "generated": {
     "schemaVersion": 1,
     "npc": {

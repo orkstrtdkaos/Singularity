@@ -14980,8 +14980,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797630536169,
-  "rev": 635,
+  "updatedAt": 1797630537713,
+  "rev": 638,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -19129,7 +19129,7 @@
         "costed": 24,
         "plain": 160773,
         "kept": 395073,
-        "checked": 23,
+        "checked": 24,
         "read": 1557986,
         "midCosted": 22,
         "midKept": 236074
@@ -19154,16 +19154,16 @@
     },
     "n": 35,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 31,
-    "asked": 31,
+    "beats": 32,
+    "asked": 32,
     "failed": 0,
-    "ms": 44594,
-    "read": 46163,
-    "wrote": 2708,
+    "ms": 46145,
+    "read": 48287,
+    "wrote": 2851,
     "up": 0,
     "down": 3,
     "held": 8,
-    "talk": 5,
+    "talk": 6,
     "moves": [
       {
         "day": 5,
@@ -19365,6 +19365,20 @@
         "day": 6,
         "name": "Cevaine",
         "by": "you promised to wait until she decided, and stayed in the dark with her",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "The Threshold-Keeper",
+        "delta": 1,
+        "by": "you spoke plainly and named what you intend, instead of pushing",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 6,
+        "name": "The Threshold-Keeper",
+        "by": "you asked it plainly what it needs, and kept still",
         "why": "that was talk",
         "mind": true
       }
@@ -20135,18 +20149,26 @@
       }
     ],
     "since": "2026-12-18T20:47:47.274Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
-    "things": 3,
-    "kept": 0,
+    "things": 4,
+    "kept": 1,
     "broken": 0,
     "now": 0,
     "quiet": 3,
     "dropped": 0,
-    "ms": 2645,
-    "read": 7710,
-    "wrote": 78,
-    "log": []
+    "ms": 4138,
+    "read": 10767,
+    "wrote": 193,
+    "log": [
+      {
+        "day": 6,
+        "text": "The Threshold-Keeper eased its line when Splarf spoke plainly about Boo, and asked for the price of letting the animal pass.",
+        "came": "kept",
+        "how": "On day 6, Splarf spoke plainly to the Threshold-Keeper, which eased its line and asked for the price of passage.",
+        "words": "Splarf spoke plainly and asked what it needs; it eased its line and asked for the price of passage."
+      }
+    ]
   },
   "_fireTests": {
     "at": "2026-12-18T21:31:49.664Z",
@@ -20257,15 +20279,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 34,
+    "asked": 35,
     "failed": 0,
-    "ms": 43360,
-    "read": 115109,
-    "wrote": 1613,
+    "ms": 44648,
+    "read": 118740,
+    "wrote": 1686,
     "against": 0,
     "out": 1,
     "untold": 0,
-    "dropped": 8,
+    "dropped": 9,
     "log": [
       {
         "day": 6,
@@ -20399,6 +20421,12 @@
         "kind": "against",
         "words": "Boo is in the root-hollow, pinned against the back wall",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "Boo's ribs keep climbing fast under the roots, but the grey shape has stopped trying to press toward the back wall.",
+        "why": "that is a clue on its file"
       }
     ],
     "new": 9
@@ -20846,7 +20874,13 @@
       "saw": [
         "cevaine",
         "threshold-keeper-root-hollow"
-      ]
+      ],
+      "came": "kept",
+      "on": {
+        "day": 6,
+        "how": "On day 6, Splarf spoke plainly to the Threshold-Keeper, which eased its line and asked for the price of passage.",
+        "read": "Splarf spoke plainly and asked what it needs; it eased its line and asked for the price of passage."
+      }
     }
   ],
   "plotBoard": {

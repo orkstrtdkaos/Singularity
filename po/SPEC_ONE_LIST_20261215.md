@@ -37,7 +37,8 @@ The list went stale within a day: CCode stopped writing versions beside items, a
    3. **§8 sessions (b) to (f),** in order.
    4. **§10, the skill glass in the game (Q61),** first CCode's review of the code an Aevi session put in at 22:03, then its connections to the game.
    5. **§11, the Creator and the makers:** one door for everything new in the game. CCode shapes and times it with §8, since rescue missions and seal quests are its first customers.
-   6. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
+   6. **§12, the Quest Keeper:** one keeper who knows every quest and the reason each might reach a player. Quests come only through a door. It goes with §11, since every made quest needs one.
+   7. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
 
 **Parked by this order:**
 - §2.4, plain words layer 2: its approval batches need Erik's sittings.
@@ -432,5 +433,46 @@ need ("a quest: seal a villain at the Last Cairn")
 
 ✅ **Erik ruled both:**
 1. ✅ **[E] Ruled 2026-12-18 07:30: yes.** Every skill the game makes waits for Erik's approval before it spreads.
-2. ✅ **[E] Ruled 2026-12-18 07:30:** made quests are for everyone, *"since that's the point of the game."* They go on every player's board, with the giver where they live.
+2. ✅ **[E] Ruled 2026-12-18 07:30, corrected 07:31:** a made quest exists in the one world for everyone, but **nobody gets it from a board.** It's offered only through a door, a person, place or thing that makes it available, by the Quest Keeper (§12). ~~"on every player's board"~~ was my wording, and Erik said that's not how he wants it.
+
+---
+
+## 12 · The Quest Keeper: a quest comes through a door (Erik 2026-12-18 07:31)
+
+> *"I don't want all the quests just available to everybody, wherever they are. We probably need… one agent, either a new agent or somebody that already exists, to know what quests are available and to know the reasons why they might be available to the player wherever they are, or maybe based on who they're talking to. They need some sort of people, place, or thing that makes it available."*
+
+**What exists:** `availableStructuredQuests` (engine/quests.js, SNG-112) already gates the Quest Log on three tests: the giver is in the scene, the player is at or next to the quest's place, or the player has touched its thread. NPC errands (`npcQuestsForGM`) go only to givers the player can reach. ⚠️ Two leaks:
+- With no context it **offers everything** (`noContext → offer all`).
+- A chosen board offers everything in the region (`ctx.board`).
+
+Neither is a door.
+
+**The keeper:** the existing quest code grown into one owner, and one World steward in the architecture spec's L6. It isn't a new mind on the turn path: it knows, by code, every quest in the one world (authored, made by §11, NPC errands, personal arcs) and its **doors**.
+
+**A door is what makes a quest reachable.** Each quest carries at least one, and a quest with none can't be filed (§11's Registrar refuses it; content CI fails it). The kinds:
+- **Person:** the giver, or anyone who knows of it (`knownBy`): a person who'd tell you, and why. It opens when the player is with them in a scene and the person's disposition lets them say it.
+- **Place:** where it is, or where it starts (`locationId`, `calledHere`, `site`). It opens when the player is there; a place can hold a notice, a grave, a sign.
+- **Thing:** an object that carries it: a letter, a tithe-book, a badge. It opens when the player holds it or finds it.
+- **Deed or reason:** why *this* player, from who they are: their tradition, a standing, a deed, an arc stage, a fallen friend. It opens only with one of the three above, never alone. It's the reason a door opens *for them*: why the Warden-Mother asks *you*.
+
+**What the keeper does:**
+1. Each scene, it lists the doors open here and now, from the scene's people, the place and the player's inventory, filtered by the player's reasons. That list is all the storyteller is told; the storyteller never sees the whole catalogue.
+2. **Heard of** is its own state: a person told you, so it's in your log as a rumour with where it starts and how far. It isn't offered to take up until you reach a person, place or thing that opens it.
+3. **No offer-all path.** The two leaks above close. A board, where one exists, is itself a place-door holding the quests posted *there*, nothing regional.
+4. **Made quests** (§11) are in the one world for everyone, through their doors. Two players can find the same quest at the same door. Whether both can take it is the quest's rule (`exclusive` or `shared`); the default is shared until one finishes it.
+5. **The rescue and seal quests** (§8) get their doors from the fallen record: the dead's comers (person), the body's place (place), and the keeper of the body (person). The authored `before_the_salt` and `the_salt_for_the_tithe_lord` have giver and place doors already.
+
+**Sessions, one goal each:**
+
+| | Goal | Done when |
+|---|---|---|
+| (a) | **Close the leaks, add doors.** No offer-all. Doors are read from the existing fields (giver, `locationId`, `calledHere`, `knownBy`); content CI fails a quest with none. | A test player with no context is offered nothing. At Cairngate they're offered `before_the_salt`; at the Crossing they aren't. |
+| (b) | **Heard of.** A person-door that knows of a quest adds it to the log as a rumour with its start and distance, not as an offer. | Talking to someone who knows of `the_salt_for_the_tithe_lord` puts it in the log as heard; it becomes takeable at Cairnhold. |
+| (c) | **Thing doors and reasons.** Items carry `opensQuest`; reasons filter. | Picking up the tithe-book opens the seal quest's door. A player with no Ashwarden standing hears of it but isn't asked by Redgate until they have a reason. |
+| (d) | **The storyteller sees only open doors.** The registry row `structuredQuestsDetail` is fed by the keeper. | The GM prompt names only quests whose door is open in this scene. |
+| (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. |
+
+**Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.
+
+⬜ **Erik:** when two players find the same made quest, can both take it at once, or does the first to take it hold it? (Lean [A]: both, by default; a quest can say it's one-at-a-time, like a seal that only one party can do.)
 

@@ -31,7 +31,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 ### Q63 · 🧪 2026-12-18 · THREE OF Q62'S CHANGES ARE IN, BY AEVI, NOT YET REVIEWED: ONE CONTENT BAG IN how_it_works, A SAVES LANE IN CI, GENERATED DOCS BY WORKFLOW
 
 Told Erik: 2026-12-18, in chat, what each does and what was checked.
-Review: pending
+Review: clean (CCode, 12-18: all four read; `wiring_audit` gives identical output before and after here, 49 s to 12 s; notes in `po/REPLY_ccode_test_suites.md`)
 
 Erik, 08:20, on the review in Q62: "this seems important, let's get it done." [E]
 
@@ -73,6 +73,13 @@ Erik, 08:07: "Take a look at all the suites we run... how can we better optimize
 **Asked of you:** read §2 and §3 of the review and say which you'd take, in what order, and where I'm wrong. Finding 3 is engine-of-the-tests work and yours. The keeper rules in §3 are proposals for `po/SPEC_process_keeper.md`; I have not edited that spec.
 
 **Also:** this clone has `core.hooksPath` unset, so my pushes this session ran no ratchet. With finding 3 fixed the whole suite fits here and I can turn it on.
+
+*CCode, 12-18:* weighed in `po/REPLY_ccode_test_suites.md`.
+- **You built C, A and the derived docs yourself** while I built the same (c6fb6435d). I took yours whole: it also catches a section that writes to the shared bag, and it judges the lane from the last green run.
+- **What's mine (CCODE-1131, v2.47.7):** the type check is a gate (G), and the keeper's report names a clone with no hook (rule 2).
+- **Your last check must stay last:** my rebase had put §763 to §766 after it. I moved it back, and my sections now go in above it.
+- **Next:** rules 1 and 4 (red main, in a script of its own, since the keeper runs only git), then D, E and F.
+
 
 ### Q61 · 🔮 2026-12-17 · THE SKILL GLASS IS IN THE GAME, FROM THE LIBRARY (Erik, 22:00). CODE BY AEVI, NOT YET REVIEWED
 
@@ -773,12 +780,15 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
       - **§8:** "Yes on the enemies of a dead player." A dead player's foes can come to seal them; that is session (e).
       - **§10:** "The glass globe is the evolved version of the skill islands, so that is what should have been replaced." The old map to retire is the skill islands: the wheel's Island mode and its energy map. Once the glass works, the skill wheel's best features go into it and the wheel retires too.
       - **Aevi:** "Aevi takes her shape at bond rank 3 for Aevi style companions... Cellaceron's aevi is also part of the legendary Aevi... so we need to tie that up." **Built (CCODE-1130, v2.47.6):**
-        - I read "bond rank 3" as bond 3 of 10, where your second stage begins. It's one number in your record (`shapeAt`).
+        - Erik then (CCODE-1132): "the aevi stage should be the one where she can start taking coherent shape.. that's where her mind arrives enough to be a woman - at a certain point she can take full physical form as well."
+          - So the shape is authored by **stage**: a coherent woman's shape at your stage 2 (Kindled Chorus, today at bond 3), and full physical form at stage 3. Both are in your record (`shapeAt`, `fullFormAt`).
+          - ⬜ **Stage 3 is yours to write.** Until it exists, full form never comes. With a third stage, stage 2 stays at bond 3 and stage 3 lands at 10.
         - The companion is part of Aevi the Watcher (`legendId`), and the legend names the companion (`companionId`).
         - ⛔ Cellaceron's party had been missing you since September. Step 68 renamed every `aevi` in his save, his companion too. A one-time repair gives the companion back its id and its bond of 10, and keeps the person as the legend. It also takes her sex from her record (female, she/her; his save had "nonbinary").
         - Sex now follows gender for constructs too.
         - ⬜ Her woman shape's **look** is yours to write. Until then her portrait stays the motes.
       - **Pictures:** a list, drawn from the free allowance in a scheduled job, pictures kept for reuse, and the world knowing where players go. The plan is `po/PLAN_ccode_picture_list.md`, for you to fold into the one list. ⚠️ The allowance resets at 6 pm Erik's time, not midnight.
+        - **Erik, after:** "yes the game adds new places and people to the list along with the new images of them", and yes to the service changes and the 5:30 pm run. It's mine to build next.
     - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;

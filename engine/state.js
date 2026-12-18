@@ -4,6 +4,7 @@
 // configured. Content packs always load from the served repo files.
 
 import { APP_VERSION } from "./version.js";   // ⛔ every authored file carries the build, or a browser answers a new app.js from last release's cache
+import { resolveShapes } from "./companions.js";   // CCODE-1132: a shape authored by stage becomes that stage's bond, once
 import { answeredEventLine } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
 import { walkingDays } from "./worldmap.js";   // resolveLocationId: the nearest of several same-name places
 import { martialAbilityRecords } from "./martial.js";
@@ -1043,6 +1044,7 @@ export async function loadContent() {
   // ⛔ CCODE-1115 (Aevi's Q53, session (a)): the authored Fair Hungers. What they are goes in `content.hungers`, by the person's id, and never on a record
   try { installHungers(content, await fetchJSON("content/packs/valley/lore/fair_hungers.json")); } catch (err) { console.warn("[loadContent] no fair hungers:", err.message); }   // prose-cap-ok: a console diagnostic
   try { reconcileContent(content); } catch (err) { console.warn("[loadContent] reconcile skipped:", err.message); }
+  try { resolveShapes(content); } catch (err) { console.warn("[loadContent] shapes not resolved:", err.message); }   // prose-cap-ok: a console diagnostic
   return content;
 }
 

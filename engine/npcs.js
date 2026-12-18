@@ -362,7 +362,7 @@ export function sexForRomance(p) {
  *  the companion that is part of them (`companionId`, the legend's side of the link `legendId` makes), reaches that bond. Pure. */
 export function shapeNow(person, character = null, { authored = null } = {}) {
   if (person?.shape) return String(person.shape);
-  const at = person?.shapeAt ?? authored?.shapeAt; if (!at?.shape) return null;
+  const at = person?.shapeAt ?? authored?.shapeAt; if (!at?.shape || at.bond == null) return null;   // CCODE-1132: `bond` is the stage's, set at load
   const ids = [person?.id, person?.companionId ?? authored?.companionId].filter(Boolean);
   const bond = Math.max(0, ...ids.map(id => Number(character?.companionBonds?.[id]) || 0));
   return bond >= (Number(at.bond) || 0) ? String(at.shape) : null;

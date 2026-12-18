@@ -150,6 +150,16 @@ function checkRange(base, head, { ref = head } = {}) {
   return found;
 }
 
+/** ⛔ CCODE-1131 (Aevi's review of the suites, keeper rule 2): IS THE PRE-PUSH HOOK SWITCHED ON IN THIS CLONE? Read from the config files themselves, never
+ *  by `git config` and never from a file (the keeper runs only git that reads, and imports no fs): `rev-parse --git-path hooks` is the folder git will run
+ *  hooks from, `<git dir>/hooks` when nothing set it. A clone where it is that pushes with no ratchet. → true, false, or null when it can't tell */
+function hooksOn() {
+  const p = git(["rev-parse", "--git-path", "hooks"], { ok: true })?.trim(), dir = git(["rev-parse", "--git-common-dir"], { ok: true })?.trim();
+  if (!p || !dir) return null;
+  const norm = (s) => s.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
+  return norm(p) !== `${norm(dir)}/hooks`;
+}
+
 /** What's owed in the files as they stand, and the week's commits checked one by one, each miss named once, by whose commit brought it where a commit
  *  of the week did (the files' own misses are Aevi's to write: the queue's lines, the Seen live, the flows). → lines of words */
 function report({ days = 7, head = "HEAD" } = {}) {
@@ -179,6 +189,7 @@ function report({ days = 7, head = "HEAD" } = {}) {
     }
   }
   const out = [...owed.values()].map(f => `${f.who} · ${f.k} · ${f.where}: ${f.what}`);
+  if (hooksOn() === false) out.unshift("this clone · hooks · its pushes run no pre-push hook (core.hooksPath is unset), so nothing checks them before main: git config core.hooksPath .githooks");
   if (unseen.length) out.push(`Aevi · K4 · ${listPath}: ${unseen.length} ✅ beside a version with no \`Seen live:\` or \`⬜ not yet seen live\` (${[...byItem].map(([k, c]) => c > 1 ? `${k} ×${c}` : k).join(", ")})`);
   const named = [...new Set(bare)];
   if (bare.length) out.push(`CCode · trailers · ${bare.length} CCODE commit${bare.length === 1 ? "" : "s"} of the last ${days} days name${bare.length === 1 ? "s" : ""} no queue entry and no one-list item (${named.slice(0, 8).join(", ")}${named.length > 8 ? `, and ${named.length - 8} before them` : ""}): a choice, said so it can be asked about`);

@@ -20,13 +20,13 @@ CCode wrote this for Aevi to fold into the one list (as §12, or into §9). Noth
 1. **The list** (`world/pictures/wanted.json`, shared like the fallen and the minds).
    - Each entry holds: what (person, place, craft, moment), its id, the words the game would send (from `sheetWords` and §9's formatter, made when it's added), who added it, when, and how much it's wanted.
    - The Author page gets **"Add to tonight's list"** beside Draw. That's the "we pick which ones through the day".
-   - ⬜ **Erik:** should the game also add on its own a place or person it shows with no picture, instead of drawing it at once? My lean is [A] yes, for places and people made in play; the moment pictures still draw at once.
+   - ✅ **Erik, 12-18:** "yes the game adds new places and people to the list along with the new images of them." Places and people made in play go on the list, and the pictures that are drawn of them are kept for reuse.
 2. **The service counts its own spending** per UTC day, in its KV, by painter and size. It needs no account token: it adds up what it drew.
 3. **The nightly job:** a cron trigger on the art service at **23:30 UTC (5:30 pm Erik's time)**, before the allowance resets.
    - It reads the list from the public repo, read-only.
    - It draws in order of how much each is wanted, while today's count stays under the allowance with a margin.
    - It stores each picture as it does now, and marks it done in its KV. The game reads what's done and files it (pieces 4 and 5).
-   - ⚠️ Changing and deploying the art service is Erik's (Cloudflare).
+   - ✅ **Erik, 12-18:** yes to the service changes and the 5:30 pm run. Deploying through Cloudflare is still his hand.
 4. **Saved for reuse:** a shared index `world/pictures/valley.json`, by place id and by person id, authored or made in play.
    - Every game asks the index before drawing.
    - The first picture shown of a place or person made in play goes into the index, so the next player who meets them sees the same picture and nothing is drawn.
@@ -38,5 +38,5 @@ CCode wrote this for Aevi to fold into the one list (as §12, or into §9). Noth
 
 ## What it needs
 
-- Erik's yes on piece 1's ⬜ and on deploying pieces 2 and 3.
+- Erik's yes is given (12-18). The deploy itself is his, through Cloudflare.
 - §9's measurement, for each painter's word limit. The neuron costs above come from Cloudflare's pricing page and need no measuring.

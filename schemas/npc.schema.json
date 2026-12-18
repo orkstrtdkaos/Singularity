@@ -214,6 +214,10 @@
    "type": "object",
    "description": "CCODE-1130: the shape this person takes once the character's bond with them, or with their companion part (`companionId`), reaches `bond`."
   },
+  "fullFormAt": {
+   "type": "object",
+   "description": "CCODE-1132: as on a companion, the stage of full physical form, read through `companionId`."
+  },
   "companionId": {
    "type": "string",
    "description": "The companion who is part of this person: the legend's side of a companion's `legendId` (companionlives.js). Aevi the Watcher: aevi."

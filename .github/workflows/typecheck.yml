@@ -6,10 +6,11 @@
 # go red, in the other direction.
 #
 # ✅ WHEN IT HAS BEEN SEEN GREEN ONCE, DELETE THE `continue-on-error` LINE AND IT BECOMES A REAL GATE.
+# ✅ DONE, CCODE-1131 (Aevi's review of the suites, 12-18, finding G): it had passed 40 runs in a row. It is a gate now: red here is red.
 #
 # ⚠️ typescript is downloaded by npx in CI ONLY. It is not a dependency, not vendored, and not in
 # package.json — the game still ships as raw ES modules with no build step.
-name: typecheck (advisory)
+name: typecheck
 
 on:
   push:
@@ -20,7 +21,6 @@ on:
 jobs:
   tsc:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

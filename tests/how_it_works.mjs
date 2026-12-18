@@ -50263,12 +50263,6 @@ console.log("\n── §762 · two people, no sex, an Ent's own body (CCODE-1127
   check("§762: ⛔ Aevi is a woman in both her records, and romance waits for her woman shape, then opens",
     aeviC.sex === "female" && aeviP.sex === "female" && N.romanceable(aeviC, man).why === "not until she takes her woman shape" && N.romanceable(aeviP, man, { authored: aeviP }).ok === false
     && N.romanceable({ ...aeviC, shape: "woman" }, man).ok === true && N.romanceable({ ...aeviP, shape: "woman" }, man, { authored: aeviP }).ok === true && N.romanceable({ ...aeviC, shape: "woman" }, { name: "Y", sex: "female" }).ok === false);
-/* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
-   A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
-console.log("\n── the shared content was only read ──");
-{
-  const wrote = (await import("./headless_content.mjs")).sharedContentWrittenBy();
-  check("shared content: ⛔ no section wrote to the content bag the others read. One that must write asks for its own with loadContentHeadless({ fresh: true })", wrote.length === 0, wrote.slice(0, 8).join("\n      "));
 }
 
 /* ═════ §763 — THE DEAD ARE COME FOR: THE FALL, IN THE ONE WORLD (CCODE-1128; one list §8, session (a); Erik 12-17 18:00 and 17:32: "it's one world") ═════
@@ -50358,7 +50352,15 @@ console.log("\n── §765 · Aevi's woman shape, and the companion who is part
     N.romanceable(K.companionAs(aevi, man(2)), man(2)).why === "not until she takes her woman shape" && N.romanceable(K.companionAs(aevi, man(3)), man(3)).ok === true
     && N.romanceable(K.companionAs(aevi, man(3)), { ...man(3), sex: "female" }).ok === false);
   const told = K.companionsForGM([K.companionAs(aevi, man(4))], man(4), rules) || "";
-  check("§765: the storyteller is told she has taken it, and the companion carries it", K.companionAs(aevi, man(4)).shape === "woman" && /has taken her woman shape, and keeps it/.test(told) && !K.companionAs(aevi, man(1)).shape, told.slice(-160));
+  check("§765: the storyteller is told she can take a coherent shape, her mind arrived enough to be a woman, and not yet full physical form; the companion carries it", K.companionAs(aevi, man(4)).shape === "woman" && K.companionAs(aevi, man(4)).form === "coherent" && /can take a coherent shape: her mind has arrived enough to be a woman\. Not yet full physical form\./.test(told) && !K.companionAs(aevi, man(1)).shape, told.slice(-200));
+  // ⛔ CCODE-1132 (Erik, 12-18: "the aevi stage should be the one where she can start taking coherent shape... at a certain point she can take full physical form as well")
+  const three = { id: "t3", stages: [{ stage: "1" }, { stage: "2" }, { stage: "3" }], shapeAt: { stage: 2, shape: "woman" }, fullFormAt: { stage: 3 } }, mini = { rules, companions: { t3: three } };
+  K.resolveShapes(mini);
+  const at = (b) => K.companionAs(three, { companionBonds: { t3: b } });
+  check("§765: ⛔ the shape is authored by STAGE and becomes that stage's bond at load: Aevi's coherent shape at her stage 2, her full physical form at a stage 3 not yet written (never, until it is)",
+    aevi.shapeAt.stage === 2 && aevi.shapeAt.bond === K.companionStageThresholds(aevi.stages.length, rules)[0] && aevi.fullFormAt?.stage === 3 && aevi.fullFormAt.bond === null && legend.shapeAt.bond === aevi.shapeAt.bond
+    && three.shapeAt.bond === K.companionStageThresholds(3, rules)[0] && three.fullFormAt.bond === K.companionStageThresholds(3, rules)[1] && at(three.shapeAt.bond).form === "coherent" && at(three.fullFormAt.bond).form === "physical"
+    && /has taken full physical form, a woman/.test(K.companionsForGM([at(10)], { companionBonds: { t3: 10 } }, rules) || ""), JSON.stringify({ a: aevi.shapeAt, f: aevi.fullFormAt, three: [three.shapeAt, three.fullFormAt] }));
   const ch = { id: "char-t", name: "T", sex: "male", companions: ["aevi_the_watcher"], companionBonds: { aevi_the_watcher: 10 }, bondLog: [{ companionId: "aevi_the_watcher", delta: 1 }, { companionId: "bristle", delta: 1 }],
     npcRegistry: { aevi_the_watcher: { id: "aevi_the_watcher", name: "Aevi", relationship: 3, sex: "none", gender: "nonbinary", pronouns: "they/them", linkedByReveal: { authoredId: "aevi_the_watcher", fromId: "aevi" } } } };
   const step = (R.CHARACTER_STEPS || []).find(s => s.version === 107) || null;
@@ -50371,6 +50373,27 @@ console.log("\n── §765 · Aevi's woman shape, and the companion who is part
     D.whoComesFor(ch, { aevi_the_watcher: reg }, { rules })[0]?.bond === 10 && N.romanceable(reg, ch, { authored: legend }).ok === true);
   check("§765: ⛔ sex and gender are the same (Erik 12-18): a word for how a construct is spoken of is its sex too; \"it\" says none",
     N.sexOnRecord({ people: "construct", gender: "she" }) === "female" && N.sexOnRecord({ people: "spirit", pronouns: "he/him" }) === "male" && !N.sexOnRecord({ pronouns: "it/its" }));
+}
+
+/* ═════ §766 — THE SUITES: THE TYPE CHECK IS A GATE, AND THE KEEPER NAMES A CLONE WITH NO HOOK (CCODE-1131; Aevi's review of the suites, 12-18) ═════
+ * Aevi built the shared content bag and the CI lanes herself the same morning (c6fb6435d; her last check in this file guards the bag). What is left of mine:
+ * the type check had passed 40 runs in a row and still couldn't fail anything, so it is a gate; and the keeper's report names a clone whose pushes run no
+ * hook (her rule 2), asking git where its hooks are, since the keeper runs only git that reads and imports no file module. */
+console.log("\n── §766 · the type check is a gate, and a clone with no hook is named (CCODE-1131) ──");
+{
+  const tc = rd(".github/workflows/typecheck.yml");
+  check("§766: the type check is a gate now: red there is red", !/continue-on-error/.test(tc.replace(/^#.*$/gm, "")) && /^name: typecheck\r?$/m.test(tc));
+  const K = rd("scripts/process_keeper.mjs");
+  check("§766: the keeper names a clone whose pushes run no hook, asking git where its hooks are and reading no file",
+    /git\(\["rev-parse", "--git-path", "hooks"\]/.test(K) && /if \(hooksOn\(\) === false\) out\.unshift\("this clone · hooks · /.test(K) && !/from "node:fs"/.test(K));
+}
+
+/* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
+   A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
+console.log("\n── the shared content was only read ──");
+{
+  const wrote = (await import("./headless_content.mjs")).sharedContentWrittenBy();
+  check("shared content: ⛔ no section wrote to the content bag the others read. One that must write asks for its own with loadContentHeadless({ fresh: true })", wrote.length === 0, wrote.slice(0, 8).join("\n      "));
 }
 
 /* ══════════ REPORT ══════════ */

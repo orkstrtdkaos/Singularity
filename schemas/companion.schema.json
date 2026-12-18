@@ -121,14 +121,24 @@
   "shapeAt": {
    "type": "object",
    "properties": {
-    "bond": {
+    "stage": {
      "type": "number"
+    },
+    "bond": {
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "shape": {
      "type": "string"
     }
    },
-   "description": "CCODE-1130 (Erik, 12-18): the shape this companion takes once the bond reaches `bond` (Aevi, her woman shape at 3)."
+   "description": "CCODE-1130, 1132 (Erik, 12-18): the shape this companion takes, authored by `stage` (Aevi: a coherent woman's shape at stage 2); `bond` is that stage's, set when the content loads."
+  },
+  "fullFormAt": {
+   "type": "object",
+   "description": "CCODE-1132: the stage at which the shape becomes full physical form (Aevi: stage 3, still to be written)."
   },
   "legendId": {
    "type": "string",

@@ -56,6 +56,18 @@ export function companionStageThresholds(stageCount, rules) {
   return out;
 }
 
+/** ⛔ CCODE-1132 (Erik, 12-18: "the aevi stage should be the one where she can start taking coherent shape.. that's where her mind arrives enough to be a
+ *  woman - at a certain point she can take full physical form as well"): A SHAPE IS AUTHORED BY STAGE, and turned into the bond that stage begins at, once,
+ *  when the content loads, so every reader asks a bond (`shapeAt`, and `fullFormAt` for full physical form). A legend's follow the stages of the companion
+ *  that is part of it (`companionId`). A stage the record hasn't written yet never comes (`bond: null`). Changes `content`. */
+export function resolveShapes(content = {}) {
+  const rules = content.rules || {}, comps = content.companions || {};
+  const bondAt = (stages, stage) => { const n = companionStageCount(stages), s = Number(stage) || 0; return s <= 1 ? 0 : s > n ? null : companionStageThresholds(n, rules)[s - 2]; };
+  const fix = (rec, stages) => { for (const k of ["shapeAt", "fullFormAt"]) { const a = rec?.[k]; if (a && typeof a === "object" && a.stage != null) a.bond = bondAt(stages, a.stage); } };
+  for (const c of Object.values(comps)) fix(c, c?.stages);
+  for (const n of Object.values(content.npcs || {})) if (n?.companionId && comps[n.companionId]) fix(n, comps[n.companionId].stages);
+}
+
 /** SNG-200 §1: the stage a bond has reached against this companion's authored stage count. Pure. */
 export function companionStageForBond(bond, stageCount, rules) {
   const th = companionStageThresholds(stageCount, rules);
@@ -230,7 +242,9 @@ export function companionsForGM(activeCompanions, character = null, rules = null
     // ⛔ CCODE-444 (Erik: "the same for companion sink and well effects"): an aura the character has stilled moves no ground — say so
     const stilled = character?.aurasOff?.[c.id] && Number(c.substrateAura) ? `\nIts aura is STILLED at the character's word: it moves no ground now. Narrate the quiet, not the field.` : "";
     const pos = /^she/i.test(String(c.pronouns || "")) ? "her" : /^he/i.test(String(c.pronouns || "")) ? "his" : "their";
-    const shaped = c.shape ? `\nAt this bond ${c.name} has taken ${pos} ${c.shape} shape, and keeps it. Describe ${c.name} in it.` : "";   // CCODE-1130
+    // CCODE-1130, 1132: coherent first (the mind arrives enough to be a woman), full physical form at a later stage
+    const shaped = !c.shape ? "" : c.form === "physical" ? `\nAt this bond ${c.name} has taken full physical form, a ${c.shape}, and keeps it. Describe ${c.name} so.`
+      : `\nAt this bond ${c.name} can take a coherent shape: ${pos} mind has arrived enough to be a ${c.shape}. Not yet full physical form. Describe ${c.name} so.`;
     return companionLine(c) + bondLine + memLine + stilled + shaped;
   }).join("\n\n");
 }
@@ -343,7 +357,8 @@ export function companionAs(base, character = {}) {
   else if (!chosen && seemsStill(base, character)) c = { ...c, gender: null, sex: null, pronouns: `${base.presents.as}/its`, seems: base.presents.as };
   if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
   // ⛔ CCODE-1130 (Erik, 12-18): an Aevi-style companion takes a shape at a bond (`shapeAt: { bond, shape }`): Aevi, her woman shape at bond 3
-  if (base.shapeAt?.shape && (Number(character?.companionBonds?.[base.id]) || 0) >= (Number(base.shapeAt.bond) || 0)) c = { ...c, shape: String(base.shapeAt.shape) };
+  const held = Number(character?.companionBonds?.[base.id]) || 0, reached = (a) => a?.bond != null && held >= Number(a.bond);   // CCODE-1132: a stage not written yet never comes
+  if (base.shapeAt?.shape && reached(base.shapeAt)) c = { ...c, shape: String(base.shapeAt.shape), form: reached(base.fullFormAt) ? "physical" : "coherent" };
   return dn ? { ...c, name: dn, canonicalName: base.name } : c;
 }
 

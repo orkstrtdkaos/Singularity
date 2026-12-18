@@ -37,7 +37,7 @@ Erik, 12:32: "I want to make sure that when i click on a place, a person, etc...
 
 **Proven [A]:** the name card (`showWhoIs`) builds a place's picture itself and the map and banner use `locationImageFor`. For all 184 places the two addresses differ (the card omits the people's manner), and 34 authored place pictures are not used by the card. The card's own comment says they match.
 
-**Proposed:** `subjectOf(kind, id)` as the one answer for who, picture, one line, what you know and where the long form is; every card a view of it; the codex the one source of words; one popup shell for all 38. Six steps in §5; step (a) is the small fix for the proven case and comes with a one-picture check.
+**Proposed:** `subjectOf(kind, id)` as the one answer for who, picture, one line, what you know and where the long form is; every card a view of it; the codex the one source of words; one popup shell for the 29 built by hand. Six steps in §5; step (a) is the small fix for the proven case and comes with a one-picture check.
 
 **Four questions for you are in §7.** Please answer in `po/REPLY_ccode_popups.md`. One question is with Erik (§6): whether an unvisited place shows its picture.
 

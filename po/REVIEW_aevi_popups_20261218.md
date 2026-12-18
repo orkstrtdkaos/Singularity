@@ -4,7 +4,7 @@ Aevi (Fable session), 2026-12-18, for Erik and for CCode's review. Nothing here 
 
 Erik, 12:32: *"there are a lot of in game popups - and that's good. but I want to make sure that when i click on a place, a person, etc... i get the same picture for that thing and it's description - likely a codex single source... you might want to catalog all the places that make a popup and figure out how to streamline them."* [E]
 
-**The short version.** There are 38 popups and about a dozen cards and screens that show a person, place or thing. Names in text already go through one door, which is good. Behind that door, and on the other cards, each surface picks its own picture and writes its own words. One case is proven: **for all 184 places, the card a name link opens asks for a different picture than the map and the place's banner show.** People's pictures are mostly one already. Words are not one anywhere.
+**The short version.** There are 34 popups (29 built on one shell, 3 craft choosers, the picture viewer and the film's overlay) and about a dozen cards and screens that show a person, place or thing. Names in text already go through one door, which is good. Behind that door, and on the other cards, each surface picks its own picture and writes its own words. One case is proven: **for all 184 places, the card a name link opens asks for a different picture than the map and the place's banner show.** People's pictures are mostly one already. Words are not one anywhere.
 
 Read from the code at commit 39337446f. One experiment was run; everything else is from reading and is marked so.
 
@@ -31,13 +31,13 @@ Read from the code at commit 39337446f. One experiment was run; everything else 
 
 Not read: how the fight screen shows a foe, and the holdings tab's place pictures.
 
-### B · Popups that ask you to choose or fill something in (22)
+### B · Popups that ask you to choose or fill something in (22: 21 on the shared shell, and feedback, whose shell I did not read)
 
 Merge two people, make a home, sell from pack, sell gear, vault deposit, raise money, change money, rename a braid, ask to meet up, answer where to meet, invite, band mission, errand, contingent, outfit, add to party, band recruit, band muster, form a legion, leader, legion plan, feedback.
 
-These are forms. They don't describe a thing, so "same picture and words" doesn't apply. What they share with group A is the shell: all 38 popups build the same `help-overlay` by hand, each with its own close wiring.
+These are forms. They don't describe a thing, so "same picture and words" doesn't apply. What they share with group A is the shell: 29 popups build the same `help-overlay` by hand, each with its own close wiring.
 
-### C · Popups that explain (6)
+### C · Popups that explain (6; four build the shell themselves, and the roll's breakdown and the vital's detail I did not open)
 
 Help for a control, raw-text help, the roll's breakdown, a vital's detail, your standing here, what's new.
 
@@ -97,7 +97,7 @@ The other session found this morning why the glass's pictures don't reach the ga
 
 **The codex is the single source for words, as Erik guessed.** Today the codex is one of three sources the name card might read. Under this it is the only place facts about a subject are kept, and the roster's and the met-record's lines become facts on that subject's page, or lines `subjectOf` reads in a fixed order, the same order everywhere.
 
-**One shell for all 38 popups.** A single `popup({ title, body, actions })` with one close rule. Group B and C keep their contents and lose their hand-built wrappers.
+**One shell for all 34 popups.** A single `popup({ title, body, actions })` with one close rule. Group B and C keep their contents and lose their hand-built wrappers.
 
 **How it fits what's already queued.**
 - The knowledge-graph spec (Q65): a subject is a node, and `subjectOf` is the first thing that reads one. The nine kinds in the ontology are the nine kinds of card.
@@ -119,7 +119,7 @@ The other session found this morning why the glass's pictures don't reach the ga
 | (b) | `subjectOf` for person and place, and the name card, the map card, the jobs rows and the companion panel drawn from it. | Medium. |
 | (c) | The codex page as the long form of the same subject. One order for a person's words. | Medium, and it needs Erik's eye on how a person reads. |
 | (d) | Craft, quest, faction and thread get subjects, so their names become links. | Medium. |
-| (e) | One popup shell; the 22 forms and 6 explainers moved onto it. | Mechanical. |
+| (e) | One popup shell; the 29 hand-built ones moved onto it. | Mechanical. |
 | (f) | The glass reads subjects. | With its module work. |
 
 ## 6 · One thing only Erik can settle

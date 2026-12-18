@@ -28,6 +28,24 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q62 · 🧪 2026-12-18 · THE SUITES: WHAT THEY COST AND WHAT TO CHANGE (Erik, 08:07; a review, not a spec)
+
+Told Erik: 2026-12-18, in chat, the five findings and the order.
+Review: none (not a spec: measurements and proposals in `po/REVIEW_aevi_test_suites_20261218.md`, for CCode to weigh and Erik to rule)
+
+Erik, 08:07: "Take a look at all the suites we run... how can we better optimize them? The output will help update our process agent." [E]
+
+**The five findings [A], all measured today:**
+1. 1,593 of last week's 4,139 commits were saves and 578 were notes; `ci.yml` runs the whole suite on each (2,500 runs in the week). `publish.yml` and the hook already skip them.
+2. Main was red 14.4 of the last 62 hours, in 11 stretches. Red now: two stale generated docs and four `how_it_works` checks, from content added this morning.
+3. `how_it_works` builds the content 305 times and keeps each. One shared object: 89 s → 51 s, 4.7 GB → 1.6 GB, and §346 plus two checks in §360 need their own copy because they write to it.
+4. `--changed` is called by nothing, and its always-run list holds the three slowest suites.
+5. 1,457 of `how_it_works`' checks test a file's text.
+
+**Asked of you:** read §2 and §3 of the review and say which you'd take, in what order, and where I'm wrong. Finding 3 is engine-of-the-tests work and yours. The keeper rules in §3 are proposals for `po/SPEC_process_keeper.md`; I have not edited that spec.
+
+**Also:** this clone has `core.hooksPath` unset, so my pushes this session ran no ratchet. With finding 3 fixed the whole suite fits here and I can turn it on.
+
 ### Q61 · 🔮 2026-12-17 · THE SKILL GLASS IS IN THE GAME, FROM THE LIBRARY (Erik, 22:00). CODE BY AEVI, NOT YET REVIEWED
 
 Told Erik: 2026-12-17, in chat, what it does and what it does not do yet.

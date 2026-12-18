@@ -22120,7 +22120,7 @@ console.log("\n── §275 · a place is drawn from its own look, at every door
   check("§275: ⛔ THE FIELD REACHES EVERY DOOR — the first-visit banner carries it (and stays a subset, so a minted url is never written into `image`), the codex's place art reads the place's own look, and Draw-again hands over the whole record",
     // CCODE-1136: the subset is one pair now, shared by drawing a place and by listing it ahead for the night run
     /const placeForArt = \(loc\) => \(\{ id: loc\.id, name: loc\.name, appearance: loc\.appearance, descriptionSeed: loc\.descriptionSeed, encounterFlavor: loc\.encounterFlavor, poleIntensity: loc\.poleIntensity \}\);/.test(A275)
-    && /const url = ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\);/.test(A275)
+    && /const url = (?:shared \? shown : )?ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\);/.test(A275)
     && /appearance: \(isPlace \? CONTENT\.locations\?\.\[artSeed\]\?\.appearance : null\) \|\| figureArtRecord\(fig\)/.test(A275)
     && /location: \{\n    needsId: true,\n    label: id => CONTENT\.locations\?\.\[id\]\?\.name \|\| "this place",\n    find: id => CONTENT\.locations\?\.\[id\] \|\| null,/.test(A275));
 }
@@ -24400,7 +24400,8 @@ console.log("\n── §302 · a canon look for everything the world already has
   check("§302: …places and crafts SHOW it — both read through `lookFor` with the world's look and a pin, and the image makers ask them first",
     /function locationImageFor\(locId\) \{[\s\S]{0,700}lookFor\(locId, \{ mine: pinned \? mine : null, canon: canonLookOf\("place", locId\)/.test(A302)
     && /function abilityImageFor\(id\) \{[\s\S]{0,400}canonLookOf\("craft", id\)/.test(A302)
-    && /const shown = locationImageFor\(locId\); if \(shown\) return shown;/.test(A302) && /const shown = abilityImageFor\(ab\.id\); if \(shown\) return shown;/.test(A302));
+    && /const shown = locationImageFor\(locId\), shared = [^;]+;\n  if \(shown && !shared\) return shown;/.test(A302.replace(/\r\n/g, "\n"))   // CCODE-1137: one drawn for somebody else is taken as this save's own; §772 runs it
+    && /const shown = abilityImageFor\(ab\.id\); if \(shown\) return shown;/.test(A302));
   check("§302: …and the button says a subject cannot carry a look BEFORE the click, instead of an alert after it",
     /const canonOk = canCanon && canonEligible\(it\.regen\);/.test(A302) && /Canon look — not in the shared world yet/.test(A302));
 }
@@ -50510,7 +50511,7 @@ console.log("\n── §771 · the next step of every player is pictured before 
   const asPlace = (l) => ({ id: l.id, name: l.name, appearance: l.appearance, descriptionSeed: l.descriptionSeed, encounterFlavor: l.encounterFlavor, poleIntensity: l.poleIntensity });
   const opts = { ratingLevel: 2, promptOpts: { aesthetic: { palette: "ochre and slate", light: "low sun" }, place: true } };
   const rec = asPlace(place), ahead = A.firstAddress(rec, "location", opts);
-  check("§771: ⛔ listing a place ahead writes nothing on its record and starts no composition (a model call)", !!ahead && !("image" in rec) && minted === 0);
+  check("§771: ⛔ listing a place ahead writes nothing on its record and does not announce it (an announced picture is fetched, and so drawn, at once)", !!ahead && !("image" in rec) && minted === 0);
   const drawn = A.ensureImage(asPlace(place), "location", { ...opts, field: "image" });
   check("§771: ⛔ the address listed ahead is the one drawing it asks for, for a place and for a person", ahead === drawn
     && A.firstAddress({ id: "p1", name: "Wenna", look: "a tall woman in a grey coat" }, "character", { ratingLevel: 2 }) === A.ensureImage({ id: "p1", name: "Wenna", look: "a tall woman in a grey coat" }, "character", { ratingLevel: 2 }));
@@ -50528,6 +50529,65 @@ console.log("\n── §771 · the next step of every player is pictured before 
   const app = rd("app.js");
   check("§771: the game lists them on its daily read of the list, through the same pair it draws a place with",
     /await wantWhereHeading\(\)/.test(app) && /ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\)/.test(app) && /firstAddress\(placeForArt\(loc\), "location", placeArtOpts\(loc\)\)/.test(app));
+}
+
+/* ═════ §772 — ONE DRAWING OF A PLACE SERVES EVERYONE IT MAY (CCODE-1137; the picture list's piece 4, Erik 12-18) ═════
+ * "We need to make sure we're saving the pictures that are popping up that show places and people for reuse." A place's words end in the viewer's
+ * rating, so it was drawn up to four times. The shared file says which ratings of a place are drawn, as marks of the address; a game works the
+ * address out itself and shows the nearest one at or below its player's rating, never one above. And a place has no age: "at one end" had eleven
+ * places drawn with "a child, fully clothed". */
+console.log("\n── §772 · one drawing of a place serves everyone it may (CCODE-1137) ──");
+{
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {};   // the art mode is a browser preference; the same shim as §IMG
+    return { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; } }; })();
+  const A = await import("../engine/art.js"), P = await import("../engine/picturelist.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), locs = C.locations || {};
+  const was = A.getArtMode(); A.setArtMode("generate");
+  const artOf = (l) => ({ id: l.id, name: l.name, appearance: l.appearance, descriptionSeed: l.descriptionSeed, encounterFlavor: l.encounterFlavor, poleIntensity: l.poleIntensity });
+  const at = (l) => (level) => A.firstAddress(artOf(l), "location", { ratingLevel: level, promptOpts: { place: true } });
+  const here = Object.values(locs).find(l => l.appearance && !l.image), a = at(here), id = here.id;
+  const marks = (...ls) => P.mergeDrawn(...ls.map(l => P.newlyDrawn({}, [{ id, url: a(l), addressAt: a }])).reduce((x, y) => [P.mergeDrawn(y, x[0])], [{}]));
+  check("§772: a player is shown a place already drawn at a milder rating than theirs, and the nearest one when there are two",
+    a(1) !== a(3) && P.drawnFor(marks(1), id, 4, a) === a(1) && P.drawnFor(marks(0, 2), id, 3, a) === a(2) && P.drawnFor(marks(2), id, 2, a) === a(2));
+  check("§772: ⛔ never one above their rating, and nothing for a rating that can't be read", P.drawnFor(marks(3), id, 2, a) === null && P.drawnFor(marks(1), id, 0, a) === null && P.drawnFor(marks(0), id, undefined, a) === null);
+  check("§772: ⛔ a mark that isn't this game's own address shows nothing: the file can't put a picture in, and a place whose words changed is drawn again",
+    P.drawnFor({ [id]: { 1: "https://example.com/other.png" } }, id, 4, a) === null && P.drawnFor(marks(1), id, 4, at({ ...here, appearance: "A burnt field." })) === null
+    && !JSON.stringify(marks(0, 1, 2, 3)).includes("http"));
+  const old = { id, url: at({ ...here, appearance: "Older words." })(2), addressAt: a };
+  check("§772: what a game adds is only what is new: not a picture of older words, not one already filed; an authored place's new words replace its mark, a made one's don't",
+    Object.keys(P.newlyDrawn({}, [old])).length === 0 && Object.keys(P.newlyDrawn(marks(2), [{ id, url: a(2), addressAt: a }])).length === 0
+    && P.newlyDrawn({ [id]: { 2: "stale" } }, [{ id, url: a(2), addressAt: a }])[id]?.[2] && !P.newlyDrawn({ [id]: { 2: "first" } }, [{ id, url: a(2), addressAt: a, authored: false }])[id]);
+
+  // the game's own functions, run with a stand-in save and shared world
+  const app = rd("app.js").replace(/\r\n/g, "\n"), cut = (head) => { const i = app.indexOf(`\n${head}`); return i < 0 ? "" : app.slice(i, app.indexOf("\n}\n", i) + 3); };
+  const src = ["function locationImageFor(", "function sharedPlacePicture(", "function ensureLocationImage(", "async function syncDrawnPlaces("].map(cut);
+  const one = (name) => (new RegExp(`\\nconst ${name} = .*`).exec(app) || [""])[0];
+  const game = (character, file, level) => { const pushed = [], drawn = [];
+    const api = new Function("character", "CONTENT", "level", "file", "pushed", "drawn", "A", "P", `let _drawnPlaces = {}; const _sharedPlaceSeen = new Map(); let _wantedNow = {};
+      const { firstAddress, lookFor, imagesEnabled } = A, { drawnFor, newlyDrawn, mergeDrawn, DRAWN_FILE } = P;
+      const ensureImage = (...x) => { drawn.push(x[0].id); return A.ensureImage(...x); }, viewerRatingLevel = () => level, placeAesthetic = () => null, lookPinned = (k, id) => !!character.pinnedLooks?.[k + ":" + id], canonLookOf = () => null,
+        addGalleryImage = (c, g) => (c.gallery = [...(c.gallery || []), g]), absoluteWorldDay = () => 1, autoVerifyLeg = () => {}, authoredSubjectId = (k, id) => (String(id).startsWith("gen-") ? null : id), canonEntityOf = () => null,
+        fetchRepoJSON = async () => file, pushMergedFile = async (path, merge, why) => { file = merge(file); pushed.push(path); };
+      ${one("placeForArt")}\n${one("placeArtOpts")}\n${one("placeAddressAt")}\n${src.join("\n")}
+      return { syncDrawnPlaces, ensureLocationImage, locationImageFor, file: () => file, want: (w) => { _wantedNow = w; } };`)(character, { locations: locs }, level, file, pushed, drawn, A, P);
+    return { ...api, pushed, drawn, character }; };
+  check("§772: the four functions are in the game to run", src.every(s => s.length > 80));
+  const first = game({ locationImages: {} }, { places: {} }, 1); await first.syncDrawnPlaces(); const shown1 = first.ensureLocationImage(id); await first.syncDrawnPlaces();
+  const second = game({ locationImages: {} }, first.file(), 4); await second.syncDrawnPlaces(); const shown2 = second.ensureLocationImage(id); second.ensureLocationImage(id);
+  check("§772: ⛔ a PG player's first visit has the place drawn and filed; an R+ player arriving after is shown that one, and nothing is drawn",
+    shown1 === a(1) && first.drawn.length === 1 && first.pushed.length === 1 && shown2 === shown1 && second.drawn.length === 0 && second.character.locationImages[id] === shown1 && second.character.gallery.length === 1 && second.pushed.length === 0);
+  const mild = game({ locationImages: {} }, second.file(), 0); await mild.syncDrawnPlaces();
+  check("§772: ⛔ a G player arriving is not shown it: theirs is drawn at G, and then serves everyone", mild.locationImageFor(id) === null && mild.ensureLocationImage(id) === a(0) && mild.drawn.length === 1);
+  const chose = game({ locationImages: { [id]: a(2) }, pinnedLooks: { [`place:${id}`]: true } }, { places: {} }, 2); await chose.syncDrawnPlaces();
+  const night = game({ locationImages: {} }, { places: {} }, 4); night.want({ [`place:${id}`]: { kind: "place", id, url: a(2), done: "2026-12-18" } }); await night.syncDrawnPlaces();
+  check("§772: a look a player chose stays theirs; one the night run drew for another player's road is filed and shown", chose.pushed.length === 0 && night.pushed.length === 1 && night.locationImageFor(id) === a(2));
+
+  const words = (l) => decodeURIComponent(at(l)(2) || "");
+  check("§772: ⛔ no place is drawn with a child in it for the number in \"at one end\"; a place whose words name children still is",
+    Object.values(locs).filter(l => /a child, fully clothed/.test(words(l)) && !/child|boy|girl|kid|teen|infant|toddler|baby/i.test(`${l.name} ${l.appearance}`)).length === 0
+    && /a child, fully clothed/.test(words({ id: "x", name: "The Dame School", appearance: "A bright room where children learn their letters." })));
+  check("§772: ⛔ a person is read as before: a number said of somebody with no recorded age still protects them", A.isMinorSubject({ appearance: "A small girl of seven or eight" }) && A.isMinorSubject({ appearance: "barely of fifteen" }) && !A.isMinorSubject({ appearance: "of fifteen", age: 40 }));
+  A.setArtMode(was || "generate");
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

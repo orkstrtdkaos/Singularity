@@ -175,7 +175,7 @@ function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLev
   if (!url) return url;
   const already = _composedFor ? _composedFor(url) : null;
   if (already) return already;
-  if (_onMinted && !quiet) {   // CCODE-1136: `quiet` is an address listed ahead (`firstAddress`); it is composed when it is shown, by `ensureImage`
+  if (_onMinted && !quiet) {   // CCODE-1136: `quiet` is an address listed ahead (`firstAddress`): announcing it would have it drawn now; it is announced when it is shown, by `ensureImage`
     try { _onMinted({ record, field, kind, raw, ratingLevel, isMinor, seedKey: seed, aesthetic, url }); }
     catch { /* a composition is a grace on top of a picture that already exists — never a blocker */ }
   }
@@ -575,6 +575,17 @@ export function isMinorSubject(subject = {}) {
   const text = AGE_FIELDS.map(f => subject[f]).filter(v => typeof v === "string").join(" ");
   if (EXPLICIT_MINOR.test(text)) return true;                // ⛔ cannot be cancelled
   return WEAK_MINOR.test(text) && !ADULT_SIGNALS.test(text);
+}
+
+/** ⛔ CCODE-1137 — A PLACE HAS NO AGE. "The gate arch at one end" was read as "aged one", so eleven places were drawn with "a child, fully clothed" in
+ *  the words, and held to PG. A place is young only when its words NAME a child, never from a number. ⚠️ A person is read exactly as before: there the
+ *  same rule is a protection, and an adult it misreads is answered by a recorded age (SNG-556), never by a looser rule. */
+const CHILD_NAMED = /\b(?:teens?|teenaged?|teenagers?|adolescents?|schoolgirls?|schoolboys?|toddlers?|infants?)\b/i;
+function youngInPicture(record, kind) {
+  if (kind !== "location") return isMinorSubject(record);
+  if (record?.isMinor === true) return true;
+  const text = AGE_FIELDS.map(f => record?.[f]).filter(v => typeof v === "string").join(" ");
+  return CHILD_NAMED.test(text) || (WEAK_MINOR.test(text) && !ADULT_SIGNALS.test(text));
 }
 
 /** ⛔ SNG-556 (Erik 2026-09-13): "adult is 18. I ruled that Teva is 19. So really you just need an age for any NPC
@@ -1018,7 +1029,7 @@ export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, 
  *  derived from the subject unless forced. Mutates + returns the URL (or null when art is off). */
 /** The words, floors and seed a picture of `record` is made from: one computation for drawing it and for listing it ahead. */
 function addressParts(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, promptOpts = {} } = {}) {
-  const minor = isMinor == null ? isMinorSubject(record) : !!isMinor;
+  const minor = isMinor == null ? youngInPicture(record, kind) : !!isMinor;
   const raw = assembleImagePrompt(kind, record, promptOpts); // SNG-110: one-off override / companion / provenance
   // CCODE-164: what the player has KEPT leads the prompt, and their most recent kept seed anchors the mint.
   // The floors still run after, so a liked look can never carry something past the ceiling.
@@ -1028,7 +1039,7 @@ function addressParts(record, kind, { ratingLevel = 2, isMinor = null, seedKey =
   return { minor, looked, safe, usedSeed };
 }
 /** ⛔ CCODE-1136 (the picture list's session (b), Erik 12-18) — THE ADDRESS A FIRST SHOW WOULD ASK FOR, WITHOUT ASKING. No record is written and
- *  no composition is started (that is a model call), so a place can be put on the night list before anyone goes there. It is the same computation
+ *  the new picture is not announced (the app fetches an announced one at once, which draws it), so a place can be put on the night list before anyone goes there. It is the same computation
  *  `ensureImage` makes, so the picture drawn ahead is the one a player is shown on arriving; a composition already known is handed back instead,
  *  as `ensureImage` would. Null when pictures are off. */
 export function firstAddress(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, promptOpts = {} } = {}) {
@@ -1222,7 +1233,7 @@ export function regenerateImage(record, kind, { ratingLevel = 2, isMinor = null,
   // a distinct key per attempt — seedFrom is deterministic, so the SAME key would redraw the same face
   // and the button would look broken while behaving correctly.
   const nextKey = `${base.replace(/#r\d+$/, "")}#r${Math.max(1, attempt | 0)}`;
-  const minor = isMinor == null ? isMinorSubject(record) : !!isMinor;
+  const minor = isMinor == null ? youngInPicture(record, kind) : !!isMinor;
   const raw = promptOverride ? String(promptOverride).slice(0, 400) : assembleImagePrompt(kind, record, promptOpts); // prose-cap-ok: an image PROMPT (matches the sibling caps above)
   // CCODE-164: a RE-ROLL of a face they have kept stays that face — new seed, same likeness. ⚠️ NOT applied
   // to a REBUILD: "describe it differently" is the player overriding the look on purpose, and folding the

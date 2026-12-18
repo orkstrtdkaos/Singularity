@@ -32,10 +32,16 @@ CCode wrote this for Aevi to fold into the one list (as §12, or into §9).
   - Each game puts on tonight's list the places one road from where its player stands that it has never shown, at most three at a time.
   - Each goes in at the exact address a first visit asks for. `firstAddress` (in `engine/art.js`) is the computation drawing a picture makes, without drawing it or starting a composition. So the picture drawn at night is the one the player sees on arriving. §771 holds the two addresses equal.
   - It runs on the game's daily read of the list.
-  - Places are drawn once and kept for everyone, so other players who reach that road find it pictured too.
-- **Still to build in (b):**
-  - places and people made in play that nobody has shown yet;
-  - the shared index (piece 4);
+  - ⚠️ As first built, a picture served only players on the same rating. CCODE-1137, below, fixes that.
+- **Built (CCODE-1137, v2.47.13): one drawing of a place serves everyone it may (piece 4).**
+  - Measured: a place's picture words end in the viewer's rating, so all 184 places had two to four addresses, and each was drawn again for each rating.
+  - `world/pictures/valley.json` says which ratings of each place are drawn. A player is shown the nearest one at or below their rating, never one above it. "Draw again" still draws it at their own.
+  - The file holds marks, not addresses. A game works the address out itself and uses it only when the mark agrees. So nobody can put a picture in through the file, and a place whose words change is drawn again.
+  - Places only in one player's save aren't filed. Promoted ones are.
+  - Pictures drawn from older words aren't filed either: none of the 18 in the test saves match today's. Sharing starts with what's drawn from now on.
+- **Not needed, measured:** "places and people made in play that nobody has shown yet". Across the test saves that's 4 places and no people, and the one-road-away list catches places like those.
+- **Still to build:**
+  - **people**, all 219 of whom also differ by rating. A place's picture is remembered in the save; a person's isn't. So sharing could change a face a player already knows. Each save has to remember the faces it has shown first;
   - the storyteller hearing which places nearby are already pictured.
 - **What (b) was:** the places where players are heading, and the places and people made in play that no one has shown yet, go on the list, so they're drawn at night before anyone arrives. Where players go comes from `world/travelers.json`.
 

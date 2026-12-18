@@ -11,7 +11,11 @@
 //
 // ⚠️ PURE. No fetch, no storage: app.js does the reading and writing.
 
+import { fnvHex } from "./fates.js";
+
 export const WANTED_FILE = "world/pictures/wanted.json";
+/** Which ratings of each place's picture are already drawn and kept (CCODE-1137): `{ places: { id: { level: mark } } }`. */
+export const DRAWN_FILE = "world/pictures/valley.json";
 
 /** ⛔ CCODE-1136 (session (b); Erik 12-18: "the world agent needs to know where the players are so they can go to the same areas again, as can other
  *  players who have never been there. Eventually we won't need as many new images") — WHERE A PLAYER IS HEADING: the places one step from where they
@@ -80,4 +84,48 @@ export function costOfURL(url) {
   if (flux2 === "flux-2-klein-9b") return Math.round((1363.64 + refs * 181.82) * 100) / 100;
   if (refs) return 600;
   return Math.round((tiles * 4.8 + 4 * 9.6) * 100) / 100;
+}
+
+/* ═════ ⛔ CCODE-1137 (the picture list's piece 4; Erik 12-18: "We need to make sure we're saving the pictures that are popping up that show places and
+ *  people for reuse") — ONE DRAWING OF A PLACE SERVES EVERYONE IT MAY. The words of a picture end in the viewer's rating, so a place had four addresses
+ *  across the five settings and was drawn up to four times. A milder picture is inside every higher rating, so a player is shown the nearest one at or
+ *  below their own, and never one above it.
+ *  ⛔ THE FILE HOLDS MARKS, NOT ADDRESSES: for each place, the levels drawn, each with a mark of its address. A game works the address out itself and
+ *  uses it only when the mark agrees. So nothing put in the shared file can show a picture the game would not have asked for, and a place whose words
+ *  have changed since is drawn again. `addressAt(level)` is the game's own address for the place at a level. Pure. ═════ */
+const LEVELS = [0, 1, 2, 3, 4];
+/** The rating an address was asked at (the lowest that asks for it), or null when it is not one the game would ask for now. */
+export function levelOfAddress(url, addressAt) {
+  if (!url) return null;
+  for (const l of LEVELS) if (addressAt(l) === url) return l;
+  return null;
+}
+/** The kept picture a viewer at `level` is shown: their own rating's, else the nearest milder one, else null. Never one above it. */
+export function drawnFor(places, id, level, addressAt) {
+  const had = places?.[id], top = Number.isFinite(Number(level)) ? Math.min(4, Math.floor(Number(level))) : -1;
+  if (!had) return null;
+  for (let l = top; l >= 0; l--) {
+    const url = had[l] ? addressAt(l) : null;
+    if (url && fnvHex(url) === had[l]) return url;
+  }
+  return null;
+}
+/** What this game can add to the file: `seen` is `[{ id, url, addressAt, authored }]`. An authored place's new words replace its old mark; a place
+ *  made in play is one game's to word, so the mark it first came with stays. → `{ id: { level: mark } }`, only what is new. */
+export function newlyDrawn(places = {}, seen = []) {
+  const out = {};
+  for (const { id, url, addressAt, authored = true } of seen) {
+    const l = levelOfAddress(url, addressAt);
+    if (l == null) continue;
+    const mark = fnvHex(url), had = places?.[id]?.[l];
+    if (had === mark || (had && !authored)) continue;
+    (out[id] ||= {})[l] = mark;
+  }
+  return out;
+}
+/** The file with this game's additions in it. */
+export function mergeDrawn(add = {}, theirs = {}) {
+  const out = { ...(theirs || {}) };
+  for (const [id, marks] of Object.entries(add || {})) out[id] = { ...(out[id] || {}), ...marks };
+  return out;
 }

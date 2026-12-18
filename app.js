@@ -129,7 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
-import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
+import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
 import { ART_SERVICE, firstAddress } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
@@ -267,7 +267,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.12";
+const APP_VERSION = "2.47.13";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6533,7 +6533,19 @@ function locationImageFor(locId) {
   const mine = character?.locationImages?.[locId] || null;
   const pinned = lookPinned("place", locId);
   return lookFor(locId, { mine: pinned ? mine : null, canon: canonLookOf("place", locId), authored: CONTENT.locations[locId] || null,
-    cached: pinned ? null : mine }).url;
+    cached: pinned ? null : mine || sharedPlacePicture(locId) }).url;   // CCODE-1137: one drawn for another player, at this rating or milder
+}
+/** ⛔ CCODE-1137 — A PLACE'S PICTURE SOMEBODY ELSE'S GAME HAS ALREADY HAD DRAWN, at this viewer's rating or the nearest milder one. The shared file says
+ *  which ratings are drawn (`drawnFor`); the address is this game's own. Kept per viewer rating until the file is read again. */
+let _drawnPlaces = {};
+const _sharedPlaceSeen = new Map();
+const placeAddressAt = (loc) => (level) => firstAddress(placeForArt(loc), "location", { ...placeArtOpts(loc), ratingLevel: level });
+function sharedPlacePicture(id) {
+  const loc = _drawnPlaces[id] ? CONTENT.locations?.[id] : null;
+  if (!loc || !imagesEnabled()) return null;
+  const level = viewerRatingLevel(), k = `${id}|${level}`;
+  if (!_sharedPlaceSeen.has(k)) _sharedPlaceSeen.set(k, drawnFor(_drawnPlaces, id, level, placeAddressAt(loc)));
+  return _sharedPlaceSeen.get(k);
 }
 
 /** SNG-223: an image for a craft — authored (born-with) first, else the per-character generate-once cache
@@ -6591,14 +6603,16 @@ function ensureLocationImage(locId) {
   if (!imagesEnabled()) return null;
   const loc = CONTENT.locations[locId];
   if (!loc) return null;
-  { const shown = locationImageFor(locId); if (shown) return shown; }   // ⛔ CCODE-422: chosen, the world's, authored, cached — never regen
+  const shown = locationImageFor(locId), shared = shown && !character.locationImages?.[locId] && shown === sharedPlacePicture(locId);
+  if (shown && !shared) return shown;   // ⛔ CCODE-422: chosen, the world's, authored, cached — never regen
   character.locationImages = character.locationImages || {};
   // ⛔ CCODE-391 — AND THE FIELD HAS TO REACH IT. This subset is everything the art layer sees of a place, and `appearance` was never
   // in it: Aevi's 141 authored looks would have stayed dead behind the one-line fix in `assembleImagePrompt`. ⚠️ IT STAYS A SUBSET, and
   // deliberately: `ensureImage` writes the minted url onto the record it is handed, and the record here is the LIVE one — a grown place's
   // is the character's own, so handing it over would persist a generated url into `image`, the field that means "authored or born with
   // one". The whole fallback chain the art branch reads is carried instead.
-  const url = ensureImage(placeForArt(loc), "location", { ...placeArtOpts(loc), field: "image" });   // CCODE-965: in its people's manner
+  // CCODE-1137: one already drawn for somebody else is taken as this save's own on the first visit, so the place keeps that look from here on
+  const url = shared ? shown : ensureImage(placeForArt(loc), "location", { ...placeArtOpts(loc), field: "image" });   // CCODE-965: in its people's manner
   if (url) {
     character.locationImages[locId] = url;
     addGalleryImage(character, { kind: "location", prompt: loc.name, url, caption: loc.name, worldDay: absoluteWorldDay() });
@@ -9458,6 +9472,21 @@ async function wantWhereHeading() {
   }
   if (Object.keys(add).length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = mergeWanted(add, fresh?.wanted || {}); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: at }; }, `pictures: the next steps from ${character.currentLocationId}`);
 }
+/** ⛔ CCODE-1137: read which places are already drawn for anybody, and add the ones this save was shown and the night run drew. Only places in everyone's
+ *  world (authored, or promoted), and never a look this player chose: that is theirs, and "the world's look" is its own button. */
+async function syncDrawnPlaces() {
+  _drawnPlaces = (await fetchRepoJSON(DRAWN_FILE).catch(() => null))?.places || _drawnPlaces;
+  _sharedPlaceSeen.clear();
+  if (!character || !imagesEnabled()) return;
+  const pairs = [...Object.entries(character.locationImages || {}).filter(([id]) => !lookPinned("place", id)),
+    ...Object.values(_wantedNow || {}).filter(e => e?.kind === "place" && e.done).map(e => [e.id, e.url])];
+  const seen = pairs.map(([id, url]) => ({ id, url, loc: CONTENT.locations?.[id], authored: !!authoredSubjectId("place", id) }))
+    .filter(p => p.loc && (p.authored || canonEntityOf(p.id))).map(p => ({ ...p, addressAt: placeAddressAt(p.loc) }));
+  const add = newlyDrawn(_drawnPlaces, seen), n = Object.keys(add).length;
+  if (!n) return;
+  await pushMergedFile(DRAWN_FILE, (fresh) => { const places = mergeDrawn(add, fresh?.places || {}); _drawnPlaces = places; return { ...(fresh || {}), schemaVersion: 1, region: "valley", places, lastTick: new Date().toISOString() }; }, `pictures: ${n} place(s) already drawn`);
+  _sharedPlaceSeen.clear();
+}
 async function syncPictureList() {
   if (_picturesSyncing || !syncEnabled()) return;
   _picturesSyncing = true;
@@ -9467,6 +9496,7 @@ async function syncPictureList() {
     for (const e of Object.values(list)) if (e?.done && e.sheet?.at && (sheetTries()[e.sheet.at] || 0) < e.sheet.go) sheetTries(e.sheet.at, e.sheet.go);   // drawn: there to approve
     if (drawn.length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = fresh?.wanted || {}; markDrawn(l, tonight); pruneWanted(l, { today: tonight?.day || null }); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: new Date().toISOString() }; }, `pictures: ${drawn.length} drawn at the night run`);
     else _wantedNow = list;
+    await syncDrawnPlaces();
     await wantWhereHeading();
   } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _picturesSyncing = false; }

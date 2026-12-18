@@ -46963,8 +46963,9 @@ console.log("\n── §618 · a partial partly succeeds, and no two crafts shar
   }
   const shared = Object.entries(byName).filter(([, ids]) => ids.length > 1), id = (x) => Object.entries(byName).find(([, ids]) => ids.includes(x))?.[0];
   check(`§618: ⛔ NO TWO CRAFTS IN THE CATALOGUE SHARE A NAME (${Object.keys(byName).length} names)`, shared.length === 0, shared.map(([n, ids]) => `${n}: ${ids.join(", ")}`).join("; "));
-  check("§618: …The Long Watch, Hush's Dark and The Lid Off by Erik's ruling, their ids unchanged, and Hush's bond grant carries the same name",
-    id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "the lid off" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "dread mantle"
+  // ⛔ CCODE-1123 (Erik, 12-17 15:43, Q59): `dread` is Dread Mantle again and the Abyssal `dread_mantle` is The Paid Price; The Long Watch and Hush's Dark wait on his word
+  check("§618: …The Long Watch and Hush's Dark by Erik's ruling, Dread Mantle and The Paid Price by his 12-17 one, their ids unchanged, and Hush's bond grant carries the same name",
+    id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "dread mantle" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "the paid price"
     && JSON.parse(rd("content/packs/valley/companions/hush.json")).bondGrants?.name === "Hush's Dark");
 }
 
@@ -50134,6 +50135,18 @@ console.log("\n── §757 · a companion's bond counts (CCODE-1122) ──");
   const c = { id: "c757", name: "Silas", companionBonds: { marrow: 10 }, npcRegistry: { marrow: { id: "marrow", name: "Maren (Marrow) Ossitide", relationship: 2 }, cael: { id: "cael", name: "Cael", relationship: 4 } } };
   const rows = D.whoComesFor(c, c.npcRegistry, { rules: {}, currentDay: 10 });
   check("§757: ⛔ the person behind a companion is read by the larger bond, so they come first", rows.find(r => r.id === "marrow")?.bond === 10 && rows[0].id === "marrow" && rows.find(r => r.id === "cael").bond === 4, JSON.stringify(rows.map(r => [r.id, r.bond])));
+}
+
+/* ═════ §758 — DREAD MANTLE AGAIN, AND THE PAID PRICE (CCODE-1123; Erik, 12-17 15:43, Q59: "1. yes") ═════
+ * The Ashwardens' `dread` was renamed The Lid Off on 12-16 by a name from a playtest that was never Erik's. It is Dread Mantle again, and the Abyssal craft that shared the
+ * name is The Paid Price. Ids unchanged, each keeping the name it left; the Deathless line about its sister craft reads right again. */
+console.log("\n── §758 · Dread Mantle again, and The Paid Price (CCODE-1123) ──");
+{
+  const read = (f) => { const j = JSON.parse(rd(`content/packs/core/abilities/${f}`)); return Array.isArray(j) ? j : (j.abilities || Object.values(j).find(Array.isArray) || []); };
+  const dread = read("reach_death_life.json").find(a => a.id === "dread"), paid = read("reach_demonic_angelic.json").find(a => a.id === "dread_mantle"), deathless = read("reach_death_life.json").find(a => a.id === "deathless");
+  check("§758: ⛔ `dread` is Dread Mantle and the Abyssal `dread_mantle` is The Paid Price, ids unchanged, each keeping the name it left and Erik's ruling",
+    dread?.name === "Dread Mantle" && /The Lid Off/.test(dread._nameWas) && /15:43/.test(dread._renamed_20261217 || "") && paid?.name === "The Paid Price" && /^Dread Mantle/.test(paid._nameWas) && /reads oddly/.test(paid._renamed_20261217 || ""));
+  check("§758: …and Deathless's line about its sister craft is right again, and the archetypes say so", /Where Dread Mantle shows the ending/.test(deathless?.description || "") && /Wither · Dread Mantle · Grief/.test(rd("docs/ARCHETYPES.md")) && /\*\*Survival:\*\* The Paid Price/.test(rd("docs/ARCHETYPES.md")));
 }
 
 /* ══════════ REPORT ══════════ */

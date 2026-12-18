@@ -694,19 +694,6 @@
       "stageStartedAt": 246,
       "takenUpAt": 235,
       "livedAskedAt": 243
-    },
-    {
-      "id": "journey-wellspring-171",
-      "kind": "journey",
-      "structured": false,
-      "status": "active",
-      "title": "Journey to Wellspring",
-      "summary": "about 1.6 days on foot · 1 ration for the road — you carry 5; a ration is 2 days' food · 1 night in the open · the worst of the road: Wellspring (dangerous) · with Marrow, Sol Tidewell and Motet Tidewell · What Wakes Beneath makes every road about 1.6 times as long: the old roads are in use again, by something. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
-      "progress": [],
-      "giver": null,
-      "startedAt": "2026-12-18T10:24:26.878Z",
-      "startedAtDay": 12,
-      "journeyDestId": "wellspring"
     }
   ],
   "npcRegistry": {
@@ -776,7 +763,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 5,
+      "relationship": 6,
       "history": [
         "[d9] Went still at the mention of the Grief House and said nothing.",
         "[d9] Declined to walk any of the way with Maren; reads closings only at the Brine Stair sill and asked to be asked again once Maren knows which road.",
@@ -958,6 +945,16 @@
             "by": 1,
             "how": "you named Merrin to her and sat quietly by the sill, giving the moment room to be merciful",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
+          },
+          {
+            "day": 12,
+            "scene": "26:12",
+            "turn": 193,
+            "did": "served",
+            "by": 1,
+            "how": "you left her alone with the cord and the stair",
+            "want": "She wants the closing to prove a mercy and not a fear",
             "from": "mind"
           }
         ],
@@ -12158,8 +12155,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797589466896,
-  "rev": 1136,
+  "updatedAt": 1797589477003,
+  "rev": 1140,
   "corrections": [
     {
       "kind": "purse",
@@ -18615,24 +18612,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 212,
+    "asked": 213,
     "failed": 1,
-    "ms": 317624,
-    "read": 766390,
-    "wrote": 17709,
+    "ms": 319425,
+    "read": 771107,
+    "wrote": 17762,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 124,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T10:53:50.427Z",
-        "kind": "new",
-        "words": "The water is flat and dark and close to the top of its reach. It laps the stones at your feet without pushing.",
-        "thread": "m34",
-        "so": "what wore the trough into the floor"
-      },
       {
         "day": 8,
         "at": "2026-12-16T11:04:00.257Z",
@@ -18866,6 +18855,14 @@
         "words": "Merrin reads it off your mouth to the end. Her thumb stops moving on the corner of your page.",
         "thread": "m47",
         "so": "Aubade will ferry you over but not carry you back"
+      },
+      {
+        "day": 12,
+        "at": "2026-12-18T10:24:28.415Z",
+        "kind": "new",
+        "words": "Down the wet steps past the first tar kettle, then the second",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
       }
     ],
     "refused": [
@@ -18930,7 +18927,7 @@
         "why": "that is a clue on its file"
       }
     ],
-    "new": 59,
+    "new": 60,
     "error": "the answer had no list in it"
   },
   "braids": [
@@ -20345,7 +20342,7 @@
         "costed": 37,
         "plain": 306792,
         "kept": 833030,
-        "checked": 36,
+        "checked": 37,
         "read": 2328753,
         "midCosted": 29,
         "money": 1,
@@ -23489,7 +23486,8 @@
         "Maren Tollaway"
       ],
       "since": 12,
-      "filed": 61
+      "filed": 61,
+      "held": 12
     },
     {
       "id": "m105",
@@ -23554,7 +23552,14 @@
         "Merrin Tallow"
       ],
       "since": 12,
-      "filed": 62
+      "filed": 62,
+      "held": 12,
+      "over": {
+        "day": 12,
+        "by": "told",
+        "how": "Maren says she tied the cord the old way, left over right, and went with it.",
+        "read": "I did. The old cord went left over right"
+      }
     }
   ],
   "_caseNo": 106,
@@ -23748,7 +23753,7 @@
     "same": 16,
     "clues": 30,
     "loose": 4,
-    "answered": 25,
+    "answered": 26,
     "letGo": 3,
     "left": 0,
     "cold": 3,
@@ -23757,15 +23762,6 @@
     "read": 404866,
     "wrote": 91033,
     "log": [
-      {
-        "day": 9,
-        "id": "m89",
-        "ask": "whether the shingle track gets drawn and paid for before dusk",
-        "is": "mystery",
-        "to": "The Washed Shingle Track",
-        "bigger": true,
-        "why": "It is its own small matter, soon over, and it resolves without drawing anyone further into the larger story."
-      },
       {
         "day": 9,
         "id": "m90",
@@ -23979,6 +23975,14 @@
         "is": "mystery",
         "to": "what Motet Tidewell wants",
         "why": "Her touch is a private asking that bears on the thin place and on Motet's wish for a mercy rather than a fear, so it leads into what Motet wants."
+      },
+      {
+        "day": 12,
+        "id": "m106",
+        "ask": "Merrin has touched the cord and has not spoken yet",
+        "is": "over",
+        "by": "told",
+        "beats": 0
       }
     ],
     "bent": 16,
@@ -24104,14 +24108,14 @@
       }
     ],
     "scenes": {
-      "asked": 3,
-      "questions": 7,
-      "answered": 3,
+      "asked": 4,
+      "questions": 9,
+      "answered": 4,
       "dropped": 0,
       "failed": 0,
-      "ms": 4805,
-      "read": 19758,
-      "wrote": 338
+      "ms": 5957,
+      "read": 26329,
+      "wrote": 426
     }
   },
   "_opUnknown": {
@@ -24163,29 +24167,17 @@
     },
     "n": 193,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 196,
-    "asked": 190,
+    "beats": 197,
+    "asked": 191,
     "failed": 0,
-    "ms": 303661,
-    "read": 283433,
-    "wrote": 23231,
-    "up": 41,
+    "ms": 305079,
+    "read": 285586,
+    "wrote": 23377,
+    "up": 42,
     "down": 34,
     "held": 33,
     "talk": 16,
     "moves": [
-      {
-        "day": 7,
-        "id": "corvane-ledgerlow",
-        "name": "Corvane Ledgerlow",
-        "was": 0,
-        "by": -1,
-        "now": -1,
-        "want": "to teach someone to understand what the count is for",
-        "how": "you asked him to write 'told' and close the gap",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 7,
         "id": "corvane-ledgerlow",
@@ -24661,6 +24653,18 @@
         "held": "one scene moves them once",
         "from": "mind",
         "carried": true
+      },
+      {
+        "day": 12,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 5,
+        "by": 1,
+        "now": 6,
+        "want": "She wants the closing to prove a mercy and not a fear",
+        "how": "you left her alone with the cord and the stair",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -25040,70 +25044,7 @@
       "gen-the-strand-road"
     ]
   },
-  "journey": {
-    "id": "journey-wellspring-171",
-    "destId": "wellspring",
-    "destName": "Wellspring",
-    "fromId": "gen-the-far-landing-of-the-chain-ferry",
-    "fromName": "The Far Landing Of The Chain Ferry",
-    "createdWorldDay": 171,
-    "options": [
-      {
-        "key": "road-0",
-        "kind": "road",
-        "label": "on foot",
-        "days": 1.6,
-        "energy": 0,
-        "path": [
-          "gen-the-far-landing-of-the-chain-ferry",
-          "wellspring"
-        ],
-        "gate": null,
-        "slowed": true,
-        "worst": {
-          "id": "wellspring",
-          "name": "Wellspring",
-          "level": 2
-        },
-        "nights": 1,
-        "roofs": 0,
-        "camps": 1,
-        "legs": [
-          {
-            "i": 0,
-            "fromId": "gen-the-far-landing-of-the-chain-ferry",
-            "toId": "wellspring",
-            "fromName": "The Far Landing Of The Chain Ferry",
-            "toName": "Wellspring",
-            "days": 1.6001164318530776,
-            "danger": 2,
-            "roof": true,
-            "gate": null,
-            "straight": true
-          }
-        ]
-      }
-    ],
-    "chosenKey": "road-0",
-    "soleWay": true,
-    "rations": {
-      "needed": 1,
-      "carried": 5
-    },
-    "company": [
-      "Marrow",
-      "Sol Tidewell",
-      "Motet Tidewell"
-    ],
-    "crafts": {},
-    "slow": {
-      "mult": 1.6,
-      "arcName": "What Wakes Beneath",
-      "why": "the old roads are in use again, by something"
-    },
-    "riders": 3,
-    "only": []
-  },
+  "journey": null,
   "ladderBonusPaid": {
     "insight": 8
   },

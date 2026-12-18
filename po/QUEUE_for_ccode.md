@@ -28,6 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q65 · 🕸 2026-12-18 · SPEC: THE GAME'S KNOWLEDGE AS A GRAPH (Erik, 09:42 and 09:48). `po/SPEC_knowledge_graph.md`
+
+Told Erik: 2026-12-18 09:4x, in chat: it holds the ontology to the code, indexes the how-it-works doc and the flows in it, and builds a table of links at load in shadow; no data moves and nothing a player sees changes.
+Review: pending
+
+Erik, 09:42: "I want to make sure the ontology is kept up to date and i want to have you think about utilizing a graph database or knowledge graph as a part of the 'backend' of the game." 09:48: "Yes, and i would look at whether incorporating the how it works type workflows and documentation into the ontology as well." [E]
+
+**In one paragraph [A].** The graph is the model, not a new database product. Authored content stays in files. Step 1 makes the suite hold the ontology to the code in both directions (six rules, O1 to O6), gives every agent `takes` and `gives`, and generates the agents page from it. Step 1b indexes `HOW_IT_WORKS.md` and the flows as claim and flow rows with links; the prose stays where it is. Step 2 is `engine/graph.js`, a link table built at load, in shadow, judged against the Continuity log. A database for the one world (D1, rows of links) is outlined in §6 and not specified.
+
+**Five questions for you are in the spec's §8.** Please answer in `po/REPLY_ccode_knowledge_graph.md`.
+
 ### Q64 · 🗂 2026-12-18 · A LIST OF EVERY AGENT, WITH WHAT IT TAKES IN AND GIVES OUT (Erik, 09:00; a reference, not a spec)
 
 Told Erik: 2026-12-18, in chat, what the page shows and that it is written by hand.

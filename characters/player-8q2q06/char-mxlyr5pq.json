@@ -2501,7 +2501,7 @@
         "worldDay": 171
       },
       "mintedWorldDay": 171,
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d11] named in a telling",
         "[d11] Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee.",
@@ -2529,7 +2529,8 @@
       "met": 2,
       "regard": {
         "days": [
-          11
+          11,
+          12
         ],
         "log": [
           {
@@ -2542,6 +2543,16 @@
             "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
             "from": "mind",
             "took": "you came up my stair to sit with my sister and work my net"
+          },
+          {
+            "day": 12,
+            "scene": "25:12",
+            "turn": 185,
+            "did": "served",
+            "by": 1,
+            "how": "you brought warm bread, promised not to ask, and sat quietly where she could hear you",
+            "want": "Nobody has written down what they want; plainly needs a quiet, unpressured moment and a sign that the visitor won't…",
+            "from": "mind"
           }
         ]
       },
@@ -12351,8 +12362,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797582226873,
-  "rev": 1098,
+  "updatedAt": 1797582227342,
+  "rev": 1100,
   "corrections": [
     {
       "kind": "purse",
@@ -23421,7 +23432,8 @@
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
-      "seen": 12
+      "seen": 12,
+      "is": "mood"
     }
   ],
   "_caseNo": 102,
@@ -23606,13 +23618,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 58,
+    "asked": 59,
     "failed": 0,
     "cut": 4,
     "mystery": 44,
     "back": 22,
     "owed": 8,
-    "mood": 11,
+    "mood": 12,
     "same": 15,
     "clues": 30,
     "loose": 3,
@@ -23621,18 +23633,10 @@
     "left": 0,
     "cold": 3,
     "moved": 12,
-    "ms": 1054621,
-    "read": 365623,
-    "wrote": 89435,
+    "ms": 1056127,
+    "read": 372832,
+    "wrote": 89551,
     "log": [
-      {
-        "day": 9,
-        "id": "m78",
-        "ask": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House",
-        "is": "over",
-        "by": "let go",
-        "beats": 9
-      },
       {
         "day": 9,
         "id": "m84",
@@ -23844,29 +23848,16 @@
         "is": "over",
         "by": "obvious",
         "beats": 1
+      },
+      {
+        "day": 12,
+        "id": "m102",
+        "ask": "Merrin has not yet spoken; Dorrin said she would want to know who mended the net, but not last night",
+        "is": "mood"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-17T06:24:44.379Z",
-        "day": 11,
-        "wrote": 116,
-        "ms": 1028,
-        "asked": 1,
-        "chars": 252,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mood",
-            "chars": 204,
-            "clues": 0
-          }
-        ]
-      },
       {
         "at": "2026-12-17T08:22:57.889Z",
         "day": 11,
@@ -23967,6 +23958,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-18T08:23:47.169Z",
+        "day": 12,
+        "wrote": 116,
+        "ms": 1506,
+        "asked": 1,
+        "chars": 254,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 206,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
@@ -24026,29 +24036,17 @@
     },
     "n": 185,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 188,
-    "asked": 182,
+    "beats": 189,
+    "asked": 183,
     "failed": 0,
-    "ms": 291931,
-    "read": 267154,
-    "wrote": 22178,
-    "up": 38,
+    "ms": 293713,
+    "read": 269201,
+    "wrote": 22306,
+    "up": 39,
     "down": 34,
     "held": 32,
     "talk": 14,
     "moves": [
-      {
-        "day": 7,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 0,
-        "now": -4,
-        "want": "to know what this place holds, and when",
-        "how": "you found the oldest mark and wrote it down",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 7,
         "id": "corvane-ledgerlow",
@@ -24522,6 +24520,18 @@
         "now": 1,
         "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
         "how": "you asked for nothing and mended her net until the light went",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 12,
+        "id": "merrin-tallows-sister",
+        "name": "Dorrin Tallow Haske",
+        "was": 1,
+        "by": 1,
+        "now": 2,
+        "want": "Nobody has written down what they want; plainly needs a quiet, unpressured moment and a sign that the visitor won't…",
+        "how": "you brought warm bread, promised not to ask, and sat quietly where she could hear you",
         "held": "",
         "from": "mind"
       }

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1246,
+  "xp": 1251,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -124,10 +124,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.03827963241176203,
+    "emotional_logical": -0.061365650791173926,
     "falsehood_truth": 0.28350240437161056,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.09152651821420654,
+    "death_life": 0.07195019230349621,
     "violence_peace": 0.08653331060692955,
     "body_mind": 0.0007452354605468735,
     "dark_light": 0.07696155601562499,
@@ -393,218 +393,234 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I walk Verity down the stair at her own pace and see her onto the flat. I don't step aboard. \"This part's yours. I'd only be somebody standing in it.\" I ask Aubade to put her ashore gently, and I stay on the apron with Marrow and the mare till the chain goes slack.",
+        "summary": "Maren walked Verity Rook down to the chain-ferry flat, left her to cross alone in Aubade's care, and waited on the apron with Marrow and the mare.",
+        "narration": "You keep to Verity's pace down the last stair, one slow step to each of hers, and the wet boards give back the sound of both of you. At the foot the flat has come round against the apron, and Aubade is already standing at the ramp with one hand on the rail. You stop at the edge of the planks. \"This part's yours,\" you tell her. \"I'd only be somebody standing in it.\" She looks at you for a moment, nods once, and does not argue.\n\nYou ask Aubade to put her ashore gently. He says nothing to that, only gives you a short look that says he heard the whole of it. His hand goes out and Verity takes it. He walks her up the ramp the way he would walk anyone who has to be steadied without being told so, then eases her down onto the bench beside the winch-post and sets her shawl back on her shoulder. She sits with her hands in her lap and her face toward the far landing.\n\nYou stay on the apron with Marrow on the rail and the mare's rope looped round your wrist. The grey mare shifts her weight and blows at the spray. Aubade takes the winch-bar, leans, and the chain begins to sing through its guides. The flat slides out from the apron, Verity small and upright on her bench, and you watch until the chain has gone slack behind it and the far shore has taken her.\n\n*✦ Your own story has begun: The Thin Door Answers. It has its place in your quest log, and how it ends is yours to choose.*",
+        "degree": "success",
+        "at": "2026-12-18T04:24:31.290Z",
+        "day": 11,
+        "names": [
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You find Verity where the Halls' arcade ends, on the lee side of the last pillar, her shawl still slipping off one shoulder. The tide has come up under the pilings since you left her and the boards smell of wet rope. You say it as you rehearsed it on the flat: \"Wenna has it now. She counted the tides on her fingers, and she didn't ask me what you told him. She says come over yourself, and soon. The lamp will be lit.\"\n\nVerity hears it with her hands pressed flat against her knees. Her breath goes out of her in one long push, and when she looks up her eyes are dry and very bright. \"She didn't ask,\" she says. \"No. She wouldn't.\" She turns the word over once more, nods at it, and does not say what she told Dellan about the boat. You do not ask. You wait a moment, then offer it plainly: would she like someone beside her on the way down to the flat?\n\n\"Down to the flat,\" Verity says, and almost smiles. \"Yes. Walk with me. I'll not manage the stair alone, and I'll not have Wenna see me carried.\" She gets up in two stages, one hand on the pillar, and takes your forearm above the wrist, a firm, practical grip. Marrow drops from the beam above to the rail ahead of you and stands there like a lamp-post with feathers, patient as ever. The chain sings faintly out on the water where Aubade is already swinging the flat round for the near apron, and the morning is slow and grey and nothing in it is in a hurry.",
-      "sceneSummary": "Maren gave Verity Rook Wenna's words at the Halls' arcade, and Verity asked her to walk her down to the chain ferry.",
+      "narration": "You keep to Verity's pace down the last stair, one slow step to each of hers, and the wet boards give back the sound of both of you. At the foot the flat has come round against the apron, and Aubade is already standing at the ramp with one hand on the rail. You stop at the edge of the planks. \"This part's yours,\" you tell her. \"I'd only be somebody standing in it.\" She looks at you for a moment, nods once, and does not argue.\n\nYou ask Aubade to put her ashore gently. He says nothing to that, only gives you a short look that says he heard the whole of it. His hand goes out and Verity takes it. He walks her up the ramp the way he would walk anyone who has to be steadied without being told so, then eases her down onto the bench beside the winch-post and sets her shawl back on her shoulder. She sits with her hands in her lap and her face toward the far landing.\n\nYou stay on the apron with Marrow on the rail and the mare's rope looped round your wrist. The grey mare shifts her weight and blows at the spray. Aubade takes the winch-bar, leans, and the chain begins to sing through its guides. The flat slides out from the apron, Verity small and upright on her bench, and you watch until the chain has gone slack behind it and the far shore has taken her.\n\n*✦ Your own story has begun: The Thin Door Answers. It has its place in your quest log, and how it ends is yours to choose.*",
+      "sceneSummary": "Maren walked Verity Rook down to the chain-ferry flat, left her to cross alone in Aubade's care, and waited on the apron with Marrow and the mare.",
       "choices": [
         {
-          "label": "Walk Verity down the stair to the flat at her own pace, saying nothing unless she speaks",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Stay on the apron and watch the flat all the way across, in case Verity looks back",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "very easy",
-          "trivial": true,
+          "against": null,
           "intentTags": [
-            "comfort",
-            "help"
+            "careful"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Tell Verity the sitting-hour at the Halls was a kindness she gave and she need not carry the lie alone to Wenna",
+          "label": "Go back up to the Halls and ask Ilsabet Quay what else the desk holds on the strand road before you leave",
           "attribute": "social",
           "subAttribute": "rapport",
-          "difficulty": "normal",
-          "intentTags": [
-            "comfort",
-            "persuade"
-          ],
-          "_n": 1
-        },
-        {
-          "label": "Ask Aubade to hold the flat steady at the apron while Verity steps aboard, and cross with her",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
-          "trivial": true,
+          "against": null,
           "intentTags": [
-            "help",
-            "travel"
+            "study"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Stay here, ask Verity gently whether she wants to say aloud what she told Dellan, before she meets Wenna",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "hard",
+          "label": "Ask Marrow what it sees ending on the far shore tonight",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "easy",
+          "against": null,
           "intentTags": [
-            "comfort",
             "study"
           ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 3
+        },
+        {
+          "label": "Take the mare up the strand road now, keeping the sea on your left hand as the Halls' record says",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "normal",
+          "against": null,
+          "intentTags": [
+            "travel"
+          ],
+          "abilityId": "solved_route",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
         }
       ],
       "deeds": [],
-      "ledgerEvents": [],
       "characterDeltas": {
         "health": 0,
         "energy": 0,
         "xp": 0
       },
+      "ledgerEvents": [],
       "questUpdates": [],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "grieving-woman-halls-arcade",
-          "here": true,
-          "note": "Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk beside her down to the flat.",
-          "learned": [
-            "Wenna did not ask what she told Dellan",
-            "Wenna wants her to cross soon and will leave the lamp lit"
-          ],
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "to reach Wenna without carrying the lie alone to the stair",
-            "did": "you carried Wenna's words to her and offered to walk beside her down to the flat"
-          }
-        },
-        {
-          "op": "update",
-          "npcId": "aubade-rondel-ferryman",
-          "here": true,
-          "note": "Swinging the flat round for the near apron, still waiting on the chain."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Maren found Verity Rook at the Halls' arcade and gave her Wenna's words: that Wenna has it, counted the tides on her fingers, did not ask what Verity told Dellan, and wants her to cross soon with the lamp lit. Verity asked Maren to walk her down to the flat.",
-          "by": "Maren Tollaway",
-          "to": "Verity Anselle Rook",
-          "at": "The Halls of Wellspring",
-          "seenBy": [
-            "Verity Anselle Rook",
-            "Marrow"
-          ]
-        },
-        {
-          "op": "tell",
-          "text": "Wenna Rook has Verity's word that Dellan lived till the second tide and asked after the boat and was answered, and wants Verity to cross soon with the lamp lit",
-          "seenBy": [
-            "Verity Anselle Rook"
-          ]
-        }
-      ],
-      "placeUpdates": [],
-      "codexUpdates": [],
       "scene": {
-        "setting": "The lee side of the last pillar at the end of the Halls' arcade, Wellspring, morning, grey and damp, the tide up under the pilings and the chain-ferry flat swinging round on the water below.",
+        "setting": "The near apron of the chain-ferry landing below Wellspring's east stair, midday, grey and damp, the tide up and the flat pulling out along the chain toward the far landing.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Verity Anselle Rook",
-            "state": "standing with one hand on the pillar, gripping Maren's forearm, about to go down to the flat"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on the rail ahead, watching the water"
+            "state": "seated on the bench by the winch-post as the flat crosses, hands in her lap, face to the far landing"
           },
           {
             "name": "Aubade Rondel",
-            "state": "bringing the flat round to the near apron"
+            "state": "working the winch-bar, taking the flat across"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on the apron rail beside Maren"
           }
         ],
         "objects": [
-          "the pillar",
-          "the grey mare, tethered nearby",
-          "the chain-ferry flat and its winch",
+          "the grey mare, rope looped round Maren's wrist",
+          "the chain and its guides",
           "the pack with ten days' provisions"
         ],
         "threads": [
           "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "grieving-woman-halls-arcade",
+          "here": true,
+          "note": "Maren walked her down to the flat and stayed on the apron; she crossed on the bench by the winch-post, alone with Aubade.",
+          "status": "active"
+        },
+        {
+          "op": "update",
+          "npcId": "aubade-rondel-ferryman",
+          "here": true,
+          "note": "Took Verity across gently at Maren's asking and said nothing about it."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Maren walked Verity Rook down to the chain-ferry flat on day 11, left her to cross to the far landing alone in Aubade Rondel's care, and stayed on the apron with Marrow and the mare.",
+          "by": "Maren Tollaway",
+          "to": "Verity Anselle Rook",
+          "at": "The Chain-Ferry Landing",
+          "seenBy": [
+            "Verity Anselle Rook",
+            "Aubade Rondel"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.5,
-        "why": "a short walk and a quiet word at the arcade"
+        "why": "walking Verity down the stair and watching the flat cross"
       },
       "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "grieving-woman-halls-arcade",
-          "name": "Verity Anselle Rook",
-          "said": "Verity",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
           "name": "Aubade Rondel",
           "said": "Aubade",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "dellan-rook",
-          "name": "Dellan Rook",
-          "said": "Dellan",
-          "card": "npc"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 4,
-        "said": 5,
+        "tagged": 1,
+        "said": 2,
         "bare": [
-          "Wenna"
+          "Verity"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "The lee side of the last pillar at the end of the Halls' arcade, Wellspring, morning, grey and damp, the tide up under the pilings and the chain-ferry flat swinging round on the water below.",
+      "setting": "The near apron of the chain-ferry landing below Wellspring's east stair, midday, grey and damp, the tide up and the flat pulling out along the chain toward the far landing.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Verity Anselle Rook",
-          "state": "standing with one hand on the pillar, gripping Maren's forearm, about to go down to the flat"
-        },
-        {
-          "name": "Marrow",
-          "state": "perched on the rail ahead, watching the water"
+          "state": "seated on the bench by the winch-post as the flat crosses, hands in her lap, face to the far landing"
         },
         {
           "name": "Aubade Rondel",
-          "state": "bringing the flat round to the near apron"
+          "state": "working the winch-bar, taking the flat across"
+        },
+        {
+          "name": "Marrow",
+          "state": "perched on the apron rail beside Maren"
         }
       ],
       "objects": [
-        "the pillar",
-        "the grey mare, tethered nearby",
-        "the chain-ferry flat and its winch",
+        "the grey mare, rope looped round Maren's wrist",
+        "the chain and its guides",
         "the pack with ten days' provisions"
       ],
       "threads": [
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 11,
     "hour": 12,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -813,17 +829,145 @@
       "resolvedAt": "2026-12-17T04:26:54.983Z"
     },
     {
-      "id": "journey-wellspring-170",
-      "kind": "journey",
-      "structured": false,
+      "id": "the-thin-door-answers",
+      "title": "The Thin Door Answers",
+      "structured": true,
       "status": "active",
-      "title": "Journey to Wellspring",
-      "summary": "about 1.6 days on foot · 1 ration for the road — you carry 1 · 1 night in the open · the worst of the road: Wellspring (dangerous) · with Marrow, Sol Tidewell and Motet Tidewell · What Wakes Beneath makes every road about 1.6 times as long: the old roads are in use again, by something. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
-      "progress": [],
+      "premise": "The door in the hillside was a symbol before it was a door, and it is still answering to the one who once felt things out loud. Maren reads the thin place's grammar and finds a wound in it: a person who was reached for and never came back. The path behind her is gone, so the only way out runs through what the door is still saying.",
+      "stakes": "To learn who the door was built to answer, and whether that voice can be brought back to feeling, set free from its own silence, or gathered into something that holds both the grief and the cold.",
+      "axis": null,
+      "traditions": [],
       "giver": null,
-      "startedAt": "2026-12-17T12:28:00.916Z",
-      "startedAtDay": 11,
-      "journeyDestId": "wellspring"
+      "legend": "the-unfeeling-voice-of-the-thin-place",
+      "region": "valley",
+      "tier": "personal",
+      "arcId": "maren-tollaway_2_personal_arc",
+      "locationId": null,
+      "boundToCharacter": "Maren Tollaway",
+      "boundToPlayer": "player-8q2q06",
+      "legendNpc": {
+        "name": "The Unfeeling Voice of the Thin Place",
+        "role": "the one who once felt things out loud, now a symbol that answers without feeling, whom Maren met first and found both ho"
+      },
+      "stages": [
+        {
+          "id": "s1",
+          "objective": "Read the hillside sign at the gate: a symbol that turns toward you when you stand in the yard, and the air tastes of metal.",
+          "anchors": [
+            {
+              "kind": "location",
+              "id": "wellspring_gate_yard",
+              "name": "Tide Steps"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "objective": "Ask at the Wellspring what the thin place is like from inside, and what it cost the one who spoke through it, before the reading becomes a thing you cannot unread.",
+          "anchors": [
+            {
+              "kind": "location",
+              "id": "wellspring",
+              "name": "Wellspring"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "objective": "Cross the chain ferry to the far landing, where the door's reply finally arrives in a voice that has no feeling in it, and the choice of what to answer with becomes yours.",
+          "anchors": [
+            {
+              "kind": "location",
+              "id": "gen-the-far-landing-of-the-chain-ferry",
+              "name": "The Far Landing Of The Chain Ferry"
+            }
+          ]
+        }
+      ],
+      "routes": {
+        "reach": "Reach into the thin place and try to wake the one who used to feel. Speak the old grammar back to the silence and see whether anything inside it remembers how to grieve.",
+        "release": "Release the voice. Read the symbol to its end so the door stops answering and the silence is allowed to close without a second wound.",
+        "become": "Become the answer itself: refuse to choose between feeling and its absence, hold both in your reading, and let the thin place learn from you what it was missing."
+      },
+      "outcomes": [
+        {
+          "id": "reach",
+          "name": "Reach",
+          "summary": "Reach into the thin place and try to wake the one who used to feel. Speak the old grammar back to the silence and see whether anything inside it remembers how to grieve.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "disposition",
+              "people": "ilse-threnodist-wellspring",
+              "delta": 2,
+              "_unknownPeople": true
+            },
+            {
+              "type": "xp",
+              "amount": 40
+            },
+            {
+              "type": "codex_fact",
+              "text": "The thin place answers to grief spoken aloud, and it remembers the shape of the voice that once spoke it.",
+              "secret": false
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "name": "Release",
+          "summary": "Release the voice. Read the symbol to its end so the door stops answering and the silence is allowed to close without a second wound.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "disposition",
+              "people": "sol-tidewell-old-counts",
+              "delta": 2,
+              "_unknownPeople": true
+            },
+            {
+              "type": "xp",
+              "amount": 30
+            },
+            {
+              "type": "codex_fact",
+              "text": "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it.",
+              "secret": false
+            }
+          ]
+        },
+        {
+          "id": "become",
+          "name": "Become",
+          "summary": "Become the answer itself: refuse to choose between feeling and its absence, hold both in your reading, and let the thin place learn from you what it was missing.",
+          "narration": [],
+          "effects": [
+            {
+              "type": "disposition",
+              "people": "ysenkar-vael",
+              "delta": 3,
+              "_unknownPeople": true
+            },
+            {
+              "type": "xp",
+              "amount": 60
+            },
+            {
+              "type": "codex_fact",
+              "text": "A threnodist who holds feeling and silence in one reading can speak with the thin place as an equal rather than a supplicant.",
+              "secret": false
+            }
+          ]
+        }
+      ],
+      "stageIndex": 0,
+      "completedStages": [],
+      "progress": [],
+      "aliases": [],
+      "startedAt": "2026-12-18T04:24:31.262Z",
+      "startedWorldDay": 171,
+      "stageStartedAt": 235,
+      "takenUpAt": 235
     }
   ],
   "npcRegistry": {
@@ -1862,7 +2006,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
         "[d9] Stayed with the flat at the far apron as you went up the middle track.",
         "[d9] Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it.",
         "[d9] Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and bread wait at the near apron.",
@@ -1871,7 +2014,8 @@
         "[d11] Worked the chain across and asked no fare, then waited at the winch while Maren delivered her word",
         "[d11] Took Maren and the grey mare back across without comment, reading her face once and saying only that the tide was making.",
         "[d11] Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed.",
-        "[d11] Swinging the flat round for the near apron, still waiting on the chain."
+        "[d11] Swinging the flat round for the near apron, still waiting on the chain.",
+        "[d11] Took Verity across gently at Maren's asking and said nothing about it."
       ],
       "knownFacts": [
         "Ysenkar sat at the dry end of the winch hut twice, against the planking, and left before he woke, shutting the door behind her",
@@ -1897,7 +2041,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 11
       },
-      "met": 24,
+      "met": 25,
       "regard": {
         "days": [
           4,
@@ -2187,10 +2331,11 @@
         "worldDay": 170
       },
       "mintedWorldDay": 170,
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d11] Let Maren sit beside her and hold her note until it ended, and thanked her.",
-        "[d11] Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk beside her down to the flat."
+        "[d11] Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk beside her down to the flat.",
+        "[d11] Maren walked her down to the flat and stayed on the apron; she crossed on the bench by the winch-post, alone with Aubade."
       ],
       "knownFacts": [
         "has let Maren listen to what lay under her grief",
@@ -2211,7 +2356,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 11
       },
-      "met": 2,
+      "met": 3,
       "regard": {
         "days": [
           11
@@ -2227,6 +2372,16 @@
             "want": "what you promised them: Maren will carry Verity Rook's message to Wenna in the far landing net-lofts when she next passes back through Wellspring",
             "from": "record",
             "big": true
+          },
+          {
+            "day": 11,
+            "scene": "24:11",
+            "turn": 176,
+            "did": "served",
+            "by": 1,
+            "how": "you carried Wenna's message up to me and offered to walk me down",
+            "want": "Confess the lie to Wenna in person, not through Maren",
+            "from": "mind"
           }
         ]
       }
@@ -2287,7 +2442,7 @@
       "knownFacts": [],
       "skillsObserved": [],
       "status": "active",
-      "sex": null,
+      "sex": "male",
       "gender": null,
       "pronouns": null,
       "age": null,
@@ -2296,7 +2451,8 @@
       },
       "domainsSource": "derived",
       "heardOf": true,
-      "regard": {}
+      "regard": {},
+      "_sexFrom": "read"
     }
   },
   "placeMemory": {
@@ -5184,7 +5340,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 9,
+    "turnsSinceOffer": 10,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -11743,18 +11899,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.720055938741165,
-    "risky": 0.6740711800968204,
-    "social": 34.173427140608524,
-    "cautious": 10.442910018409643,
-    "strategic": 4.380153513342213,
-    "generous": 14.887897735730014,
-    "craft": 1.6483606430950182,
-    "carousing": 0.02479685353594576,
-    "patient": 0.9337429124802639,
-    "devotion": 0.07608949022981835,
-    "amorous": 0.4706933508481848,
-    "physical": 0.0775293576152856
+    "cerebral": 18.252054540272635,
+    "risky": 0.6572194005943999,
+    "social": 35.31909146209331,
+    "cautious": 11.181837267949401,
+    "strategic": 4.270649675508658,
+    "generous": 15.515700292336764,
+    "craft": 1.6071516270176427,
+    "carousing": 0.024176932197547116,
+    "patient": 0.9103993396682573,
+    "devotion": 0.0741872529740729,
+    "amorous": 0.45892601707698016,
+    "physical": 0.07559112367490345
   },
   "aptitudes": [
     "silver_tongue",
@@ -11765,7 +11921,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 234,
+  "actionCount": 235,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11927,138 +12083,121 @@
   ],
   "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%20fishing%20twine%2C%20a%20listening%20face%2C%20full-body%20character%20portrait%2C%20named%20Maren%20Tollaway%2C%20female%2C%20of%20the%20threnodist%2C%20cartographer%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Writing%20Case%2C%20You%20took%20the%20short%20way%2C%20and%20the%20short%20way%20was%20wrong.%20The%20air%20here%20tastes%20of%20metal%20and%20the%20light%20falls%20at%20an%20angle%20the%20su%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=78835&nologo=true",
   "personalArc": {
-    "id": "the-thin-door",
-    "name": "The Thin Door",
-    "arcId": "maren-tollaway_personal_arc",
+    "id": "the-thin-door-answers",
+    "name": "The Thin Door Answers",
+    "arcId": "maren-tollaway_2_personal_arc",
     "boundToCharacter": "Maren Tollaway",
     "boundToPlayer": "player-8q2q06",
     "region": "valley",
     "tier": "personal",
-    "premise": "Maren Tollaway took the short way into Singularity, and the short way was a door in a hillside that is not on any map. The path she walked in on has closed behind her. Her threnodist gift, the reading of symbols before they become things, tells her the thin place is a symbol first and a door second, and that it is still answering to someone who once felt things out loud. She met such a person before she ever learned what the door meant, someone who did not grieve or laugh aloud and whom she foun",
-    "stakes": "To read the thin place to its meaning and find the way back out, or to stay and learn what it is like to feel things the way the person she met does, at the cost of the self she walked in with.",
+    "premise": "The door in the hillside was a symbol before it was a door, and it is still answering to the one who once felt things out loud. Maren reads the thin place's grammar and finds a wound in it: a person who was reached for and never came back. The path behind her is gone, so the only way out runs through what the door is still saying.",
+    "stakes": "To learn who the door was built to answer, and whether that voice can be brought back to feeling, set free from its own silence, or gathered into something that holds both the grief and the cold.",
     "legendNpc": {
-      "name": "The Stranger Who Did Not Feel Aloud",
-      "role": "the being whose inward stillness the thin place was built to mirror, and whose meaning Maren must read to pass through"
+      "name": "The Unfeeling Voice of the Thin Place",
+      "role": "the one who once felt things out loud, now a symbol that answers without feeling, whom Maren met first and found both ho"
     },
-    "legend": "the-stranger-who-did-not-feel-aloud",
+    "legend": "the-unfeeling-voice-of-the-thin-place",
     "stages": [
       {
         "id": "s1",
-        "objective": "Read the thin place at Wellspring, where the light falls at the angle the sun cannot account for, and learn what its symbol says before it becomes a door.",
+        "objective": "Read the hillside sign at the gate: a symbol that turns toward you when you stand in the yard, and the air tastes of metal.",
         "anchors": [
           {
             "kind": "location",
-            "id": "wellspring",
-            "name": "Wellspring"
-          },
-          {
-            "kind": "people",
-            "id": "numinous",
-            "name": "numinous"
+            "id": "wellspring_gate_yard",
+            "name": "Tide Steps"
           }
         ]
       },
       {
         "id": "s2",
-        "objective": "Consult the figurists and cogitants on the metal taste in the air and the closing path, and compare the Writing Case notes you have kept against what the door has done.",
+        "objective": "Ask at the Wellspring what the thin place is like from inside, and what it cost the one who spoke through it, before the reading becomes a thing you cannot unread.",
         "anchors": [
           {
-            "kind": "people",
-            "id": "figurist",
-            "name": "figurist"
-          },
-          {
-            "kind": "people",
-            "id": "cogitant",
-            "name": "cogitant"
-          },
-          {
-            "kind": "item",
-            "id": "Writing Case",
-            "name": "Writing Case"
+            "kind": "location",
+            "id": "wellspring",
+            "name": "Wellspring"
           }
         ]
       },
       {
         "id": "s3",
-        "objective": "Confront the meaning of the thin place and decide whether to go through it toward the one who does not feel aloud, using the Storm-Glass to measure the angle of the light as you pass.",
+        "objective": "Cross the chain ferry to the far landing, where the door's reply finally arrives in a voice that has no feeling in it, and the choice of what to answer with becomes yours.",
         "anchors": [
           {
-            "kind": "item",
-            "id": "Storm-Glass",
-            "name": "Storm-Glass"
-          },
-          {
-            "kind": "people",
-            "id": "mason",
-            "name": "mason"
+            "kind": "location",
+            "id": "gen-the-far-landing-of-the-chain-ferry",
+            "name": "The Far Landing Of The Chain Ferry"
           }
         ]
       }
     ],
     "routes": {
-      "read": "Read the thin place to its final meaning, decode the symbol, and walk back out along the path it reveals, carrying the knowledge home.",
-      "stay": "Stay within the door and learn to feel things the way the stranger does, letting the thin place reshape you into one who holds grief and joy without speaking them.",
-      "cross": "Cross into the stranger's stillness and answer the door with your own feeling spoken aloud, becoming the bridge the thin place was waiting for."
+      "reach": "Reach into the thin place and try to wake the one who used to feel. Speak the old grammar back to the silence and see whether anything inside it remembers how to grieve.",
+      "release": "Release the voice. Read the symbol to its end so the door stops answering and the silence is allowed to close without a second wound.",
+      "become": "Become the answer itself: refuse to choose between feeling and its absence, hold both in your reading, and let the thin place learn from you what it was missing."
     },
     "outcomes": [
       {
-        "id": "read",
-        "name": "Read",
+        "id": "reach",
+        "name": "Reach",
         "effects": [
+          {
+            "type": "disposition",
+            "people": "ilse-threnodist-wellspring",
+            "delta": 2,
+            "_unknownPeople": true
+          },
+          {
+            "type": "xp",
+            "amount": 40
+          },
           {
             "type": "codex_fact",
-            "text": "The thin place at Wellspring is a symbol before it is a door; its meaning, once read, opens a path back to the world.",
+            "text": "The thin place answers to grief spoken aloud, and it remembers the shape of the voice that once spoke it.",
             "secret": false
-          },
-          {
-            "type": "disposition",
-            "people": "numinous",
-            "delta": 2
-          },
-          {
-            "type": "xp",
-            "amount": 150
           }
         ]
       },
       {
-        "id": "stay",
-        "name": "Stay",
+        "id": "release",
+        "name": "Release",
         "effects": [
           {
             "type": "disposition",
-            "people": "figurist",
-            "delta": -2
-          },
-          {
-            "type": "disposition",
-            "people": "cogitant",
-            "delta": -1
+            "people": "sol-tidewell-old-counts",
+            "delta": 2,
+            "_unknownPeople": true
           },
           {
             "type": "xp",
-            "amount": 120
+            "amount": 30
+          },
+          {
+            "type": "codex_fact",
+            "text": "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it.",
+            "secret": false
           }
         ]
       },
       {
-        "id": "cross",
-        "name": "Cross",
+        "id": "become",
+        "name": "Become",
         "effects": [
           {
             "type": "disposition",
-            "people": "mason",
-            "delta": 2
-          },
-          {
-            "type": "disposition",
-            "people": "numinous",
-            "delta": 1
+            "people": "ysenkar-vael",
+            "delta": 3,
+            "_unknownPeople": true
           },
           {
             "type": "xp",
-            "amount": 200
+            "amount": 60
+          },
+          {
+            "type": "codex_fact",
+            "text": "A threnodist who holds feeling and silence in one reading can speak with the thin place as an equal rather than a supplicant.",
+            "secret": false
           }
         ]
       }
@@ -12067,8 +12206,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797567826428,
-  "rev": 1053,
+  "updatedAt": 1797567871290,
+  "rev": 1059,
   "corrections": [
     {
       "kind": "purse",
@@ -15612,606 +15751,619 @@
         "grieving-woman-halls-arcade",
         "marrow"
       ]
+    },
+    {
+      "id": "f222",
+      "text": "Maren walked Verity Rook down to the chain-ferry flat on day 11, left her to cross to the far landing alone in Aubade Rondel's care, and stayed on the apron with Marrow and the mare.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Verity Anselle Rook",
+      "at": "The Chain-Ferry Landing",
+      "saw": [
+        "grieving-woman-halls-arcade",
+        "aubade-rondel-ferryman"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 243
+    "the_feeling_coast": 244
   },
   "_promptRows": {
     "character": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "location": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "region": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "mapHere": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "groundDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "seats": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "lore": {
-      "reached": 243,
-      "produced": 212
+      "reached": 244,
+      "produced": 213
     },
     "traditionMotiveDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "sheetsDetail": {
-      "reached": 243,
-      "produced": 185
+      "reached": 244,
+      "produced": 186
     },
     "rules": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "recentTurns": {
-      "reached": 243,
-      "produced": 228
+      "reached": 244,
+      "produced": 229
     },
     "timeLabel": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "npcRegistryDetail": {
-      "reached": 243,
-      "produced": 242
+      "reached": 244,
+      "produced": 243
     },
     "mintedUnmetDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 176
     },
     "traditionVocab": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "standingDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "recalledDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 19
     },
     "bearingsDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "caravansDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "presenceDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 115
     },
     "worthHereDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "sceneState": {
-      "reached": 243,
-      "produced": 228
+      "reached": 244,
+      "produced": 229
     },
     "holdingsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "archDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "debtsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "questsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 128
     },
     "structuredQuestsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 243,
-      "produced": 100
+      "reached": 244,
+      "produced": 101
     },
     "npcErrandsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "companionsDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "placeMemoryDetail": {
-      "reached": 243,
-      "produced": 232
+      "reached": 244,
+      "produced": 233
     },
     "agesMissingDetail": {
-      "reached": 243,
-      "produced": 86
+      "reached": 244,
+      "produced": 87
     },
     "newsDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "worldArcsDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "legendsPursuableDetail": {
-      "reached": 243,
-      "produced": 20
+      "reached": 244,
+      "produced": 21
     },
     "wakesDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "reachableDeadDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 34
     },
     "undeadDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "resolution": {
-      "reached": 243,
-      "produced": 234
+      "reached": 244,
+      "produced": 235
     },
     "playerInput": {
-      "reached": 243,
+      "reached": 244,
       "produced": 9
     },
     "exactWords": {
-      "reached": 243,
-      "produced": 96
+      "reached": 244,
+      "produced": 97
     },
     "travelDirective": {
-      "reached": 243,
+      "reached": 244,
       "produced": 8
     },
     "itemAdvance": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 22
     },
     "encounterOfferDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 18
     },
     "fightFramingDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 2
     },
     "offerDetail": {
-      "reached": 243,
-      "produced": 91
+      "reached": 244,
+      "produced": 92
     },
     "teacherOfferDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 62
     },
     "pairDetail": {
-      "reached": 243,
-      "produced": 192
+      "reached": 244,
+      "produced": 193
     },
     "heldDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 9
     },
     "placeSlipDetail": {
-      "reached": 243,
-      "produced": 2
+      "reached": 244,
+      "produced": 3
     },
     "romanceGuidanceDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 3
     },
     "factsDetail": {
-      "reached": 243,
-      "produced": 232
+      "reached": 244,
+      "produced": 233
     },
     "claimsDetail": {
-      "reached": 243,
-      "produced": 208
+      "reached": 244,
+      "produced": 209
     },
     "evolvedItemsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "perilNote": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 243,
-      "produced": 142
+      "reached": 244,
+      "produced": 143
     },
     "bookkeepingRestate": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 243,
-      "produced": 242
+      "reached": 244,
+      "produced": 243
     },
     "heldMeetDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 243,
-      "produced": 100
+      "reached": 244,
+      "produced": 101
     },
     "repairPanelDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "teacherDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "availableEncounters": {
-      "reached": 243,
-      "produced": 237
+      "reached": 244,
+      "produced": 238
     },
     "partyDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "registerDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "legendDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 243,
-      "produced": 188
+      "reached": 244,
+      "produced": 189
     },
     "assignmentsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "schoolsDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "sharedCanonDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "wishesDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 21
     },
     "journeyUnderwayDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 209
     },
     "benchDetail": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "housesHereDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 243,
-      "produced": 243
+      "reached": 244,
+      "produced": 244
     },
     "jobsDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 243,
+      "reached": 244,
       "produced": 79
     },
     "lastSceneDetail": {
-      "reached": 235,
+      "reached": 236,
       "produced": 14
     },
     "npcMindDetail": {
-      "reached": 235,
+      "reached": 236,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 235,
-      "produced": 235
+      "reached": 236,
+      "produced": 236
     },
     "askAlongDetail": {
-      "reached": 235,
+      "reached": 236,
       "produced": 6
     },
     "truthsDetail": {
-      "reached": 228,
-      "produced": 212
+      "reached": 229,
+      "produced": 213
     },
     "choiceWaysDetail": {
-      "reached": 220,
-      "produced": 220
+      "reached": 221,
+      "produced": 221
     },
     "mindHeldDetail": {
-      "reached": 220,
+      "reached": 221,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 215,
+      "reached": 216,
       "produced": 2
     },
     "framesUsedDetail": {
-      "reached": 215,
+      "reached": 216,
       "produced": 9
     },
     "notSeenDetail": {
-      "reached": 215,
-      "produced": 209
+      "reached": 216,
+      "produced": 210
     },
     "comingDetail": {
-      "reached": 210,
-      "produced": 209
+      "reached": 211,
+      "produced": 210
     },
     "foeMindDetail": {
-      "reached": 210,
+      "reached": 211,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 210,
+      "reached": 211,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 207,
+      "reached": 208,
       "produced": 5
     },
     "whichOneDetail": {
-      "reached": 189,
+      "reached": 190,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 185,
+      "reached": 186,
       "produced": 6
     },
     "caseDetail": {
-      "reached": 185,
-      "produced": 184
+      "reached": 186,
+      "produced": 185
     },
     "caseNewsDetail": {
-      "reached": 185,
+      "reached": 186,
       "produced": 19
     },
     "backDetail": {
-      "reached": 185,
+      "reached": 186,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 185,
+      "reached": 186,
       "produced": 13
     },
     "caseEndDetail": {
-      "reached": 185,
+      "reached": 186,
       "produced": 39
     },
     "upDetail": {
-      "reached": 26,
-      "produced": 16
+      "reached": 27,
+      "produced": 17
     },
     "passingDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "feastDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "serviceDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "takenDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "hungerDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "plotPushDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "finishDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "emergencyDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "deathWordDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     }
   },
@@ -16415,13 +16567,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T04:23:46.013Z",
+      "lastAt": "2026-12-18T04:24:31.049Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 1
+      "beats": 2
     }
   ],
-  "_sincePair": 41,
+  "_sincePair": 42,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16430,23 +16582,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I share the salt fish with Sol and Motet and sleep on the Brine Stair sill. At first light I'm at the horse yard with Marrow, and not early. \"Maren Tollaway. I paid you thirteen scrip last evening for the hire of the grey mare with the white blaze, to ride to the Grief House. May I have her reins? And who do I say I had her from?\"",
-      "summary": "Maren shared the salt fish, slept on the Brine Stair sill, and at first light claimed the grey mare from Hesper Dunn, who bound her to leave a name at the Halls before departing.",
-      "narration": "You tear the salt fish three ways on the sill, and Sol takes her share without a word, as does Motet. The bread goes the same way. Nobody asks what the road to the Grief House is like, and you do not offer. You lay your head against the doorframe with Marrow on your pack and sleep the dry, shallow sleep of a body that knows it has a horse waiting.\n\nFirst light comes grey and without hurry. You leave Sol counting to the fourth band and Motet still wrapped in her coat, and walk the east stair down to the yard with Marrow on your shoulder. The mud is skinned with frost. The grey mare stands saddled at the rail, her white blaze pale in the half-dark, and the yard-keeper is already there with her slate under one arm, as though she has not been to bed.\n\n\"Maren Tollaway,\" you say. \"I paid you thirteen scrip last evening for the hire of the grey mare with the white blaze, to ride to the Grief House. May I have her reins? And who do I say I had her from?\"\n\nShe checks the slate against your name and grunts. \"Hesper Dunn. Say the yard past the east stair, and say she came back.\" Then her eyes narrow. \"You left no name at the Halls.\" You say you will do it now, on the way out, and she holds the reins a breath longer before she puts them in your hand. \"Before you pass the last pillar,\" she says. \"I don't lend twice to anyone I have to chase.\"",
-      "degree": "success",
-      "at": "2026-12-17T06:24:43.247Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "wellspring-yard-keeper",
-          "name": "Hesper Marlowe Dunn",
-          "said": "the yard-keeper",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I mount the grey mare Hesper has hired me, and ride her up to the Halls with Marrow. I leave my name with whoever keeps the door there, the way Hesper wants it: \"Maren Tollaway, a mapmaker. Gone to the Grief House on Hesper Dunn's grey mare, and I'll bring her back myself.\"",
       "summary": "At first light Maren rode the grey mare up to the Halls and left her name with the keeper as surety for the hire, then stood ready to take the strand road to the Grief House.",
@@ -16627,20 +16762,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 236,
-    "choices": 235,
-    "characterDeltas": 204,
-    "scene": 235,
-    "npcUpdates": 206,
+    "sceneSummary": 237,
+    "choices": 236,
+    "characterDeltas": 205,
+    "scene": 236,
+    "npcUpdates": 207,
     "codexUpdates": 111,
     "placeUpdates": 53,
-    "timeOps": 207,
-    "sceneEnded": 211,
+    "timeOps": 208,
+    "sceneEnded": 212,
     "questUpdates": 82,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 184,
+    "factUpdates": 185,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -16649,11 +16784,11 @@
     "moveTo": 36,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 189,
+    "_tags": 190,
     "ledgerEvents": 7,
     "_beats": 20,
-    "_order": 185,
-    "names": 145,
+    "_order": 186,
+    "names": 146,
     "debtOps": 1,
     "threadOps": 40,
     "_suggest": 31,
@@ -16663,7 +16798,7 @@
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 236,
+  "_opTurns": 237,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -16774,12 +16909,12 @@
   },
   "skillUses": {
     "persuade": 58,
-    "careful": 105,
+    "careful": 106,
     "study": 75,
     "scout": 25,
-    "travel": 56,
-    "help": 46,
-    "rapport": 31,
+    "travel": 57,
+    "help": 47,
+    "rapport": 32,
     "craft": 6,
     "plan": 20,
     "obey": 1,
@@ -16796,7 +16931,7 @@
     "analyze": 10,
     "sustain": 4,
     "endure": 3,
-    "comfort": 33,
+    "comfort": 34,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -17158,7 +17293,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 239,
+    "read": 240,
     "found": 2,
     "last": [
       {
@@ -17234,53 +17369,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 212,
+    "asked": 213,
     "failed": 0,
-    "ms": 229552,
-    "read": 767162,
-    "wrote": 9377,
-    "gave": 1307,
+    "ms": 230606,
+    "read": 771827,
+    "wrote": 9419,
+    "gave": 1317,
     "untold": 146,
     "over": 12,
     "last": [
-      {
-        "at": "2026-12-17T10:23:51.093Z",
-        "ms": 1788,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Verity Rook's husband is Dellan Rook, who fell on the east stair three nights ago carrying a coil of net and died by…"
-          },
-          {
-            "text": "Verity Rook told her dying husband the fishing boat had gone out when it had not; it went out empty at dawn, and she…"
-          },
-          {
-            "text": "Verity Anselle Rook: Let Maren sit beside her and hold her note until it ended, and thanked her."
-          },
-          {
-            "text": "The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip…"
-          },
-          {
-            "text": "Maren left her name at the Halls of Wellspring, with a promise to return the grey mare herself, as surety for the hire…"
-          },
-          {
-            "text": "Ilsabet Marren Quay: Took Maren's name and the mare's description as surety for the hire."
-          },
-          {
-            "text": "The Halls keep a larder behind the third pillar of the arcade, for those leaving on the Threnodists' business."
-          },
-          {
-            "text": "Maren left no name at the Halls yet; the yard-keeper expects one before first light. That was kept, day 11: Maren rode…",
-            "untold": true
-          }
-        ],
-        "over": [
-          [
-            "The yard-keeper at Wellspring's horse yard hired Maren Tollaway a grey mare with a white blaze for thirteen scrip, to…",
-            "Maren left her name at the Halls of Wellspring, with a promise to return the grey mare herself, as surety for the hire…"
-          ]
-        ]
-      },
       {
         "at": "2026-12-17T10:24:29.685Z",
         "ms": 1032,
@@ -17457,6 +17554,43 @@
             "text": "Aubade Rondel: Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of…"
           }
         ]
+      },
+      {
+        "at": "2026-12-18T04:24:17.251Z",
+        "ms": 1054,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Maren gave Wenna Verity's message that she should come across and Verity would leave the lamp lit, then took the mare…"
+          },
+          {
+            "text": "Maren found Verity Rook at the Halls' arcade and gave her Wenna's words: that Wenna has it, counted the tides on her…"
+          },
+          {
+            "text": "Maren delivered Verity Rook's word to Wenna Rook in the far landing net-lofts on day 11: that Dellan lived till the…"
+          },
+          {
+            "text": "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered…"
+          },
+          {
+            "text": "Wenna Rook said: \"She would cross to Verity when the light goes, and did not take Maren's offer to be walked down to…"
+          },
+          {
+            "text": "Wenna Rook: Heard Maren's word that Verity wants her to come across soon and will leave the lamp lit; said she would…"
+          },
+          {
+            "text": "Verity Anselle Rook: Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk…"
+          },
+          {
+            "text": "Verity Rook's husband is Dellan Rook, who fell on the east stair three nights ago carrying a coil of net and died by…"
+          },
+          {
+            "text": "Aubade Rondel agreed to ferry Maren and the grey mare across to the far landing on day 11 without a fare, because her…"
+          },
+          {
+            "text": "Aubade Rondel: Took Maren and the grey mare back across without comment, reading her face once and saying only that…"
+          }
+        ]
       }
     ]
   },
@@ -17464,15 +17598,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 6,
-  "_safeFor": 0,
+  "_ideaAgo": 7,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 216,
-    "choices": 817,
-    "fitting": 538,
+    "turns": 217,
+    "choices": 821,
+    "fitting": 541,
     "hardestFits": 174,
     "hard": 179,
-    "withCompany": 216,
+    "withCompany": 217,
     "theirs": 50,
     "reach": 6,
     "against": 7,
@@ -18198,11 +18332,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 195,
+    "asked": 196,
     "failed": 1,
-    "ms": 291652,
-    "read": 679727,
-    "wrote": 16723,
+    "ms": 292938,
+    "read": 684891,
+    "wrote": 16741,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -18529,12 +18663,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 189,
+    "turns": 190,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 5,
         "came": 0,
         "chars": 521,
@@ -18542,8 +18676,8 @@
       },
       "CONTENT CEILING": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -18551,8 +18685,8 @@
       },
       "LOCATION": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 3,
         "came": 0,
         "chars": 264,
@@ -18560,8 +18694,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -18587,8 +18721,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 2,
         "came": 0,
         "chars": 1028,
@@ -18596,8 +18730,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 5,
         "came": 0,
         "chars": 715,
@@ -18614,8 +18748,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 5,
         "came": 0,
         "chars": 397,
@@ -18623,8 +18757,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -18632,8 +18766,8 @@
       },
       "LORE": {
         "tier": "place",
-        "sent": 158,
-        "against": 116,
+        "sent": 159,
+        "against": 117,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -18641,8 +18775,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -18650,8 +18784,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -18659,8 +18793,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 2,
         "came": 0,
         "chars": 1314,
@@ -18668,8 +18802,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 2097,
@@ -18677,8 +18811,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 797,
@@ -18686,8 +18820,8 @@
       },
       "THE SEASON": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 224,
@@ -18695,8 +18829,8 @@
       },
       "MONEY": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 3,
         "came": 0,
         "chars": 312,
@@ -18704,8 +18838,8 @@
       },
       "ABILITY LAW": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 8,
         "came": 0,
         "chars": 16240,
@@ -18722,8 +18856,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 7,
         "came": 0,
         "chars": 1238,
@@ -18731,8 +18865,8 @@
       },
       "THE PEOPLES": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -18740,8 +18874,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 3,
         "came": 0,
         "chars": 201,
@@ -18749,8 +18883,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 111,
         "came": 0,
         "chars": 12885,
@@ -18758,8 +18892,8 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 119,
         "came": 0,
         "chars": 1753,
@@ -18767,8 +18901,8 @@
       },
       "CODEX": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 110,
         "came": 0,
         "chars": 3903,
@@ -18776,8 +18910,8 @@
       },
       "LIVING WORLD": {
         "tier": "place",
-        "sent": 158,
-        "against": 116,
+        "sent": 159,
+        "against": 117,
         "changed": 5,
         "came": 1,
         "chars": 364,
@@ -18785,8 +18919,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -18794,8 +18928,8 @@
       },
       "PLACE HISTORY": {
         "tier": "scene",
-        "sent": 179,
-        "against": 134,
+        "sent": 180,
+        "against": 135,
         "changed": 55,
         "came": 1,
         "chars": 240,
@@ -18803,8 +18937,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 3,
         "came": 0,
         "chars": 101,
@@ -18812,8 +18946,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "place",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 1,
         "came": 0,
         "chars": 1672,
@@ -18821,11 +18955,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 177,
-        "against": 129,
-        "changed": 128,
+        "sent": 178,
+        "against": 130,
+        "changed": 129,
         "came": 7,
-        "chars": 960,
+        "chars": 1144,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -18839,8 +18973,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 10,
         "came": 0,
         "chars": 2782,
@@ -18848,8 +18982,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 1,
         "came": 0,
         "chars": 799,
@@ -18857,8 +18991,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 74,
-        "against": 56,
+        "sent": 75,
+        "against": 57,
         "changed": 34,
         "came": 1,
         "chars": 448,
@@ -18866,8 +19000,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -18884,8 +19018,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -18893,8 +19027,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 7,
         "came": 0,
         "chars": 944,
@@ -18911,8 +19045,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -18920,8 +19054,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 96,
         "came": 0,
         "chars": 14020,
@@ -18929,8 +19063,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 19,
         "came": 0,
         "chars": 6176,
@@ -18938,8 +19072,8 @@
       },
       "CHARACTER": {
         "tier": "character",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 127,
         "came": 0,
         "chars": 1709,
@@ -18947,8 +19081,8 @@
       },
       "CHRONICLE": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 14,
         "came": 0,
         "chars": 2854,
@@ -18956,34 +19090,34 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 177,
-        "against": 129,
-        "changed": 129,
+        "sent": 178,
+        "against": 130,
+        "changed": 130,
         "came": 7,
-        "chars": 1087,
+        "chars": 2175,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 189,
-        "against": 144,
-        "changed": 32,
+        "sent": 190,
+        "against": 145,
+        "changed": 33,
         "came": 0,
-        "chars": 681,
+        "chars": 680,
         "row": "worldCountLabel"
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 189,
-        "against": 144,
-        "changed": 144,
+        "sent": 190,
+        "against": 145,
+        "changed": 145,
         "came": 0,
-        "chars": 728
+        "chars": 762
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 101,
         "came": 0,
         "chars": 553,
@@ -18991,17 +19125,17 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 177,
-        "against": 126,
-        "changed": 126,
+        "sent": 178,
+        "against": 127,
+        "changed": 127,
         "came": 8,
-        "chars": 2589,
+        "chars": 2550,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 33,
         "came": 0,
         "chars": 797,
@@ -19009,17 +19143,17 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 188,
-        "against": 142,
-        "changed": 92,
+        "sent": 189,
+        "against": 143,
+        "changed": 93,
         "came": 1,
-        "chars": 1605,
+        "chars": 1725,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 103,
         "came": 0,
         "chars": 2095,
@@ -19027,8 +19161,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 149,
-        "against": 105,
+        "sent": 150,
+        "against": 106,
         "changed": 0,
         "came": 6,
         "chars": 406,
@@ -19036,8 +19170,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "scene",
-        "sent": 152,
-        "against": 111,
+        "sent": 153,
+        "against": 112,
         "changed": 40,
         "came": 9,
         "chars": 230,
@@ -19063,11 +19197,11 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 88,
-        "against": 28,
-        "changed": 28,
+        "sent": 89,
+        "against": 29,
+        "changed": 29,
         "came": 39,
-        "chars": 436,
+        "chars": 452,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
@@ -19090,8 +19224,8 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "scene",
-        "sent": 184,
-        "against": 140,
+        "sent": 185,
+        "against": 141,
         "changed": 101,
         "came": 1,
         "chars": 978,
@@ -19117,8 +19251,8 @@
       },
       "THERE IS ROOM IN THIS BEAT": {
         "tier": "now",
-        "sent": 79,
-        "against": 28,
+        "sent": 80,
+        "against": 29,
         "changed": 1,
         "came": 43,
         "chars": 976,
@@ -19233,8 +19367,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 142,
-        "against": 107,
+        "sent": 143,
+        "against": 108,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -19278,8 +19412,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 100,
-        "against": 74,
+        "sent": 101,
+        "against": 75,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -19287,8 +19421,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "now",
-        "sent": 100,
-        "against": 74,
+        "sent": 101,
+        "against": 75,
         "changed": 4,
         "came": 0,
         "chars": 597,
@@ -19305,8 +19439,8 @@
       },
       "A JOURNEY IS PLANNED": {
         "tier": "scene",
-        "sent": 21,
-        "against": 14,
+        "sent": 22,
+        "against": 15,
         "changed": 0,
         "came": 1,
         "chars": 883,
@@ -19314,25 +19448,25 @@
       },
       "CHARACTER, NOW": {
         "tier": "now",
-        "sent": 21,
-        "against": 15,
+        "sent": 22,
+        "against": 16,
         "changed": 14,
         "came": 0,
         "chars": 47
       },
       "SINCE THIS SCENE BEGAN": {
         "tier": "now",
-        "sent": 12,
+        "sent": 13,
         "against": 7,
         "changed": 7,
-        "came": 5,
-        "chars": 9799,
-        "row": "couldBeHereDetail"
+        "came": 6,
+        "chars": 8483,
+        "row": "agesMissingDetail"
       },
       "THE GREAT FIGURES YOU COULD REACH": {
         "tier": "character",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 838,
@@ -19340,17 +19474,17 @@
       },
       "CRAFTS THAT ARE UP": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
-        "changed": 4,
+        "sent": 17,
+        "against": 12,
+        "changed": 5,
         "came": 0,
-        "chars": 488,
+        "chars": 487,
         "row": "upDetail"
       },
       "WHERE ARE THEY?": {
         "tier": "player",
-        "sent": 2,
-        "against": 0,
+        "sent": 3,
+        "against": 1,
         "changed": 0,
         "came": 1,
         "chars": 393,
@@ -19358,11 +19492,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 126963,
-        "same": 249,
-        "first": "RECOVERY GUIDE"
-      },
       {
         "chars": 124907,
         "same": 60574,
@@ -19557,6 +19686,11 @@
         "chars": 115371,
         "same": 29642,
         "first": "CHARACTER"
+      },
+      {
+        "chars": 129820,
+        "same": 108149,
+        "first": "SINCE THIS SCENE BEGAN"
       }
     ]
   },
@@ -19575,11 +19709,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
     {
       "tagged": 0,
       "said": 2,
@@ -19870,6 +19999,14 @@
       "bare": [
         "Wenna"
       ]
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Verity"
+      ]
     }
   ],
   "_orderTrial": {
@@ -19906,13 +20043,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 21,
-        "costed": 21,
-        "plain": 172509,
+        "turns": 22,
+        "costed": 22,
+        "plain": 180737,
         "kept": 639840,
-        "checked": 19,
-        "read": 1163034,
-        "midCosted": 15,
+        "checked": 20,
+        "read": 1246947,
+        "midCosted": 16,
         "money": 1,
         "midKept": 123283
       }
@@ -22915,7 +23052,7 @@
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ],
       "day": 11,
-      "beats": 3,
+      "beats": 4,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
@@ -22955,7 +23092,7 @@
   ],
   "_caseNo": 98,
   "_wordsTold": {
-    "tellings": 185,
+    "tellings": 186,
     "said": 10,
     "bare": 10,
     "words": {
@@ -23504,9 +23641,9 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 142,
+    "acts": 143,
     "sent": {
-      "scene": 130,
+      "scene": 131,
       "journey": 12
     },
     "unasked": 3
@@ -23539,35 +23676,23 @@
         "n": 0,
         "over": true
       },
-      "journey-wellspring-170": {
+      "the-thin-door-answers": {
         "n": 0
       }
     },
-    "n": 176,
+    "n": 177,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 180,
-    "asked": 174,
+    "beats": 181,
+    "asked": 175,
     "failed": 0,
-    "ms": 281713,
-    "read": 250995,
-    "wrote": 21283,
-    "up": 35,
+    "ms": 283043,
+    "read": 253231,
+    "wrote": 21437,
+    "up": 36,
     "down": 34,
     "held": 32,
     "talk": 14,
     "moves": [
-      {
-        "day": 7,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 0,
-        "now": -4,
-        "want": "the count held true and the crossing made",
-        "how": "you drew the cairn count right and crossed by its measure",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 7,
         "id": "sol-tidewell-old-counts",
@@ -24043,6 +24168,18 @@
         "how": "you kept your word",
         "held": "",
         "from": "record"
+      },
+      {
+        "day": 11,
+        "id": "grieving-woman-halls-arcade",
+        "name": "Verity Anselle Rook",
+        "was": 1,
+        "by": 1,
+        "now": 2,
+        "want": "Confess the lie to Wenna in person, not through Maren",
+        "how": "you carried Wenna's message up to me and offered to walk me down",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -24220,11 +24357,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -24292,6 +24424,14 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "Wellspring"
+      ]
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 1,
       "odd": [
@@ -24387,70 +24527,7 @@
       "gen-the-strand-road"
     ]
   },
-  "journey": {
-    "id": "journey-wellspring-170",
-    "destId": "wellspring",
-    "destName": "Wellspring",
-    "fromId": "gen-the-far-landing-of-the-chain-ferry",
-    "fromName": "The Far Landing Of The Chain Ferry",
-    "createdWorldDay": 170,
-    "options": [
-      {
-        "key": "road-0",
-        "kind": "road",
-        "label": "on foot",
-        "days": 1.6,
-        "energy": 0,
-        "path": [
-          "gen-the-far-landing-of-the-chain-ferry",
-          "wellspring"
-        ],
-        "gate": null,
-        "slowed": true,
-        "worst": {
-          "id": "wellspring",
-          "name": "Wellspring",
-          "level": 2
-        },
-        "nights": 1,
-        "roofs": 0,
-        "camps": 1,
-        "legs": [
-          {
-            "i": 0,
-            "fromId": "gen-the-far-landing-of-the-chain-ferry",
-            "toId": "wellspring",
-            "fromName": "The Far Landing Of The Chain Ferry",
-            "toName": "Wellspring",
-            "days": 1.6001164318530776,
-            "danger": 2,
-            "roof": true,
-            "gate": null,
-            "straight": true
-          }
-        ]
-      }
-    ],
-    "chosenKey": "road-0",
-    "soleWay": true,
-    "rations": {
-      "needed": 1,
-      "carried": 1
-    },
-    "company": [
-      "Marrow",
-      "Sol Tidewell",
-      "Motet Tidewell"
-    ],
-    "crafts": {},
-    "slow": {
-      "mult": 1.6,
-      "arcName": "What Wakes Beneath",
-      "why": "the old roads are in use again, by something"
-    },
-    "riders": 3,
-    "only": []
-  },
+  "journey": null,
   "ladderBonusPaid": {
     "insight": 8
   },
@@ -24467,7 +24544,7 @@
       }
     }
   },
-  "_lastToldAt": 1797567825855,
+  "_lastToldAt": 1797567870898,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -24492,8 +24569,13 @@
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 1,
+    "beat": 2,
     "seen": {
+      "arc:maren-tollaway_2_personal_arc": {
+        "sig": "q0|0",
+        "at": 2,
+        "from": 2
+      },
       "tradition:ashwarden": {
         "sig": "finding",
         "at": 1,
@@ -24577,21 +24659,25 @@
       {
         "at": 1,
         "w": "ordinary"
+      },
+      {
+        "at": 2,
+        "w": "ordinary"
       }
     ],
     "moved": [
-      "opened: The ashwarden tradition",
-      "opened: Ysenkar Vael",
-      "opened: what wore the trough into the floor",
-      "opened: Aubade will ferry you over but not carry you back",
-      "opened: what Aubade is holding back about Ysenkar's road",
-      "opened: The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short"
+      "opened: The Thin Door Answers",
+      "said: verity rook"
     ],
-    "at": "2026-12-18T04:23:46.423Z",
-    "nextArc": {
-      "for": "maren-tollaway_personal_arc",
-      "tries": 1,
-      "at": 1797567826423
+    "at": "2026-12-18T04:24:31.288Z"
+  },
+  "personalArcsPast": [
+    {
+      "id": "maren-tollaway_personal_arc",
+      "name": "The Thin Door",
+      "ending": "Read",
+      "said": "Maren Tollaway took the short way into Singularity, and the short way was a door in a hillside that is not on any map. The path she walked in on has closed behind her. Her threnodist gift, the reading of symbols before they become things, tells her the thin place is a symbol first and a door second, and that it is still answering to someone who once felt things out loud. She met such a person…",
+      "day": 11
     }
-  }
+  ]
 }

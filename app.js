@@ -163,6 +163,7 @@ import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's mar
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
+import { FEED, feedOn, worldDigest, feedFor, newsDayFor, sharedArcStage } from "./engine/worldfeed.js";   // CCODE-1138: every mind is told what is true now
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
@@ -267,7 +268,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.13";
+const APP_VERSION = "2.48.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9367,6 +9368,10 @@ function armBuildWatch() {
  *  fields); the shared minds are read; up to two that are due (never thought, a new season, or jolted since) are claimed in the shared file, thought on Haiku, and
  *  written back. Once a world day for each game, sooner when something jolted one. Never holds up a beat, and without a key only the seeds and the jolts move. ═════ */
 let _powerThinking = false;
+/** ⛔ CCODE-1138 (one list §13; Erik 12-18: "all of these powers and minds need to have a feed in from the world") — WHAT IS TRUE NOW, from the shared world this save holds a copy of. */
+const worldFeedNow = (who = character) => { try { return worldDigest({ ws: who?.worldState || {}, events: CONTENT.events || {}, quests: CONTENT.quests || [], arcs: CONTENT.greaterArcs || [], locations: CONTENT.locations || {}, powers: powersFrom(CONTENT), worldDay: absoluteWorldDay() }); } catch (err) { console.warn("[feed]", err?.message || err); return []; } };
+/** …and the part one person would have heard, where they live: their written home, else where they were last met, else here. */
+const feedForPerson = (p, digest = worldFeedNow()) => (feedOn(CONTENT.rules) ? feedFor(digest, { reach: [CONTENT.npcs?.[p?.id]?.homeLocation || p?.lastSeen?.locationId || character.currentLocationId], locations: CONTENT.locations || {} }) : []);
 async function maybeThinkPowers() {
   const who = character; if (!who?.worldState || _powerThinking) return;
   const ws = who.worldState, day = absoluteWorldDay(), all = powersFrom(CONTENT), locs = CONTENT.locations || {}, here = locs[who.currentLocationId] || null, region = here?.regionId || here?.region || null;
@@ -9380,7 +9385,9 @@ async function maybeThinkPowers() {
     const by = who.id || "local", season = mindSeason(day), shared = syncEnabled(), key = !!getApiKey(), arcs = (CONTENT.greaterArcs || []).filter(a => a?.id);
     const fileOf = (minds) => ({ schemaVersion: 1, region: "valley", minds, lastTick: new Date().toISOString() });
     if (shared) { const remote = await fetchRepoJSON(MINDS_FILE).catch(() => null); if (remote?.minds) ws.powerMinds = mergeMinds(ws.powerMinds, remote.minds); }
-    const due = near.filter(p => dueToThink(ws.powerMinds[p.id], { season })).slice(0, POWER_MIND.perVisit).map(p => p.id);
+    // ⛔ CCODE-1138 (one list §13): what is true in the world now, each power told the part within its reach; one that thought before it changed thinks again
+    const feed = feedOn(CONTENT.rules) ? worldFeedNow(who) : [], within = (p) => ({ reach: [p.seat, ...(Array.isArray(p.reach) ? p.reach : [])], locations: locs, self: p.id });
+    const due = near.filter(p => dueToThink(ws.powerMinds[p.id], { season, newsDay: newsDayFor(feed, within(p)) })).slice(0, POWER_MIND.perVisit).map(p => p.id);
     let mine = key ? due : [];
     if (mine.length && shared) {   // ⛔ P2: claim before thinking, so two games never think one mind at once
       mine = [];
@@ -9388,7 +9395,7 @@ async function maybeThinkPowers() {
     }
     for (const id of mine) {
       const p = all.find(x => x.id === id), m = ws.powerMinds[id]; if (!p || !m) continue;
-      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs });
+      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs, ...(feedOn(CONTENT.rules) ? { feed: feedFor(feed, { ...within(p), most: FEED.power, without: ["arc"] }), stageOf: (a) => sharedArcStage(a, ws) } : {}) });
       try { keepThink(ws.powerMinds, p, readThink(await callClaudeJSON([{ role: "user", content: user }], { task: "power-mind", system, maxTokens: 900 }), p, { known: Object.keys(m.stances || {}), arcs }), { season, day, by, all }); }
       catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
     }
@@ -14019,7 +14026,7 @@ async function peopleStep({ now = false } = {}) {
     const threads = [...(sceneState?.threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")), ...myQuests().filter(q => q.status === "active").map(q => [q.title, q.summary, q.stages?.[q.stageIndex || 0]?.objective].filter(Boolean).join(" "))];
     for (const [i, who] of due.entries()) {   // ⛔ one at a time, and never two in one question: each knows only their own things
       const p = who.person, sheet = npcs[p.id] || {};
-      const r = await askStep(mine, who, { drives: drives[p.id] || null, personality: sheet.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null, ratingLine: ratingLineForGM(tellingCeiling()), turns: [], day: absoluteWorldDay(), today, now: storyHour(), rung: who.rung,
+      const r = await askStep(mine, who, { world: feedForPerson(p), drives: drives[p.id] || null, personality: sheet.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null, ratingLine: ratingLineForGM(tellingCeiling()), turns: [], day: absoluteWorldDay(), today, now: storyHour(), rung: who.rung,
         beside: withMe.includes(p.name), where: CONTENT.locations?.[p.lastSeen?.locationId]?.name || "", known, offers: free.slice(i * 2, i * 2 + 2) });
       if (character !== mine) return asked;
       asked++; if (r.error) console.warn(`[steps] ${r.who}: ${r.error}. They stay on the list.`);
@@ -14101,8 +14108,9 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     for (const p of people) if (p.fresh) p.description = (sceneState?.npcsPresent || []).find(n => n?.name === p.name)?.state || "";   // CCODE-810: nobody has written them down, so what the scene says of them is all there is
     const say = who.full.length ? who.full : people.slice(0, 3); waitingSays(`${say.map(p => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${say.length > 1 ? "are" : "is"} weighing it…`);
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
+    const digest = worldFeedNow();   // CCODE-1138: one reading of the world for everybody asked
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
-    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
+    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, world: feedForPerson(person, digest), here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
       dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), reached: lookedInto?.name && (lookedInto.who === person.id || lookedInto.name === person.name) ? feltLine(lookedInto, character.name) : null, day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) }));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     noteScene(character._mindTrial, { full: who.full.length, short: who.short.length, ms, slowest });

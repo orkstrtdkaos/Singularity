@@ -54,10 +54,11 @@ export function joltMind(ws, powerId, why, { day = null, at = Date.now() } = {})
   return j;
 }
 
-/** Whether it should think now: it never has, the season has turned since it last did, or something jolted it since. Pure. */
-export function dueToThink(mind, { season = null } = {}) {
+/** Whether it should think now: it never has, the season has turned since it last did, the world has changed within its reach (`newsDay`), or something jolted it since. Pure. */
+export function dueToThink(mind, { season = null, newsDay = null } = {}) {
   if (!mind) return false;
   if (!mind.aim || !mind.thought) return true;
+  if (newsDay != null && mind.thought.day != null && Number(newsDay) > Number(mind.thought.day)) return true;   // CCODE-1138: the world changed within its reach since
   if (season && mind.season !== season) return true;
   const was = Date.parse(mind.thought.at || "") || 0;
   return arr(mind.jolts).some(j => (Date.parse(j.at || "") || 0) >= was);   // at the same moment as a think counts: the think was read before it
@@ -99,9 +100,10 @@ export function mergeMinds(a = {}, b = {}, { now = Date.now() } = {}) {
 /** Who an id is, in words: a power's name, a person's, or the id made readable. */
 const nameOf = (id, { all = [], npcs = {} } = {}) => all.find(p => p.id === id)?.name || npcs?.[id]?.name || String(id).replace(/^power_/, "").replace(/[_-]+/g, " ");
 
-/** ⛔ THE THINK (§2, §3): what it is told is its own fields, the shared arcs, the season and what jolted it, and nothing from any one player's world. About 3,000
+/** ⛔ THE THINK (§2, §3): what it is told is its own fields, what is true in the world now (`feed`, CCODE-1138), the shared arcs and where each stands, the season and
+ *  what jolted it, and nothing from any one player's world. About 3,000
  *  characters in, a few hundred tokens out, on Haiku. Pure. */
-export function thinkAsk(power, mind, { all = [], npcs = {}, arcs = [], season = null, locations = {} } = {}) {
+export function thinkAsk(power, mind, { all = [], npcs = {}, arcs = [], season = null, locations = {}, feed = [], stageOf = null } = {}) {
   const n = (id) => nameOf(id, { all, npcs }), place = (id) => locations?.[id]?.name || n(id);
   const stances = Object.entries(mind?.stances || {}).map(([id, s]) => `- ${n(id)} [${id}]: ${s}`);
   const system = `You are the mind of ${power.name}, one power in a world, deciding what it is working toward now. You are not a narrator.
@@ -127,7 +129,8 @@ Reply with one JSON object and nothing else:
     stances.length ? `HOW IT STANDS NOW:\n${stances.join("\n")}` : null,
     mind?.aim ? `WHAT IT WAS WORKING TOWARD: ${mind.aim} (step ${(Number(mind.step) || 0) + 1}: ${mind.plan?.[mind.step]?.do || "?"}).` : null,
     arr(mind?.jolts).length ? `WHAT HAS HAPPENED SINCE:\n${arr(mind.jolts).map(j => `- ${j.why}`).join("\n")}` : null,
-    arcs.length ? `THE WORLD'S ARCS:\n${arcs.slice(0, 12).map(a => `- ${a.name} [${a.id}]: ${say(a.tendency, 160)}`).join("\n")}` : null,
+    feed.length ? `WHAT IS TRUE IN THE WORLD NOW. It is newer than anything else written here: where they differ, this is how it is.\n${feed.map(l => `- ${l}`).join("\n")}` : null,
+    arcs.length ? `THE WORLD'S ARCS:\n${arcs.slice(0, 12).map(a => { const at = typeof stageOf === "function" ? arr(a.stages).find(s => s.stage === stageOf(a)) : null; return `- ${a.name} [${a.id}]: ${at ? `it stands at "${at.name}", ${at.stage} of ${a.stages.length}. ${at.stage !== (a.currentStage ?? 1) && at.publicFace ? `${say(at.publicFace, 200)} ` : ""}Left alone: ` : ""}${say(a.tendency, 160)}`; }).join("\n")}` : null,
     season ? `THE SEASON: ${String(season).replace(/-/g, " ")}.` : null,
     `What is ${power.name} working toward now?`,
   ].filter(Boolean).join("\n\n");

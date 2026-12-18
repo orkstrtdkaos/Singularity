@@ -50590,6 +50590,72 @@ console.log("\n── §772 · one drawing of a place serves everyone it may (CC
   A.setArtMode(was || "generate");
 }
 
+/* ═════ §773 — EVERY MIND IS TOLD WHAT IS TRUE NOW (CCODE-1138; one list §13 sessions (a) and (b), Erik 12-18) ═════
+ * "One major thing that is probably something we need to make sure is fixed everywhere, and that is that the river poisoning was resolved... all of these powers and minds need to have a
+ * feed in from the world, that gives them that information." The shared region file had the crisis answered and only the storyteller was told; a power and a person read their own sheets.
+ * One digest, built by code from the shared world, each mind told the part it would know, newer than its own words. And the ending that stands is the latest one: the crisis's record said the
+ * presence "sleeps on", and she has walked since day 84. Run on the shapes of the real shared files, as a copy here: no check reads the live world. */
+console.log("\n── §773 · every mind is told what is true now (CCODE-1138) ──");
+{
+  const F = await import("../engine/worldfeed.js"), E = await import("../engine/worldevents.js"), PM = await import("../engine/powerminds.js"), PW = await import("../engine/powers.js"), N = await import("../engine/npcmind.js"), O = await import("../engine/ownsteps.js"), R = await import("../engine/gm_registry.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), locs = C.locations, all = PW.powersFrom(C);
+  const silas = { id: "char-s", name: "Silas Weir" }, cell = { id: "char-c", name: "Cellaceron" };
+  const answered = { water_crisis: { stage: 2, sinceDay: 1, rev: 1, atWorldDay: 26, by: silas, resolved: { outcome: "redirected", outcomeName: "The Instruction Rewritten", questId: "what-the-water-remembers", by: silas, worldDay: 26 } } };
+  const later = { "what-the-water-remembers": { outcome: "awakened", outcomeName: "Awakened", by: cell, worldDay: 84, rev: 2, history: [{ outcome: "redirected", by: silas, worldDay: 26 }] } };
+  const castellany = all.find(p => p.id === "power_echo_bridge"), slip = all.find(p => p.id === "power_keelmouth_slip"), far = Object.values(locs).find(l => l.regionId === "somatic_reaches");
+  const ws = { eventStages: answered, questOutcomes: later, arcStages: { arc_what_wakes_beneath: { push: 0, othersPush: 3 } },
+    epicArcPushes: { x: { arcId: "arc_the_glare", push: 3 } }, fallen: { "p:silas": { name: "Silas Weir", day: 108, where: { id: "millbrook", name: "Millbrook" } }, "p:old": { name: "Old Harn", day: 20, where: { id: "millbrook", name: "Millbrook" } } },
+    powerMinds: { power_keelmouth_slip: { missions: [{ id: "m1", powerId: "power_keelmouth_slip", n: 12, what: "dock-wardens", from: "keelmouth", to: "echo_river_crossing", path: ["keelmouth", "echo_river_crossing"], leave: 108, arrive: 114, does: "seize the bridge by night" }] } } };
+  const dig = (w = ws, day = 110) => F.worldDigest({ ws: w, events: C.events, quests: C.quests, arcs: C.greaterArcs, locations: locs, powers: all, worldDay: day }), D = dig();
+  const toPower = (p, d = D) => F.feedFor(d, { reach: [p.seat, ...p.reach], locations: locs, self: p.id, most: F.FEED.power, without: ["arc"] }), toPerson = (at, d = D) => F.feedFor(d, { reach: [at], locations: locs });
+
+  const bridge = toPower(castellany).join("\n");
+  check("§773: ⛔ the Castellany's mind is told the water crisis is over, by whom, and that the Echo ran clean", /The Water Crisis is over \(ended by Silas Weir/.test(bridge) && /ran clean/.test(bridge));
+  check("§773: ⛔ a secret beside the common knowledge reaches no mind: what the Veil noticed, and what a rival's party is for", !D.some(i => /VEIL|far side|seize the bridge/i.test(i.text)) && /12 of The Holding of the Slip's dock-wardens are on the road toward/.test(bridge) && !toPower(slip).some(l => /dock-wardens/.test(l)));
+  const cap = F.FEED.line; F.FEED.line = 1e5; const leaks = [], marked = [];   // ⛔ with no limit on length, so a secret isn't only cut off by luck
+  for (const ev of Object.values(C.events)) for (const [outcome, r] of Object.entries(ev.resolutions || {})) {
+    if (!r || typeof r !== "object") continue;
+    const text = dig({ eventStages: { [ev.id]: { stage: 1, resolved: { outcome, by: silas, worldDay: 26 } } } }).map(i => i.text).join(" ");
+    for (const l of r.aftermath || []) if (/^\s*[⚠⛔]/u.test(l)) { marked.push(l); if (text.includes(l.slice(4, 60))) leaks.push(`${ev.id}/${outcome}`); } else if (!text.includes(l)) leaks.push(`missing ${ev.id}/${outcome}`);
+    if (r.toneForGM && text.includes(r.toneForGM.slice(0, 50))) leaks.push(`tone ${ev.id}/${outcome}`);
+  }
+  F.FEED.line = cap;
+  check("§773: ⛔ for every crisis and every way it can end, what everybody can see is told and what is marked for the storyteller is not", marked.length >= 4 && leaks.length === 0, leaks.join(", "));
+  check("§773: somebody far away has the news and not the detail; somebody at Millbrook has both, and who fell there lately (never a death of months ago)",
+    toPerson(far.id).some(l => /Water Crisis is over/.test(l) && !/ran clean/.test(l)) && !toPerson(far.id).some(l => /Silas Weir died/.test(l)) && toPerson("millbrook").some(l => /Silas Weir died at Millbrook, 2 days ago/.test(l)) && !D.some(i => /Old Harn/.test(i.text)));
+  check("§773: ⛔ an arc stands where every player's push has taken it, never one game's own offstage pushes; nobody is told an arc's title as if it were news",
+    D.some(i => i.id === "arc_what_wakes_beneath") && !D.some(i => i.id === "arc_the_glare") && !toPerson("millbrook").some(l => /What Wakes Beneath/.test(l)));
+  check("§773: a world where nothing has happened tells nobody anything, and an unanswered crisis is not called over",
+    dig({}).length === 0 && dig({ eventStages: { water_crisis: { stage: 2 } } }).length === 0);
+
+  const ask = PM.thinkAsk(castellany, PM.mindOf(null, castellany, all), { all, npcs: C.npcs, arcs: C.greaterArcs, locations: locs, feed: toPower(castellany), stageOf: (a) => F.sharedArcStage(a, ws) }).user, before = PM.thinkAsk(castellany, PM.mindOf(null, castellany, all), { all, npcs: C.npcs, arcs: C.greaterArcs, locations: locs }).user;
+  check("§773: a power thinks with it: told it is newer than its own words, and each arc's place beside what the arc does if left alone",
+    /WHAT IS TRUE IN THE WORLD NOW\. It is newer/.test(ask) && /What Wakes Beneath \[arc_what_wakes_beneath\]: it stands at "Awake", 4 of 4\./.test(ask) && !/WHAT IS TRUE|it stands at/.test(before));
+  const thought = (day) => ({ aim: "a", season: "spring", thought: { at: "2026-12-01T00:00:00Z", day } }), news = F.newsDayFor(D, { reach: [castellany.seat, ...castellany.reach], locations: locs, self: castellany.id });
+  check("§773: a power that thought before the world changed within its reach thinks again, once; news from elsewhere doesn't wake it",
+    news === 108 && PM.dueToThink(thought(90), { season: "spring", newsDay: news }) && !PM.dueToThink(thought(108), { season: "spring", newsDay: news }) && F.newsDayFor(D, { reach: ["keelmouth"], locations: locs }) === null);
+
+  const me = { id: "char-a", name: "Adelheid", npcRegistry: {}, worldState: ws }, brannoch = { ...C.npcs.castellan_brannoch, id: "castellan_brannoch", knownFacts: ["The river under the bridge is going bad, worse every week."] }, world = toPerson(C.npcs.castellan_brannoch.homeLocation);
+  const mind = N.mindAsk(me, brannoch, { words: "How is the river?", world }), edge = N.shortAsk(me, brannoch, { words: "How is the river?", world }), step = O.stepAsk(me, { person: brannoch, wants: ["keep the bridge"], days: 2 }, { world }), bare = N.mindAsk(me, brannoch, { words: "How is the river?" });
+  check("§773: ⛔ a person is told it after their own older words, in a scene, at its edge, and when they act on their own wants",
+    [mind.user, step.user].every(t => t.indexOf("ran clean") > t.indexOf("going bad") && /newer than anything else written here/.test(t)) && /Water Crisis is over/.test(edge.user) && world.length > 1 && (edge.user.split("WHAT IS SO IN THE WORLD NOW")[1].match(/^- /gm) || []).length >= 1 && !/WHAT IS SO IN THE WORLD/.test(bare.user));
+
+  const line = (w, self = "char-a") => E.answeredEventLine(C.events.water_crisis, answered.water_crisis, { quests: C.quests, selfId: self, questOutcomes: w });
+  check("§773: ⛔ the storyteller has the ending that stands now: she woke and walks, though the crisis was answered first with her asleep; with no later ending the first one stands",
+    /LATER, on world-day 84, Cellaceron changed what came of it/.test(line(later)) && /Vessenaia/.test(line(later)) && !/sleeps on/.test(line(later)) && /sleeps on/.test(line({})) && /is over|OVER/.test(line(later)) && E.standingAnswer(answered.water_crisis.resolved, { "what-the-water-remembers": { outcome: "sealed", worldDay: 12 } }).later === null);
+  const row = R.GM_CONTEXT_REGISTRY?.find?.(r => r.key === "region") || Object.values(R).flat().find(r => r?.key === "region");
+  const region = row?.build?.({ CONTENT: { ...C, region: { ...C.region, activeEvents: [{ eventId: "water_crisis", stage: 2 }] } }, character: { ...me } });
+  check("§773: …and it is in the context the storyteller is sent", /Vessenaia/.test(JSON.stringify(region?.activeEvents || "")));
+  const told = { id: "char-s", name: "Silas Weir", worldState: { eventStages: structuredClone(answered), questOutcomes: {}, worldMovedOnSeen: {} } }, adel = { id: "char-a", worldState: { eventStages: structuredClone(answered), questOutcomes: {}, worldMovedOnSeen: { water_crisis: { beats: 3 } } } }, o = { events: C.events, quests: C.quests };
+  const quiet = E.worldMovedOnForGM(told, o) === null && E.worldMovedOnForGM(adel, o) === null; told.worldState.questOutcomes = adel.worldState.questOutcomes = later;
+  const again = [told, adel].every(c => /Cellaceron changed/.test(E.worldMovedOnForGM(c, o) || "")); for (let i = 0; i < 3; i++) E.noteWorldMovedOnShown(adel);
+  check("§773: whoever answered it, and whoever had been told of it, is told when somebody changes what came of it: for three beats, and not the one who did",
+    quiet && again && E.worldMovedOnForGM(adel, o) === null && E.worldMovedOnForGM({ id: "char-c", worldState: { eventStages: answered, questOutcomes: later } }, o) === null);
+  const app = rd("app.js");
+  check("§773: the game feeds it to the powers, the scene's minds and the people acting on their own, behind `rules.worldFeed`; off is the game before it",
+    (app.match(/world: feedForPerson\(/g) || []).length === 2 && /feedFor\(feed, \{ \.\.\.within\(p\), most: FEED\.power/.test(app) && C.rules.worldFeed === "live" && F.feedOn({}) && !F.feedOn({ worldFeed: "off" }));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

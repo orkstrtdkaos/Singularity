@@ -141,7 +141,7 @@ export const GM_CONTEXT = [
   { key: "region", slot: "world", changes: "scene", heads: ["ACTIVE WORLD EVENTS"], builder: "worldtick.buildRegionView + state.eventsForGM", carries: ["region facts", "active events"],
     reachedBy: "always", spec: "§9", views: ALL,
     build: (env) => ({ ...env.CONTENT.region, activeEvents: eventsForGM(buildRegionView(env.CONTENT, env.character), env.CONTENT.events,
-      { quests: env.CONTENT.quests || [], selfId: env.character?.id || null }) }) },   // CCODE-354: an answered crisis names its aftermath
+      { quests: env.CONTENT.quests || [], selfId: env.character?.id || null, questOutcomes: env.character?.worldState?.questOutcomes || {} }) }) },   // CCODE-354: an answered crisis names its aftermath; CCODE-1138: the ending that stands now
   // ⛔ R28 (ERIK 2026-09-02) — "Where a place is hand-authored, the authored ground is the truth."
   // ⚠️ 18 of 135 places have a layout; the other 117 send nothing, which is the dominant case and must
   // read as deliberate rather than broken. ⛔ THE FILE WAS AUTHORED IN AUGUST AND READ ONLY BY A TEST —

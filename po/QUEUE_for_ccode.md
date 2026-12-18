@@ -815,6 +815,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - **§10 (a) is reviewed (CCODE-1129, v2.47.5).** Decided: a module next, and pictures by address.
       - Fixed now: the glass showed Vell's road, read from her save, to anyone without a character. It now carries nobody. Its messages are checked by source too, its address is pinned to the version, and a check fails when it goes stale.
       - **One question:** which "old map" goes (see the reply).
+    - **§13 is reviewed: clean, and (a) and (b) are built (CCODE-1138, v2.48.0).** Every power and every person's mind is told what is true in the world now. The storyteller has the latest ending of the water crisis too: it still had the presence asleep.
+      - ⚠️ In an event's `aftermath`, a line marked ⛔ or ⚠️ stays with the storyteller. Anything unmarked is common knowledge, and a person may say it.
+      - (c) is next, with what I found about arcs standing differently in each game (see the reply).
     - **§11 is reviewed** (same reply). The shape is right. Six points: `generate` has five kinds; (a)'s test should check plans, not a model's answer; one world file per kind; names wait on Erik's lock file; count reads before reporting "unused"; and which models. I'd time (a) right after §8 (b).
     - **Erik, 12-18, on the review:**
       - **§8:** "Yes on the enemies of a dead player." A dead player's foes can come to seal them; that is session (e).

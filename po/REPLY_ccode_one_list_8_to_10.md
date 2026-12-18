@@ -85,3 +85,24 @@ The shape is right, and it builds on what exists. Six points before (a):
 **Timing:** (a) right after §8 (b), since a rescue that needs allies is its first customer.
 
 **Still Erik's:** questions 1 (a made skill waits for his yes) and 2 (made quests reach every board).
+
+## §13 · The world's feed (reviewed and built, 12-18)
+
+Review: clean. Nothing needed an answer, so sessions (a) and (b) are built together (CCODE-1138, v2.48.0).
+
+**How it works**
+- `engine/worldfeed.js` makes one digest from the shared world: crises answered, arcs that have moved, deaths of the last 40 days, and who is on the road or holding a table.
+- A power gets what is within its reach. A person gets what people where they live would have heard. Someone far away gets the news without the detail.
+- Every personal mind is built by one function (`whatTheyKnow`), so one line there reaches the scene's minds, the short asks and people acting on their own wants. Foes in a fight aren't told; they have enough to think about.
+- Each mind is told it's newer than anything else written about them.
+- A power that thought before the world changed within its reach thinks again, without waiting for the season.
+- `rules.worldFeed` "off" is the game before this.
+
+**What I found that the spec didn't have**
+1. ⛔ **The storyteller had the wrong ending too.** The crisis's record keeps who answered it *first*, so it said the presence "sleeps on". Erik ruled that the later act stands. The quest's shared record has the latest ending, so that is now the one read: answered by Silas on day 26, changed by Cellaceron on day 84, and she walks. Anyone already told Silas's version is told about the change, Silas included.
+2. ⛔ **Your aftermaths hold secrets beside common knowledge.** Lines starting with ⛔ or ⚠️ stay with the storyteller. The rest is what everybody knows. Please keep marking them that way: an unmarked line is now something a shopkeeper may say. A rival's party is seen on the road, never what it's for.
+3. **For (c): games disagree about arcs because each adds its own offstage pushes.** In the test saves, *What Wakes Beneath* stands at 1 in some games and 4 in others. `world/arcs/valley.json` holds only players' pushes. The epics' pushes (`epicArcPushes`) and the wakes' stay in each save. The digest counts only what every game shares.
+   - My shape for (c): the world file holds each arc's one stage, who moved it last and when. Every push is made there, an offstage one by whichever game's tick gets there first that day. That changes prices and road costs in some saves, because their arcs will move to the world's stage, so I'll show the before and after for each save first.
+
+**Left for later:** (d), the stale-record report, goes with (c). Nothing has been checked with a real model call yet: the Castellany's next think is the live check.
+

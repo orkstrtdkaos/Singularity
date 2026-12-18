@@ -158,26 +158,41 @@ export function aftermathOf(ev, resolved, { quests = [] } = {}) {
   return { text: null, source: null, changes: [], tone: null };
 }
 
+/** ⛔ CCODE-1138 (one list §13; Erik 12-18 07:41, "Absolutely") — THE ENDING THAT STANDS NOW. A crisis keeps who answered it first, and that is right: it was over from that day. But what CAME
+ *  of it can be changed by a later traveler who takes the same quest up: Silas rewrote the works' instruction on day 26 and the presence slept on; Cellaceron woke her on day 84, and she
+ *  walks. The event's record said "sleeps on" for good. The quest's shared record has the latest ending, so that one is read where it is later. → `{ now, later }`, `later` null when the
+ *  first answer still stands. Pure. */
+export function standingAnswer(resolved, questOutcomes = {}) {
+  const q = resolved?.questId ? questOutcomes?.[questKey(resolved.questId)] : null;
+  if (!q?.outcome || q.outcome === resolved.outcome || !(Number(q.worldDay) > Number(resolved.worldDay || 0))) return { now: resolved || null, later: null };
+  return { now: { ...resolved, outcome: q.outcome, outcomeName: q.outcomeName || null }, later: { by: q.by || null, worldDay: q.worldDay, outcomeName: q.outcomeName || null } };
+}
+
 /** ⛔ THE GM'S LINE FOR ONE ANSWERED EVENT.
  *
  *  ⚠️ WITHOUT THE EVENT'S GM-EYES `truth`. That truth describes a danger still running, and handing it over beside
  *  "answered" is how a GM ends up narrating the river waking again. ⛑ WITH the stage it had reached, because that is the
  *  damage the aftermath is made of — "upstream fisher families fall ill" is who is still mending. */
-export function answeredEventLine(ev, st, { quests = [], selfId = null } = {}) {
+export function answeredEventLine(ev, st, { quests = [], selfId = null, questOutcomes = {} } = {}) {
   const r = st?.resolved;
   if (!r) return null;
   const name = ev?.name || "A crisis";
   const who = r.by?.name ? `, by ${r.by.name}${r.by.id && r.by.id === selfId ? " — this character" : " — another traveler"}` : "";
   const when = r.worldDay != null ? ` on world-day ${r.worldDay}` : "";
   const reached = (ev?.stages || []).find(s => s.stage === Number(st.stage));
-  const { text, changes, tone } = aftermathOf(ev, r, { quests });
-  return `${name} — ANSWERED${when}${who}${r.outcomeName ? ` (${r.outcomeName})` : ""}. It is OVER: never narrate it as active, spreading or waking.`
+  const { now, later } = standingAnswer(r, questOutcomes), { text, changes, tone } = aftermathOf(ev, now, { quests });
+  const since = later ? ` LATER${later.worldDay != null ? `, on world-day ${later.worldDay},` : ""} ${later.by?.name || "another traveler"}${later.by?.id && later.by.id === selfId ? " (this character)" : ""} changed what came of it${later.outcomeName ? ` (${later.outcomeName})` : ""}. That is how it stands now; the first ending is history.` : "";
+  return `${name} — ANSWERED${when}${who}${r.outcomeName ? ` (${r.outcomeName})` : ""}. It is OVER: never narrate it as active, spreading or waking.${since}`
     + `${reached ? ` Before it was answered it had reached ${reached.name}: ${reached.summary}` : ""}`
     + `${text ? ` The world now: ${text}` : " What remains is its aftermath — repair, recovery, and the people who lived through it."}`
     // ⛔ CCODE-392: the authored consequences are FACTS about the valley now — a GM may state them, and should not invent around them
     + `${(changes || []).length ? ` True here now, and yours to state plainly: ${changes.map(c => `— ${c}`).join(" ")}` : ""}`
     + `${tone ? ` The register of it: ${tone}` : ""}`;
 }
+
+/** Who moved the world last in this, and how many beats this character has been told of THAT: an ending changed since starts the count again (CCODE-1138). */
+const movedBy = (r, ws) => { const { later } = standingAnswer(r, ws?.questOutcomes || {}); return later ? later.by : r.by; };
+const beatsShown = (ws, id, r) => { const seen = ws?.worldMovedOnSeen?.[id], { later } = standingAnswer(r, ws?.questOutcomes || {}); return !later || Number(seen?.day) === Number(later.worldDay) ? Number(seen?.beats) || 0 : 0; };
 
 /** ⛔ THE WORLD MOVED ON WHILE THIS CHARACTER WAS NOT LOOKING.
  *
@@ -190,9 +205,9 @@ export function worldMovedOnForGM(character, { events = {}, quests = [] } = {}) 
   const lines = [];
   for (const [id, st] of Object.entries(ws.eventStages)) {
     const r = st?.resolved;
-    if (!r || (r.by?.id && r.by.id === character.id)) continue;
-    if ((Number(ws.worldMovedOnSeen?.[id]?.beats) || 0) >= WORLD_MOVED_ON_BEATS) continue;
-    const line = answeredEventLine(events?.[id], st, { quests, selfId: character.id });
+    if (!r || movedBy(r, ws)?.id === character.id) continue;
+    if (beatsShown(ws, id, r) >= WORLD_MOVED_ON_BEATS) continue;
+    const line = answeredEventLine(events?.[id], st, { quests, selfId: character.id, questOutcomes: ws.questOutcomes || {} });
     if (line) lines.push(`- ${line}`);
   }
   return lines.length ? lines.join("\n") : null;
@@ -205,11 +220,12 @@ export function noteWorldMovedOnShown(character) {
   let n = 0;
   for (const [id, st] of Object.entries(ws.eventStages)) {
     const r = st?.resolved;
-    if (!r || (r.by?.id && r.by.id === character.id)) continue;
+    if (!r || movedBy(r, ws)?.id === character.id) continue;
     ws.worldMovedOnSeen = ws.worldMovedOnSeen || {};
-    const prev = Number(ws.worldMovedOnSeen[id]?.beats) || 0;
+    const prev = beatsShown(ws, id, r);
     if (prev >= WORLD_MOVED_ON_BEATS) continue;
-    ws.worldMovedOnSeen[id] = { beats: prev + 1 };
+    const { later } = standingAnswer(r, ws.questOutcomes || {});
+    ws.worldMovedOnSeen[id] = { beats: prev + 1, ...(later ? { day: later.worldDay } : {}) };
     n++;
   }
   return n;

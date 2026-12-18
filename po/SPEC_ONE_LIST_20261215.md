@@ -546,8 +546,8 @@ Neither is a door.
 
 | | Goal | Done when |
 |---|---|---|
-| (a) | **The digest,** and power minds read it. | The Castellany's next think, in shadow, doesn't name a poisoned river. Its aim reads the clean river and the works upstream. |
-| (b) | **Want steps, scene minds and the storyteller** read it, filtered by what each knows. | Brannoch in a scene at the bridge talks about the clean river and his dawn tests. |
+| (a) | **The digest,** and power minds read it. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | The Castellany's next think, in shadow, doesn't name a poisoned river. Its aim reads the clean river and the works upstream. |
+| (b) | **Want steps, scene minds and the storyteller** read it, filtered by what each knows. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | Brannoch in a scene at the bridge talks about the clean river and his dawn tests. |
 | (c) | **Arcs, one state per world.** | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
 | (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. |
 

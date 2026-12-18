@@ -31,6 +31,20 @@ The list went stale within a day: CCode stopped writing versions beside items, a
 4. **Death as an event** (spec §29), **then trust, fear, love and duty** (spec §30, which is CCode's to time and shape).
 5. **The long arc** (§4 below), starting with players changing the world.
 
+**⛔ NEXT, BEFORE ANYTHING ELSE ON THIS LIST: §10, the glass's full fix and integration** (Erik 2026-12-18 15:07, playing Splarf: *"the new glass globe doesn't show up when i click into his level up path... i want ccode to take the full fix and integration of that next."*)
+- **What he hit:** the glass opens only from the Library's button (`renderSkillGlass`). The level-up path, the skill wheel and its ⛰ Island mode (`mountEnergyMap`, `energymap*.js`), still shows the older map. So a player levelling up never meets the glass.
+- **The whole of §10, as one piece of work, in this order:**
+  1. **The glass is the skill path's map.** It's what the level-up path and the wheel open: Island's place, and the Library button's. It's a module drawn from `CONTENT`, not a frame, and it shows the character's own crafts, what the one gate allows, and their next steps.
+  2. **Plans go into the save.**
+  3. **You buy from the glass,** at the Library's price, through the same gate.
+  4. **The advisor's pick, with its reason.**
+  5. **Arcs and mysteries come from the save and the world** (the arc state from `world/arcs/world.json`, CCODE-1139).
+  6. **The jewels, the Marches, and the "everything that heals" chooser.**
+  7. **Pictures from the shared index, by rating** (crafts, people and seats; Erik 12:31 and 12:34).
+  8. **Then the old map goes:** Island mode and `energymap*.js`, once 2 and 3 work (Erik ruled 06:55).
+  9. **The spin, the crowded middle, and showing arcs where the world stands** (Aevi's look, §10).
+- **Done when:** Erik, playing Splarf, levels up, opens the skill path and sees the glass with Splarf's crafts and next steps. He plans one, buys one, reloads, and both are still there. The arcs show where the world stands, and every craft that has a picture at his rating shows it.
+
 6. **Added 2026-12-18 (Erik, 06:47: "wrap all that up in the current spec… edit that one"; 06:49: the glass and its connections too): yesterday's rulings, in this order.** Each has its own section below; nothing here waits on Erik except the two marked ⬜.
    1. **§8, the dead are come for,** session (a) first: the companion-bond fix, the fallen record and the storyteller told. These are three small changes, and they fix a panel that today shows odds nothing rolls.
    2. **§9, pictures: one format per painter,** then the redraw batch.

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 14,
-  "xp": 1379,
+  "xp": 1409,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -285,6 +285,20 @@
       "_bonusApplied": 0.4,
       "day": 11,
       "worldDay": 170
+    },
+    {
+      "at": "2026-12-18T12:24:36.336Z",
+      "locationId": "gen-the-far-landing-of-the-chain-ferry",
+      "communityId": null,
+      "description": "Saw The Thin Door Answers through, and chose to release the voice",
+      "tags": [
+        "quest",
+        "resolution",
+        "release"
+      ],
+      "weight": 2,
+      "spread": [],
+      "_bonusApplied": 0.4
     }
   ],
   "relationships": {},
@@ -323,7 +337,17 @@
     "Maren carried Verity's word to Wenna Rook in the far landing net-lofts, waited while she took it in, and sat with her until Wenna was ready to speak again.",
     "Maren gave Wenna Verity's message that she should come across and Verity would leave the lamp lit, then took the mare back across on the chain ferry with Aubade.",
     "Maren mended net in Merrin Tallow's back room until the light went, left without a word to her, and was told by Dorrin that Merrin will want to know who did it, but not tonight.",
-    "Maren left Merrin, Sol, Motet and Dorrin alone on the Brine Stair sill with the cord and walked down to the horse yard, where the grey mare was waiting."
+    "Maren left Merrin, Sol, Motet and Dorrin alone on the Brine Stair sill with the cord and walked down to the horse yard, where the grey mare was waiting.",
+    {
+      "kind": "quest_resolved",
+      "questId": "the-thin-door-answers",
+      "title": "The Thin Door Answers",
+      "outcome": "Release",
+      "summary": "Release the voice. Read the symbol to its end so the door stops answering and the silence is allowed to close without a second wound.",
+      "narration": [],
+      "worldDay": 171,
+      "at": "2026-12-18T12:24:36.335Z"
+    }
   ],
   "currentLocationId": "gen-the-far-landing-of-the-chain-ferry",
   "startingLocation": "wellspring",
@@ -774,7 +798,7 @@
       "id": "the-thin-door-answers",
       "title": "The Thin Door Answers",
       "structured": true,
-      "status": "active",
+      "status": "resolved",
       "premise": "The door in the hillside was a symbol before it was a door, and it is still answering to the one who once felt things out loud. Maren reads the thin place's grammar and finds a wound in it: a person who was reached for and never came back. The path behind her is gone, so the only way out runs through what the door is still saying.",
       "stakes": "To learn who the door was built to answer, and whether that voice can be brought back to feeling, set free from its own silence, or gathered into something that holds both the grief and the cold.",
       "axis": null,
@@ -902,10 +926,11 @@
           ]
         }
       ],
-      "stageIndex": 2,
+      "stageIndex": 3,
       "completedStages": [
         "s1",
-        "s2"
+        "s2",
+        "s3"
       ],
       "progress": [
         "Maren told Merrin Tallow of the count Sol and Motet keep, stopped at the fourth band; Merrin said she had counted on past where it was safe, because somebody had to.",
@@ -920,9 +945,14 @@
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
       "startedWorldDay": 171,
-      "stageStartedAt": 246,
+      "stageStartedAt": 255,
       "takenUpAt": 235,
-      "livedAskedAt": 254
+      "livedAskedAt": 254,
+      "awaitingResolution": true,
+      "outcomeId": "release",
+      "outcomeName": "Release",
+      "resolvedAt": "2026-12-18T12:24:36.335Z",
+      "resolvedWorldDay": 171
     }
   ],
   "npcRegistry": {
@@ -2139,6 +2169,14 @@
             "did": "bound",
             "by": 0,
             "how": "pledged: Aubade Rondel agreed to come to Maren at the far landing only if she hangs the lamp, and to leave her be otherwise"
+          },
+          {
+            "day": 12,
+            "scene": "26:12",
+            "kind": "duty",
+            "did": "released",
+            "by": 0,
+            "how": "what they pledged came due"
           }
         ],
         "draw": {
@@ -2159,7 +2197,11 @@
           "strength": 5,
           "lean": 0,
           "kept": 0,
-          "missed": 0
+          "missed": 0,
+          "over": {
+            "day": 12,
+            "why": "what they pledged came due"
+          }
         },
         "strain": {
           "n": 0,
@@ -11477,6 +11519,19 @@
         "createdDay": 11,
         "entityId": "merrin-tallow",
         "updatedDay": 11
+      },
+      "a-thin-door-closed-by-a-reader-s-release": {
+        "id": "a-thin-door-closed-by-a-reader-s-release",
+        "label": "",
+        "kind": "lore",
+        "facts": [
+          "[d12] A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 12,
+        "entityId": "a-thin-door-closed-by-a-reader-s-release",
+        "updatedDay": 12
       }
     }
   },
@@ -12149,7 +12204,8 @@
     "figurist": 4,
     "cogitant": 2,
     "numinous": 3,
-    "mason": -1
+    "mason": -1,
+    "sol-tidewell-old-counts": 2
   },
   "standingLedger": [
     {
@@ -12410,8 +12466,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797596629401,
-  "rev": 1160,
+  "updatedAt": 1797596676338,
+  "rev": 1164,
   "corrections": [
     {
       "kind": "purse",
@@ -18862,10 +18918,11 @@
         "aubade-rondel-ferryman",
         "marrow"
       ],
-      "looks": 2,
-      "shows": {
-        "how": "Maren did not hang the lamp, so Aubade swung the flat back across on day 12 and did not come to her.",
-        "words": "the lamp-bracket on the apron post stay empty"
+      "came": "kept",
+      "on": {
+        "day": 12,
+        "how": "Aubade ferried Maren to the far landing on day 12 and left her alone by the water as agreed.",
+        "read": "leaving her alone by the water as agreed"
       }
     }
   ],
@@ -23879,17 +23936,17 @@
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
-    "asked": 11,
+    "asked": 12,
     "failed": 0,
-    "things": 13,
-    "kept": 6,
+    "things": 14,
+    "kept": 7,
     "broken": 1,
     "now": 0,
     "quiet": 6,
     "dropped": 1,
-    "ms": 19793,
-    "read": 29776,
-    "wrote": 1494,
+    "ms": 20821,
+    "read": 32421,
+    "wrote": 1580,
     "log": [
       {
         "day": 4,
@@ -23966,6 +24023,13 @@
         "came": "broken",
         "how": "Maren did not hang the lamp, so Aubade swung the flat back across on day 12 and did not come to her.",
         "words": "the lamp-bracket on the apron post stay empty"
+      },
+      {
+        "day": 12,
+        "text": "Aubade Rondel agreed to come to Maren at the far landing only if she hangs the lamp, and to leave her be otherwise.",
+        "came": "kept",
+        "how": "Aubade ferried Maren to the far landing on day 12 and left her alone by the water as agreed.",
+        "words": "leaving her alone by the water as agreed"
       }
     ]
   },
@@ -24396,12 +24460,12 @@
     },
     "n": 197,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 200,
-    "asked": 194,
+    "beats": 201,
+    "asked": 195,
     "failed": 0,
-    "ms": 309066,
-    "read": 291300,
-    "wrote": 23563,
+    "ms": 310548,
+    "read": 293153,
+    "wrote": 23685,
     "up": 42,
     "down": 34,
     "held": 33,
@@ -24899,13 +24963,6 @@
     "refused": [
       {
         "day": 9,
-        "name": "Sol Tidewell",
-        "by": "you said plainly you mean to go",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
         "name": "Aubade Rondel",
         "by": "you agreed to draw the washed shingle track for his coin and food",
         "why": "that was talk",
@@ -25036,6 +25093,13 @@
         "delta": 1,
         "by": "you told him exactly what you mean to do and what a lamp would mean",
         "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 12,
+        "name": "Aubade Rondel",
+        "by": "you told the door out loud that stopping isn't leaving",
+        "why": "that was talk",
+        "mind": true
       }
     ]
   },
@@ -25391,7 +25455,8 @@
       "promise:due-18",
       "promise:due-20",
       "promise:due-21",
-      "promise:due-22"
+      "promise:due-22",
+      "quest:the-thin-door-answers"
     ],
     "weights": [
       {
@@ -25455,15 +25520,47 @@
       }
     ],
     "finish": {
-      "key": "promise:due-22",
-      "kind": "promise",
-      "size": "small",
-      "what": "Maren Tollaway kept their word: Maren watered and fed the grey mare at the horse yard and slept in the straw beside her through the night, with Marrow…",
-      "at": 11,
+      "key": "quest:the-thin-door-answers",
+      "kind": "quest",
+      "size": "large",
+      "what": "Maren Tollaway ended \"The Thin Door Answers\": Release",
+      "quest": "The Thin Door Answers",
+      "def": {
+        "title": "The Thin Door Answers",
+        "stages": [
+          {
+            "objective": "Read the hillside sign at the gate: a symbol that turns toward you when you stand in the yard, and the air tastes of metal."
+          },
+          {
+            "objective": "Ask at the Wellspring what the thin place is like from inside, and what it cost the one who spoke through it, before the reading becomes a thing you cannot unread."
+          },
+          {
+            "objective": "Cross the chain ferry to the far landing, where the door's reply finally arrives in a voice that has no feeling in it, and the choice of what to answer with becomes yours."
+          }
+        ]
+      },
+      "card": {
+        "took": {
+          "days": 0,
+          "beats": null,
+          "coin": {},
+          "goods": [
+            "Salt Fish and Bread"
+          ],
+          "hurt": 0,
+          "crossed": [],
+          "gaveUp": []
+        },
+        "paid": [
+          "the Sol Tidewell Old Counts think better of you",
+          "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it."
+        ]
+      },
+      "brief": "Maren Tollaway, tired, without Salt Fish and Bread, at the end of The Thin Door Answers, as Release. Around them: the Sol Tidewell Old Counts think better of you; A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it..",
+      "at": 22,
       "day": 12,
-      "told": true,
-      "shown": true,
-      "slotted": true
+      "told": false,
+      "shown": false
     },
     "push": {
       "kind": "way",
@@ -25479,6 +25576,20 @@
       "tradition:ashwarden": {
         "beat": 21,
         "n": 1
+      }
+    },
+    "cards": {
+      "quest:the-thin-door-answers": {
+        "size": "large",
+        "what": "Maren Tollaway ended \"The Thin Door Answers\": Release",
+        "took": [
+          "0 days",
+          "gone: Salt Fish and Bread"
+        ],
+        "paid": [
+          "the Sol Tidewell Old Counts think better of you",
+          "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it."
+        ]
       }
     }
   },

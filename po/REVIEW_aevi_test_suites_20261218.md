@@ -144,3 +144,19 @@ Rule 1 is the one I would build first. Most of today's cost came from nobody bei
 ## 5 · What I did not do
 
 No code changed. Nothing here has been reviewed by CCode. The numbers for GitHub's side come from its run list (962 push runs between 12-15 17:44 and 12-18 07:41 Central; the list stops at 1,000 rows) and from one run's log. The local timings are from a two-core container and will be lower on CCode's machine.
+
+## 6 · Done the same morning, and one thing above that was wrong (12-18, 09:1x)
+
+Erik, 08:20: "this seems important, let's get it done." Three changes are on main, all mine and all waiting on CCode's review (Q63).
+
+| Change | Measured here | Seen on GitHub |
+|---|---|---|
+| `how_it_works` shares one content bag; four sections that write get their own; a last check catches any other writer | 89 s → 52 s, 4.7 GB → 1.8 GB, every verdict line the same | Runs and gives the same reds as before |
+| `wiring_audit` looks words up in a table | 75 s → 13 s, output byte for byte the same | Runs green |
+| CI: one run at a time, a saves lane, generated docs refreshed by the workflow, each suite's seconds in the log | (cannot run here) | Lane step chose "full" from the last green commit; the docs step refreshed and pushed `ROSTER.md` and `NPC_PIPELINE.md` (2ccd5eefd); both `--check` suites went green |
+
+**What I got wrong in §1.** I wrote that a run is as long as its slowest suite. On GitHub that is not so: the pool starts 8 suites on a machine with fewer cores, so they slow each other and the run is as long as the total work. The two runs after the changes took 89 s and 101 s; the twelve before took 88 to 137 s. That is inside the old spread, so **GitHub's run is not yet shown to be shorter.** The work removed is real (about 100 seconds of one core, measured here), and it should show as more runs are logged; `RUN_TESTS_TIMES` is now on in CI so it can be read off the log.
+
+**Not yet seen working:** the saves lane (it needs a green main to compare with) and a waiting run being replaced (it needs two pushes close together).
+
+**Not done:** the keeper rules in §3, the notes lane, splitting the two big files, switching the hook to changed-only, the source-text count, the type check. And main is still red on three checks that are authoring calls (see Q63).

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–71; last 2026-12-17 22:45 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–72; last 2026-12-18 00:53 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,12 +71,15 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
+| main (no bump) | PR #57, Session 72: the craft step at creation says what your sense does, keeps your place and shows the whole wheel; the six shapes in plain words; a stilled aura says so; "out of your pack"; "up early" as a chip; `took` declared (F422, F424 to F426, F428, F429, F431) | ✅ **Merged, S72**: smoke, how_it_works (7802 ok) and CI green on the merged tree, which puts **main green again** (red since 00:23, Maren's own save); looked at headless at 1264, 768 and 390 px. SERVED |
+| 2.45.2 | CCODE-1114: how they took it | ✅ S72: Dorrin's record, in her own words, true to the beat |
+| 2.44.6 | CCODE-1104: one sense, chosen at creation | ✅ S72, headless, Quick start: a people with none of its own chooses one of three. Fixed on PR #57: what each does (F424). ⬜ The other two doors; a character played with it |
 | main (no bump) | PR #56, Sessions 67 to 71: the news at full width on a phone; how far short the purse is; the mark where a legend fell; every creation door says what it's waiting for; the pack's names whole; the purse's numbers; the sheet's readouts by keyboard; the aura's line under its choice; the giver's name; "Where:" you can read (F395 to F397, F403 to F406, F413 to F418) | ✅ **Merged, S71** (`f0d530e9e`): CI green on the merged tree, which puts **main green again** (red since 20:44); looked at headless at 1264 and 390 px. ✅ Served live, 22:45 |
 | 12-17, 22:00 (Q61) | The world in a glass, from the Library | ◐ S71: opens, and is handed Maren's crafts ✅ ("Maren Tollaway's road"). ❌ Its controls are below the fold; a phone; the keyboard (P177) |
 | 2.45.1 | CCODE-1113: the powers think | ◐ S71: one thought, and its plan reads well (the Halls of Wellspring: "ride out to the Grief House villages and bring the bereaved to the hall"). ❌ `?mind=0` doesn't hold it (P176) |
-| 2.44.0 | CCODE-998: an aura says what it does to this craft | ◐ S71: the line and its numbers are there ✅; its look fixed on PR #56. ⬜ "Still it" pressed; in a fight. U71: helps 0, hurts 14 |
+| 2.44.0 | CCODE-998: an aura says what it does to this craft | ◐ S71: the line and its numbers are there ✅; its look fixed on PR #56. ✅ S72: stilled from the Company list, the odds move at once (its words when off: F422, fixed). ⬜ "Still it" on a choice; in a fight. U71: helps 0, hurts 16 |
 | 2.43.4 | CCODE-997: the next story rises from the last one's ending | ❌ S71: it came, and it was the last one again (P175) |
-| 2.40.18 | CCODE-972 to 978: P165, P166, P167, P169, P171, P172, P174 | ⬜ None came up in S71 |
+| 2.40.18 | CCODE-972 to 978: P165, P166, P167, P169, P171, P172, P174 | ◐ S72: P167 ✅ in a sentence of its own, ❌ after a question (P178); P166, the pack agrees, the meal feeds nobody (P179). ⬜ P165, P169, P171, P172, P174 |
 | 2.40.17 | CCODE-969 to 971: P170, P164, P173, P109 | ◐ S71: food on the card ✅. ⬜ A new hire; a leg eaten. ❌ Maren is still at the ghost landing (waits on A) |
 | 2.41 to 2.47 | The rest of 12-17: people who keep faith, fear you or leave; meeting up; endings earned; finishes; emergencies; auras for others; the sense at creation; readings; missions, gatherings, service; the Fair Hungers; Dread Mantle | ⬜ One row until a run meets them; split it as each is seen. Solo can meet: the sense at creation (a test character), meeting up by letter, an earned ending, a gathering at the Halls |
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
@@ -327,8 +330,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### A. Waiting on Erik (decisions)
 
 - ~~**Main has been red since 00:21 (P168).**~~ ✅ Fixed by CCode (2.40.15); PR #56 merged, S71.
-- **Put Maren back in Wellspring, and the mare on her road (S70, F409; S71)?** CCode fixed the cause and left her save for your word. Until then every typed step in her own town asks about a journey, and her new story's last part is set in the town that doesn't exist. A yes covers three things: fold the ghost landing into Wellspring, put the hired mare on record, plan the Grief House again.
-- **U71 (S71): what should Marrow's aura cost?** It helps none of Maren's crafts and takes 10 from fourteen, and one tap stills it, so nobody would leave it on. I'd have a companion that close give something back at its last bond stages, on the crafts about endings.
+- **Put Maren back in Wellspring, and the mare on her road (S70, F409; S71)?** *(S72: asked again after a walk upstairs; a new loft and its keeper are filed in the ghost landing now. It grows with every turn.)* CCode fixed the cause and left her save for your word. Until then every typed step in her own town asks about a journey, and her new story's last part is set in the town that doesn't exist. A yes covers three things: fold the ghost landing into Wellspring, put the hired mare on record, plan the Grief House again.
+- **The words of the six shapes (S72, F429), only if you want them different.** New players were reading our notes; I wrote twelve plain lines (`class_archetypes.json`), live with PR #57.
+- **U71 (S71): what should Marrow's aura cost?** *(S72: I stilled it, and lost nothing. The line says −10, but odds stop at 95, so it really costs her best crafts 1 to 6.)* It helps none of Maren's crafts and takes 10 from fourteen, and one tap stills it, so nobody would leave it on. I'd have a companion that close give something back at its last bond stages, on the crafts about endings.
 - **U70 (Session 70): how dim is dim?** The purse's empty rows ("Marks 0") are 2.6:1 and hard to read. You asked for them dim, never missing. I'd use the same grey as the word "none" beside them.
 - **Maren's purse (Session 66):** it shows 8 old coin; four were handed back to Aubade in the story and never left (F388). May I put it right (8 → 4), or leave it until P162 is built? She won't spend them meanwhile.
 - **U69 (Session 69): do points buy depth, or not?** Level Up says "Depth comes from using a craft, never from points", and the panel beside the story sells "train to rank 2 — 1 point" (your R17 price), in one tap with no way back. I'd keep the training and change the words: "At capacity for new crafts. A point can still train one you have, or keep it for the next level", offered on Level Up too, with the same "give it back" a new craft gets.
@@ -375,6 +379,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 72 (2.47.2, Maren); details in the log, rows P178 to P181. P175 still comes first.**
+- **P178 / F423 (P2; time):** an hour named after a question in the same act is lost ("ask if… then mend until the light goes").
+- **P181 / F430 (P2; creation):** the six shapes suggest nearly the same five crafts, each with the same reason.
+- **P180 / F427 (P3; fights):** "An even match" over "They have an edge on you", and people who aren't in the scene are counted and fight.
+- **P179 / F426 (P3; items):** a meal the GM takes out of the pack gives no energy.
 
 **From Session 71 (2.47.2, Maren); details in the log, rows P175 to P177, P173 and P109. P175 first.**
 - **P175 / F419 (P1; her own story):** a second personal story retells the first, with the example's own endings, and is set in a place that doesn't exist.

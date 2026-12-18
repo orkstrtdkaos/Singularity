@@ -371,7 +371,11 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 - **Fix (CCode):** extend the shared picture index (`world/pictures/valley.json`, places only today, CCODE-1137) to **crafts, people and seats**.
   - Seed it from the full-size addresses the glass's pictures came from: the saves' `abilityImages` and `figureImages`, and the addresses in `po/ref/skill_glass/real/README.md` for the drawn ones. Not the shrunk copies.
   - `abilityImageFor` and the portrait readers ask the index after the save's own picture, and before drawing anything new.
-  - The six pictures left out of the glass on purpose (unclothed figures, at their own player's rating) stay out of the shared index.
+  - ✅ **Every picture goes in at its rating, never left out** (Erik 12:34: *"any gorey or undressed figure should go to an image store that's available to the appropriate rating level, not left out completely."*).
+    - The index keys crafts, people and seats **by rating level**, as it already does places (`{ id: { level: mark } }`, `drawnFor`).
+    - The six unclothed craft pictures (Body-Read, Perfect Motion, Steady Hands, Majesty, Prism Sight, Chord of Mending) go in at the rating they were drawn at, and so does any gory picture.
+    - A viewer is shown the picture filed at their own rating, or the nearest one below it. A picture above their rating is never shown, and the game draws one at their level if none exists.
+    - The glass, being one page anyone can open, carries only pictures every rating may see. Once it's a module, it reads the index at the viewer's rating like everything else.
   - The three that don't read as Ashwarden (True Account, Palework, Kept Breath) go on tonight's list for redraw, not into the index.
 - This also gives the glass, once it's a module (connections), one place to read its pictures from: the same index the game uses.
 

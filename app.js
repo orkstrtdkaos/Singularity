@@ -8816,7 +8816,9 @@ function renderNewsTab() {
   const NAMES = { world: "The world", yours: "Your work", elsewhere: "Elsewhere" };
   const FILTERS = [{ id: "all", title: "All" }, ...NEWS_SECTIONS.map(s => ({ id: s.id, title: NAMES[s.id] || s.title })), { id: "update", title: "Updates" }];
   const fits = (f, n) => f === "all" || (f === "update" ? n?.kind === "update" : n?.kind !== "update" && (n?.section || "world") === f);
-  const rows = log.filter(n => fits(_newsUi.filter, n)).slice().reverse();
+  // Aevi's F437 (S73): newest first BY WORLD-DAY, as it says above. Told order alone headed the page 171, 170, 171, 170, since a tick tells yesterday's clash after today's word. The sort is stable, so a day keeps its own order
+  const dayOf = (n) => (n?.worldDay != null && Number.isFinite(Number(n.worldDay)) ? Number(n.worldDay) : -Infinity);
+  const rows = log.filter(n => fits(_newsUi.filter, n)).slice().reverse().sort((a, b) => (dayOf(b) === dayOf(a) ? 0 : dayOf(b) - dayOf(a)));
   const shown = rows.slice(0, _newsUi.shown);
   const groups = [];
   for (const n of shown) {

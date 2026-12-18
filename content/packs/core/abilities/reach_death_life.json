@@ -1388,7 +1388,8 @@
   {
    "schemaVersion": 1,
    "id": "dread",
-   "name": "The Lid Off",
+   "name": "Dread Mantle",
+   "_renamed_20261217": "⛔ ERIK 2026-12-17 15:43 (Q59, \"1. yes\"): Dread Mantle again. It was The Lid Off from CCODE-934 (12-16), a name from the 12-15 playtest that was never his; the Abyssal craft that shared the name is The Paid Price now (CCODE-1123).",
    "levelReq": 2,
    "tier": 2,
    "energyCost": 4,
@@ -1573,7 +1574,7 @@
     }
    ],
    "plainly": "A fight/social action. Rank 1 staggers one living thing and breaks whatever line it had committed to. Rank 2 does it to everyone who can see you — formations come apart and every committed line drops at once. Rank 3 makes the ending known and unable to be un-known, and reaches even the peaceful. The terror is rarely aimed: the frightened turn on whoever is nearest.",
-   "_nameWas": "The Dread",
+   "_nameWas": "The Lid Off; before it, The Dread",
    "_idWas": "the_dread",
    "_powerSystemWas": "reach_death_life",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_death_life` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `ashwarden` — The mercy of stopping needs no apparatus.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",

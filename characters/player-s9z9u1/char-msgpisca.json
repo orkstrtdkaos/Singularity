@@ -2003,7 +2003,7 @@
         "worldDay": 171
       },
       "mintedWorldDay": 171,
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d6] Read by Numen-Sense at surge as a threshold-keeper that decides who may pass the bend.",
         "[d6] Held its line as Splarf pushed a surge of steadying at Boo; never felt the working coming.",
@@ -2061,6 +2061,18 @@
             "from": "mind",
             "took": "you are using Cevaine to pry my line open",
             "held": "one scene cools them once"
+          },
+          {
+            "day": 6,
+            "scene": "10:6",
+            "turn": 41,
+            "did": "crossed",
+            "by": -1,
+            "how": "you had me steady Boo, drawing my watch to his breath",
+            "want": "that this stays hidden: My name is no longer kept back from Splarf; what I was before the roots is still kept back",
+            "from": "mind",
+            "secret": true,
+            "took": "you asked for steadying on Boo a second time"
           }
         ]
       },
@@ -15013,8 +15025,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797631590380,
-  "rev": 671,
+  "updatedAt": 1797631591964,
+  "rev": 673,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -19353,7 +19365,7 @@
         "costed": 30,
         "plain": 201165,
         "kept": 485599,
-        "checked": 29,
+        "checked": 30,
         "read": 1974356,
         "midCosted": 28,
         "midKept": 326600,
@@ -19379,16 +19391,16 @@
     },
     "n": 41,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 37,
-    "asked": 37,
+    "beats": 38,
+    "asked": 38,
     "failed": 0,
-    "ms": 53592,
-    "read": 58172,
-    "wrote": 3600,
+    "ms": 55178,
+    "read": 60173,
+    "wrote": 3767,
     "up": 0,
-    "down": 3,
+    "down": 4,
     "held": 11,
-    "talk": 7,
+    "talk": 8,
     "moves": [
       {
         "day": 5,
@@ -19563,6 +19575,19 @@
         "how": "you checked Boo's breathing before going on",
         "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "threshold-keeper-root-hollow",
+        "name": "The Threshold-Keeper",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "that this stays hidden: My name is no longer kept back from Splarf; what I was before the roots is still kept back",
+        "how": "you had me steady Boo, drawing my watch to his breath",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [
@@ -19662,6 +19687,20 @@
         "name": "The Threshold-Keeper",
         "by": "you said my name and asked to carry Boo out",
         "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Cevaine",
+        "delta": 1,
+        "by": "Splarf asked her plainly and she answered with the honest limit of her craft",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 6,
+        "name": "Cevaine",
+        "by": "you asked me to steady Boo and watch his breathing",
+        "why": "it named nothing they want",
         "mind": true
       }
     ]
@@ -20745,11 +20784,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 40,
+    "asked": 41,
     "failed": 0,
-    "ms": 50502,
-    "read": 137155,
-    "wrote": 1808,
+    "ms": 51613,
+    "read": 140792,
+    "wrote": 1826,
     "against": 0,
     "out": 1,
     "untold": 0,

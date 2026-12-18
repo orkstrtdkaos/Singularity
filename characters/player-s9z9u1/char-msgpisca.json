@@ -1360,7 +1360,8 @@
         "the discipline to refuse without coldness": 168,
         "the precision to say exactly what the form knows": 168,
         "self-audit mid-intimacy without withdrawing": 168,
-        "reads unseen forces by their patterns.": 170
+        "reads unseen forces by their patterns.": 170,
+        "holds a steady watch while openly naming her worry": 171
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -1521,6 +1522,25 @@
           "effectTags": [],
           "observedAs": "reads unseen forces by their patterns.",
           "gainedDay": 170
+        },
+        "own-steady-watch": {
+          "id": "own-steady-watch",
+          "name": "Steady Watch",
+          "description": "The practitioner keeps a sustained, unbroken vigilance over an area, a person, or a threat for a long stretch, and does not lose it while speaking or doing other things. The watch is held by attention and posture alone, so it can run alongside conversation or other work.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "It does not reveal hidden magic or concealed intent, and it cannot see through walls or into darkness beyond what the eyes can reach.",
+          "narrationHints": "The practitioner keeps a sustained, unbroken vigilance over an area, a person, or a threat for a long stretch, and does not lose it while speaking or doing other things. The watch is held by…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "holds a steady watch while openly naming her worry",
+          "gainedDay": 171
         }
       },
       "abilities": [
@@ -14631,8 +14651,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797623561520,
-  "rev": 521,
+  "updatedAt": 1797623566480,
+  "rev": 525,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18291,7 +18311,7 @@
         "costed": 7,
         "plain": 40967,
         "kept": 197770,
-        "checked": 6,
+        "checked": 7,
         "read": 359048,
         "midCosted": 5,
         "midKept": 38771
@@ -18316,16 +18336,16 @@
     },
     "n": 18,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 15,
-    "asked": 15,
+    "beats": 16,
+    "asked": 16,
     "failed": 0,
-    "ms": 23306,
-    "read": 18321,
-    "wrote": 1275,
+    "ms": 24439,
+    "read": 20021,
+    "wrote": 1337,
     "up": 0,
     "down": 2,
     "held": 6,
-    "talk": 3,
+    "talk": 4,
     "moves": [
       {
         "day": 5,
@@ -18471,6 +18491,13 @@
         "by": "you asked her plainly whether you were in danger",
         "why": "it named nothing they want",
         "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Cevaine",
+        "delta": 1,
+        "by": "accepted Splarf's touch and told them honestly what she feels",
+        "why": "it neither helped nor hurt anything they want"
       }
     ]
   },
@@ -18926,7 +18953,39 @@
       "beats": 0,
       "at": "the_crossing",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "The upright thing below is Boo's silencer: a threshold-keeper that waited at the bend and took Boo into the trees when Boo overstepped, holding the gate closed on whoever pushes. The thing is a keeper of thresholds that decides who may pass the bend, and it reads intrusion as a claim to be stopped rather than a traveler to be met.",
+      "clues": [
+        {
+          "what": "A thread of Boo's grey fur caught on a low branch at the switchback edge, still damp.",
+          "where": "The switchback path, just below the overhang"
+        },
+        {
+          "what": "Fresh scrape marks on the bark of the nearest trunk, set at a height no animal would reach.",
+          "where": "The first tree below the bend"
+        },
+        {
+          "what": "A faint, rhythmic knocking from deep in the trees, slow as a patient gate-warden tapping a post.",
+          "where": "The dark hollow beyond the second switchback"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-first-season",
+        "name": "The First Season"
+      },
+      "why": "It is bound to the same wary keeping of the Crossing and the Countersign's crossings, so the tale of who passes the pass stays one story.",
+      "herring": "Cevaine named the thing a threshold-keeper in the old tongue, so it seems a guardian meant to hold the party back.",
+      "really": "The keeper was not guarding the party at all; it had already taken Boo for trespassing, and Cevaine's name only described what it does.",
+      "end": "Boo turns up at first light, slightly singed by the cold, having pressed too far past the bend and been returned by the keeper with a warning.",
+      "left": {
+        "how": "cold",
+        "what": "The keeper goes still and the trail below simply stops answering, leaving the bend unexplained.",
+        "days": 6
+      },
+      "since": 6,
+      "filed": 5
     }
   ],
   "_caseNo": 5,
@@ -19114,11 +19173,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 17,
+    "asked": 18,
     "failed": 0,
-    "ms": 19679,
-    "read": 49012,
-    "wrote": 522,
+    "ms": 20892,
+    "read": 53003,
+    "wrote": 540,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -19164,11 +19223,11 @@
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
     "cut": 0,
-    "mystery": 2,
-    "back": 0,
+    "mystery": 3,
+    "back": 1,
     "owed": 0,
     "mood": 0,
     "same": 0,
@@ -19180,9 +19239,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 14382,
-    "read": 11073,
-    "wrote": 1500,
+    "ms": 19247,
+    "read": 18537,
+    "wrote": 2322,
     "log": [
       {
         "day": 5,
@@ -19223,6 +19282,15 @@
         "is": "over",
         "by": "told",
         "beats": 7
+      },
+      {
+        "day": 6,
+        "id": "m5",
+        "ask": "Something upright moving below the overhang",
+        "is": "mystery",
+        "to": "The First Season",
+        "bigger": true,
+        "why": "It is bound to the same wary keeping of the Crossing and the Countersign's crossings, so the tale of who passes the pass stays one story."
       }
     ],
     "shapes": [
@@ -19247,6 +19315,37 @@
             "n": 3,
             "is": "same",
             "chars": 150,
+            "clues": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T19:52:46.383Z",
+        "day": 6,
+        "wrote": 822,
+        "ms": 4865,
+        "asked": 1,
+        "chars": 2154,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1613,
+            "clues": 3
+          },
+          {
+            "n": 2,
+            "is": "owed",
+            "chars": 204,
+            "clues": 0
+          },
+          {
+            "n": 3,
+            "is": "mood",
+            "chars": 204,
             "clues": 0
           }
         ]

@@ -1102,19 +1102,6 @@
       "stageStartedAt": 246,
       "takenUpAt": 235,
       "livedAskedAt": 243
-    },
-    {
-      "id": "journey-wellspring-171",
-      "kind": "journey",
-      "structured": false,
-      "status": "active",
-      "title": "Journey to Wellspring",
-      "summary": "about 1.6 days on foot · 1 ration for the road — you carry 5; a ration is 2 days' food · 1 night in the open · the worst of the road: Wellspring (dangerous) · with Marrow, Sol Tidewell and Motet Tidewell · What Wakes Beneath makes every road about 1.6 times as long: the old roads are in use again, by something. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
-      "progress": [],
-      "giver": null,
-      "startedAt": "2026-12-18T10:23:13.619Z",
-      "startedAtDay": 12,
-      "journeyDestId": "wellspring"
     }
   ],
   "npcRegistry": {
@@ -1184,7 +1171,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 4,
+      "relationship": 5,
       "history": [
         "[d9] Named the soundless gap at the arcade's far end as the road Maren has never drawn.",
         "[d9] Said nothing while Sol named the Pale Reach; her hand tightened on the leaf and strap.",
@@ -1357,6 +1344,16 @@
             "how": "you wrote down the names and places, fixing them in words",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
             "from": "mind"
+          },
+          {
+            "day": 12,
+            "scene": "25:12",
+            "turn": 191,
+            "did": "served",
+            "by": 1,
+            "how": "you named Merrin to her and sat quietly by the sill, giving the moment room to be merciful",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
@@ -1364,7 +1361,8 @@
           6,
           7,
           8,
-          9
+          9,
+          12
         ],
         "big": 6,
         "strain": {
@@ -1821,7 +1819,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -1,
+      "relationship": 0,
       "history": [
         "[d9] Answered Maren's press for what lies outside the walls: the three land roads out of Wellspring, and the inland reed-flat road toward the Pale Reach.",
         "[d9] Told Maren the Grief House lies about nineteen days outward and spinward, that no one she knows has walked it, and that she has never heard an old count end toward it.",
@@ -1874,7 +1872,8 @@
           7,
           8,
           9,
-          10
+          10,
+          12
         ],
         "big": 10,
         "log": [
@@ -2014,6 +2013,16 @@
             "want": "what you promised them: Maren told Sol and Motet on the Brine Stair sill that she will earn the horse tomorrow and leave Wellspring the morning after, for the…",
             "from": "record",
             "big": true
+          },
+          {
+            "day": 12,
+            "scene": "25:12",
+            "turn": 191,
+            "did": "served",
+            "by": 1,
+            "how": "you named Merrin to the keepers and sat quietly beside her, letting her come close",
+            "want": "The kept count goes on and the old keeping is honored, which Merrin's finger on the unfinished cord and Maren's quiet…",
+            "from": "mind"
           }
         ],
         "against": {
@@ -12519,8 +12528,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797589393650,
-  "rev": 1128,
+  "updatedAt": 1797589400758,
+  "rev": 1132,
   "corrections": [
     {
       "kind": "purse",
@@ -18799,15 +18808,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 210,
+    "asked": 211,
     "failed": 1,
-    "ms": 314005,
-    "read": 755515,
-    "wrote": 17438,
+    "ms": 316277,
+    "read": 760742,
+    "wrote": 17691,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 120,
+    "dropped": 124,
     "log": [
       {
         "day": 8,
@@ -19054,30 +19063,6 @@
     ],
     "refused": [
       {
-        "day": 10,
-        "kind": "new",
-        "words": "A wet footprint of a heavy boot leads from the desk toward the arcade's east door.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 10,
-        "kind": "against",
-        "words": "Hesper Dunn",
-        "why": "somebody only says it"
-      },
-      {
-        "day": 11,
-        "kind": "against",
-        "words": "The Halls. Before the last pillar.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 11,
-        "kind": "against",
-        "words": "The strand road to the Grief House lies open at first light on day 11",
-        "why": "those words aren't in the telling"
-      },
-      {
         "day": 11,
         "kind": "new",
         "words": "a line about her: gone by the strand road, returned by the same, four weeks out and a little under",
@@ -19111,6 +19096,30 @@
         "day": 12,
         "kind": "new",
         "words": "Her two fingers, still on the black cord, press once and lift away.",
+        "why": "that is a clue on its file"
+      },
+      {
+        "day": 12,
+        "kind": "against",
+        "words": "Will walk to the Brine Stair with Maren at a slow pace",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 12,
+        "kind": "against",
+        "words": "",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 12,
+        "kind": "against",
+        "words": "Sol counted to the fourth band on the Brine Stair sill with Maren and Motet, and stopped there by choice.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 12,
+        "kind": "new",
+        "words": "Merrin's hand comes out of her shawl. She does not speak. She puts one finger on the cord where it lies across Sol's knee, at the place where the fourth band ends",
         "why": "that is a clue on its file"
       }
     ],
@@ -20527,7 +20536,7 @@
         "costed": 35,
         "plain": 290963,
         "kept": 808981,
-        "checked": 34,
+        "checked": 35,
         "read": 2178276,
         "midCosted": 27,
         "money": 1,
@@ -23696,7 +23705,46 @@
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "on": true,
-      "seen": 12
+      "seen": 12,
+      "is": "mystery",
+      "answer": "Merrin touched the cord at the end of the fourth band because she has been counting on past the fourth band alone for years, and the touch is her asking whether anyone will finally stand in that count beside her. She has not spoken because speech is what she has lost, and the cord is the only word she still trusts. She counted on past the safe point every night since the Halls, believing somebody had to, and needs to know whether the count is shared or still hers alone.",
+      "clues": [
+        {
+          "what": "The cord lies across Sol's knee with its fourth-band knot worn smooth on one side, where another hand has rested.",
+          "where": "The cord across Sol Tidewell's knee on the sill of the Brine Stair"
+        },
+        {
+          "what": "Merrin's finger rests on the cord and stays there, while her other hand keeps the folded page inside her shawl.",
+          "where": "Merrin Tallow's hand on the cord at the sill"
+        },
+        {
+          "what": "Motet's eyes fix on Merrin's hands and face, not on the cord, and her jaw is set tight.",
+          "where": "Motet Tidewell at the doorframe"
+        },
+        {
+          "what": "Sol's thumb has stopped moving on the cord, and her breathing has gone slow and careful.",
+          "where": "Sol Tidewell on the sill"
+        }
+      ],
+      "back": {
+        "kind": "want",
+        "id": "motet-tidewell-brine-stair",
+        "name": "what Motet Tidewell wants"
+      },
+      "why": "Her touch is a private asking that bears on the thin place and on Motet's wish for a mercy rather than a fear, so it leads into what Motet wants.",
+      "herring": "Merrin's touch looks like a plea for help from a woman who can't hear.",
+      "really": "Her touch asks whether anyone will stand in the count with her; her silence is because she has no voice left she trusts.",
+      "end": "Merrin speaks at last, slowly and face-on, asking Sol to count past the fourth band with her, and Sol says yes.",
+      "left": {
+        "how": "cold",
+        "what": "Merrin goes home to the net-loft with the cord untouched and the question unasked, and the count stays only hers.",
+        "days": 6
+      },
+      "by": [
+        "Merrin Tallow"
+      ],
+      "since": 12,
+      "filed": 62
     }
   ],
   "_caseNo": 106,
@@ -23880,10 +23928,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 62,
+    "asked": 63,
     "failed": 0,
     "cut": 4,
-    "mystery": 45,
+    "mystery": 46,
     "back": 22,
     "owed": 8,
     "mood": 13,
@@ -23895,16 +23943,10 @@
     "left": 0,
     "cold": 3,
     "moved": 12,
-    "ms": 1063490,
-    "read": 396454,
-    "wrote": 90301,
+    "ms": 1067853,
+    "read": 404866,
+    "wrote": 91033,
     "log": [
-      {
-        "day": 9,
-        "id": "m87",
-        "ask": "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
-        "is": "owed"
-      },
       {
         "day": 9,
         "id": "m89",
@@ -24119,29 +24161,18 @@
         "id": "m105",
         "ask": "Merrin has said she counted on past where it was safe and may say more or may not",
         "is": "mood"
+      },
+      {
+        "day": 12,
+        "id": "m106",
+        "ask": "Merrin has touched the cord and has not spoken yet",
+        "is": "mystery",
+        "to": "what Motet Tidewell wants",
+        "why": "Her touch is a private asking that bears on the thin place and on Motet's wish for a mercy rather than a fear, so it leads into what Motet wants."
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-17T12:25:56.964Z",
-        "day": 11,
-        "wrote": 593,
-        "ms": 3805,
-        "asked": 1,
-        "chars": 1637,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1578,
-            "clues": 3
-          }
-        ]
-      },
       {
         "at": "2026-12-18T08:22:52.842Z",
         "day": 12,
@@ -24241,6 +24272,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-18T10:23:18.145Z",
+        "day": 12,
+        "wrote": 732,
+        "ms": 4363,
+        "asked": 1,
+        "chars": 2030,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1967,
+            "clues": 4
+          }
+        ]
       }
     ],
     "scenes": {
@@ -24303,42 +24353,17 @@
     },
     "n": 191,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 194,
-    "asked": 188,
+    "beats": 195,
+    "asked": 189,
     "failed": 0,
-    "ms": 299893,
-    "read": 278699,
-    "wrote": 22713,
-    "up": 39,
+    "ms": 302050,
+    "read": 281176,
+    "wrote": 23016,
+    "up": 41,
     "down": 34,
     "held": 32,
     "talk": 16,
     "moves": [
-      {
-        "day": 7,
-        "id": "corvane-ledgerlow",
-        "name": "Corvane Ledgerlow",
-        "was": -2,
-        "by": 1,
-        "now": -1,
-        "want": "to know you understand what the count is for",
-        "how": "you showed him you had asked the deep question",
-        "held": "",
-        "from": "mind"
-      },
-      {
-        "day": 7,
-        "id": "corvane-ledgerlow",
-        "name": "Corvane Ledgerlow",
-        "was": -1,
-        "by": 1,
-        "now": 0,
-        "want": "to know what the count is truly for",
-        "how": "you showed him the chamber and asked him to read the broken word",
-        "held": "",
-        "from": "mind",
-        "cost": "you gave him what may reshape everything he has kept"
-      },
       {
         "day": 7,
         "id": "sol-tidewell-old-counts",
@@ -24801,6 +24826,30 @@
         "how": "you brought warm bread, promised not to ask, and sat quietly where she could hear you",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 12,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -1,
+        "by": 1,
+        "now": 0,
+        "want": "The kept count goes on and the old keeping is honored, which Merrin's finger on the unfinished cord and Maren's quiet…",
+        "how": "you named Merrin to the keepers and sat quietly beside her, letting her come close",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 12,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 4,
+        "by": 1,
+        "now": 5,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you named Merrin to her and sat quietly by the sill, giving the moment room to be merciful",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -25182,70 +25231,7 @@
       "gen-the-strand-road"
     ]
   },
-  "journey": {
-    "id": "journey-wellspring-171",
-    "destId": "wellspring",
-    "destName": "Wellspring",
-    "fromId": "gen-the-far-landing-of-the-chain-ferry",
-    "fromName": "The Far Landing Of The Chain Ferry",
-    "createdWorldDay": 171,
-    "options": [
-      {
-        "key": "road-0",
-        "kind": "road",
-        "label": "on foot",
-        "days": 1.6,
-        "energy": 0,
-        "path": [
-          "gen-the-far-landing-of-the-chain-ferry",
-          "wellspring"
-        ],
-        "gate": null,
-        "slowed": true,
-        "worst": {
-          "id": "wellspring",
-          "name": "Wellspring",
-          "level": 2
-        },
-        "nights": 1,
-        "roofs": 0,
-        "camps": 1,
-        "legs": [
-          {
-            "i": 0,
-            "fromId": "gen-the-far-landing-of-the-chain-ferry",
-            "toId": "wellspring",
-            "fromName": "The Far Landing Of The Chain Ferry",
-            "toName": "Wellspring",
-            "days": 1.6001164318530776,
-            "danger": 2,
-            "roof": true,
-            "gate": null,
-            "straight": true
-          }
-        ]
-      }
-    ],
-    "chosenKey": "road-0",
-    "soleWay": true,
-    "rations": {
-      "needed": 1,
-      "carried": 5
-    },
-    "company": [
-      "Marrow",
-      "Sol Tidewell",
-      "Motet Tidewell"
-    ],
-    "crafts": {},
-    "slow": {
-      "mult": 1.6,
-      "arcName": "What Wakes Beneath",
-      "why": "the old roads are in use again, by something"
-    },
-    "riders": 3,
-    "only": []
-  },
+  "journey": null,
   "ladderBonusPaid": {
     "insight": 8
   },

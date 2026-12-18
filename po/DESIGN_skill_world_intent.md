@@ -424,3 +424,23 @@ My lean: the first, with the second for backdrops, drawn by the graphics card. T
 
 **Honest state of "bring every pole up to the fullest":** not there. Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers and Cogitants are full. The other seventeen now each have four to six kinds of thing, a landmark, weather and standards. What the full ones have and these lack: a second or hidden side, people doing the people's particular work in several ways, and the plate's shape itself telling the story (the Orders' stair, the Wardens' descent). That is drawing work of the same size as the Cogitants' rebuild, for each. I'd take them three a round, in the order Erik names.
 
+---
+
+## 22. Erik on prototype 14, and prototype 15 [A, 12-17]
+
+**[E] 12-17 20:46:** "the people in the crossing need to be deconflicted. there are two greyhearths and others. the mist is still closing right back in, no delay. do all the rest in as many turns as you need."
+
+- **The Crossing.** Greyhearth and Hardline are each a foothill and the town at the end of a road, and I had drawn both. Each is one place now, standing where its road ends. The city's places stand on a wider ring, and the people at each home are spaced evenly round it with short names until pointed at.
+- **The mist.** It kept only the last push it felt, and as the pointer slid off a cloud that last push was nearly nothing, so the cloud came straight back. It now keeps the hardest push for ten seconds after the pointer has gone, then closes slowly. Checked with the pointer sliding away: still parted four seconds later, mostly closed at thirteen.
+- **Six plates rebuilt in full.** Each gained what the ground is, people at the people's own work, and the side the people do not show.
+  - **Lattice-Cities:** a ruled grid on the ground, ranks waiting to be counted, clerks at desks; under the streets, rows of cells, "the filed".
+  - **Stillhold:** raked gravel round stones, a covered walk down one side, tea-houses, monks in slow file, the bell with no tongue; under it, a room where one figure sits with a covered mouth and dark wisps rise, "what may not be said".
+  - **Blazeborn:** ground fused to glass, the burnt edge still burning at the gate end, priests lifting mirrors that throw beams, lamps strung between towers; shadows burned into the ground, and a line of the blinded, hand to shoulder.
+  - **Hourkeepers:** pendulums, sundials whose shadows turn, a ring of twelve calendar stones lit in turn, keepers winding, a moment stopped under glass; under the ground, jars of "hours borrowed, not paid back".
+  - **Somatics:** a yard of people holding forms together, runners on a ring, tables where hands work on backs; under it, "the Appetite": arms reaching up out of the dark.
+  - **Threnodists:** the far side keeps grief (candles, a choir in tiers whose sound shows as rings) and the near side keeps joy (lantern garlands, a ring of dancers); weeping statues between.
+- The hidden sides are mine, drawn from each people's own profile and seat ("what rides with it", its trade and its tail). They are examples for Erik to keep, change or strike.
+
+**Full now, thirteen:** Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers, Cogitants, Lattice-Cities, Stillhold, Blazeborn, Hourkeepers, Somatics, Threnodists.
+**Still to rebuild, eleven:** Churnfolk, Numinous, Syllogists, Veilwrights, Verists, Abyssal Choir, Masons, Figurists, Horizon-Walkers, Unmakers, Wrights.
+

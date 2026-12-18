@@ -149,6 +149,9 @@ pw = json.load(open(os.path.join(root, "content/packs/valley/powers.json"))); pw
 cm = next((x for x in pw if x.get("id") == "power_council_of_mavens"), None)
 if cm: cp.append({"id": "council", "n": cm["name"], "say": first(cm.get("plainly"))})
 out["crossing"]["places"] = cp
+for f2, src in zip(out["crossing"]["foothills"], d["foothills"]):
+    sp = side.get(src["id"])
+    if sp and "no town" in f2["name"]: f2["name"] = cl(sp.get("name")); f2["say"] = f2.get("say") or cl(sp.get("oneLine"))
 cids = {x2["id"] for x2 in cp} | {"the_crossing"}
 out["crossing"]["residents"] = [[x["id"], x.get("homeLocation")] for x in (list(epics) + npcs) if x.get("homeLocation") in cids and x.get("name")]   # everyone written whose home is in the Crossing, whatever their people
 # what stands past the end of every plate is a mystery; the prototype is given nothing about any of them (it used to read which poles, and no longer does)

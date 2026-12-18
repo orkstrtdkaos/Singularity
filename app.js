@@ -24785,7 +24785,7 @@ function renderSkillGlass(back = () => renderLibrary()) {
     <button class="btn secondary" id="glass-back" style="margin-top:10px">Back</button>
   </div>`);
   const fr = document.getElementById("skill-glass");
-  fr.style.height = `max(420px, calc(100vh - ${Math.round(fr.getBoundingClientRect().top + scrollY) + 12}px))`;   // all of it in the window, its bar at the bottom too, under a header of any height (F421)
+  fr.style.height = `max(420px, calc(100vh - ${Math.round(fr.getBoundingClientRect().top + window.scrollY) + 12}px))`;   // all of it in the window, its bar at the bottom too, under a header of any height (F421)
   fr.addEventListener("load", () => { if (!character) return;
     try { const m = buildWheelModel(character); fr.contentWindow.postMessage({ type: "glass:character", name: character.name, mine: m.nodes.filter(n => n.owned).map(n => n.id), next: m.nodes.filter(n => n.reachable && !n.owned).map(n => n.id) }, location.origin); }
     catch (e) { console.warn("skill glass: the character was not handed over", e); } });

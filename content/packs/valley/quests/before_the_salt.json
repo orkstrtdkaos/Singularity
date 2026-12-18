@@ -3,12 +3,12 @@
  "id": "before_the_salt",
  "locationId": "cairnhold_gate_yard",
  "calledHere": [
-  "the Brannock wagon"
+  "the Hesketh wagon"
  ],
  "name": "Before the Salt",
  "region": "the_palelands",
  "tier": "heroic",
- "giver": "wenna_brannock",
+ "giver": "wenna_hesketh",
  "axis": "death_life",
  "traditions": [
   "ashwarden",
@@ -16,7 +16,7 @@
   "marcher",
   "warden"
  ],
- "premise": "Ivo Brannock, a road-warden on the march, was killed at Cairnsend three days ago by men who were paid to do it. His sister Wenna brought the body home on her own wagon. He is at the near dark and still reachable. The men who killed him know he saw their faces, and they mean to salt and burn him before anyone can call him back.",
+ "premise": "Ivo Hesketh, a road-warden on the march, was killed at Cairnsend three days ago by men who were paid to do it. His sister Wenna brought the body home on her own wagon. He is at the near dark and still reachable. The men who killed him know he saw their faces, and they mean to salt and burn him before anyone can call him back.",
  "stakes": "⛔ IT'S A RACE, AND THE NUMBER IS REAL. Each day he sinks. A watch kept over the body stops the clock; a name sung slows it; a Caller-Back strong enough to reach him is two days away at best. ⚠️ The killers come at night. If they reach the body first, he's sealed, and what he saw goes into the ground with him.",
  "stages": [
   {
@@ -26,7 +26,7 @@
    "title": "Three notches",
    "objective": "Hear what happened, and see how far down he is.",
    "condition": "A scene with Wenna, and the depth told plainly (the dead's panel, or someone who can read it). ⚠️ She'll ask you to keep the body or find a caller; she can't do both.",
-   "change": "Codex: Ivo Brannock is in the near dark; someone paid for his death; the days are counting."
+   "change": "Codex: Ivo Hesketh is in the near dark; someone paid for his death; the days are counting."
   },
   {
    "id": "s2",
@@ -36,7 +36,7 @@
    "title": "Keep him",
    "objective": "Stop the clock, or slow it.",
    "condition": "Someone keeps the body (Kept Breath, or a watch that doesn't break), or sings his name (Names of the Lost). Either one buys days. ⛔ The game's own clock decides how many: kept, no days count; sung, the days count half.",
-   "change": "World: someone is keeping Ivo Brannock, and the killers hear of it."
+   "change": "World: someone is keeping Ivo Hesketh, and the killers hear of it."
   },
   {
    "id": "s3",
@@ -54,7 +54,7 @@
    "title": "Hold the door",
    "objective": "Guard the rite until it's done.",
    "condition": "⛔ THE KILLERS COME. A fight, a trick or a wall: anything that keeps salt and fire off the body until the calling ends. If they reach it, Ivo is sealed.",
-   "change": "World: the night at the Brannock wagon is known on the road."
+   "change": "World: the night at the Hesketh wagon is known on the road."
   },
   {
    "id": "s5",
@@ -73,12 +73,12 @@
    "effects": [
     {
      "type": "world_fact",
-     "text": "Ivo Brannock was called back from the near dark at Cairngate, and named the man who paid for his death.",
+     "text": "Ivo Hesketh was called back from the near dark at Cairngate, and named the man who paid for his death.",
      "kind": "deed"
     },
     {
      "type": "ally",
-     "npc": "ivo_brannock",
+     "npc": "ivo_hesketh",
      "note": "came back changed; owes you his second life"
     },
     {
@@ -100,7 +100,7 @@
    "effects": [
     {
      "type": "world_fact",
-     "text": "Ivo Brannock could not be called back and was buried by name at Cairngate.",
+     "text": "Ivo Hesketh could not be called back and was buried by name at Cairngate.",
      "kind": "deed"
     },
     {
@@ -117,12 +117,12 @@
    "effects": [
     {
      "type": "world_fact",
-     "text": "Ivo Brannock's body was salted and burned in the Cairngate wagon shed before he could be called back.",
+     "text": "Ivo Hesketh's body was salted and burned in the Cairngate wagon shed before he could be called back.",
      "kind": "deed"
     },
     {
      "type": "npc_state",
-     "npc": "ivo_brannock",
+     "npc": "ivo_hesketh",
      "state": "sealed",
      "note": "sealed by his killers"
     }
@@ -135,12 +135,12 @@
    "effects": [
     {
      "type": "world_fact",
-     "text": "Ivo Brannock refused to be called back, and spoke the name of his killer's paymaster from the dark.",
+     "text": "Ivo Hesketh refused to be called back, and spoke the name of his killer's paymaster from the dark.",
      "kind": "deed"
     },
     {
      "type": "codex_fact",
-     "text": "Ivo Brannock named who paid for the ambush at Cairnsend."
+     "text": "Ivo Hesketh named who paid for the ambush at Cairnsend."
     }
    ]
   }

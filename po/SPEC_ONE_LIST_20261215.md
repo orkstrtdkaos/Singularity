@@ -275,7 +275,7 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 Each case reports when the depth changes, the seal day, and the share brought back by a party that has to gather first. It's the case where the singing is the difference between back and sealed.
 
 **Two quests to test it in play** (Erik 2026-12-18 06:58: *"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding"*), written by Aevi in `content/packs/valley/quests/`:
-- **`before_the_salt`.** Ivo Brannock, a road-warden, was killed by paid men. You keep his body or sing his name, find a Caller-Back who can reach him, and guard the rite against the killers who come to salt him. The calling is the engine's roll.
+- **`before_the_salt`.** Ivo Hesketh, a road-warden, was killed by paid men. You keep his body or sing his name, find a Caller-Back who can reach him, and guard the rite against the killers who come to salt him. The calling is the engine's roll.
 - **`the_salt_for_the_tithe_lord`.** Sorrel Gaunt, a dead tyrant, is held open by his followers' singing while Dellow the Fetcher comes to call him back. You break the hold, take the body to the Last Cairn, and guard the sealing against them. Whoever gets there first acts first.
 
 Both run in prose today, with the odds told and rolled as the panel shows them. Once session (b) lands they run on the engine, and they're the play test for (b), (c) and (e). `before_the_salt`'s notes let it become the player's own fallen friend when there is one.

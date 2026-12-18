@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1256,
+  "xp": 1261,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -124,10 +124,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.061365650791173926,
+    "emotional_logical": -0.07329736825161523,
     "falsehood_truth": 0.28350240437161056,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.07195019230349621,
+    "death_life": 0.0783526826883214,
     "violence_peace": 0.08653331060692955,
     "body_mind": 0.0007452354605468735,
     "dark_light": 0.07696155601562499,
@@ -181,24 +181,6 @@
         "travel"
       ],
       "consumable": false
-    },
-    {
-      "id": null,
-      "name": "Salt Fish and Bread",
-      "kind": "consumable",
-      "qty": 1,
-      "description": "A cloth of salt fish and the heel of a loaf from Corvane's desk, supper that can be carried.",
-      "effects": {
-        "energy": 15
-      },
-      "consumable": true,
-      "_contract": {
-        "verdict": "reject",
-        "missing": [
-          "id"
-        ],
-        "vague": []
-      }
     },
     {
       "id": null,
@@ -427,71 +409,32 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I break my salt fish and bread in two, give Ilsabet half across the desk, and eat mine with her. \"The voices here go into the thin place and come out of it again. Who in this house has spoken through it, and what did it cost them?\"",
+        "summary": "Maren shared her fish and bread with Ilsabet Quay and asked who in the Halls had spoken through the thin place; Ilsabet told of the door-keeper before her, who gave voice to a winter's drowned and never recovered what it took.",
+        "narration": "You break the salt fish and the bread in two on the plank and push the larger half across the desk. Ilsabet looks at it, then at you, wipes her thumb clean of slate-dust on her sleeve, and takes it. For a while the only sounds are chewing and the tide working at the pilings under the boards.\n\nYou ask it plainly: who in this house has spoken through the thin place, and what did it cost them. She swallows and lays the ledger flat under her palm. \"The door-keeper before me did, for one winter, when a ship was lost off the Steps and the whole quarter wanted a voice to wail with. She took the name of every drowned man into her mouth and gave each one back in the arcade. She was hoarse till spring, and by the next autumn she could not hear her own husband's name said without her knees going.\" Her eyes stay on the ledger. \"Nobody ever wrote down that she stopped. The line just ends. I keep the desk the way she left it, and I do not go to the Steps to speak.\"\n\nShe tears the heel of the bread smaller and does not eat it. \"The Halls take a voice for the larder because a voice put to use and then put down again is safe enough. One that is kept going is what empties a person. That is all this desk knows of cost.\"\n\n*− Salt Fish and Bread — taken from you.*",
+        "degree": "success",
+        "at": "2026-12-18T06:21:02.732Z",
+        "day": 11
       }
     ],
     "lastTurn": {
-      "narration": "You hand the mare's rope to Marrow's rail-post, loop it twice round the wet iron, and climb back up the east stair while the flat is still a dark shape on the water. The boards under the pilings are slick and the Halls' arcade smells of rope and cold tallow. At the plank desk Ilsabet has her slate out and is rubbing a line off it with her thumb. She looks up at your boots first, then your face, and says nothing until you ask what else the desk holds on the strand road.\n\n\"Not much that's written,\" she says. \"The tide-warden's line you have. Under it there's a second hand, smaller, added later.\" She turns the ledger toward you with one finger. It reads: a stone cairn marks where the track climbs off the shingle above the second river-mouth, and the warden took the high side there, not the low. \"Low side floods on a making tide. Two warders are noted as turned back there.\" She taps the margin. \"Nobody wrote how many days that cost them.\"\n\nYou copy the cairn line into your notebook, the second hand and the high side both. Ilsabet watches you do it and adds, without being asked, that the larder will hold your ten days' bag dry if you leave it with her until the mare is saddled. You thank her. The bag stays on your shoulder, and your pen stops at the margin where the number of lost days should be.",
-      "sceneSummary": "Maren returned to the Halls' desk before leaving and learned from Ilsabet Quay's ledger that the strand road's cairn above the second river-mouth is taken on the high side, the low side flooding on a making tide.",
+      "narration": "You break the salt fish and the bread in two on the plank and push the larger half across the desk. Ilsabet looks at it, then at you, wipes her thumb clean of slate-dust on her sleeve, and takes it. For a while the only sounds are chewing and the tide working at the pilings under the boards.\n\nYou ask it plainly: who in this house has spoken through the thin place, and what did it cost them. She swallows and lays the ledger flat under her palm. \"The door-keeper before me did, for one winter, when a ship was lost off the Steps and the whole quarter wanted a voice to wail with. She took the name of every drowned man into her mouth and gave each one back in the arcade. She was hoarse till spring, and by the next autumn she could not hear her own husband's name said without her knees going.\" Her eyes stay on the ledger. \"Nobody ever wrote down that she stopped. The line just ends. I keep the desk the way she left it, and I do not go to the Steps to speak.\"\n\nShe tears the heel of the bread smaller and does not eat it. \"The Halls take a voice for the larder because a voice put to use and then put down again is safe enough. One that is kept going is what empties a person. That is all this desk knows of cost.\"\n\n*− Salt Fish and Bread — taken from you.*",
+      "sceneSummary": "Maren shared her fish and bread with Ilsabet Quay and asked who in the Halls had spoken through the thin place; Ilsabet told of the door-keeper before her, who gave voice to a winter's drowned and never recovered what it took.",
       "choices": [
         {
-          "label": "Take the larder's offer, leave the ten days' bag dry with Ilsabet, and go down to saddle the mare",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
+          "label": "Sit with her a while longer while she finishes the bread, asking nothing more",
+          "attribute": "social",
+          "subAttribute": "presence",
           "difficulty": "very easy",
           "against": null,
           "intentTags": [
-            "travel",
-            "careful"
+            "comfort",
+            "calm"
           ],
-          "abilityId": null,
+          "abilityId": "steady_soul",
           "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask Ilsabet whether the warden's second hand left any note of the river-mouths or the cairn's distance from the Brine Stair",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": -0.2
-          },
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "study"
-          ],
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "craftOff": "stone_read",
-          "_n": 1
-        },
-        {
-          "label": "Redraw the whole strand road from the ledger's two hands and your own tide-sense, a true map with the cairn and both river-mouths pinned before you ride",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "hard",
-          "against": null,
-          "intentTags": [
-            "plan",
-            "scout",
-            "careful"
-          ],
-          "abilityId": "solved_route",
-          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -502,10 +445,30 @@
           "_n": 2
         },
         {
-          "label": "Go down to the apron and ask Marrow what it makes of a road where wardens are noted turned back",
+          "label": "Ask her whether the old door-keeper left anything at the desk besides the ledger line",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "study",
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Thank her, shoulder the provisions and go back down to the landing to cross to the mare",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "difficulty": "very easy",
           "against": null,
           "intentTags": [
@@ -520,19 +483,54 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          }
+          "_n": 1
+        },
+        {
+          "label": "Ask the thin place's cost of the doorframe itself, laying your notebook beside the ledger and comparing her door-keeper's years against the Threnodists' old counts",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "difficulty": "hard",
+          "against": null,
+          "intentTags": [
+            "study",
+            "plan"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "craftOff": "pattern_sense",
+          "_n": 3
         }
       ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "inventoryAdd": [],
+        "inventoryRemove": [
+          "Salt Fish and Bread"
+        ],
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-thin-door-answers",
+          "note": "Learned from Ilsabet Quay what speaking through the thin place cost the Halls' earlier door-keeper: a winter of naming the drowned left her hoarse, then unable to hear a loved name without her knees failing, and the line in the record simply stops."
+        }
+      ],
+      "stageOps": [],
       "scene": {
         "setting": "The Halls of Wellspring's arcade, midday, grey and damp; the tide up under the pilings, the plank desk of the door-keeper at the near end.",
-        "room": "The Halls of Wellspring",
+        "room": null,
         "npcsPresent": [
           {
             "name": "Ilsabet Marren Quay",
-            "state": "at her plank desk, ledger turned toward Maren, rubbing a line off her slate"
+            "state": "at her plank desk, ledger flat under her palm, shredding the heel of the bread she has not eaten"
           }
         ],
         "objects": [
@@ -550,66 +548,62 @@
           "op": "update",
           "npcId": "hall-keeper-wellspring-door",
           "here": true,
-          "note": "Showed Maren the second small hand in the ledger naming the cairn above the second river-mouth and the high side the warden took; offered to keep the provisions dry in the larder.",
+          "note": "Accepted half of Maren's fish and bread and told her of the door-keeper before her, who gave voice to a winter's drowned and never recovered it.",
           "learned": [
-            "knows the low side of the strand road floods on a making tide and that two warders are noted turned back there"
-          ]
+            "Told Maren that the door-keeper before her named every drowned man of a lost ship and was never right afterward",
+            "Does not go to the Steps to speak"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "to be met as a keeper with her own dead, not a desk that gives out lines",
+            "did": "you shared your supper with her and asked what the house had paid, and heard her answer through"
+          }
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The Halls' ledger holds a second, smaller hand under the tide-warden's line: a stone cairn marks where the strand road climbs off the shingle above the second river-mouth, and the warden took the high side there; the low side floods on a making tide, and two warders are noted as turned back there.",
+          "text": "Ilsabet Quay told Maren that the Halls' door-keeper before her gave voice to the whole of a drowned ship's crew one winter at the Tide Steps, was hoarse till spring, and by autumn could not hear her husband's name without her knees failing; the ledger's line on her simply ends.",
           "by": "Ilsabet Marren Quay",
           "to": "Maren Tollaway",
-          "at": "The Halls of Wellspring",
-          "seenBy": [
-            "Maren Tollaway",
-            "Ilsabet Marren Quay"
-          ]
+          "at": "The Halls of Wellspring"
         }
       ],
       "codexUpdates": [
         {
-          "topic": "the-grief-house",
-          "label": "Grief House",
-          "kind": "place",
-          "entityId": "the-grief-house",
-          "fact": "The Halls' ledger has a second hand noting a stone cairn above the second river-mouth on the strand road where the track climbs off the shingle: the tide-warden took the high side; the low side floods on a making tide and two warders were noted turned back there.",
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "entityId": "the-thin-door",
+          "fact": "Speaking through the thin place has a price the Halls know: the earlier door-keeper who voiced a winter's drowned lost her hearing for a loved name and the record of her stops without a word, so a voice put to use and put down is safe and one kept going empties the person.",
           "links": [
             "wellspring",
-            "power-halls-of-wellspring"
+            "hall-keeper-wellspring-door"
           ]
         }
       ],
       "timeOps": {
         "hoursPassed": 0.5,
-        "why": "a climb back up the stair, a word at the desk, a few lines copied"
+        "why": "a meal at the desk and a long answer"
       },
-      "names": [
-        {
-          "k": "p",
-          "id": "hall-keeper-wellspring-door",
-          "name": "Ilsabet Marren Quay",
-          "said": "Ilsabet",
-          "card": "npc"
-        }
-      ],
+      "sceneEnded": false,
       "_order": "scene",
       "_tags": {
-        "tagged": 1,
+        "tagged": 0,
         "said": 1,
-        "bare": [],
+        "bare": [
+          "Ilsabet"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
       "setting": "The Halls of Wellspring's arcade, midday, grey and damp; the tide up under the pilings, the plank desk of the door-keeper at the near end.",
-      "room": "The Halls of Wellspring",
+      "room": null,
       "npcsPresent": [
         {
           "name": "Ilsabet Marren Quay",
-          "state": "at her plank desk, ledger turned toward Maren, rubbing a line off her slate"
+          "state": "at her plank desk, ledger flat under her palm, shredding the heel of the bread she has not eaten"
         }
       ],
       "objects": [
@@ -622,14 +616,15 @@
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 11,
     "hour": 13,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -974,7 +969,8 @@
         "s1"
       ],
       "progress": [
-        "↳ You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud."
+        "↳ You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud.",
+        "Learned from Ilsabet Quay what speaking through the thin place cost the Halls' earlier door-keeper: a winter of naming the drowned left her hoarse, then unable to hear a loved name without her knees failing, and the line in the record simply stops."
       ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
@@ -2310,13 +2306,16 @@
         "[d11] Watched Maren pay the hour owed for the provisions and nodded once, the debt settled.",
         "[d11] Went back to her slate while Maren sat with the grieving woman.",
         "[d11] Told Maren of the one Halls tide-warden who walked the strand road to the Grief House and back in four weeks, keeping the sea on her left hand; said no shorter way is known and warned her to ask who a cleaner road is cleaner for.",
-        "[d11] Showed Maren the second small hand in the ledger naming the cairn above the second river-mouth and the high side the warden took; offered to keep the provisions dry in the larder."
+        "[d11] Showed Maren the second small hand in the ledger naming the cairn above the second river-mouth and the high side the warden took; offered to keep the provisions dry in the larder.",
+        "[d11] Accepted half of Maren's fish and bread and told her of the door-keeper before her, who gave voice to a winter's drowned and never recovered it."
       ],
       "knownFacts": [
         "knows Maren is bound for the Grief House on the hired grey mare",
         "Maren is a threnodist bound for the Grief House and offered a voice for the larder",
         "keeps a one-line record at the desk of a tide-warden's walk to the Grief House and back",
-        "knows the low side of the strand road floods on a making tide and that two warders are noted turned back there"
+        "knows the low side of the strand road floods on a making tide and that two warders are noted turned back there",
+        "Told Maren that the door-keeper before her named every drowned man of a lost ship and was never right afterward",
+        "Does not go to the Steps to speak"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -2332,7 +2331,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 11
       },
-      "met": 6,
+      "met": 7,
       "roleSince": 170,
       "statusNote": "Keeps the door and the larder at the Halls of Wellspring.",
       "regard": {}
@@ -5363,7 +5362,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 11,
+    "turnsSinceOffer": 12,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10913,22 +10912,23 @@
           "[d8] The first keeper's road continues past the rib of old stone down the cold side of the hill, marked by a dressed palm-sized stone set at walking-hand height; it ends for now at a broken shelf above a scree fan, from which three ways lead on.",
           "[d8] The first keeper's cold-side road ends at a gap in an old wall at the Broken Shelf, deliberately sealed with newer stone, with a knotted cord and the hook-and-pit mark left in its joint to be found by whoever came next.",
           "[d8] Maren left the first keeper's sealed gap shut and carried the finding back to Motet Tidewell on the high ledge: the keeping was left whole behind a deliberate seal, and the keeper walked out alive.",
-          "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did."
+          "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did.",
+          "[d11] Speaking through the thin place has a price the Halls know: the earlier door-keeper who voiced a winter's drowned lost her hearing for a loved name and the record of her stops without a word, so a voice put to use and put down is safe and one kept going empties the person."
         ],
         "links": [
-          "pell-anselm",
           "sol-tidewell-old-counts",
           "motet-tidewell-brine-stair",
           "wellspring-gate-yard",
           "aubade-rondel-ferryman",
           "wellspring",
           "ysenkar-vael",
-          "corvane-ledgerlow"
+          "corvane-ledgerlow",
+          "hall-keeper-wellspring-door"
         ],
         "aliases": [],
         "createdDay": 1,
         "entityId": "the-thin-door",
-        "updatedDay": 8,
+        "updatedDay": 11,
         "summary": "Sol Tidewell walked Maren down to Motet Tidewell at the Brine Stair, and Motet agreed to read the closed ring with Maren on the Tide Steps landing; Motet refuses to say what the hand that tied the rings did to the way in, or what would open it again. The hillside seam opens fully along the stone gap's wind to a smooth stone floor, and thirty paces in the light turns, falling from a blank wall. Inside, a held, made thing that Marrow says is ending is kept in a patience that is both held and holding; it wants to be asked what it wants and kept company, and Maren has chosen to stand at the sill and ask it daily rather than cross into the dark. Motet names Ysenkar as the one who tied the…",
         "summarisedAt": 8,
         "summaryDay": 8,
@@ -11923,18 +11923,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.795753176765817,
-    "risky": 0.6407889155795399,
-    "social": 34.43611417554098,
-    "cautious": 10.902291336250666,
-    "strategic": 4.163883433620941,
-    "generous": 15.127807785028343,
-    "craft": 1.5669728363422015,
-    "carousing": 0.023572508892608438,
-    "patient": 0.8876393561765508,
-    "devotion": 0.07233257164972108,
-    "amorous": 0.4474528666500556,
-    "physical": 0.07370134558303086
+    "cerebral": 19.32585934734667,
+    "risky": 0.6247691926900514,
+    "social": 35.57521132115245,
+    "cautious": 10.6297340528444,
+    "strategic": 4.059786347780418,
+    "generous": 15.749612590402634,
+    "craft": 1.5277985154336464,
+    "carousing": 0.022983196170293225,
+    "patient": 0.865448372272137,
+    "devotion": 0.07052425735847805,
+    "amorous": 0.43626654498380424,
+    "physical": 0.07185881194345509
   },
   "aptitudes": [
     "silver_tongue",
@@ -11945,7 +11945,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 236,
+  "actionCount": 237,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12230,8 +12230,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797574823190,
-  "rev": 1073,
+  "updatedAt": 1797574862732,
+  "rev": 1074,
   "corrections": [
     {
       "kind": "purse",
@@ -15800,6 +15800,19 @@
       "saw": [
         "hall-keeper-wellspring-door"
       ]
+    },
+    {
+      "id": "f224",
+      "text": "Ilsabet Quay told Maren that the Halls' door-keeper before her gave voice to the whole of a drowned ship's crew one winter at the Tide Steps, was hoarse till spring, and by autumn could not hear her husband's name without her knees failing; the ledger's line on her simply ends.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Ilsabet Marren Quay",
+      "to": "Maren Tollaway",
+      "at": "The Halls of Wellspring",
+      "saw": [
+        "hall-keeper-wellspring-door",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -16603,13 +16616,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T04:26:31.436Z",
+      "lastAt": "2026-12-18T06:21:02.432Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 3
+      "beats": 4
     }
   ],
-  "_sincePair": 43,
+  "_sincePair": 44,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16618,23 +16631,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I stay at the keeper's desk a moment longer. \"I've a horse, and nothing to eat on the road, and I spent my last scrip on her. Do the Halls keep food for somebody riding to the Grief House? Ten days' worth is all I'd want. I'm a threnodist. I could take the next voice in there, for as long as it takes to pack a bag.\"",
-      "summary": "At first light Maren asked the Halls' door-keeper for ten days' provisions and was given them for an hour of sitting with a grieving woman; the grey mare waits loaded at the pillar.",
-      "narration": "The keeper stops chalking and looks at you over the slate, then at Marrow on the saddle-horn, then back at you. \"Ten days,\" she says, as if weighing a sack. \"The Halls keep a larder for people who walk out on the Threnodists' business. It's meant for the dying and the carrying-away, but nobody's ever been turned off it for going to the Grief House.\" She sets down her chalk. \"I'm Ilsabet Quay. I keep the door and the larder both, and I'll not be paid in promises. A voice is a fair coin here.\"\n\nShe stands and leads you through the arcade to a low door behind the third pillar. Inside, shelves of dry-cured fish, hard biscuit and a sack of oats stand under a lamp nobody has put out. She packs ten days' worth into a canvas bag with quick hands, counting under her breath, and weights it by lifting it once. \"Oats for the mare, too. She'll want them on the strand.\" You carry the bag out and tie it behind the saddle while the keeper watches the arcade and nods once, satisfied.\n\nBack in the open, the single low note you heard earlier has broken into two, one rising and one holding, and a woman near the far wall has her hands pressed flat over her mouth. \"That's yours,\" Ilsabet says quietly. \"Sit with her until it's done. After that the road is yours.\"\n\n*✦ Ten Days' Provisions — added to your pack.*",
-      "degree": "success",
-      "at": "2026-12-17T08:24:14.948Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "hall-keeper-wellspring-door",
-          "name": "Ilsabet Marren Quay",
-          "said": "Ilsabet Quay",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I cross the arcade and sit down beside her, near enough to touch and not touching. \"I'm Maren. The next voice is mine, if you'll have it. May I listen to what's under yours?\" If she lets me, I use Under-Song, and I hold the low note with her until it's done.",
       "summary": "Maren sat with the grieving woman at the far wall of the Halls' arcade and held her low note with Under-Song, earning the ten days' provisions.",
@@ -16768,20 +16764,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 238,
-    "choices": 237,
-    "characterDeltas": 205,
-    "scene": 237,
-    "npcUpdates": 208,
-    "codexUpdates": 112,
+    "sceneSummary": 239,
+    "choices": 238,
+    "characterDeltas": 206,
+    "scene": 238,
+    "npcUpdates": 209,
+    "codexUpdates": 113,
     "placeUpdates": 53,
-    "timeOps": 209,
-    "sceneEnded": 212,
-    "questUpdates": 82,
+    "timeOps": 210,
+    "sceneEnded": 213,
+    "questUpdates": 83,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 186,
+    "factUpdates": 187,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -16790,21 +16786,21 @@
     "moveTo": 36,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 191,
+    "_tags": 192,
     "ledgerEvents": 7,
     "_beats": 20,
-    "_order": 187,
+    "_order": 188,
     "names": 147,
     "debtOps": 1,
     "threadOps": 40,
-    "_suggest": 31,
+    "_suggest": 32,
     "gambitApt": 2,
     "deeds": 4,
     "offer": 2,
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 238,
+  "_opTurns": 239,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -16919,8 +16915,8 @@
     "study": 76,
     "scout": 25,
     "travel": 57,
-    "help": 47,
-    "rapport": 32,
+    "help": 48,
+    "rapport": 33,
     "craft": 6,
     "plan": 20,
     "obey": 1,
@@ -16930,14 +16926,14 @@
     "heal": 2,
     "give": 10,
     "rescue": 2,
-    "investigate": 52,
+    "investigate": 53,
     "discipline": 2,
     "gamble": 2,
     "risky": 8,
     "analyze": 10,
     "sustain": 4,
     "endure": 3,
-    "comfort": 34,
+    "comfort": 35,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -17299,7 +17295,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 241,
+    "read": 242,
     "found": 2,
     "last": [
       {
@@ -17591,25 +17587,25 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 218,
-    "choices": 824,
-    "fitting": 543,
-    "hardestFits": 175,
-    "hard": 180,
-    "withCompany": 218,
+    "turns": 219,
+    "choices": 828,
+    "fitting": 545,
+    "hardestFits": 176,
+    "hard": 181,
+    "withCompany": 219,
     "theirs": 51,
     "reach": 6,
     "against": 7,
-    "craftOff": 11,
+    "craftOff": 12,
     "listsAgainst": 7
   },
   "_choiceLed": [
     "",
     "",
-    ""
+    "steady_soul"
   ],
   "lean": {
     "lead": "new",
@@ -19703,15 +19699,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 0,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Aubade",
-        "Motet"
-      ]
-    },
-    {
       "tagged": 3,
       "said": 3,
       "bad": 0
@@ -19996,6 +19983,14 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Ilsabet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -20032,10 +20027,10 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 23,
-        "costed": 23,
-        "plain": 191372,
-        "kept": 639840,
+        "turns": 24,
+        "costed": 24,
+        "plain": 195998,
+        "kept": 724928,
         "checked": 22,
         "read": 1330860,
         "midCosted": 17,
@@ -23041,7 +23036,7 @@
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ],
       "day": 11,
-      "beats": 5,
+      "beats": 6,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
@@ -23081,7 +23076,7 @@
   ],
   "_caseNo": 98,
   "_wordsTold": {
-    "tellings": 187,
+    "tellings": 188,
     "said": 10,
     "bare": 10,
     "words": {
@@ -23637,7 +23632,7 @@
     },
     "unasked": 3
   },
-  "syncedAt": 1797567941026,
+  "syncedAt": 1797574823190,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
@@ -23669,7 +23664,7 @@
         "n": 1
       }
     },
-    "n": 178,
+    "n": 179,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 183,
     "asked": 177,
@@ -24336,11 +24331,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -24436,6 +24426,14 @@
       "flag": 2,
       "odd": [
         "The Halls",
+        "Wellspring"
+      ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
         "Wellspring"
       ]
     }
@@ -24537,7 +24535,7 @@
       }
     }
   },
-  "_lastToldAt": 1797567991253,
+  "_lastToldAt": 1797574862281,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -24562,7 +24560,7 @@
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 3,
+    "beat": 4,
     "seen": {
       "arc:maren-tollaway_2_personal_arc": {
         "sig": "q1|1",
@@ -24631,7 +24629,7 @@
       }
     },
     "swirl": {
-      "n": 0,
+      "n": 1,
       "place": "gen-the-far-landing-of-the-chain-ferry",
       "with": "ilsabet marren quay"
     },
@@ -24660,12 +24658,23 @@
       {
         "at": 3,
         "w": "ordinary"
+      },
+      {
+        "at": 4,
+        "w": "ordinary"
       }
     ],
-    "moved": [
-      "moved: The Thin Door Answers"
-    ],
-    "at": "2026-12-18T04:26:31.664Z"
+    "moved": [],
+    "at": "2026-12-18T06:21:02.728Z",
+    "ledger": [
+      {
+        "at": 4,
+        "t": 1797574862727,
+        "goods": [
+          "Salt Fish and Bread"
+        ]
+      }
+    ]
   },
   "personalArcsPast": [
     {
@@ -24678,11 +24687,5 @@
   ],
   "aurasOff": {
     "marrow": true
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -2197,6 +2197,21 @@
         },
         "addedDay": 6,
         "locationId": "the_crossing"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_warpling_hare",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a warpling has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_warpling_hare",
+          "name": "a warpling"
+        },
+        "addedDay": 6,
+        "locationId": "the_crossing"
       }
     ],
     "turnsSinceOffer": 37,
@@ -9825,7 +9840,7 @@
       }
     },
     "fatesReadWorldDay": 171,
-    "updatesToldTo": "2.48.4",
+    "updatesToldTo": "2.48.5",
     "newsLog": [
       {
         "day": 4,
@@ -11876,6 +11891,14 @@
         "worldDay": 171,
         "text": "The game was updated to v2.48.4 — 4 new, 1 fixed.",
         "loggedAt": "2026-12-18T19:38:16.713Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.48.5",
+        "worldDay": 171,
+        "text": "The game was updated to v2.48.5 — 1 new.",
+        "loggedAt": "2026-12-18T19:48:43.983Z"
       }
     ],
     "seatsTaken": {
@@ -12404,7 +12427,287 @@
       "knows": []
     },
     "offstageDay": 170,
-    "offstageTook": []
+    "offstageTook": [],
+    "worldPowers": {
+      "power_gralloch_crown": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 23,
+        "grewDay": 170
+      },
+      "power_undercount": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_echo_bridge": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_ender_host": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_radiant_plateau": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_harmonic_heights": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_millbrook_council": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_glass_assembly": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 28,
+        "grewDay": 171
+      },
+      "power_grovehome_moot": {
+        "wins": 0,
+        "losses": 0,
+        "lost": {
+          "0": 40
+        },
+        "shrankDay": 171
+      },
+      "power_the_ceaseless": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 10,
+        "grewDay": 170,
+        "lost": {
+          "0": 22
+        },
+        "shrankDay": 171
+      },
+      "power_scaffold_court": {
+        "wins": 2,
+        "losses": 0
+      },
+      "power_pressureholt_schedule": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_cairnhold_wardens": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_the_scour": {
+        "wins": 0,
+        "losses": 1,
+        "lost": {
+          "0": 28
+        },
+        "shrankDay": 171
+      },
+      "power_grand_lattice": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hollow_court": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_seraphic_orders": {
+        "wins": 2,
+        "losses": 0,
+        "grownHeads": 44,
+        "grewDay": 171
+      },
+      "power_deepwood_moot": {
+        "wins": 0,
+        "losses": 0,
+        "lost": {
+          "0": 8
+        },
+        "shrankDay": 171
+      },
+      "power_switchback_tollmen": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_edge_riders": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_keelmouth_slip": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 9,
+        "grewDay": 171
+      },
+      "power_firstsight_barony": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_blaze_unshadowed": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_flesh_temple": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 18,
+        "grewDay": 171
+      },
+      "power_vacated_custody": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_long_choir": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 12,
+        "grewDay": 170
+      },
+      "power_harvest_hand": {
+        "wins": 2,
+        "losses": 0,
+        "grownHeads": 12,
+        "grewDay": 171
+      },
+      "power_the_scouring": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 16,
+        "grewDay": 170,
+        "lost": {
+          "0": 16
+        },
+        "shrankDay": 171
+      },
+      "power_harborward": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 14,
+        "grewDay": 171
+      },
+      "power_keepers_of_the_slow_hour": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_wayhouse_compact": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_bedrock_assize": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hand_of_the_open_figure": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_the_bloodless_hold": {
+        "wins": 1,
+        "losses": 0,
+        "grownHeads": 16,
+        "grewDay": 171
+      },
+      "power_keepers_of_the_told_ground": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 10,
+        "grewDay": 171
+      },
+      "power_halls_of_wellspring": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_court_of_the_turned_coat": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_council_of_mavens": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_stillhold_calm": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_the_ones_called": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 7,
+        "grewDay": 171
+      },
+      "power_table_of_kept_terms": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_anvilhall": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_long_delve": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_greyspire": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_deepmark": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_undermere": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_evenwood": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_silverbough": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_highmere": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_windspire": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_coral_court": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_saltmarch": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_greywater_kin": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_tidewrought": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_drowned_crown": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_leviathan_road": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_sunfold": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hanging_weather": {
+        "wins": 0,
+        "losses": 0
+      }
+    }
   },
   "domains": {
     "primary": "numinous",
@@ -14248,8 +14551,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797623317250,
-  "rev": 513,
+  "updatedAt": 1797623323998,
+  "rev": 515,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15131,7 +15434,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797623115385,
+  "syncedAt": 1797623317250,
   "corrections": [
     {
       "kind": "gender",

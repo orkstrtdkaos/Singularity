@@ -407,3 +407,20 @@ My lean: the first, with the second for backdrops, drawn by the graphics card. T
 
 **Where the scenes stand:** Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers have the fullest. Cogitants now with them. Blazeborn, Stillhold and the fifteen from prototype 9 have four or five kinds of thing each; eight of those gained a landmark this round. Still to come for each: a hidden or second side where the lore gives one, its own weather, and its named places.
 
+---
+
+## 21. Erik on prototype 13, and prototype 14 [A, 12-17]
+
+**[E] 12-17 20:33:** "i like the view change for show skills - let's do the same for show people... we'll look from the mythic level inward so the most important are in front. for the skills and people show we should flatten the base so it's easy to see everything. the crossing could use more locations showing where the named people who live there are. the rest of the poles away from the crossing should get turned off so we see the crossing things itself. search should show people autofilling too, and places. the cogitarium looks good. the lattice cities need their crystals and palaces. in seraphic orders, have the mists stay away for a while before drifting back in... like 10 seconds before slowly coming back if the cursor is gone. the somatics shouldn't have a weird eye as their main symbol, make it similar to the statue of david. several poles need full populating still. do a full bringing the poles up to where the most complete are."
+
+- **People only has its own camera:** from past the seat, looking back toward the Crossing, so the mystery, the Precursors and the mythic stand in front and the notables are far off.
+- **Flat ground** in the crafts-only and people-only views. The hills and descents come back with "everything".
+- **The Crossing by itself.** Stepping down to it dims every people's plate and puts the arcs away. All eleven of its written places stand in it. The twelve written people whose home is in the Crossing stand at their homes (four at the Coliseum, four in the Hundred Markets, one at the Quiet House, three in the city at large). Tap any of them. The card lists who lives there.
+- **Search offers people and places** as well as crafts and acts. Choosing a person goes to their plate and opens their card; a place goes to its plate, or to the Crossing.
+- **Lattice-Cities:** clusters of crystal down both sides that catch the light, and three palaces with spires and a dome.
+- **The Orders' mist** stays parted for ten seconds after the pointer leaves, then closes slowly.
+- **The Somatics' sign** is a standing marble youth on a plinth, weight on one leg. It is their seat's sign and stands on their standards; the eye is gone. Their crafts keep the other statue pieces.
+- **Every lighter plate gained:** its own weather (ash on the Palelands, petals in the Quickwood, sand falling for the Hourkeepers, dust on the Redline, sparks, glitter, wind), and the people's own sign on standards down both edges. The Stillhold gained its hall.
+
+**Honest state of "bring every pole up to the fullest":** not there. Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers and Cogitants are full. The other seventeen now each have four to six kinds of thing, a landmark, weather and standards. What the full ones have and these lack: a second or hidden side, people doing the people's particular work in several ways, and the plate's shape itself telling the story (the Orders' stair, the Wardens' descent). That is drawing work of the same size as the Cogitants' rebuild, for each. I'd take them three a round, in the order Erik names.
+

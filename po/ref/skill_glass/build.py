@@ -98,7 +98,7 @@ tids = {t["id"] for t in d["traditions"]}; folk = {}
 def person(x, trad, great):
     tier = x.get("tier") or "notable"
     return {"id": x["id"], "n": x.get("name"), "tier": tier, "k": RANK.get(tier, 0), "al": x.get("alignment") or "", "role": clean(x.get("role"))[:140], "kind": clean(x.get("people")),
-            "w": clean(x.get("signature") or x.get("placing") or ""), "wants": clean(x.get("wants"))[:260], "home": (locs.get(x.get("homeLocation")) or {}).get("name") or "",
+            "w": clean(x.get("signature") or x.get("placing") or ""), "wants": clean(x.get("wants"))[:260], "home": (locs.get(x.get("homeLocation")) or {}).get("name") or "", "homeId": x.get("homeLocation") or "",
             "rv": [pname[r] for r in (x.get("rivals") or []) if r in pname], "g": 1 if great else 0, "pc": 1 if x.get("people") == "precursor" and tier == "mythic" else 0, "arc": x.get("wantArcId") or (x.get("arcAffinity") or {}).get("arcId") or ""}
 for e in epics: folk.setdefault(e.get("tradition") if e.get("tradition") in tids else "crossing", []).append(person(e, e.get("tradition"), True))
 greatNames = {e["name"] for e in epics}
@@ -144,11 +144,13 @@ fv = json.load(open(os.path.join(root, "content/packs/core/rules/function_vocabu
 for fam, vs in (fv.get("families") or {}).items():
     for vb in (vs if isinstance(vs, list) else vs.get("verbs", [])): out["fam"][vb if isinstance(vb, str) else vb.get("verb")] = fam
 # the Crossing's own places, and the council that sits there
-cp = [{"id": l["id"], "n": l["name"], "say": first(l.get("descriptionSeed"))} for l in locs.values() if l.get("parentId") == "the_crossing" and not l["id"].startswith("gen-hub") and not l["id"].startswith("gen-north")]
+cp = [{"id": l["id"], "n": l["name"], "say": first(l.get("descriptionSeed"))} for l in locs.values() if l.get("parentId") == "the_crossing" or (l.get("parentId") and (locs.get(l["parentId"]) or {}).get("parentId") == "the_crossing")]
 pw = json.load(open(os.path.join(root, "content/packs/valley/powers.json"))); pw = pw.get("powers") if isinstance(pw, dict) else pw
 cm = next((x for x in pw if x.get("id") == "power_council_of_mavens"), None)
 if cm: cp.append({"id": "council", "n": cm["name"], "say": first(cm.get("plainly"))})
 out["crossing"]["places"] = cp
+cids = {x2["id"] for x2 in cp} | {"the_crossing"}
+out["crossing"]["residents"] = [[x["id"], x.get("homeLocation")] for x in (list(epics) + npcs) if x.get("homeLocation") in cids and x.get("name")]   # everyone written whose home is in the Crossing, whatever their people
 # what stands past the end of every plate is a mystery; the prototype is given nothing about any of them (it used to read which poles, and no longer does)
 for c in d["crafts"]:
     p = re.sub(r"\s+", " ", c.get("plainly") or "")

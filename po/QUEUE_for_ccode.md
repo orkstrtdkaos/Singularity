@@ -28,6 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q75 · 🆕 2026-12-18 · SPEC: PAID WORK COMES TO YOU, AND IT GETS PAID. `po/SPEC_ONE_LIST_20261215.md` §15 (playtest rows P193, P191)
+
+Told Erik: 2026-12-18 23:3x, in chat: that this is written up for you, what the saves show, and what comes first.
+Review: pending
+
+**Erik, 23:3x [E]:** "people need more opportunities to make money. everyone put how they do that in there character... so they should get approached with jobs so they get money and the game should remember to pay them for services rendered."
+
+**Measured [A]:** 14 of 18 characters say how they make a living. In 1,532 counted turns `jobOps` was sent 0 times and `exchangeOps` 12. Five sessions; (a), pay kept both ways, stands alone and closes P191. The pay in (f) is my number, for you to measure and Erik to turn.
+
+**Also ruled the same night, for P192 (hired horses):** two can ride double, at half the speed; a bill paid up to the horse's worth makes her yours; lost or killed, the rest of her worth is owed at once.
+
 ### Q74 · 🔎 2026-12-18 · A FINDING WITH ERIK'S WORD ON IT: DRIVEN BACK WHEN NOBODY ATTACKED. `po/REVIEW_aevi_fights_as_built_20261218.md` §15
 
 Told Erik: 2026-12-18 23:0x, in chat: that the game drives a side back on margin alone, whatever was declared, and that this is with you.

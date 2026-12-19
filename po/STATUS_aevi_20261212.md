@@ -343,7 +343,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 - ~~**Main has been red since 00:21 (P168).**~~ ✅ Fixed by CCode (2.40.15); PR #56 merged, S71.
 - ✅ **The grey mare on Maren's road, and the ghost landing (S70, S71, S76): Erik, 12-18 22:53, yes to both; done (save rev 1214).** His rule for every hire is P192, below in B; new places the story names, P173.
-- **U72 (12-18): two ends of a hired horse.** When the running bill reaches what the horse is worth, is she yours once it's paid? And if she's lost or killed, is her worth owed at once? I'd say yes to both.
+- ✅ **U72: two ends of a hired horse. Erik, 12-18 23:3x: yes to both** (a bill paid up to her worth makes her yours; lost or killed, the rest of her worth is owed at once). In P192.
 - **The words of the six shapes (S72, F429), only if you want them different.** New players were reading our notes; I wrote twelve plain lines (`class_archetypes.json`), live with PR #57.
 - **U71 (S71): what should Marrow's aura cost?** *(S72: I stilled it, and lost nothing. The line says −10, but odds stop at 95, so it really costs her best crafts 1 to 6.)* It helps none of Maren's crafts and takes 10 from fourteen, and one tap stills it, so nobody would leave it on. I'd have a companion that close give something back at its last bond stages, on the crafts about endings.
 - **U70 (Session 70): how dim is dim?** The purse's empty rows ("Marks 0") are 2.6:1 and hard to read. You asked for them dim, never missing. I'd use the same grey as the word "none" beside them.
@@ -394,7 +394,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### B. Ready for CCode (no decision needed)
 
 **From Session 76 (2.50.1, Maren); details in the log, row P191. The order is still P182, P175, P187, P189, then P191 and P156; P186 is one character and fires on every turn of hers.**
-- **P192 (Erik's ruling, 12-18 22:53; journeys and money):** a hired horse is a horse you have, with a promise: handed in at the destination, brought back, or kept on a bill that stops at what she's worth. One rider to a horse. Build (a) to (f); U72 is the only open part.
+- **P193 / Q75 (Erik's ruling, 12-18 23:3x; money):** people bring paid work to fit what each character does for a living, and the engine remembers to pay. Spec: one list §15. **Session (a), pay kept both ways, first: it closes P191 too.**
+- **P192 (Erik's rulings, 12-18 22:53 and 23:3x; journeys and money):** a hired horse is a horse you have, with a promise: handed in at the destination, brought back, or kept on a bill until she's paid for and yours. Two can ride double, at half the speed. Nothing open.
 - **P173, the other half (Erik, same message):** "a new place should be made by the game": once, where the story has it.
 - **P191 / F447 (P2; money):** a hire paid for on Day 10 was billed again on Day 13. The record keeps the price and not the payment.
 - **P156 / F448 (P2; roads):** nineteen days, four weeks and two days to the same house, in half an hour.

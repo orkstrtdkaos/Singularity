@@ -624,3 +624,58 @@ The whole plan is in `po/PLAN_ccode_picture_list.md`. Session (a) is built and d
 - **Done when:** a dragon met in two forms shows both stacks in the People list. A favourite marked in Maren's game appears, second in the stack, in Silas's. A viewer at a milder rating never sees a picture above it.
 - **✅ CCODE-1153, v2.49.8 · ⬜ not yet seen live.** All three hold in §788, and the first and third were seen in a local copy of the game. The two dragons need their looks (`shapeLook`, Aevi's), and a Needling's mask is left: both in `po/REPLY_ccode_evening_20261218.md`.
 
+## 15 · Paid work: people come to you for what you do, and you get paid (Erik 2026-12-18 23:3x)
+
+> *"people need more opportunities to make money. everyone put how they do that in there character... so they should get approached with jobs so they get money and the game should remember to pay them for services rendered."*
+
+**What's there today [A], measured on the saves at `b4a9d7dd9`:**
+
+| | |
+|---|---|
+| Characters who wrote how they make a living (`bio.livelihood`) | **14 of 18** |
+| Characters with any job on their board | **1 of 18** (Silas) |
+| Times the storyteller offered a job (`jobOps`), in 1,532 counted turns | **0** |
+| Times any money moved by `exchangeOps`, in the same turns | **12**, ten of them in Aevi's games |
+| Characters with less than one unit of money to their name | **7 of 18** |
+
+The answer is asked for and shown to the storyteller. Rule 12 even says the livelihood "earns them recognition or work" (`engine/gm.js` ~35). Nothing checks that it ever does. Splarf mends pumps and harnesses for farmers, and no money has moved in his game in 122 turns. Four things are missing:
+1. **Nobody brings work.** It waits on the storyteller thinking of it, among everything else it's told.
+2. **A job is something you send people to do.** `jobs.js` picks a team, sends them away and rolls when they're back. Somebody on their own, whose living is the work, has no way to take one and do it in the scene.
+3. **A price agreed isn't kept.** Nothing on record says who will pay you, what for, or when. `debtOps` only runs one way: what the character owes. The net for told money (`moneyTold`, `engine/telling.js`) wakes when a telling puts coins in your hand. Work done and never paid looks like nothing at all.
+4. **Nor is a price paid.** The other half of the same hole: Maren paid for her horse and was billed again (P191).
+
+### What to build
+
+**(a) A trade, read once.** From `bio.livelihood`, the background and the crafts they hold: what they do for pay, in a few words; which crafts it uses; who needs it; small, ordinary and large pieces of it. One small call when a character is made, and once for each who exists. A blank answer (Maren, Silas, Cellaceron) is filled from the background and shown to the player to change. ⛑ **Some don't take money, and said so:** Chernak is left a meal, and Aelyn's people have no coin. They are approached just the same and paid in kind: a bed, food, a favour owed, a thing made.
+
+**(b) Somebody comes to them.** A real person with a real need, in a town or on a road: the farmer with the seized pump, the widow whose ledger doesn't add up. Through §12's doors, never a board for everyone, and by the person's own mind where they have one.
+- **When:** in a settled place, about once a day of theirs, and sooner when the purse is low. Not in a fight, a chase or the turn of a story. One open approach at a time. If they say no, it isn't asked again.
+- **Who and what:** fitted to the trade first, then to a craft they're good at. The size goes by their level.
+- **Word gets round.** A job done well brings the next person, who names the last one. A name in the trade is worth more than a price list.
+- **The price is said when they ask,** in the money of the place, before the player answers.
+
+**(c) The work can be done in person.** "I'll do it" beside the Jobs tab's "send somebody". It plays out in the scene on their own crafts and dice, over one to a few turns, and a craft used counts as practice. It's smaller than a quest: no stages, no three endings.
+
+**(d) The terms are on record, and the engine pays.** Who pays, for what, how much, and when (on the spot, on delivery, by the week).
+- The storyteller says only that the work is **done**, half done or spoiled. The engine pays from the terms, once, and the telling is given the sum.
+- What isn't paid there and then is **owed to you**, with who and since when, on the sheet beside what you owe. They can pay late, short, or not at all, and that's a story; they can't be forgotten.
+- Both directions write to the record: "paid Hesper 13 scrip, day 10, the mare's hire" (P191) and "Hesper paid you 6, day 14, for the road map".
+
+**(e) Services rendered with no price named.** When they do a piece of their trade for somebody (heal, mend, guard, carry, read a ledger) and nothing was said of money, the storyteller is asked once, next beat: were they paid, thanked, or is it owed? The character can wave it away, and that's remembered as a kindness. Nothing is charged to somebody who has nothing.
+
+**(f) Enough to live on.** A hand's wage is 3 crystal for three days (`wagePerHand`), and a horse for ten days is 4.5 (`hire`). So an ordinary day at an ordinary trade should pay about **2 crystal, or its worth in the place's money**: two days' work hires a horse for a short road, and a craftsman earns more than a hand. It rises with level and with the rank of the craft used. `rules.work.perDay` and its rise are dials, for Erik to turn after CCode measures them.
+
+### Sessions, one goal each
+
+| | Goal | Done when |
+|---|---|---|
+| (a) | **Pay is kept, both ways.** Terms on record, "owed to you", the engine pays on done; what was paid is a fact on the person (P191). | Maren draws Hesper the road for 6 scrip: the purse rises by 6, once, on the turn it's finished, and three days later Hesper is told as having paid. Left unpaid, it shows as owed and the storyteller is told. |
+| (b) | **A trade for everybody,** shown on the sheet and changeable. | All 18 have one that fits what they wrote. Chernak's and Aelyn's say what they take instead of coin. |
+| (c) | **Somebody comes.** The approach, its timing, one at a time, fitted to the trade. | Splarf, three days in a valley town in the simulator: at least two people bring mending, each a different person with a different need, none in the middle of a fight. |
+| (d) | **Do it yourself,** beside sending somebody. | Splarf takes one, mends it in two turns on his own craft, is paid what was said, and a later visitor names the job. |
+| (e) | **Work with no price named,** asked about once. | A wound mended for a stranger ends as paid, owed or given, never as nothing. |
+
+**Rollback:** `rules.work.approach` = `off` | `live`; (a) stands either way.
+
+**Watch for:** an approach is a person, so it goes by the rating and the young player's mark like any other. And this must not become a chore list. If a player turns down three running, leave it to once in several days until their purse is low.
+

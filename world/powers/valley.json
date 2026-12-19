@@ -7,9 +7,22 @@
         "power_radiant_plateau": "courting",
         "power_harmonic_heights": "courting"
       },
-      "plan": [],
+      "plan": [
+        {
+          "do": "Test the river at dawn and log its clearing against the upstream works.",
+          "verb": "patrol"
+        },
+        {
+          "do": "Post the unchanged toll and open the bridge to every traveler.",
+          "verb": "toll"
+        },
+        {
+          "do": "Hold the crossing against either city if they press for it.",
+          "verb": "protect"
+        }
+      ],
       "step": 0,
-      "aim": null,
+      "aim": "Learn what lies under the upstream works that cleaned the river, and hold the bridge open and fair.",
       "jolts": [],
       "gatherings": [
         {
@@ -38,18 +51,41 @@
           "leftOff": []
         }
       ],
-      "claim": {
-        "by": "char-mrum8y4d",
-        "at": "2026-12-19T14:58:48.644Z"
+      "why": "The river ran bad, then clean faster than any rewriting could explain; Brannoch distrusts quiet and wants the source understood before the next tremor.",
+      "arc": "arc_what_wakes_beneath",
+      "wantsFromYouNow": "The posted toll, and whatever you know about what lies under the works upstream.",
+      "hosting": "a court day",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-19T14:58:52.009Z",
+        "day": 172,
+        "by": "char-mrum8y4d"
       }
     },
     "power_radiant_plateau": {
       "stances": {
         "power_harmonic_heights": "enemy"
       },
-      "plan": [],
+      "plan": [
+        {
+          "do": "Survey the Echo River Crossing households and log who draws from the purification works.",
+          "verb": "inform"
+        },
+        {
+          "do": "Buy the Low Lamp Inn's debts through the counting-house to tighten hold on the valley.",
+          "verb": "tax"
+        },
+        {
+          "do": "Station patrols at the river works and the Crossing feast grounds.",
+          "verb": "patrol"
+        },
+        {
+          "do": "Extend the secondary purification system to Kestrel's Roost and Millbrook.",
+          "verb": "expand"
+        }
+      ],
       "step": 0,
-      "aim": null,
+      "aim": "Quietly secure the Echo River valley's water and its households under Plateau control before the precursor rumours spread.",
       "jolts": [],
       "gatherings": [
         {
@@ -79,9 +115,15 @@
           ]
         }
       ],
-      "claim": {
-        "by": "char-mrum8y4d",
-        "at": "2026-12-19T14:58:48.644Z"
+      "why": "The Echo ran clean after Cellaceron's rewrite, but the valley is unsettled; the Council wants the water and the people tied to it under its own protection.",
+      "arc": "arc_what_wakes_beneath",
+      "wantsFromYouNow": "Your discretion about what you saw at the river, and help keeping Millbrook and the Crossing calm before the feasts.",
+      "hosting": "a feast",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-19T14:58:54.587Z",
+        "day": 172,
+        "by": "char-mrum8y4d"
       }
     },
     "power_harmonic_heights": {
@@ -1536,5 +1578,5 @@
       "jolts": []
     }
   },
-  "lastTick": "2026-12-19T14:58:48.644Z"
+  "lastTick": "2026-12-19T14:58:54.742Z"
 }

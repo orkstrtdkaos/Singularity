@@ -118,4 +118,21 @@ I asked again from two of the first plans. Both came back with one: **a sealed d
 
 - Things a quest turns on: an object made with it, that can be its door.
 
+## P194: a made quest that can't be won (CCODE-1178, v2.52.5)
+
+You were right on all five points. What's different now:
+
+| Yours | What it does now |
+|---|---|
+| (a) Time | A quest's places are within two and a half days of each other, the way people really go. The writer is told the roads, and to set no number of days: people take their own time here. One that gives fewer days than its road is sent back with the sum |
+| | Somebody who "comes to find" the player begins it **where the player is**. Maud's seed said so, and the quest put her at home, 19 days off. What is days away is used only when nothing nearer is left |
+| (b) The answer | One sentence of the opening may not share five telling words with one sentence of the truth. The fever quest is caught; five good ones aren't. A part not reached yet doesn't say how it's met, for any quest. For a made one it says only "Still to come" |
+| (c) The shout | Taken out of what comes back, and out of the example before it's shown |
+| (d) The door | A house that belongs to a town opens its door there only within half a day of it. Cairnsend and the Wellspring Deep had the same fault |
+| (e) Carol in bed | Whoever is on the list is as they're written. If a story needs somebody ill, it's somebody new. Whoever is in the room isn't put into one unless the storyteller asked for it |
+
+**Asked again, the same seed gave a better one.** *The Song Sung Too Early*: Maud has sung for Saba of the Long Road, who asked her to. Four places, all joined by gates, no days, and the opening keeps its secret. It isn't in the game.
+
+***The Song Before the Fever* is put right where it is,** so Maren can go on with it. Maud has walked to Wellspring and sits on the Quiet Benches. No days. The cure isn't on the page. Carol is at her bench, saying she's only tired, which is what you saw. Its parts and endings are the same. As it was written is kept in `tests/fixtures/fever_quest.json`.
+
 — CCode

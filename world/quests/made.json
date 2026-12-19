@@ -14,9 +14,8 @@
           "bargainers",
           "mason"
         ],
-        "locationId": "the_grief_house",
+        "locationId": "wellspring",
         "calledHere": [
-          "Grief House keeping",
           "the Quiet Benches"
         ],
         "knownBy": [
@@ -25,31 +24,31 @@
             "why": "She keeps the record of every sung death in the Halls and will tell a stranger which songs came true and how, because she believes no grief should go…"
           }
         ],
-        "premise": "Maud of Grief House has sung the death of Carol Lyall, a bonesetter of the fishers' quarter, and the song only comes to those who will die within the week. The Halls of Wellspring have read the song as the cause of the fever and are marching thirty-eight strong from the city to silence the keener before her song can be made true. Maud cannot stop singing and cannot stop herself from being heard, and she has asked for one thing: to sing once for someone who lives through it. Carol's fever is a marsh-chill that could be broken with bark and cold water, but nobody has named it, because the Halls have only looked at the song.",
-        "stakes": "THE NUMBER IS REAL. Carol has about five days of fever left, and the Halls are two days from Grief House. The Halls' tide-watch will be at Grief House on the third morning and will take Maud the same day. If nobody names the fever and brings the bark to the bonesetter's bed, Carol dies on the sixth day with her song already sung, and the court day in six days will be a trial of the song rather than of the sickness.",
+        "premise": "Maud of Grief House sings for people before they die. She can't help it, and she has never been wrong. Now she has begun to sing for Carol Lyall, a bonesetter in the fishers' quarter, and she has walked all the way to Wellspring to find somebody who knows her, because for once she wants to be wrong. The Halls have heard of it. They say the song is what does the killing, and they mean to take Maud for it. In all of that, nobody has asked Carol how she is.",
+        "stakes": "If nobody looks past the song, the Halls take Maud up the steps for it, and whatever is wrong with Carol goes on being nobody's business but the song's. Carol won't be the one to say so. She says she is only tired.",
         "truth": "Maud's songs have only ever come true for those who have already stopped fighting. Carol's fever is curable: it is a river-chill the fishers call the shiver, broken by willow bark steeped in sea-cold water and by keeping the sufferer's skin cool. Carol has been sitting up with it herself and has not told anyone how bad it is, because she believes she is simply tired. Maud heard the death in the song because Carol had already decided, in her head, that she would not get up again.",
         "stages": [
           {
             "id": "s1",
-            "locationId": "the_grief_house",
-            "site": "the inward-facing bench nearest the lamp",
-            "there": "Maud of Grief House, singing, and the sung-names slate in her lap.",
+            "locationId": "wellspring",
+            "site": "the Quiet Benches, by the fishers' channel",
+            "there": "Maud of Grief House, a long way from home and singing under her breath, with a slate of names in her lap.",
             "title": "The sung name",
-            "objective": "Sit on the inward-facing bench and ask Maud whose death she is singing, and when she sang it, until she stops long enough to tell you.",
-            "condition": "Maud must be asked the question directly. She will sing the whole verse before she answers, and she will not answer if you interrupt her.",
+            "objective": "Sit down by Maud on the Quiet Benches, and ask her whose death she is singing and when it began.",
+            "condition": "She will sing the whole verse before she answers. Interrupt her and she begins it again.",
             "change": "You know the name Carol Lyall and the day the song was first sung. You also know that Maud has never sung a death that did not already have its owner's silence behind it.",
-            "imagePrompt": "The sung name. Maud of Grief House, singing, and the sung-names slate in her lap. the inward-facing bench nearest the lamp"
+            "imagePrompt": "The sung name. Maud of Grief House, a long way from home and singing under her breath, a slate of names in her lap. A bench by a channel in a tidal city"
           },
           {
             "id": "s2",
             "locationId": "wellspring",
             "site": "the bonesetter's back room above the net-lofts, where the bed is kept near the window",
-            "there": "Carol Lyall in a bed too big for her, and Jory the net-mender who has been bringing her water.",
-            "title": "What the shiver looks like",
-            "objective": "Go to the bonesetter's house on the fishers' side of the channel and ask Carol, or whoever sits with her, what her body has been doing for the past nine days.",
-            "condition": "Carol is conscious only in the mornings and will not talk about herself. Her neighbour, a net-mender called Jory, will tell you about the shaking and the sweats if you ask him properly and do not say the word fever until he does.",
+            "there": "Carol Lyall at her bench, working, and Jory the net-mender, who keeps finding reasons to look in.",
+            "title": "How she has really been",
+            "objective": "Find Carol in the fishers' quarter, and find out from her, or from whoever sees her every day, how she has really been.",
+            "condition": "Carol says she is only tired. Jory has seen more than she knows, and will say so if he is asked kindly and out of her hearing.",
             "change": "You have the symptoms in plain words: shaking at night, cold sweats, joints aching as if from bad weather, and gums going grey. The word the fishers use for it is the shiver.",
-            "imagePrompt": "What the shiver looks like. Carol Lyall in a bed too big for her, and Jory the net-mender who has been bringing her water. the bonesetter's back room above the net-lofts, where the bed is kept near the window"
+            "imagePrompt": "How she has really been. A bonesetter working at her bench by a window, and a net-mender in the doorway with an excuse in his hands. The fishers' quarter"
           },
           {
             "id": "s3",
@@ -66,18 +65,18 @@
             "id": "s4",
             "locationId": "wellspring_gate_yard",
             "site": "the wet stone before the gate arch, where the march must pass",
-            "there": "Miren Brightwell at the head of thirty-eight hall-keepers, keeners and tide-watch, and the Archive's record open on a board.",
+            "there": "Miren Brightwell at the head of thirty-eight hall-keepers, keeners and tide-watch, come for Maud.",
             "title": "Thirty-eight on the steps",
-            "objective": "Stand in the path of the Halls' march as it arrives at the gate, show Miren the slate and the bark, and tell her what the shiver is.",
+            "objective": "Stand in the Halls' way at the gate, and show Miren what you have found and what it is called.",
             "condition": "Miren will not stop for a song. She will stop for a cause she can write in the record, and the Weeping Archive's marks on the slate are the only evidence the Halls already trust.",
-            "change": "The Halls have a second name in their record beside Carol Lyall: a fever that was treated. The march is halted at the gate for one day, and Miren has sent a rider to Grief House to ask whether the song can be unsung.",
+            "change": "The Halls have a second name in their record beside Carol Lyall's: a sickness that was treated. They stop at the gate, and Miren asks Maud whether a song can be unsung.",
             "imagePrompt": "Thirty-eight on the steps. Miren Brightwell at the head of thirty-eight hall-keepers, keeners and tide-watch, and the Archive's record open on a board. the wet stone before the gate arch, where the march must pass"
           }
         ],
         "routes": [
-          "Carry the slate and the bark to Miren yourself: you can show the record and win her a day, but she will want Maud brought in for breaking the peace, and you will have to promise her Maud will go quietly.",
-          "Sit with Carol through the nights and let Ferris and Jory carry the word to the Halls: you keep the bark going and Carol's fever breaks, but you are not on the steps when the march arrives, and Miren decides on her own terms.",
-          "Sing the verse back to Maud, the one she cannot finish, and hope her song changes Carol's death: Maud may stop singing and go quiet for good, which gives the Halls nothing to act on, but the cost is that Maud stops being a keener at all and the grief of the sung dead has no one to speak for them."
+          "Carry what you find to Miren yourself. She will listen to a record, but she will want Maud brought in for breaking the peace, and you will have to promise that Maud goes quietly.",
+          "Stay by Carol, and let Ferris and Jory carry word to the Halls. She has somebody with her, and you aren't there when Miren decides.",
+          "Sing the verse back to Maud, the one she can't finish. She may stop for good, and then the Halls have nothing to act on, and the dead have nobody to sing for them."
         ],
         "outcomes": [
           {
@@ -311,7 +310,12 @@
         "name": "Maren Tollaway"
       },
       "day": 172,
-      "at": "2026-12-19T10:22:38.995Z"
+      "at": "2026-12-19T10:22:38.995Z",
+      "putRight": {
+        "by": "CCode",
+        "at": "2026-12-19",
+        "why": "Aevi's P194: it gave five days and a six-day road, told the cure before it was found, and said Carol was in bed"
+      }
     }
   },
   "lastTick": "2026-12-19T10:22:38.995Z"

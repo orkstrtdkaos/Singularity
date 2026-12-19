@@ -12,6 +12,7 @@
 
 import { isRealQuest, slugify } from "./quests.js";
 import { namesMatch, smartClamp } from "./namematch.js";
+import { walkingDays } from "./worldmap.js";
 
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
@@ -21,7 +22,10 @@ export const DOORS = Object.freeze({ told: 2, wait: 6, rest: 5, cold: -3 });
 export const doorsOn = (rules = {}) => String(rules?.quests?.doors || "live") !== "off";
 
 /** Is this the same place, or the place it stands in, or one that stands in it? Cairngate is Cairnhold's; the next town over is not. Pure. */
-export function samePlace(a, b, locations = {}) { if (!a || !b) return false; if (a === b) return true; return locations[a]?.parentId === b || locations[b]?.parentId === a; }
+export function samePlace(a, b, locations = {}) {
+  if (!a || !b) return false; if (a === b) return true; if (locations[a]?.parentId !== b && locations[b]?.parentId !== a) return false;
+  const d = walkingDays(locations[a], locations[b]); return d == null || d <= 0.5;   // ⛔ CCODE-1178 (Aevi's P194): Grief House belongs to Wellspring and is nineteen days from it, and its door stood open in the town
+}
 /** Where a quest starts, and where it stands. */
 export const placesOf = (def) => [...new Set([def?.stages?.[0]?.locationId, def?.locationId, ...arr(def?.postedAt).map(p => p?.at || p)].filter(Boolean))];
 /** ⛔ EVERY DOOR A QUEST HAS: `[{ kind: "self" | "person" | "place" | "thing", id, name?, how? }]`. A quest with none can't be reached by anybody, and the suite refuses it. Pure. */

@@ -23,7 +23,7 @@ export const MADE_FILE = "world/quests/made.json";
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
 const said = (v, most = 400) => smartClamp(String(v ?? "").replace(/[⛔⚠️⛑⚑✅]/g, "").replace(/\s+/g, " ").trim(), most);
-export const MAKE = Object.freeze({ newPeople: 2, near: 4, least: 6, far: 30, active: 2, beats: 30, days: 1, openMine: 2, alike: 0.38 });
+export const MAKE = Object.freeze({ apart: 2.5, newPeople: 2, near: 4, least: 6, far: 30, active: 2, beats: 30, days: 1, openMine: 2, alike: 0.38 });
 /** `rules.create.door`: "off" makes nothing new this way. */
 export const creating = (rules = {}) => String(rules?.create?.door || "live") === "live";
 
@@ -73,8 +73,14 @@ export function spokenFor(quests = [], npcs = {}) {
   for (const n of Object.values(npcs)) { const own = String(n?.name || "").split(",")[0].trim(); if (n?.id && own.length > 4 && (all.includes(own) || (own.split(" ").length === 2 && all.includes(own.split(" ")[0]) && own.split(" ")[0].length > 4 && !/^(?:The|Elder|Warden|Keeper|Brother|Sister|Master|Mother|Father)$/.test(own.split(" ")[0])))) out.add(n.id); }
   return out;
 }
-/** Which seed: one of the few nearest, by a roll that is handed in, and somebody's before a place's when both are as near. Pure. */
-export function pickSeed(seeds = [], rng = Math.random) { const first = seeds.slice(0, 8); return first.length ? first[Math.floor(rng() * first.length) % first.length] : null; }
+/** Does the seed say that they come to whoever it is for? ("She comes to find them, begging them to prove her wrong.") Pure. */
+export const comesToYou = (text) => /\b(?:she|he|they|it) (?:comes?|has come|have come|walks?|rides?) (?:to (?:find|see|ask|you|them|the player)|looking|for (?:you|them))/i.test(String(text || ""));
+/** Which seed: one of the few nearest, by a roll that is handed in, and somebody's before a place's when both are as near. ⛔ CCODE-1178 (Aevi's P194): what is days away is only for when nothing nearer is left, unless they come to you; and then it begins
+ *  where you are (`here`), not at the far end of the road they walked. Pure. */
+export function pickSeed(seeds = [], rng = Math.random, here = null) {
+  const by = arr(seeds).map(s => (here && s.kind === "person" && s.days > 0.5 && comesToYou(s.text) ? { ...s, home: s.at, at: here, days: 0, comes: true } : s)), close = by.filter(s => s.days <= MAKE.near), first = (close.length ? close : by).sort((a, b) => a.days - b.days).slice(0, 8);
+  return first.length ? first[Math.floor(rng() * first.length) % first.length] : null;
+}
 
 /* ═════ THE PLAN ═════ */
 const own = (n) => n?.pronouns || ({ female: "she/her", male: "he/him" })[n?.sex] || "";
@@ -83,16 +89,18 @@ const who = (n) => `${n.id}: ${n.name}${own(n) ? ` (${own(n)})` : ""}${n.role ? 
 export function planAsk(need, { people = [], places = [], far = {}, library = [], peoples = [], feed = [], again = null } = {}) {
   return { system: `You plan a quest for a shared fantasy world of many players. You don't write it yet. You decide what it is, and who and what it takes.
 A quest is not an errand: if nobody does it, somebody pays. It has something true underneath that the player is there to work out, and no ending that costs nobody anything.
-USE WHO IS ALREADY THERE. Every part somebody plays goes to a person on the list if one of them could play it. Make somebody new only when nobody fits, two at most, and call them by their part everywhere. Places are only ever ones on the list.
+USE WHO IS ALREADY THERE. Every part somebody plays goes to a person on the list if one of them could play it. Make somebody new only when nobody fits, two at most, and call them by their part everywhere. Whoever is on the list is as they are written there: if the story needs somebody ill, hurt, missing or dead, and their line doesn't say so, that is somebody new. Places are only ever ones on the list, and within a day or two of each other.
 Reply with ONLY JSON: {"shape":"one of the shapes","name":"a short title, three to six words","heart":"one sentence: what is wrong, and for whom","truth":"what is really going on, which nobody says at the start","pays":"who pays if nobody acts, and how","giver":"the id of the person who would ask, from the list","parts":[{"as":"the part they play (the one who took it; the witness)","id":"an id from the list, or null when they are new","brief":"only when new: who they are, what they want, a grown person, in two sentences, and no name (they are named when they are made)","at":"a place id"}],"places":["two to four place ids, in the order the story goes"],"ends":["two or three ways it can end, and who is worse off in each"]}
 ${FOR_ALL}`,
-    user: [`WHAT IT GROWS FROM: ${need.name ? `${need.name}${need.kind === "place" ? " (a place)" : ""}: ` : ""}"${said(need.text, 500)}"`, library.length ? `SHAPES:\n${library.map(s => `- ${s.id}: ${s.what}`).join("\n")}` : "", people.length ? `PEOPLE ALREADY THERE (by id):\n${people.slice(0, 24).map(who).map(x => `- ${x}`).join("\n")}` : "", places.length ? `PLACES (by id, the nearest first):\n${places.slice(0, 12).map(l => `- ${l.id}: ${l.name}${far[l.id] >= 0.5 ? ` (${Math.round(far[l.id])} ${Math.round(far[l.id]) === 1 ? "day" : "days"} away)` : ""}. ${said(l.appearance || l.descriptionSeed, 130)}`).join("\n")}` : "", peoples.length ? `PEOPLES HEREABOUTS: ${peoples.join(", ")}` : "", feed.length ? `TRUE IN THE WORLD NOW (nothing in it may say otherwise):\n${feed.map(x => `- ${x}`).join("\n")}` : "", again ? `⛔ YOUR LAST TRY WAS SENT BACK: ${again}` : ""].filter(Boolean).join("\n\n") };
+    user: [`WHAT IT GROWS FROM: ${need.name ? `${need.name}${need.kind === "place" ? " (a place)" : ""}: ` : ""}"${said(need.text, 500)}"${need.comes ? ` ${need.name} has come all the way to ${places.find(p => p.id === need.at)?.name || need.at} for it, and the story begins there.` : ""}`, library.length ? `SHAPES:\n${library.map(s => `- ${s.id}: ${s.what}`).join("\n")}` : "", people.length ? `PEOPLE ALREADY THERE (by id):\n${people.slice(0, 24).map(who).map(x => `- ${x}`).join("\n")}` : "", places.length ? `PLACES (by id, the nearest first):\n${places.slice(0, 12).map(l => `- ${l.id}: ${l.name}${far[l.id] >= 0.5 ? ` (${Math.round(far[l.id])} ${Math.round(far[l.id]) === 1 ? "day" : "days"} away)` : ""}. ${said(l.appearance || l.descriptionSeed, 130)}`).join("\n")}` : "", peoples.length ? `PEOPLES HEREABOUTS: ${peoples.join(", ")}` : "", feed.length ? `TRUE IN THE WORLD NOW (nothing in it may say otherwise):\n${feed.map(x => `- ${x}`).join("\n")}` : "", again ? `⛔ YOUR LAST TRY WAS SENT BACK: ${again}` : ""].filter(Boolean).join("\n\n") };
 }
 const words = (t) => new Set(String(t || "").toLowerCase().replace(/[^\p{L}]+/gu, " ").split(" ").filter(w => w.length > 4));
 /** ⛔ THE PLAN, CHECKED: every id is real; nobody new is made where somebody there already does that work; nobody is a child; the places are ones that are there. What can be put right is. Pure → `{ ok, plan, faults }`. */
-export function checkPlan(raw, { people = [], places = [], library = [], need = {} } = {}) {
+export function checkPlan(raw, { people = [], places = [], library = [], need = {}, between = null } = {}) {
   const faults = [], P = new Map(people.map(p => [p.id, p])), L = new Map(places.map(p => [p.id, p])); if (!raw || typeof raw !== "object") return { ok: false, plan: null, faults: ["no plan came back"] };
-  const shape = library.find(s => s.id === String(raw.shape || "").toLowerCase()) || library[0] || null, at = arr(raw.places).filter(id => L.has(id)).slice(0, 4), first = need.at && L.has(need.at) ? need.at : at[0] || places[0]?.id || null;
+  const shape = library.find(s => s.id === String(raw.shape || "").toLowerCase()) || library[0] || null, said4 = arr(raw.places).filter(id => L.has(id)).slice(0, 4), first = need.at && L.has(need.at) ? need.at : said4[0] || places[0]?.id || null;
+  // ⛔ CCODE-1178 (Aevi's P194): the first quest this made had its first part nineteen days from its second, and five days to do it in. Its places are ones that can be walked between while it is going on
+  const apart = (id) => (id === first || typeof between !== "function" ? 0 : between(first, id)), at = said4.filter(id => { const d = apart(id); return d == null || d <= MAKE.apart; });
   const giver = P.has(raw.giver) ? raw.giver : need.kind === "person" && P.has(need.id) ? need.id : null; let fresh = 0; const used = new Set([giver]), parts = [];
   for (const p of arr(raw.parts).slice(0, 6)) {
     if (p.id && P.has(p.id)) { if (!used.has(p.id)) { used.add(p.id); parts.push({ as: said(p.as, 90), id: p.id, name: P.get(p.id).name }); } continue; }
@@ -106,9 +114,9 @@ export function checkPlan(raw, { people = [], places = [], library = [], need = 
 
 /* ═════ THE QUEST KEEPER WRITES IT ═════ */
 const LASTS = ["npc_state", "disposition", "codex_fact", "world_event", "ally", "person"];
-const slim = (q) => ({ name: q.name, axis: q.axis, premise: said(q.premise, 900), stakes: said(q.stakes, 500), stages: arr(q.stages).slice(0, 5).map(s => ({ title: said(s.title, 90), objective: said(s.objective, 260), condition: said(s.condition, 220), change: said(s.change, 200), locationId: s.locationId, site: s.site, there: said(s.there, 160) })), routes: (Array.isArray(q.routes) ? q.routes : Object.values(q.routes || {})).slice(0, 3).map(r => said(r, 160)), outcomes: arr(q.outcomes).slice(0, 3).map(o => ({ name: o.name, summary: said(o.summary, 200), narration: arr(o.narration).slice(0, 2).map(n => said(n, 200)), effects: arr(o.effects).filter(e => LASTS.includes(e.type)).slice(0, 3) })) });
+const slim = (q) => ({ name: q.name, axis: q.axis, premise: said(unshout(q.premise), 900), stakes: said(unshout(q.stakes), 500), stages: arr(q.stages).slice(0, 5).map(s => ({ title: said(s.title, 90), objective: said(s.objective, 260), condition: said(s.condition, 220), change: said(s.change, 200), locationId: s.locationId, site: s.site, there: said(s.there, 160) })), routes: (Array.isArray(q.routes) ? q.routes : Object.values(q.routes || {})).slice(0, 3).map(r => said(r, 160)), outcomes: arr(q.outcomes).slice(0, 3).map(o => ({ name: o.name, summary: said(o.summary, 200), narration: arr(o.narration).slice(0, 2).map(n => said(n, 200)), effects: arr(o.effects).filter(e => LASTS.includes(e.type)).slice(0, 3) })) });
 /** THE ASK. `people`: everybody in the plan, the new ones already made. `again`: why the last try was sent back. Pure → `{ system, user }`. */
-export function questAsk(plan, { people = [], places = [], exemplar = null, axes = [], peoples = [], feed = [], again = null } = {}) {
+export function questAsk(plan, { people = [], places = [], exemplar = null, axes = [], peoples = [], feed = [], between = null, again = null } = {}) {
   const roles = plan.parts.map(p => { const n = people.find(x => x.id === p.id) || {}; return `- ${p.id}: ${n.name || p.name}${own(n) ? ` (${own(n)})` : ""}, ${said(n.role, 80)}. In this: ${p.as}.${n.want || n.wants ? ` Wants ${said(n.want || (Array.isArray(n.wants) ? n.wants[0] : n.wants), 120)}.` : ""}`; }), g = people.find(x => x.id === plan.giver) || {};
   return { system: `You write quests for a shared fantasy world. A quest here is played over many scenes by a storyteller who improvises: you give the bones, exact and particular, and leave room.
 THE LAW
@@ -117,6 +125,9 @@ THE LAW
 - An objective says what to DO, to whom and where, in words a player could say aloud. It never gives away what they are there to find out: that is the truth, and it goes only in "truth".
 - "change" is what is different once the stage is done, stated plainly.
 - No ending is clean. Somebody is worse off in each, and it is somebody else each time.
+- The premise and the stakes say what is wrong as somebody there would say it, who hasn't worked it out. What causes it, and what would mend it, is in "truth" and nowhere before it is found.
+- Set no number of days, and say nothing of how far anything is: people take their own time here, and the map knows the roads. What happens if it is left can be close; it waits for whoever is on it.
+- The people in it are as they are written. Never say that one of them is ill, hurt or dying now unless it says so here.
 - Force, guile and care all get somewhere, to different ends.
 - A quest may turn on one thing somebody can hold: a ledger, a key, a coat. If this one does, name it, and say where it is when the story begins.
 - Plain words. Concrete things. Nothing cosmic. Nobody's fate is decided before the player acts. Never speak of "the player" or of any player's character by name: write "you", or nobody.
@@ -124,7 +135,7 @@ Reply with ONLY JSON, in this form: {"name","axis","traditions":["people ids"],"
 Three to five stages. Two or three outcomes. Each outcome has two to four effects, from these only: {"type":"npc_state","npc":"id","state":"a word or two","note":"why"}, {"type":"person","npc":"id","delta":-3..3}, {"type":"ally","npc":"id","note":"why"}, {"type":"disposition","people":"people id","delta":-2..2}, {"type":"codex_fact","topic":"a_slug","fact":"one sentence"}, {"type":"xp","amount":20..60}.
 ${FOR_ALL}`,
     user: [`THE PLAN\nName: ${plan.name}\nWhat is wrong: ${plan.heart}\nWhat is really going on: ${plan.truth}\nWho pays if nobody acts: ${plan.pays}\nHow it can end: ${plan.ends.join(" / ")}`, `WHO ASKS: ${plan.giver}: ${g.name || ""}${own(g) ? ` (${own(g)})` : ""}, ${said(g.role, 90)}. ${said(typeof g.description === "string" ? g.description : g.want || (Array.isArray(g.wants) ? `Wants ${g.wants.slice(0, 2).join(", and ")}.` : g.wants), 260)}${g.voiceHints ? ` How they talk: ${said(Array.isArray(g.voiceHints) ? g.voiceHints.join("; ") : g.voiceHints, 160)}` : ""}`, roles.length ? `WHO ELSE IS IN IT:\n${roles.join("\n")}` : "",
-      `PLACES (use only these ids): ${plan.places.map(id => { const l = places.find(x => x.id === id) || {}; return `${id} (${l.name || id}: ${said(l.appearance || l.descriptionSeed, 160)})`; }).join("; ")}`, axes.length ? `AXES (choose one): ${axes.join(", ")}` : "", peoples.length ? `PEOPLE IDS: ${peoples.join(", ")}` : "", exemplar ? `A WRITTEN QUEST OF THIS SHAPE, for its form and its quality; take nothing from its story:\n${JSON.stringify(slim(exemplar))}` : "", feed.length ? `TRUE IN THE WORLD NOW (nothing in it may say otherwise):\n${feed.map(x => `- ${x}`).join("\n")}` : "", again ? `⛔ YOUR LAST TRY WAS SENT BACK: ${again}` : ""].filter(Boolean).join("\n\n") };
+      `IT BEGINS AT ${plan.places[0]}: whoever asks is there now, and so is the first stage.\nPLACES (use only these ids): ${plan.places.map(id => { const l = places.find(x => x.id === id) || {}; return `${id} (${l.name || id}: ${said(l.appearance || l.descriptionSeed, 160)})`; }).join("; ")}${typeof between === "function" && plan.places.length > 1 ? `\nTHE ROADS BETWEEN THEM: ${plan.places.slice(1).map(id => { const d = between(plan.places[0], id); return d == null ? null : `${plan.places[0]} to ${id}, ${d < 0.5 ? "a short walk" : `about ${Math.max(1, Math.round(d))} ${Math.round(d) > 1 ? "days" : "day"}`}`; }).filter(Boolean).join("; ")}` : ""}`, axes.length ? `AXES (choose one): ${axes.join(", ")}` : "", peoples.length ? `PEOPLE IDS: ${peoples.join(", ")}` : "", exemplar ? `A WRITTEN QUEST OF THIS SHAPE, for its form and its quality; take nothing from its story:\n${JSON.stringify(slim(exemplar))}` : "", feed.length ? `TRUE IN THE WORLD NOW (nothing in it may say otherwise):\n${feed.map(x => `- ${x}`).join("\n")}` : "", again ? `⛔ YOUR LAST TRY WAS SENT BACK: ${again}` : ""].filter(Boolean).join("\n\n") };
 }
 const PLAIN = new Set("a an and are as at be been but by for from had has have she her him his if in into is it its of on or that the their them then there these they this to was were what when which who will with you your not no one own more most very".split(" "));
 /** ⛔ DOES THE OPEN PART SAY THE HIDDEN PART? `run` of the truth's own words in a row is saying it: four, as the content check has it (CCODE-458). Pure → the words, or null. */
@@ -132,9 +143,26 @@ export function givesAway(truth, open, run = 4) {
   const w = (t) => String(t || "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(x => x && !PLAIN.has(x)), A = w(truth), B = ` ${w(open).join(" ")} `;
   for (let i = 0; i + run <= A.length; i++) { const g = A.slice(i, i + run).join(" "); if (B.includes(` ${g} `)) return g; } return null;
 }
+const LIGHT = new Set("that this with from have been were they them their there would could should which when what where into only before after again more than then also just nobody somebody anybody asks asked asking because those already true herself himself themself while latest first back home found tell told knows know does done made make take come came goes gone being against other others every never ever between without through under over".split(" "));
+const tells = (t) => new Set(String(t || "").toLowerCase().replace(/[^\p{L}]+/gu, " ").split(" ").filter(w => w.length > 3 && !LIGHT.has(w)).map(w => w.replace(/(?:ing|ed|es|s)$/, ""))), sentences = (t) => String(t || "").split(/(?<=[.!?])\s+/);
+/** ⛔ DOES THE OPENING GIVE THE ANSWER, in other words? One sentence of it shares five telling words with one sentence of the truth ("a marsh-chill that could be broken with bark and cold water"). `known`: what the opening is about anyway, names and all.
+ *  Good quests share four at most. Pure → the sentence, or null. (CCODE-1178, Aevi's P194) */
+export function tellsTheAnswer(truth, open, known = "") {
+  const k = tells(known), T = sentences(truth).map(a => [...tells(a)].filter(w => !k.has(w))); return sentences(open).find(b => { const B = tells(b); return T.some(a => a.filter(w => B.has(w)).length >= 5); }) || null;
+}
+const COUNT = { a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7 }, N = "(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)";
+/** The fewest days an opening gives anybody to do it in, or null when it sets none. Pure. */
+export function daysGiven(text) {
+  const t = String(text || "").toLowerCase(), out = []; for (const m of t.matchAll(new RegExp(`\\b(?:in|within|has|have|only|about|perhaps|before)\\s+(?:about\\s+|perhaps\\s+|only\\s+|the\\s+)?${N}\\s+(?:more\\s+)?(?:days?|nights?|mornings?)\\b`, "g"))) out.push(COUNT[m[1]] || Number(m[1]));
+  for (const m of t.matchAll(/\b(?:on|by|before) the (first|second|third|fourth|fifth|sixth|seventh) (?:day|night|morning)\b/g)) out.push(COUNT[m[1]]); return out.length ? Math.min(...out) : null;
+}
+const FAR = new RegExp(`\\b${N}\\s+(?:days?|hours?|weeks?)(?:['’]s?)?\\s+(?:away|off|from(?! (?:now|then|today|tonight))|ride|walk|road|journey)\\b`, "i");
+/** A line shouted at whoever reads it ("THE NUMBER IS REAL.") is a note between writers, copied. Pure → the text without it. */
+export const unshout = (t) => String(t || "").replace(/(^|[.!?]\s+)(?:[A-Z][A-Z'’-]*[,;]?\s+){2,}[A-Z][A-Z'’-]+[.!?:]\s*/g, "$1").trim();
 /** ⛔ THE QUEST, CHECKED: it has a cost, a chain of stages in real places, endings that last, and a giver; it names no player's character; it isn't one that is already written. What can be put right is. Pure → `{ ok, def, faults }`. */
-export function checkQuest(raw, plan, { people = [], places = [], quests = [], axes = [], peoples = [], never = [], region = null, madeIds = [], items = {} } = {}) {
+export function checkQuest(raw, plan, { people = [], places = [], quests = [], axes = [], peoples = [], never = [], region = null, madeIds = [], items = {}, between = null } = {}) {
   const faults = [], P = new Set(people.map(p => p.id)), L = new Set(plan.places.filter(id => places.some(p => p.id === id))), T = new Set(peoples); if (!raw || typeof raw !== "object") return { ok: false, def: null, faults: ["nothing came back"] };
+  raw = JSON.parse(JSON.stringify(raw), (k, v) => (typeof v === "string" ? unshout(v) : v));
   const name = said(raw.name || plan.name, 70), first = plan.places[0]; let id = `made_${slugify(name).replace(/-/g, "_").slice(0, 44)}`; for (let n = 2; quests.some(q => q.id === id) || madeIds.includes(id); n++) id = `${id.replace(/_\d+$/, "")}_${n}`;
   const stages = arr(raw.stages).slice(0, 5).map((s, i) => ({ id: `s${i + 1}`, locationId: L.has(s.locationId) ? s.locationId : first, ...(said(s.site, 120) ? { site: said(s.site, 120) } : {}), ...(said(s.there, 220) ? { there: said(s.there, 220) } : {}), title: said(s.title, 110) || `Part ${i + 1}`, objective: said(s.objective, 420), condition: said(s.condition, 320), change: said(s.change, 320), imagePrompt: said([s.title, s.there, s.site].map(x => said(x).replace(/[.\s]+$/, "")).filter(Boolean).join(". "), 400) }));
   const outcomes = arr(raw.outcomes).slice(0, 3).map(o => ({ id: slugify(said(o.name, 50)).replace(/-/g, "_"), name: said(o.name, 60), summary: said(o.summary, 300), imagePrompt: said(`${o.name}: ${o.summary}`, 400), narration: arr([].concat(o.narration || [])).map(n => said(n, 320)).slice(0, 3), effects: arr(o.effects).map(e => {
@@ -152,6 +180,10 @@ export function checkQuest(raw, plan, { people = [], places = [], quests = [], a
   if (never.some(n => n && (all.includes(n) && /\s/.test(n) || (!theirs.has(first1(n)) && new RegExp(`\\b${first1(n)}\\b`, "u").test(all))))) faults.push("it names a player's character. Write \"you\", or nobody"); if (SEXUAL_MARKERS.test(all) || HARD_INTENSITY_MARKERS.test(all)) faults.push("it isn't fit for every player"); if (/\bthe player\b/i.test(all)) faults.push("it speaks of \"the player\"");
   // CCODE-1176: what a player reads before they have earned it. What a stage changes and how it ends are the earned part, and say plainly what was found: two good quests of two were being sent back for that
   const away = [...[def.premise, def.stakes, ...def.routes, ...stages.map(s => s.title)].map(t => givesAway(def.truth, t)), ...stages.map(s => givesAway(def.truth, s.objective, 5))].find(Boolean); if (away) faults.push(`it says the truth out loud: "${away}". Only "truth" may hold it`);
+  // ⛔ CCODE-1178 (Aevi's P194): the first one made for anybody gave five days and a six-day ride, and told the cure in its first paragraph
+  const known = [plan.name, plan.heart, name, ...people.map(p => p.name)].join(" "), told = [def.premise, def.stakes, stages[0]?.objective, ...def.routes].map(t => tellsTheAnswer(def.truth, t, known)).find(Boolean); if (told) faults.push(`it gives the answer before it is found: "${smartClamp(told, 160)}" Say only what somebody there would say who hasn't worked it out`);
+  const walk = typeof between === "function" ? stages.slice(1).reduce((n, s, i) => n + (Number(between(stages[i].locationId, s.locationId)) || 0), 0) : 0, given = daysGiven([def.premise, def.stakes, ...stages.map(s => `${s.objective} ${s.condition}`)].join(" ")); if (given != null && given < walk * 2 + 1) faults.push(`it gives ${given} ${given === 1 ? "day" : "days"}, and its parts are ${Math.round(walk)} days' road apart. Set no number of days`);
+  const far = [def.premise, def.stakes, ...stages.flatMap(s => [s.objective, s.condition])].map(t => FAR.exec(t)?.[0]).find(Boolean); if (far) faults.push(`it says how far something is ("${far}"). Leave that to the map`);
   const like = quests.find(q => namesMatch(q.name, name) || howAlike([q.premise, ...arr(q.stages).map(s => s.objective)].join(" "), open) >= MAKE.alike); if (like) faults.push(`it is "${like.name}" again`);
   return { ok: !faults.length, def, faults };
 }

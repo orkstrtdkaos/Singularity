@@ -1,0 +1,15 @@
+# A fight on the game's own rules
+
+Aevi, 2026-12-18. The test bench that replaces `po/ref/fronts_fight/` as the place to try fight ideas. See `po/REVIEW_aevi_fights_as_built_20261218.md`.
+
+Rule 4 (Erik, 09-05): a harness drives the production path, never a simpler fight beside it. This page calls `battleSkillsForCharacter`, `declFromSelection`, `playTurn` and `endBattle` from the repo, the same order `tests/lib/realgame.mjs` does. With both switches off it is the game's fight.
+
+- `entry.mjs`: what the page takes from the game. Bundle: `esbuild po/ref/fight_real/entry.mjs --bundle --format=esm --platform=browser --outfile=po/ref/fight_real/game.js`
+- `build.mjs`: writes `content.json` and the two saves, trimmed to what a fight reads. `node po/ref/fight_real/build.mjs`
+- `verify.mjs`: plays 120 fights on the whole data and on the trimmed data and requires them identical. `node po/ref/fight_real/verify.mjs`
+- `index.html`: the page. Serve the folder over http to open it (it fetches its data).
+
+The four generated files are not committed.
+
+**Tried here, not in the game** (two switches): a hand dealt each round; a craft just used sits out a round.
+**Not in it yet:** your people (the party is not passed to `playTurn`), weaving a second craft, items shown as such, fogged odds on each card, what the read reveals about their next move.

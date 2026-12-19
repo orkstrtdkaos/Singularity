@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fight on the game's own rules</title>
+<meta name="claude:search" content="A test bench that plays one fight of the Singularity game using the game's own fight code and content: sense, action and bonus steps against a written opponent sized to the character. Bars for health, energy and pressure go down as they are lost; a hand of cards is dealt each round. Two labelled switches try ideas that are not in the game. Dark page with meters, cards and a step-by-step log.">
+<style>
+:root{--bg:#12141a;--panel:#1b1e27;--line:#2c3140;--ink:#e8e6df;--dim:#9a9caa;--teal:#57c7b6;--gold:#d9b25f;--red:#d4695f;--violet:#a48be0}
+@media (prefers-color-scheme:light){:root{--bg:#f5f2ea;--panel:#fffdf7;--line:#d9d3c4;--ink:#23242b;--dim:#666a78;--teal:#1f8273;--gold:#94701c;--red:#b0433a;--violet:#6a4fc0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}main{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.02rem;margin:1.2em 0 .4em;color:var(--gold);font-weight:normal;letter-spacing:.04em}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px}button{cursor:pointer;text-align:left}button:hover:not(:disabled){border-color:var(--teal)}button:disabled{opacity:.4;cursor:default}button.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.dim{color:var(--dim)}.small{font-size:.86rem}.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>A fight on the game's own rules</h1>
+<p class="dim small">Every roll here is the game's own fight code, bundled from the repo, with the game's content and the two saves. With both switches off, this is the fight the game plays. The opponent's exact health and energy are shown here; in the game your read decides how much of that you see.</p>
+<style>.setup{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sw{border-left:3px solid var(--violet);padding:6px 12px;margin:10px 0}.sw label{display:block}</style>
+<div class="setup"><select id="who" aria-label="Who you play"><option value="vell">Vell Saumblau</option><option value="silas">Silas Weir</option></select>
+<span class="dim small">against</span><select id="foe" aria-label="Opponent"></select>
+<select id="size" aria-label="How strong"><option value="0">as written</option><option value="0.6">sized to you × 0.6</option><option value="1" selected>sized to you × 1.0</option><option value="1.25">sized to you × 1.25</option></select>
+<button id="begin">Begin</button></div>
+<div class="sw small box"><b style="color:var(--violet)">Tried here, not in the game</b>
+<label><input type="checkbox" id="swHand" checked> A hand is dealt each round: two reads and five actions from your real list, different every round. Off: the whole list, as the game's panel shows.</label>
+<label><input type="checkbox" id="swRest" checked> A craft you just used sits out the next round.</label></div>
+<p id="status" class="dim">Loading the game's rules and content…</p>
+<div id="fight" hidden>
+<style>.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.bars{grid-template-columns:1fr}}.bar{height:12px;border-radius:4px;background:var(--line);overflow:hidden;position:relative;margin:3px 0 7px}.bar i{display:block;height:100%;background:var(--c)}.bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}.fx{margin:2px 0}</style>
+<p id="appraise" class="box small"></p>
+<h2 id="roundhead"></h2>
+<div class="bars"><div class="box" id="you"></div><div class="box" id="them"></div></div>
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.cards b{display:block}.fam{font-size:.72rem;letter-spacing:.08em;color:var(--dim)}.cost{float:right;color:var(--teal);font-size:.86rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}</style>
+<div id="senseStep"><h2>STEP 1 · SENSE <span class="dim small">a contest against what they keep hidden. They read you too, whether you look or not.</span></h2><div class="cards" id="reads"></div></div>
+<p id="senseResult" class="box small" hidden></p>
+<div id="actStep"><h2>STEP 2 · ACTION <span class="dim small" id="actNote"></span></h2><div class="cards" id="acts"></div>
+<div class="row"><span class="small dim">How hard:</span><button data-i="conserve">Conserve</button><button data-i="standard" class="on">Standard</button><button data-i="surge">Surge</button><button id="go" disabled>Play the turn</button></div></div>
+<style>#end{border-color:var(--gold);margin-top:14px}#end h3{margin:0 0 6px;color:var(--gold)}.rd{border-top:1px solid var(--line);padding:8px 0}.rd p{margin:2px 0}.w-player{color:var(--teal)}.w-opponent{color:var(--red)}</style>
+<div id="end" class="box" hidden></div>
+<h2>WHAT HAS HAPPENED</h2><div id="log"></div>
+</div>
+<script type="module">
+import * as G from "./game.js";
+const $=i=>document.getElementById(i),J=u=>fetch(u).then(r=>r.json());let C,SAVES={},S=null;
+const HARM=["strike","break"],GUARD=["shield","ward","resist"];
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(d){const who=d.who||$("who").value,foe=d.foe||$("foe").value,size=+(d.size??$("size").value),seed=d.seed||Math.floor(Math.random()*1e6)+1;
+  $("who").value=who;$("foe").value=foe;$("size").value=String(size);if(d.hand!=null)$("swHand").checked=d.hand;if(d.rest!=null)$("swRest").checked=d.rest;
+  const c=structuredClone(SAVES[who]),def=structuredClone(C.encounters[foe]??Object.values(C.encounters).find(e=>e.id===foe));
+  const rules=C.rules,sb=C.skillBattle.engine,steps=C.intensity?.steps,catalog={...C.abilities,...(c.customAbilities||{})};
+  const power=G.characterPower(c,rules.threat||{}),written=def.opponent.threat;if(size>0)def.opponent.threat=Math.round(power*size);
+  const sheet=G.contestSheetFor(def,{content:C});c.activeEncounter={defId:def.id,state:G.startEncounter(def,{oppSheet:sheet})};
+  S={who,foe,size,seed,c,def,rules,sb,steps,catalog,rng:G.mulberry32(seed),power,written,band:G.threatBand(power,def.opponent.threat),turn:1,phase:"sense",turnState:null,lastFn:null,used:[],log:[],moves:[],pick:null,bonus:null,intensity:"standard",senseShown:null,
+    max:{h:c.maxHealth||c.health,e:c.maxEnergy||c.energy,oh:c.activeEncounter.state.opponentMaxHealth||c.activeEncounter.state.opponentHealth,oe:c.activeEncounter.state.opponentEnergy},over:null};
+  for(const m of d.moves||[]){if(S.over)break;const sk=skills(),f=(x)=>x&&sk.find(s=>s.name===x.name&&s.function===x.function);if(m.sense){const s=f(m.sense);if(s)doSense(s)}const a=f(m.action);if(!a)break;S.pick=a;S.bonus=f(m.bonus)||null;S.intensity=m.intensity;doAction()}
+  $("fight").hidden=false;$("status").hidden=true;draw()}
+const skills=()=>G.battleSkillsForCharacter(S.c,{catalog:S.catalog,rules:S.rules,sb:S.sb});
+const isSense=s=>(S.sb.senseStep?.senseFunctions||["reveal","foresee","track"]).includes(s.function);
+const cost=s=>Number(s.energyCost??0)||0,key=s=>s.name+"|"+s.function,mk=(s,i)=>G.declFromSelection([s],skills(),i||"standard",{character:S.c,sb:S.sb});
+function hand(){const all=skills(),r=G.mulberry32(S.seed*977+S.turn*131),rest=$("swRest").checked?S.used:[],ok=s=>!rest.includes(s.name)&&cost(s)<=S.c.energy;
+  let reads=all.filter(s=>isSense(s)&&ok(s)),acts=all.filter(s=>!isSense(s)&&ok(s));
+  if($("swHand").checked){const seen=new Set(),one=l=>l.filter(s=>!seen.has(s.name)&&seen.add(s.name));reads=one(shuffle(reads,r)).slice(0,2);
+    const sh=shuffle(acts,r),got=[],take=p=>{const s=sh.find(x=>p(x)&&!got.includes(x)&&!got.some(g=>g.name===x.name));if(s)got.push(s)};take(s=>HARM.includes(s.function));take(s=>GUARD.includes(s.function));while(got.length<5&&sh.some(x=>!got.includes(x)&&!got.some(g=>g.name===x.name)))take(()=>true);acts=got}
+  if(!acts.length)acts=all.filter(s=>!isSense(s)&&cost(s)<=S.c.energy).slice(0,5);return{reads,acts}}
+function doSense(s){const r=G.playTurn(S.c,S.def,{sense:mk(s),content:C,rules:S.rules,sb:S.sb,steps:S.steps,rng:S.rng,day:1,seenTendency:S.lastFn,catalog:S.catalog});
+  S.turnState=r.turn;const rr=r.rr||{},vis=S.sb.senseVisibility?.[rr.senseTier??0];S.senseShown={name:s.name,degree:rr.player?.degree,tier:rr.senseTier??0,label:vis?.label||"",resist:rr.senseResist?.label,setup:r.turn.setupBonus,bonus:r.turn.bonusEarned,foeBonus:r.turn.foeBonusEarned,theirs:rr.oppDecl?.name};
+  S.log.push({turn:S.turn,lines:[{t:`Sense: you read with ${s.name} — ${String(rr.player?.degree||"").replace("_"," ")}. They: ${rr.oppDecl?.name||"nothing"}.`}]});S.sensed=s;S.phase="action"}
+function doAction(){const a=S.pick,b=S.bonus,r=G.playTurn(S.c,S.def,{action:mk(a,S.intensity),bonus:b?mk(b,S.intensity):null,intensity:S.intensity,content:C,rules:S.rules,sb:S.sb,steps:S.steps,rng:S.rng,day:1,seenTendency:S.lastFn,catalog:S.catalog,turnState:S.turnState});
+  S.lastFn=r.lastPlayerFn||S.lastFn;const lines=[];
+  for(const rec of r.receipts){const rr=rec.rr,o=rr.oppDecl,d=rr.damage;let t=`${rec.label==="sense"?"Sense (you did not look)":rec.label==="their bonus"?"Their bonus action":rec.label==="bonus"?"Your bonus action":"Action"}: `;
+    t+=rec.label==="sense"?`they ${o?.name||"do nothing"}.`:`your ${rec.decl?.name} (${rec.decl?.function}) against their ${o?.name||"nothing"}${o?.function?" ("+o.function+(o.intensity&&o.intensity!=="standard"?", "+o.intensity:"")+")":""}. ${rr.roundWinner==="player"?"You win the exchange.":rr.roundWinner==="opponent"?"They win the exchange.":"Nobody wins it."}`;
+    if(d&&d.amount)t+=` ${d.side==="opponent"?"They take":"You take"} ${d.amount}${d.soaked?" ("+d.soaked+" soaked)":""}${d.damageType?", "+d.damageType:""}.`;if(rr.pressureEvent)t+=` ${rr.pressureEvent.side==="opponent"?"They are driven back hard.":"You are driven back hard."}`;if(rr.deathSave)t+=` A death save: ${rr.deathSave.kill?"it kills.":"they hold."}`;
+    lines.push({t,w:rec.label==="sense"?"":rr.roundWinner})}
+  for(const b of r.beats||[])if(!/^You read with/.test(b))lines.push({t:b,beat:1});
+  if(S.log.length&&S.log[S.log.length-1].turn===S.turn)S.log[S.log.length-1].lines.push(...lines);else S.log.push({turn:S.turn,lines});
+  S.moves.push({sense:S.sensed?{name:S.sensed.name,function:S.sensed.function}:null,action:{name:a.name,function:a.function},bonus:b?{name:b.name,function:b.function}:null,intensity:S.intensity});
+  S.used=[a.name,b?.name,S.sensed?.name].filter(Boolean);S.sensed=null;S.turnState=null;S.senseShown=null;S.pick=S.bonus=null;
+  if(r.ended){const e=G.endBattle(S.c,{outcome:r.outcome,def:S.def,rules:S.rules,content:C,catalog:S.catalog,rng:S.rng,worldDay:1});S.over={outcome:r.outcome,xp:e.xp,plan:e.plan}}else{S.turn++;S.phase="sense"}}
+const bar=(v,m,c,mark)=>`<div class="bar" style="--c:var(--${c})"><i style="width:${Math.max(0,Math.min(100,100*v/m))}%"></i>${mark!=null?`<u style="left:${100*mark/m}%"></u>`:""}</div>`;
+const OUT={opponent_fell:"They are down",opponent_yielded:"They yield",incapacitated:"You go down",player_fled:"You got away",opponent_fled:"They ran"};
+function draw(){const st=S.c.activeEncounter?.state||S.lastState||{},o=S.def.opponent,sh=st.opponentSheet||S.sheet0||{};if(S.c.activeEncounter){S.lastState=st;S.sheet0=sh}
+  $("appraise").innerHTML=`<b>${o.name}</b>${sh.level?", level "+sh.level:""}. Written at threat ${S.written}${S.size>0?`, set here to ${o.threat} (your power is ${S.power})`:` (your power is ${S.power})`}. The game calls this <b>${S.band?.label||"?"}</b>: ${S.band?.counsel||""}${o.notes?`<br><span class="dim">${o.notes}</span>`:""}`;
+  $("roundhead").textContent=S.over?"IT IS OVER":`TURN ${S.turn}`;const fx=(side)=>(st.effects||[]).filter(e=>e.side===side).map(e=>`<div class="fx small">· ${e.label} ${e.value>0?"+":""}${e.value}, ${e.roundsLeft} more</div>`).join("")||`<div class="fx small dim">nothing standing</div>`;
+  const pr=st.pressure||{},mom=Math.round((st.momentum||0)*10)/10;
+  $("you").innerHTML=`<b>${S.c.name}</b> <span class="dim small">level ${S.c.level}</span><div class="small">Health ${Math.max(0,S.c.health)} of ${S.max.h}</div>${bar(S.c.health,S.max.h,"red")}<div class="small">Energy ${S.c.energy} of ${S.max.e}</div>${bar(S.c.energy,S.max.e,"teal")}<div class="small dim">Driven back ${pr.player||0} · ${mom>0?"you have the momentum, "+mom:mom<0?"they have the momentum, "+(-mom):"momentum level"}</div>${fx("player")}`;
+  $("them").innerHTML=`<b>${o.name}</b><div class="small">Health ${Math.max(0,st.opponentHealth??0)} of ${S.max.oh}${st.opponentYieldAt?` <span class="dim">· yields at the mark</span>`:""}</div>${bar(st.opponentHealth??0,S.max.oh,"gold",st.opponentYieldAt||null)}<div class="small">Energy ${st.opponentEnergy??0} of ${S.max.oe}</div>${bar(st.opponentEnergy??0,S.max.oe,"violet")}<div class="small dim">Driven back ${pr.opponent||0}</div>${fx("opponent")}`;
+  const live=!S.over;$("senseStep").hidden=!live||S.phase!=="sense";$("actStep").hidden=!live;
+  if(live){const h=S.hand&&S.hand.turn===S.turn?S.hand:(S.hand={turn:S.turn,...hand()});const card=(s,attr)=>`<button ${attr} class="${S.pick===s||S.bonus===s?"on":""}"><span class="cost">${cost(s)||"no"} energy</span><span class="fam">${String(s.function).toUpperCase()} · tier ${s.tier} · ${s.attribute}${s.itemMove?" · item":""}</span><b>${s.name}</b>${S.bonus===s?'<span class="small" style="color:var(--violet)">your bonus action</span>':""}</button>`;
+    $("reads").innerHTML=h.reads.map((s,i)=>card(s,`data-r="${i}"`)).join("")+`<button data-r="-1"><span class="fam">NO READ</span><b>Do not look</b><span class="small dim">Costs nothing. They still read you.</span></button>`;
+    const sr=$("senseResult"),ss=S.senseShown;sr.hidden=!ss;if(ss)sr.innerHTML=`<b>Your read (${ss.name}): ${String(ss.degree||"").replace("_"," ")}</b>, against ${ss.resist||"their guard"}. ${ss.label?"You get "+ss.label+".":""} ${ss.setup?`It is worth ${ss.setup>0?"+":""}${ss.setup} on your action.`:""} ${ss.bonus?'<b style="color:var(--teal)">You earned a bonus action: pick a second card.</b>':"No bonus action for you."} ${ss.foeBonus?'<b style="color:var(--red)">Their read of you earned them one.</b>':""} They spent the step: ${ss.theirs||"doing nothing"}.`;
+    $("actNote").textContent=S.phase==="sense"?"choose a read above first, or do not look":S.turnState?.bonusEarned?"pick your action, then a second card for the bonus":"pick one";
+    $("acts").innerHTML=h.acts.map((s,i)=>card(s,`data-a="${i}" ${S.phase==="sense"?"disabled":""}`)).join("");document.querySelectorAll("[data-i]").forEach(b=>b.classList.toggle("on",b.dataset.i===S.intensity));$("go").disabled=!S.pick}
+  else $("senseResult").hidden=true;
+  const e=$("end");e.hidden=!S.over;if(S.over){const p=S.over.plan;e.innerHTML=`<h3>${OUT[S.over.outcome]||S.over.outcome}</h3><p class="small">${S.turn} turns. You have ${Math.max(0,S.c.health)} of ${S.max.h} health and ${S.c.energy} of ${S.max.e} energy left. ${S.over.xp?S.over.xp+" experience.":""}</p>${p?`<p class="small"><b>What the game's going-down table says:</b> ${p.result||p.kind||p.outcome||""} ${p.line||p.summary||p.text||""} <span class="dim">${JSON.stringify(p).slice(0,260)}</span></p>`:""}<p><button id="again">Again, new dice</button> <button id="same">Again, same dice</button></p>`}
+  $("log").innerHTML=S.log.slice().reverse().map(r=>`<div class="rd"><p class="dim small">TURN ${r.turn}</p>${r.lines.map(l=>`<p class="${l.w?"w-"+l.w:""}${l.beat?" dim small":""}">${l.t}</p>`).join("")}</div>`).join("");
+  window.claude?.hot?.snapshot(()=>({who:S.who,foe:S.foe,size:S.size,seed:S.seed,moves:S.moves,hand:$("swHand").checked,rest:$("swRest").checked}))}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!C)return;
+  if(b.id==="begin")return begin({});if(!S)return;
+  if(b.id==="again")return begin({who:S.who,foe:S.foe,size:S.size});if(b.id==="same")return begin({who:S.who,foe:S.foe,size:S.size,seed:S.seed});
+  if(b.dataset.r!=null){const i=+b.dataset.r;if(i>=0)doSense(S.hand.reads[i]);else S.phase="action";draw()}
+  else if(b.dataset.a!=null){const s=S.hand.acts[+b.dataset.a];if(S.pick===s){S.pick=S.bonus;S.bonus=null}else if(S.bonus===s)S.bonus=null;else if(!S.pick)S.pick=s;else if(S.turnState?.bonusEarned&&!S.bonus)S.bonus=s;else{S.pick=s;S.bonus=null}draw()}
+  else if(b.dataset.i){S.intensity=b.dataset.i;draw()}
+  else if(b.id==="go"&&S.pick){doAction();S.hand=null;draw();$("roundhead").scrollIntoView({behavior:"smooth",block:"start"})}});
+for(const id of ["swHand","swRest"])$(id).addEventListener("change",()=>{if(S&&!S.over){S.hand=null;S.pick=S.bonus=null;draw()}});
+(async()=>{try{[C,SAVES.vell,SAVES.silas]=await Promise.all([J("./content.json"),J("./vell.json"),J("./silas.json")]);
+  const E=Array.isArray(C.encounters)?C.encounters:Object.values(C.encounters);C.encounters=Object.fromEntries(E.map(e=>[e.id,e]));
+  $("foe").innerHTML=E.filter(e=>e.opponent&&(e.kind||e.type)==="duel").map(e=>`<option value="${e.id}" ${e.id==="zone_raider_duel"?"selected":""}>${e.opponent.name}</option>`).join("");
+  $("status").textContent="Ready. Choose who and against what, then Begin.";window.__ready=true;
+  const d=await new Promise(r=>window.claude?.hot?.ready?window.claude.hot.ready(r):r(window.claude?.hot?.data??null));if(d&&d.who)begin(d)}catch(e){$("status").textContent="Could not load the game: "+e.message}})();
+</script></main></body></html>

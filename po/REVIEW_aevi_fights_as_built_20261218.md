@@ -87,3 +87,38 @@ What is left that the game may not have, each to be checked against the code bef
 1. Finish the reading: `skill_battle.js` and `melee.js` whole.
 2. Rebuild the page on the game's own modules through `playTurn`, so that with nothing switched on it is the game. Check each of the five above against the code first, and drop any the game already does.
 3. Then one switch at a time, each measured against the unswitched game with the same harness.
+
+## 7 · Second sitting (Erik, 20:41), with corrections
+
+**A correction to §3 and §4.** I repeated the Silas runner's line that "the craft that takes a cut for someone is unwritten". Erik: "there are skills that take blows for others - you have to read them more fully." He is right; that runner's note is stale. From the catalogue, crafts that author `interceptDamage`:
+
+| Craft | People | Tier | Takes |
+|---|---|---|---|
+| Step Between | Stillhold | 2 | blows and conditions |
+| In the Way | Marchers | 3 | blows |
+| Shieldwork | Marchers | 3 | blows |
+| Guardian Angel | Seraphic | 4 | blows, from anywhere |
+| Shared Weight | Threnodists | 1 | conditions only |
+
+He suggested asking the craft agent. I cannot call a model job from this session, so I read the catalogue itself. Neither Vell nor Silas holds one of the five.
+
+**Cooldowns.** There is none in a fight today (`charges.json` is about banking upkeep, and `cooled` in a round is the soothe effect). What the game does have against repeating: the foe picks what matches best against the last thing it saw you do.
+
+**The opponents are not easy. The written ones are small.** Through the real path, harness hand, one written foe (Vess, hook-pole raider) set to several strengths, 100 fights each:
+
+| Foe's threat ÷ your power | The game's word | Vell (13) wins | health lost of 85 | turns | Silas (34) wins | health lost of 206 | turns |
+|---|---|---|---|---|---|---|---|
+| 0.6 | beneath you | 100 | 18 | 10 | 98 | 111 | 16 |
+| 0.8 | beneath you | 81 | 55 | 12 | 72 | 164 | 17 |
+| 1.0 | a real fight | 59 | 67 | 12 | 42 | 186 | 20 |
+| 1.25 | a real fight | 17 | 82 | 10 | 16 | 201 | 20 |
+| 1.75 | far above you | 1 | 84 | 8 | 0 | 205 | 19 |
+
+And every written duel as written (threat 26 to 45; Vell's power is 73, Silas's 133): both win 40 of 40 against all fifteen, Vell losing 0 to 19 health.
+
+Three things this says:
+1. A foe your own size is a coin toss that takes nearly all your health and 12 to 20 turns. The game is not soft.
+2. The fifteen written duels are all beneath a level 13. Whether they are meant to be sized to the player when offered, I have not checked.
+3. The word and the result disagree at two rows: at 0.8 the card says "beneath you" and Vell goes down 1 time in 5; at 1.25 it says "a real fight" and she loses 5 in 6. This is with the harness's simple hand, which a player should beat. For CCode.
+
+**The bench.** `po/ref/fight_real/`: a page that plays the game's own `playTurn` with the game's content and the two saves. 120 fights on its trimmed data match the whole data move for move. Health, energy and their health go **down** as they are lost. Two switches, labelled as not in the game: a hand dealt each round (two reads, five actions, different every round) and a craft sitting out the round after it is used. Not in it yet: your people.

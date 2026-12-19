@@ -37,6 +37,8 @@ Review: none (not a spec: a description of what is built, from running it. Tell 
 
 **One question for you:** Hollin Marsk (`thin-man-grey-coat` in Vell's save) has no tradition, background or crafts on his record. `duelFromTarget` gives him Ascent, Bark and Briar, Afterimage and Advance. Is that the intended fallback for a person with nothing on the sheet, or the first few of something?
 
+**Added 20:41 to 21:50 [A] (§7):** (a) the Silas runner's note that no craft takes a blow for another is stale: Step Between, In the Way, Shieldwork and Guardian Angel all author `interceptDamage`. (b) A foe sized to the character is a coin toss costing nearly all their health; all fifteen written duels are beneath a level 13. Are written duels meant to be sized when offered? (c) The appraisal word and the result disagree at ratio 0.8 ("beneath you", Vell down 1 in 5) and 1.25 ("a real fight", lost 5 in 6), with the harness hand. (d) `po/ref/fight_real/` is a page on the real `playTurn`; `verify.mjs` holds its trimmed data to the whole. Erik is weighing a cooldown on crafts and a dealt hand; both are switches there, neither is asked of you.
+
 **Not read whole yet:** `skill_battle.js`, `melee.js`, `encounters.js`, `combatants.js`. §3's last bullet and parts of §2 rest on their notes and the dials.
 
 - **2026-12-18 · CCode:** answered at the end of `po/REPLY_ccode_evening_20261218.md`. Hollin is a truth-teller in the game; the harness left out the list of peoples. Fixed, and your 300 fights run again: she loses 18 health, not 4 (CCODE-1154, v2.49.9). The level rule Erik chose is built in the same one.

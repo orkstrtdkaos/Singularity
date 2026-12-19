@@ -63,6 +63,10 @@
     {
       "abilityId": "greenlore",
       "level": 2
+    },
+    {
+      "abilityId": "quickening",
+      "level": 1
     }
   ],
   "alignment": {
@@ -13202,7 +13206,7 @@
     "wits": 4
   },
   "pendingSubPoints": 1,
-  "skillPoints": 7,
+  "skillPoints": 3,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -15069,8 +15073,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797664336037,
-  "rev": 684,
+  "updatedAt": 1797664746307,
+  "rev": 685,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16235,7 +16239,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797647691325,
+  "syncedAt": 1797664336037,
   "corrections": [
     {
       "kind": "gender",
@@ -21713,5 +21717,13 @@
     "big": "A full millstone housing rebuilt, or a photonic lamp's cracked crystal mount replaced",
     "takes": "coin",
     "by": "read"
-  }
+  },
+  "_justLearned": [
+    {
+      "abilityId": "quickening",
+      "cost": 4,
+      "beat": 122,
+      "uses": 0
+    }
+  ]
 }

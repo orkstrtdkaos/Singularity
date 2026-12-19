@@ -293,7 +293,7 @@
     },
     {
       "at": "2026-12-18T12:24:36.336Z",
-      "locationId": "gen-the-far-landing-of-the-chain-ferry",
+      "locationId": "wellspring",
       "communityId": null,
       "description": "Saw The Thin Door Answers through, and chose to release the voice",
       "tags": [
@@ -829,8 +829,8 @@
           "anchors": [
             {
               "kind": "location",
-              "id": "gen-the-far-landing-of-the-chain-ferry",
-              "name": "The Far Landing Of The Chain Ferry"
+              "id": "wellspring",
+              "name": "The Far Landing"
             }
           ]
         }
@@ -999,8 +999,8 @@
           "anchors": [
             {
               "kind": "location",
-              "id": "gen-the-far-landing-of-the-chain-ferry",
-              "name": "The Far Landing Of The Chain Ferry"
+              "id": "wellspring",
+              "name": "The Far Landing"
             },
             {
               "kind": "npc",
@@ -1228,7 +1228,7 @@
       "domainsSource": "derived",
       "heardOf": false,
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 12
       },
       "met": 80,
@@ -2044,7 +2044,7 @@
       "domainsSource": "role",
       "heardOf": false,
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 12
       },
       "met": 61,
@@ -2518,7 +2518,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 12
       },
       "met": 29,
@@ -2942,7 +2942,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 11
       },
       "met": 9,
@@ -2997,7 +2997,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 11
       },
       "met": 3,
@@ -3080,7 +3080,7 @@
       "role": "",
       "description": "",
       "firstMet": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 11,
         "worldDay": 171
       },
@@ -3110,7 +3110,7 @@
       "role": "former door-keeper of the Halls of Wellspring",
       "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
       "firstMet": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 12,
         "worldDay": 171
       },
@@ -3149,7 +3149,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "locationId": "wellspring",
         "day": 12
       },
       "met": 15,
@@ -3212,7 +3212,8 @@
         "[d10] The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip, taking a name left at the Halls as surety.",
         "[d11] The Halls keep a larder behind the third pillar of the arcade, for those leaving on the Threnodists' business.",
         "[d11] Wenna Rook works in the net-lofts at the far landing and has been given Verity's word; she waits for Verity to cross",
-        "[d13] Day 13, afternoon: the tar kettles in the fishers' quarter are lit in a different order and a fresh coil of black net hangs from the piling rail near the chain-ferry apron."
+        "[d13] Day 13, afternoon: the tar kettles in the fishers' quarter are lit in a different order and a fresh coil of black net hangs from the piling rail near the chain-ferry apron.",
+        "[d11] The net-loft above the net-shed, up the east stair past the tar kettles, is where Merrin Tallow lives with her sister."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -3403,6 +3404,14 @@
           "lastSeen": 11,
           "visited": true,
           "note": "A long low loft hung with float-lines, with a narrow back room where Merrin Tallow sits at a window."
+        },
+        "the-net-lofts": {
+          "name": "The Net-Lofts",
+          "parentId": "wellspring",
+          "day": 11,
+          "lastSeen": 11,
+          "visited": true,
+          "note": "A long loft above the far landing where nets hang from the rafters and Wenna Rook mends"
         }
       },
       "lastEntered": {
@@ -3417,7 +3426,8 @@
       "seen": 13,
       "lastVisit": 13,
       "_containmentNotes": [
-        "\"The Net-Lofts\" was placed in gen-the-far-landing-of-the-chain-ferry (the fiction named it), not wellspring"
+        "\"The Net-Lofts\" was placed in gen-the-far-landing-of-the-chain-ferry (the fiction named it), not wellspring",
+        "\"The Tallow Net-Loft\" was placed in wellspring (the fiction named it), not gen-the-far-landing-of-the-chain-ferry"
       ]
     },
     "wellspring_gate_yard": {
@@ -3450,37 +3460,6 @@
         "name": "the sealed slot on the hillside",
         "day": 4
       }
-    },
-    "gen-the-far-landing-of-the-chain-ferry": {
-      "visits": 2,
-      "notes": [
-        "[d11] The net-loft above the net-shed, up the east stair past the tar kettles, is where Merrin Tallow lives with her sister."
-      ],
-      "flags": {},
-      "subPlaces": {
-        "the-net-lofts": {
-          "name": "The Net-Lofts",
-          "parentId": "gen-the-far-landing-of-the-chain-ferry",
-          "day": 11,
-          "lastSeen": 11,
-          "visited": true,
-          "note": "A long loft above the far landing where nets hang from the rafters and Wenna Rook mends"
-        }
-      },
-      "lastEntered": {
-        "slug": "the-net-lofts",
-        "name": "The Net-Lofts",
-        "day": 11
-      },
-      "lastVisit": 11,
-      "vectorsKnown": [
-        "emotional_logical",
-        "death_life"
-      ],
-      "seen": 12,
-      "_containmentNotes": [
-        "\"The Tallow Net-Loft\" was placed in wellspring (the fiction named it), not gen-the-far-landing-of-the-chain-ferry"
-      ]
     }
   },
   "worldState": {
@@ -14073,8 +14052,8 @@
         "anchors": [
           {
             "kind": "location",
-            "id": "gen-the-far-landing-of-the-chain-ferry",
-            "name": "The Far Landing Of The Chain Ferry"
+            "id": "wellspring",
+            "name": "The Far Landing"
           },
           {
             "kind": "npc",
@@ -14166,8 +14145,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654570822,
-  "rev": 1213,
+  "updatedAt": 1797656244120,
+  "rev": 1214,
   "corrections": [
     {
       "kind": "purse",
@@ -14177,6 +14156,24 @@
       "why": "2 scrip given back: paying Pell Anselm took the debt twice (Erik)",
       "worldDay": null,
       "at": "2026-12-14T20:06:53.000Z"
+    },
+    {
+      "kind": "place",
+      "id": "gen-the-far-landing-of-the-chain-ferry",
+      "from": "The Far Landing Of The Chain Ferry, a day from Wellspring",
+      "to": "The Far Landing, in Wellspring",
+      "why": "Erik, 12-18: yes to both. The far landing is a place in Wellspring, over the ferry, and a hired horse is a horse the character has",
+      "worldDay": 172,
+      "at": "2026-12-19T04:57:24.118Z"
+    },
+    {
+      "kind": "passage",
+      "id": "wellspring-yard-keeper",
+      "from": null,
+      "to": "the grey mare, hired and paid, 13 scrip",
+      "why": "Erik, 12-18: yes to both. The far landing is a place in Wellspring, over the ferry, and a hired horse is a horse the character has",
+      "worldDay": 172,
+      "at": "2026-12-19T04:57:24.118Z"
     }
   ],
   "generated": {
@@ -14508,7 +14505,8 @@
         "map": {
           "x": 0,
           "y": 0
-        }
+        },
+        "supersededBy": "wellspring"
       },
       "gen-the-strand-road": {
         "id": "gen-the-strand-road",
@@ -14614,12 +14612,7 @@
       ],
       "teaches": null,
       "liaisonFor": null,
-      "joinedDay": 168,
-      "staysAt": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
-        "day": 172,
-        "placeName": "The Far Landing Of The Chain Ferry"
-      }
+      "joinedDay": 168
     },
     {
       "npcId": "motet-tidewell-brine-stair",
@@ -14628,12 +14621,7 @@
       ],
       "teaches": null,
       "liaisonFor": null,
-      "joinedDay": 169,
-      "staysAt": {
-        "locationId": "gen-the-far-landing-of-the-chain-ferry",
-        "day": 172,
-        "placeName": "The Far Landing Of The Chain Ferry"
-      }
+      "joinedDay": 169
     }
   ],
   "_pinsInitialized": true,
@@ -18907,64 +18895,6 @@
       },
       "kind": "village",
       "placeId": "wellspring_gate_yard"
-    },
-    "gen-the-far-landing-of-the-chain-ferry": {
-      "radiusMetres": 450,
-      "extent": [
-        {
-          "id": "gen-the-far-landing-of-the-chain-ferry:built",
-          "name": null,
-          "kind": "built",
-          "bearing": 0,
-          "fromMetres": 0,
-          "radiusMetres": 189,
-          "generated": true
-        },
-        {
-          "id": "gen-the-far-landing-of-the-chain-ferry:field0",
-          "name": null,
-          "kind": "field",
-          "bearing": 175.30248152185231,
-          "fromMetres": 375,
-          "radiusMetres": 231,
-          "generated": true
-        },
-        {
-          "id": "gen-the-far-landing-of-the-chain-ferry:field1",
-          "name": null,
-          "kind": "field",
-          "bearing": -176.04021816886961,
-          "fromMetres": 248,
-          "radiusMetres": 233,
-          "generated": true
-        },
-        {
-          "id": "gen-the-far-landing-of-the-chain-ferry:wood0",
-          "name": null,
-          "kind": "wood",
-          "bearing": -0.35745667666196823,
-          "fromMetres": 367,
-          "radiusMetres": 196,
-          "generated": true
-        }
-      ],
-      "sites": [],
-      "generated": true,
-      "_measured": {
-        "uphillBearing": null,
-        "relief": null,
-        "riverBearing": null,
-        "riverDistanceDeg": null,
-        "roadsOut": [
-          {
-            "to": "wellspring",
-            "bearing": 174,
-            "mi": null
-          }
-        ]
-      },
-      "kind": "village",
-      "placeId": "gen-the-far-landing-of-the-chain-ferry"
     }
   },
   "opLossPending": false,
@@ -25388,7 +25318,7 @@
       ],
       "day": 11,
       "beats": 6,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "room": "The Net-Lofts",
       "on": false,
       "seen": 11,
@@ -25436,7 +25366,7 @@
       ],
       "day": 11,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "is": "mood",
       "on": false,
       "seen": 11
@@ -25451,7 +25381,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "owed"
@@ -25465,7 +25395,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": true,
       "seen": 13,
       "is": "mood"
@@ -25478,7 +25408,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "room": "The Net-Lofts",
       "on": false,
       "seen": 12,
@@ -25493,7 +25423,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "room": "The Net-Lofts",
       "on": false,
       "seen": 12,
@@ -25537,7 +25467,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "room": "The Net-Lofts",
       "on": false,
       "seen": 12,
@@ -25551,7 +25481,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mystery",
@@ -25609,7 +25539,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mood"
@@ -25623,7 +25553,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mood"
@@ -25636,7 +25566,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mystery",
@@ -25683,7 +25613,7 @@
       ],
       "day": 12,
       "beats": 4,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mystery",
@@ -25724,7 +25654,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mood"
@@ -25737,7 +25667,7 @@
       ],
       "day": 12,
       "beats": 0,
-      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "at": "wellspring",
       "on": false,
       "seen": 12,
       "is": "mystery",
@@ -27208,7 +27138,6 @@
   "knownPlaces": [
     "wellspring_gate_yard",
     "wellspring",
-    "gen-the-far-landing-of-the-chain-ferry",
     "gen-the-strand-road"
   ],
   "_justLearned": [
@@ -27276,7 +27205,6 @@
   "worldRevision": 2,
   "placeEdges": {
     "wellspring": [
-      "gen-the-far-landing-of-the-chain-ferry",
       "gen-the-strand-road"
     ]
   },
@@ -27570,5 +27498,20 @@
   "aurasOff": {
     "marrow": true
   },
-  "passage": null
+  "passage": {
+    "by": "Hesper Marlowe Dunn",
+    "placeId": "wellspring",
+    "day": 172,
+    "carrier": {
+      "how": "ride",
+      "way": "road",
+      "speed": 4,
+      "name": "the grey mare you hired of Hesper Marlowe Dunn",
+      "by": "Hesper Marlowe Dunn",
+      "toll": 0
+    }
+  },
+  "locationAliases": {
+    "gen-the-far-landing-of-the-chain-ferry": "wellspring"
+  }
 }

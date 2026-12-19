@@ -11,6 +11,7 @@
     "bonusTags"
   ],
   "properties": {
+    "opensQuest": { "type": ["string", "array"], "description": "CCODE-1169: a written quest this thing is a door to (engine/questdoors.js): whoever carries it can take the quest up." },
     "id": {
       "type": "string",
       "minLength": 1,

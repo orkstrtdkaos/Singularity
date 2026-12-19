@@ -231,6 +231,9 @@
    ],
    "description": "CCODE-837: no one place. `player`: it comes to them, wherever they are. `story`: it hangs on who or what it is about, so the story settles it on a real place."
   },
+  "knownBy": { "type": "array", "description": "CCODE-1169: people who have heard of it and why they would say so, [{ id, why }]. Anybody who lives where it starts has heard of it already." },
+  "postedAt": { "type": "array", "description": "CCODE-1169: other places it can be come upon, a notice or a grave: [{ at, as }] or place ids." },
+  "asks": { "type": "object", "description": "CCODE-1169: whom it would ask: { traditions: [], standing: { people, least }, afterQuest, note }. Anybody else who comes by only hears of it." },
   "calledHere": {
    "type": "array",
    "items": {

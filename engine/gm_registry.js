@@ -118,6 +118,8 @@ import { passageForGM, rideToldForGM } from "./pace.js";
 import { hiresForGM } from "./hires.js";   // CCODE-1160
 import { workForGM, workToldForGM } from "./work.js";   // CCODE-1161
 import { approachForGM, servedForGM } from "./trade.js";   // CCODE-1162
+/** Who could ask an errand of them now: those in the scene, and people they know who live where they stand. */
+const errandsHere = (env) => { const names = (env.sceneState?.npcsPresent || []).map(n => String(n?.name || n || "").toLowerCase()), reg = env.character?.npcRegistry || {}, at = env.character?.currentLocationId, N = env.CONTENT?.npcs || {}; return new Set((env.CONTENT?.npcQuests || []).map(q => q?.giver).filter(id => id && (names.includes(String(N[id]?.name || reg[id]?.name || "").toLowerCase()) || (reg[id] && [N[id]?.homeLocation, reg[id].lastSeen?.locationId].includes(at))))); };
 import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
@@ -553,7 +555,7 @@ export const GM_CONTEXT = [
   // SNG-203 tier-6: offerable NPC errands whose giver the character already knows (in the registry).
   { key: "npcErrandsDetail", slot: "so", changes: "scene", builder: "quests.npcQuestsForGM", carries: ["offerable errands", "giver want/task/reward"],
     reachedBy: "always (a known errand-giver)", spec: "SNG-203 §5", views: ["turn", "ask"],
-    build: (env) => npcQuestsForGM(env.character, env.CONTENT, { knownGivers: new Set(Object.keys(env.character.npcRegistry || {})) }) },
+    build: (env) => npcQuestsForGM(env.character, env.CONTENT, { knownGivers: errandsHere(env) }) },   // CCODE-1169: an errand is asked by somebody who is here, or lives here and is known; never by everybody ever met
   { key: "codexDetail", slot: "so", changes: "turn", builder: "codex.codexForGM", carries: ["codex topics", "known facts"],
     reachedBy: "codex screen", spec: "§13", views: ["turn", "ask", "quest"],
     build: (env) => codexForGM(env.character, { playerInput: env.playerInput || env.exactWords || "", locationId: env.character.currentLocationId, questTitles: env.focusQuest ? [env.focusQuest.title] : (env.character.quests || []).filter(q => q.status === "active").map(q => q.title) }) },
@@ -743,6 +745,10 @@ export const GM_CONTEXT = [
     reachedBy: "a workOps agree, or the beat after a yes to paid work nobody recorded", spec: "CCODE-1161 (Q75, the one list §15 (a))", views: ["turn"],
     say: v => `## PAID WORK (HARD)\n${v}`,
     build: (env) => [workForGM(env.character, { beat: Number(env.character?.actionCount) || 0, price: env.app?.priceSaid1160 || undefined }), workToldForGM(env.character?._workTold)].filter(Boolean).join("\n\n") || null },
+  { key: "questDoorsDetail", slot: "rolled", changes: "turn", builder: "questdoors.doorsToTell + doorsForGM", carries: ["the written quests somebody or something here opens, two at most, or has only heard of"],
+    reachedBy: "somebody, a place or a thing with a quest of its own, by; told less often the longer it is left", spec: "CCODE-1169 (the one list §12)", views: ["turn"],
+    say: v => `## SOMETHING HERE OPENS A QUEST (HARD)\n${v}`,
+    build: (env) => env.app?.questDoorsNow?.() ?? null },
   { key: "approachDetail", slot: "rolled", changes: "turn", builder: "trade.approachForGM + trade.servedForGM", carries: ["somebody coming to them with paid work that fits their trade: who, how big, what it pays", "a service done last beat with nothing said of pay"],
     reachedBy: "a settled place, a day and a dozen beats after the last, with nothing else going on", spec: "CCODE-1162 (Q75, the one list §15 (c), (e))", views: ["turn"],
     say: v => `## SOMEBODY HAS WORK FOR THEM (HARD)\n${v}`,

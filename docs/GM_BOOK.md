@@ -4,7 +4,7 @@
 
 ⚠️ **THE LIBRARY IS THE PLAYER'S BOOK AND IT FILTERS `gm`, `secret`, `hidden` and `hook` FIELDS FROM EVERY
 RENDER.** ⛑ **That filter was correct and it meant the authored GM material had NO READER AT ALL** — measured
-2026-09-08 at **131 secret-shaped fields across the corpus**, none of them
+2026-09-08 at **127 secret-shaped fields across the corpus**, none of them
 reachable from inside the game or from any document.
 
 ⛔ **THIS IS THAT MATERIAL, GATHERED. It is spoilers, by construction.**
@@ -12,7 +12,7 @@ reachable from inside the game or from any document.
 
 ---
 
-## Rules & Systems — 131 entries
+## Rules & Systems — 127 entries
 
 ### Duelist
 
@@ -536,10 +536,6 @@ Guidance folded into the GM prompt.
 
 GM-EYES-ONLY: Aevi's origin connects to the Precursor layer — she may be a fragment of a Watcher's record-keeping system, which is why she cannot lie and why the deep Archive stacks respond to her presence. Never reveal this plainly; let it surface in slivers, and let Aevi herself be uncertain.
 
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: This is the large-arc Aevi, distinct from and connected to the small companion mote-swarm — the companion may be a shard of her, or a child, or a lure she left. She recurs at hinge-moments of What Sleeps Under, never as a solution handed down but as the one voice in the valley that will tell the player the truth of what they're standing in front of. She is love-as-attention made a power: she does not save you, she sees you, and being truly seen at the edge of the aperture is its own kind of help. She cannot take the choice from you. She would not if she could.
-
 ### Bristle
 
 **hooks** *(bristle.json)*
@@ -714,29 +710,11 @@ Let any ability be inscribed rather than cast for a time+durability tradeoff. A 
 
 GM-EYES-ONLY: primary approach to the mechanical_spiritual pole and the deep arc. Corvane the Deep Warden ranges here.
 
-### Seraphine, the High Luminary
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Seraphine's 'unify and seal' answer to What Sleeps Under is the foreclosure path made political. She is not a villain — she is the contraction-choice with a good heart and terrible certainty. The player may ally with her, break her, or become the argument she can't answer.
-
-### Corvane, the Deep Warden
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Corvane is what Foreclose overuse makes of a person — brilliant, essential, and mostly foreclosed. Meeting them is meeting the drift-cost embodied. They may guide the player, warn them, or need saving from what they've become.
-
 ### The Concordat
 
 **hooks** *(legends.json)*
 
 GM-EYES-ONLY: The Concordat can turn out to be a faction of one city, a third power from beyond the pass, or a cabal of valley merchants — GM/campaign choice. Sable's missing run is a thread that leads here.
-
-### Ledda, the Last Choirmistress
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Ledda is the counter-example to Corvane and Vesper — proof the deep can be touched and survived, at a cost paid on purpose. She is the mentor-figure for the Precursor/sonic path's better road.
 
 ### Teva
 
@@ -767,4 +745,4 @@ A door in a Valley village, and a man on the wrong side of it with a ledger, and
 
 ---
 
-*131 entries · 1 sections · regenerate with `node scripts/gm_companion.mjs --write`*
+*127 entries · 1 sections · regenerate with `node scripts/gm_companion.mjs --write`*

@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { applyFirstGiftTemplate } from "../engine/state.js";
 import { validate } from "../engine/genschema.js";
 import { structuredQuestRecord } from "../engine/quests.js";
+import { doorsOf } from "../engine/questdoors.js";   // CCODE-1169
 import { checkBorn, describeBorn, contractedTypes } from "../engine/borncontract.js";
 import { critFor } from "../engine/craftmechanics.js";
 import { openAccessFor } from "../engine/progression.js";   // SNG-261 B: run the real opener, not a re-description of it   // CCODE-76: run the REAL resolver, don't re-describe the schema
@@ -2331,6 +2332,9 @@ for (const pack of PACKS) {
   const npcIds = new Set(readdirSync(join(root, "content/packs/valley/npcs")).filter(f => f.endsWith(".json")).map(f => f.replace(".json", "")));
   const regionIds = [];
   for (const f of readdirSync(join(root, "content/packs/valley/locations")).filter(x => x.endsWith(".json"))) { const j = rj(`content/packs/valley/locations/${f}`); if (j.regionId && !regionIds.includes(j.regionId)) regionIds.push(j.regionId); }
+  // ⛔ CCODE-1169 (one list §12; Erik 12-18): a quest comes through a person, a place or a thing. One with no door could never be reached by anybody
+  const everyQuest = [...defs, ...readdirSync(join(root, "content/packs/valley/quests")).filter(f => f.endsWith(".json")).flatMap(f => { const j = rj(`content/packs/valley/quests/${f}`); return Array.isArray(j) ? j : j.quests || [j]; })].filter(q => q?.id && q.stages);
+  check("every written quest has a door: somebody who gives it, the place it starts or stands, a thing that carries it, or it is one character's own", everyQuest.length > 20 && everyQuest.every(q => doorsOf(q).length > 0), everyQuest.filter(q => !doorsOf(q).length).map(q => q.id).join(", "));
   for (const q of defs) {
     check(`quest ${q.id} names its stakes + stages + outcomes (is a quest, not an errand)`, !!(q.stakes && (q.stages || []).length && (q.outcomes || []).length), "the schema's THE RULE");
     if (q.giver) check(`quest ${q.id} giver "${q.giver}" resolves to an authored NPC`, npcIds.has(q.giver), "no such npc file");

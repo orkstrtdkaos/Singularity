@@ -129,6 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
 import { tradeAsk, readTrade, plainTrade, tradeSaid, approachDue, bringWork, approachTold, approachAnswered, servedUnpaid } from "./engine/trade.js";   // CCODE-1162: what they do for a living, and who comes
@@ -283,7 +284,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.51.0";
+const APP_VERSION = "2.51.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -10200,6 +10201,26 @@ function questOfferContext(character, sceneState) {
   };
 }
 
+/* ═════ ⛔ CCODE-1169 (one list §12; Erik, 12-18: "I don't want all the quests just available to everybody, wherever they are... They need some sort of people, place, or thing that makes it available") — THE QUEST KEEPER.
+ * `engine/questdoors.js` has the doors. Here: who and what is by, the storyteller told of at most two, and what comes back. ═════ */
+const questsWritten = () => [...(CONTENT.quests || []), ...(character?.personalArc ? [character.personalArc] : [])];
+const questScene = () => ({ locationId: character?.currentLocationId || null, people: [...(sceneState?.npcsPresent || []).map(n => (typeof n === "string" ? { name: n } : { id: n?.npcId || null, name: n?.name })), ...activeCompany(character).map(m => ({ id: m.npcId, name: character.npcRegistry?.[m.npcId]?.name || "" }))].filter(p => p.id || p.name), items: CONTENT.items || {}, npcs: CONTENT.npcs || {}, locations: CONTENT.locations || {} });
+/** Every quest open to them here and now, with its door; with the dial off, as it was before there were doors. */
+const questsOpen = () => (doorsOn(CONTENT.rules) ? openDoors(character, questsWritten(), questScene()) : availableStructuredQuests(character, questsWritten(), questOfferContext(character, sceneState)).map(def => ({ def, door: { kind: "place", id: def.locationId, name: CONTENT.locations?.[def.locationId]?.name || "this place" }, opens: "ask" })));
+/** The storyteller's lines about the doors open here: none in a fight, an emergency or a tender moment. */
+function questDoorsNow() {
+  if (!character || !doorsOn(CONTENT.rules) || activeEnc() || character.plotBoard?.emergency || sceneState?.intimate || sharedScene) { if (character) delete character._doorsDue; return null; }
+  const due = doorsToTell(character, questsOpen(), { beat: Number(character.actionCount) || 0 }); character._doorsDue = due.map(o => o.def.id); return doorsForGM(due, character, { locations: CONTENT.locations || {} });
+}
+/** What a telling did about them: taken, heard of, or only told. → the storyteller's other quest updates. */
+function settleQuestDoors(turn) {
+  const was = new Set(character._doorsDue || []), due = was.size ? questsOpen().filter(o => was.has(o.def.id)) : [], day = storyDay(); delete character._doorsDue; if (!doorsOn(CONTENT.rules)) return turn.questUpdates || [];
+  doorsTold(character, due, { beat: Number(character.actionCount) || 0 });
+  const r = settleDoorOps(character, turn.questUpdates || [], { catalog: CONTENT.quests || [], open: questsOpen(), day, start: (def) => startStructuredQuest(character, def, { worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() }) });
+  for (const o of due) if (o.opens === "hear" && spokenOf(o.def, turn.narration || "", { npcs: CONTENT.npcs || {}, locations: CONTENT.locations || {} }) && hear(character, o.def, { by: o.door.kind === "person" ? o.door.name : null, day })) r.notes.push(`Heard of: ${o.def.name}`);
+  if (r.refused.length) (turn._notDone ||= []).push(...r.refused); if (r.notes.length) character._correctionAside = [character._correctionAside, `${r.notes.join(". ")}. It's in your quest log.`].filter(Boolean).join(" "); return r.rest;
+}
+
 // ---------- character creation ----------
 
 /** CCODE-758 (Aevi's F15: "the copyist has no notebook or blade") — WHAT A TRADE PUTS IN YOUR BAG IS WRITTEN ON THE BACKGROUND
@@ -13858,7 +13879,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, priceSaid1160, askingPrice1162, choiceWays, casesNow, namesRead,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, questDoorsNow, priceSaid1160, askingPrice1162, choiceWays, casesNow, namesRead,
       daysTo,   // CCODE-837
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
@@ -16867,7 +16888,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (portraitNote) turn.narration += `\n\n*✦ ${portraitNote}*`;
   // quests: typed ops from the GM, applied within bounds; ctx.entities links giver/location
   // to codex nodes and lets the resolver match drifted titles (SNG-BATCH-7 Phase 3)
-  const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, turn.questUpdates || [], { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null, npcCfg: CONTENT.rules?.npcStanding || null, levelOf: bandLevelOf })) || [];
+  const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, ask ? turn.questUpdates || [] : settleQuestDoors(turn), { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null, npcCfg: CONTENT.rules?.npcStanding || null, levelOf: bandLevelOf })) || [];
   clearDoneAsks(character);   // CCODE-872: the beat that read "the player says this is done" has settled it, one way or the other
   if (questNotes.some(n => /couldn't match/i.test(n))) console.warn("[quests]", questNotes.filter(n => /couldn't match/i.test(n)));
   if (questNotes.some(n => /complet/i.test(n))) autoVerifyLeg("b7-inv", "a quest progressed to complete"); // SNG-051 auto-verify
@@ -29525,19 +29546,22 @@ function renderQuestLog() {
   const section = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(row).join("")}</div>` : "";
   // SNG-065/SNG-112: authored quests startable HERE — giver present, at/adjacent to the quest's place, or thread already touched (not bare region).
   const offerCtx = questOfferContext(character, sceneState);
-  const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], offerCtx);
+  const open = questsOpen(), avail = open.filter(o => o.opens === "ask").map(o => o.def), doorOf = (def) => open.find(o => o.def === def);   // CCODE-1169: through a door
+  const rumours = heardOf(character, CONTENT.quests || []).filter(h => !avail.includes(h.def));
   // CCODE-757 (F72): "available here" listed a quest that begins 86 days' walk away. Said by how far off it starts.
-  const startsAt = (def) => { const at = CONTENT.locations?.[def.locationId || offerCtx.npcHomes[slugify(def.giver || "")]], here = CONTENT.locations?.[character.currentLocationId];
+  const startsAt = (def) => { const at = CONTENT.locations?.[(doorsOn(CONTENT.rules) ? placesOf(def)[0] : null) || def.locationId || offerCtx.npcHomes[slugify(def.giver || "")]], here = CONTENT.locations?.[character.currentLocationId];
     const days = at && here && at.id !== here.id ? walkingDays(here, at) : 0; return { name: at?.name || "", days: Number(days) || 0 }; };
   const offers = avail.map(def => ({ def, at: startsAt(def) }));
   const offerGroup = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(({ def, at }) => `
       <div class="quest" style="margin:3px 0">
         <span class="quest-title">${esc(def.name)}</span> <span class="cost">${esc(String(def.axis || "").replace(/_/g, "↔"))}</span>
-        <div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
-        ${at.days > 2 ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} from here as the crow flies; the road may be longer.</div>` : ""}
+        ${doorOf(def) && doorOf(def).door.kind !== "self" ? `<div class="quest-note quest-door">${esc(doorSaid(doorOf(def)))}</div>` : ""}<div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
+        ${at.days > 2 && doorOf(def)?.door.kind !== "place" ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} from here as the crow flies; the road may be longer.</div>` : ""}
         <button class="btn" data-startquest="${esc(def.id)}" style="margin-top:6px">Take it on</button>
       </div>`).join("")}</div>` : "";
-  const availSection = offerGroup("Available here", offers.filter(o => o.at.days <= 2)) + offerGroup("Heard of here, and far off", offers.filter(o => o.at.days > 2));
+  const heardSection = rumours.length ? `<div class="codex-group"><div class="codex-group-title">Heard of (${rumours.length})</div>${rumours.map(({ def, by, day }) => { const at = startsAt(def), place = at.name || CONTENT.locations?.[placesOf(def)[0]]?.name || "";
+    return `<div class="quest" style="margin:3px 0"><span class="quest-title">${esc(def.name)}</span><div class="quest-note">${mdProse(smartClamp(String(def.premise || ""), 420))}</div><div class="quest-note quest-door">${esc(`${by ? `${by} told you` : "You heard it"}${day != null ? `, on day ${day}` : ""}. ${place ? `It starts at ${place}${at.days > 0.4 ? `, about ${daysWords(at.days)} from here` : ""}` : "Nobody has said where it starts"}. You can take it up there, or from whoever it's theirs to ask.`)}</div></div>`; }).join("")}</div>` : "";   // CCODE-1169: a rumour, until somebody or something opens it
+  const availSection = offerGroup("Open to you here", offers) + heardSection;
   chrome(`<div class="screen screen-ground">
     <h2>Quest Log</h2>
     ${comingHtml({ most: 40, done: 30 })}
@@ -34531,7 +34555,7 @@ function renderPlay(turn, opts = {}) {
         return `<button class="quest quest-click" data-quest="${esc(q.id)}"><span class="quest-title">${esc(q.title)}</span>${q.structured ? ` <span class="cost">✦</span>` : ""}
           <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>${(() => { const w = stage && !q.awaitingResolution ? questWhere(q, stage) : ""; return w ? `<div class="hint quest-where">Where: ${esc(w)}</div>` : ""; })()}${thingsGoneHtml(q)}
         </button>`; }).join("") || `<div class='insight'>${myQuests().length ? "nothing underway just now" : "no undertakings yet — the valley will provide"}</div>`}
-      ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
+      ${(() => { const here = questsOpen().filter(o => o.opens === "ask"); return here.length ? `<div class="hint" style="margin-top:4px">✦ ${here.length === 1 ? (here[0].door.kind === "self" ? `${esc(here[0].def.name)} is yours to take up` : `${esc(here[0].def.name)}: ${esc(doorSaid(here[0]))}`) : `${here.length} quests open to you here`}</div>` : ""; })()}
       <div id="coming-now">${comingHtml()}</div>
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.
         return `<button class="opt" id="open-questlog" style="display:block;width:100%;margin-top:4px">📜 Quest Log${all.some(q => q.status !== "active") ? ` — ${all.filter(q => q.status === "completed" || q.status === "resolved").length} done${all.some(q => q.status === "failed") ? ` · ${all.filter(q => q.status === "failed").length} failed or let go` : ""}` : ""}</button>`; })()}

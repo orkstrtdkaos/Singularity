@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "quests": {
+    "made_the_song_before_the_fever": {
+      "def": {
+        "id": "made_the_song_before_the_fever",
+        "name": "The Song Before the Fever",
+        "region": "the_feeling_coast",
+        "tier": "local",
+        "giver": "maud_who_sings_before",
+        "axis": "death_life",
+        "traditions": [
+          "threnodist",
+          "bargainers",
+          "mason"
+        ],
+        "locationId": "the_grief_house",
+        "calledHere": [
+          "Grief House keeping",
+          "the Quiet Benches"
+        ],
+        "knownBy": [
+          {
+            "id": "the_weeping_archive",
+            "why": "She keeps the record of every sung death in the Halls and will tell a stranger which songs came true and how, because she believes no grief should go…"
+          }
+        ],
+        "premise": "Maud of Grief House has sung the death of Carol Lyall, a bonesetter of the fishers' quarter, and the song only comes to those who will die within the week. The Halls of Wellspring have read the song as the cause of the fever and are marching thirty-eight strong from the city to silence the keener before her song can be made true. Maud cannot stop singing and cannot stop herself from being heard, and she has asked for one thing: to sing once for someone who lives through it. Carol's fever is a marsh-chill that could be broken with bark and cold water, but nobody has named it, because the Halls have only looked at the song.",
+        "stakes": "THE NUMBER IS REAL. Carol has about five days of fever left, and the Halls are two days from Grief House. The Halls' tide-watch will be at Grief House on the third morning and will take Maud the same day. If nobody names the fever and brings the bark to the bonesetter's bed, Carol dies on the sixth day with her song already sung, and the court day in six days will be a trial of the song rather than of the sickness.",
+        "truth": "Maud's songs have only ever come true for those who have already stopped fighting. Carol's fever is curable: it is a river-chill the fishers call the shiver, broken by willow bark steeped in sea-cold water and by keeping the sufferer's skin cool. Carol has been sitting up with it herself and has not told anyone how bad it is, because she believes she is simply tired. Maud heard the death in the song because Carol had already decided, in her head, that she would not get up again.",
+        "stages": [
+          {
+            "id": "s1",
+            "locationId": "the_grief_house",
+            "site": "the inward-facing bench nearest the lamp",
+            "there": "Maud of Grief House, singing, and the sung-names slate in her lap.",
+            "title": "The sung name",
+            "objective": "Sit on the inward-facing bench and ask Maud whose death she is singing, and when she sang it, until she stops long enough to tell you.",
+            "condition": "Maud must be asked the question directly. She will sing the whole verse before she answers, and she will not answer if you interrupt her.",
+            "change": "You know the name Carol Lyall and the day the song was first sung. You also know that Maud has never sung a death that did not already have its owner's silence behind it.",
+            "imagePrompt": "The sung name. Maud of Grief House, singing, and the sung-names slate in her lap. the inward-facing bench nearest the lamp"
+          },
+          {
+            "id": "s2",
+            "locationId": "wellspring",
+            "site": "the bonesetter's back room above the net-lofts, where the bed is kept near the window",
+            "there": "Carol Lyall in a bed too big for her, and Jory the net-mender who has been bringing her water.",
+            "title": "What the shiver looks like",
+            "objective": "Go to the bonesetter's house on the fishers' side of the channel and ask Carol, or whoever sits with her, what her body has been doing for the past nine days.",
+            "condition": "Carol is conscious only in the mornings and will not talk about herself. Her neighbour, a net-mender called Jory, will tell you about the shaking and the sweats if you ask him properly and do not say the word fever until he does.",
+            "change": "You have the symptoms in plain words: shaking at night, cold sweats, joints aching as if from bad weather, and gums going grey. The word the fishers use for it is the shiver.",
+            "imagePrompt": "What the shiver looks like. Carol Lyall in a bed too big for her, and Jory the net-mender who has been bringing her water. the bonesetter's back room above the net-lofts, where the bed is kept near the window"
+          },
+          {
+            "id": "s3",
+            "locationId": "wellspring_gate_yard",
+            "site": "the foot of the Tide Steps where the basin is filled from the pool",
+            "there": "A tide-watch named Ferris who keeps the apothecary key, and the basin of cold water that the fishers use for shiver.",
+            "title": "Bark and cold water",
+            "objective": "Go to the Tide Steps, find a tide-watch who knows the apothecary stores, and ask for willow bark and a basin of water drawn from below the tide line.",
+            "condition": "The tide-watch will not hand over stores without a named cause, and Miren's orders say sung deaths are the Halls' business alone. You must give them a name for the illness that is not the song, and the name must match what you learned from Jory.",
+            "change": "You have a parcel of bark and the name the shiver, and a tide-watch who has agreed to say in the Halls that the bark was given for a fever and not for a song.",
+            "imagePrompt": "Bark and cold water. A tide-watch named Ferris who keeps the apothecary key, and the basin of cold water that the fishers use for shiver. the foot of the Tide Steps where the basin is filled from the pool"
+          },
+          {
+            "id": "s4",
+            "locationId": "wellspring_gate_yard",
+            "site": "the wet stone before the gate arch, where the march must pass",
+            "there": "Miren Brightwell at the head of thirty-eight hall-keepers, keeners and tide-watch, and the Archive's record open on a board.",
+            "title": "Thirty-eight on the steps",
+            "objective": "Stand in the path of the Halls' march as it arrives at the gate, show Miren the slate and the bark, and tell her what the shiver is.",
+            "condition": "Miren will not stop for a song. She will stop for a cause she can write in the record, and the Weeping Archive's marks on the slate are the only evidence the Halls already trust.",
+            "change": "The Halls have a second name in their record beside Carol Lyall: a fever that was treated. The march is halted at the gate for one day, and Miren has sent a rider to Grief House to ask whether the song can be unsung.",
+            "imagePrompt": "Thirty-eight on the steps. Miren Brightwell at the head of thirty-eight hall-keepers, keeners and tide-watch, and the Archive's record open on a board. the wet stone before the gate arch, where the march must pass"
+          }
+        ],
+        "routes": [
+          "Carry the slate and the bark to Miren yourself: you can show the record and win her a day, but she will want Maud brought in for breaking the peace, and you will have to promise her Maud will go quietly.",
+          "Sit with Carol through the nights and let Ferris and Jory carry the word to the Halls: you keep the bark going and Carol's fever breaks, but you are not on the steps when the march arrives, and Miren decides on her own terms.",
+          "Sing the verse back to Maud, the one she cannot finish, and hope her song changes Carol's death: Maud may stop singing and go quiet for good, which gives the Halls nothing to act on, but the cost is that Maud stops being a keener at all and the grief of the sung dead has no one to speak for them."
+        ],
+        "outcomes": [
+          {
+            "id": "carol_lives_maud_is_taken",
+            "name": "Carol lives, Maud is taken",
+            "summary": "The shiver is named and treated in time, Carol gets up from her bed in the fishers' quarter, and Maud is walked to the Halls under the peace-law. She sings no more, and the Halls keep the bark's record as the first sung death ever reversed.",
+            "imagePrompt": "Carol lives, Maud is taken: The shiver is named and treated in time, Carol gets up from her bed in the fishers' quarter, and Maud is walked to the Halls under the peace-law. She sings no more, and the Halls keep the bark's record as the first sung death ever reversed.",
+            "narration": [
+              "Carol sits up on the third morning, asks for tea, and does not remember the song at all.",
+              "Maud is walked up the Tide Steps by two tide-watch, still humming, and she does not sing again."
+            ],
+            "effects": [
+              {
+                "type": "person",
+                "npc": "carol-lyall-bonesetter",
+                "delta": 2
+              },
+              {
+                "type": "npc_state",
+                "npc": "carol-lyall-bonesetter",
+                "state": "recovering",
+                "note": "the shiver broke after the bark and the cold soaks"
+              },
+              {
+                "type": "npc_state",
+                "npc": "maud_who_sings_before",
+                "state": "in custody",
+                "note": "taken under the peace-law for singing a death in the city"
+              },
+              {
+                "type": "codex_fact",
+                "topic": "the_shiver",
+                "fact": "The river-chill called the shiver is broken by willow bark steeped in cold tide water and by keeping the sick cool, and it was once mistaken for a sung death."
+              }
+            ]
+          },
+          {
+            "id": "carol_dies_unnamed",
+            "name": "Carol dies unnamed",
+            "summary": "The fever is never named. Carol dies on the sixth day with the song already sung, the Halls keep their record, and Maud is silenced on the road before she reaches the city.",
+            "imagePrompt": "Carol dies unnamed: The fever is never named. Carol dies on the sixth day with the song already sung, the Halls keep their record, and Maud is silenced on the road before she reaches the city.",
+            "narration": [
+              "The bonesetter's bed is empty on the sixth morning, and the Halls' board records the death as a sung one.",
+              "Maud is found on the road below Grief House with her hands over her mouth, and the tide-watch do not wake her."
+            ],
+            "effects": [
+              {
+                "type": "person",
+                "npc": "carol-lyall-bonesetter",
+                "delta": -3
+              },
+              {
+                "type": "npc_state",
+                "npc": "carol-lyall-bonesetter",
+                "state": "dead",
+                "note": "died of the shiver, recorded as a sung death"
+              },
+              {
+                "type": "npc_state",
+                "npc": "maud_who_sings_before",
+                "state": "silenced",
+                "note": "killed by tide-watch on the road before the court day"
+              },
+              {
+                "type": "disposition",
+                "people": "threnodist",
+                "delta": -2
+              }
+            ]
+          },
+          {
+            "id": "the_song_is_sung_through",
+            "name": "The song is sung through",
+            "summary": "Maud sings Carol out of the world after all, the Halls arrive too late, and the court day becomes a trial of whoever sang the song first. The fishers' quarter splits between those who grieve Carol and those who want Maud hanged.",
+            "imagePrompt": "The song is sung through: Maud sings Carol out of the world after all, the Halls arrive too late, and the court day becomes a trial of whoever sang the song first. The fishers' quarter splits between those who grieve Carol and those who want Maud hanged.",
+            "narration": [
+              "Carol's last breath comes at the end of the verse, and the fishers' lamps go out one by one along the channel.",
+              "At the court day the Halls read the slate aloud, and the first name on it is Maud's own."
+            ],
+            "effects": [
+              {
+                "type": "npc_state",
+                "npc": "carol-lyall-bonesetter",
+                "state": "dead",
+                "note": "sung out of the world before the Halls arrived"
+              },
+              {
+                "type": "npc_state",
+                "npc": "maud_who_sings_before",
+                "state": "on trial",
+                "note": "the court day will judge who sang the song first"
+              },
+              {
+                "type": "disposition",
+                "people": "radiant_folk",
+                "delta": -1
+              },
+              {
+                "type": "xp",
+                "amount": 30
+              }
+            ]
+          }
+        ],
+        "shape": "rescue",
+        "image": "A low hall of dark timber under deep eaves, a single lamp burning on a bench, and a woman in grey sitting with her back to the door and her hands folded over a slate in her lap, singing very quietly to the empty benches facing inward while the rain runs off the eaves outside.",
+        "_made": true,
+        "thing": {
+          "id": "thing_maud_s_sung_names_slate",
+          "name": "Maud's sung-names slate",
+          "what": "A square of grey slate in a wooden frame, its surface cut with the names of every person Maud has sung, each with the day the song was sung and the day they died or lived. Most names have a second mark beside them, and the marks do not always agree with the song.",
+          "at": "the_grief_house"
+        }
+      },
+      "people": [
+        {
+          "schemaVersion": 1,
+          "id": "miren-brightwell",
+          "name": "Miren Brightwell",
+          "tradition": "hallwright",
+          "people": "human",
+          "tier": "heroic",
+          "alignment": "neither",
+          "role": "Hall-keeper",
+          "archetype": "the keeper who would silence the keening",
+          "spectrum": {
+            "emotional_logical": 0.7,
+            "falsehood_truth": 0.2
+          },
+          "wants": "To end the keening in the Halls before another name is sung aloud over a grave.",
+          "fears": [
+            "That the Halls will keep singing, and the dead will keep coming.",
+            "That her silence will be taken as cruelty by the people she has buried for."
+          ],
+          "arcAffinity": {
+            "arcId": "arc_the_thirty_eight_road",
+            "dir": 1,
+            "weight": 1
+          },
+          "rivals": [
+            "maude_of_the_keeners"
+          ],
+          "deathRoad": null,
+          "offscreenVerbs": [
+            "walks the empty galleries after dark, counting the dead by their stones",
+            "sends word to the thirty-eight on the road that the Halls will be quiet",
+            "sits with a family who wants a keener and talks them out of it"
+          ],
+          "personalVerbs": [
+            "touching the carved lintels as she passes",
+            "turning a grief-cup slowly in her hands",
+            "lowering her voice when others raise theirs"
+          ],
+          "placing": "A hall-keeper of Wellspring in middle years, standing in the open gallery where the keeners gather, hand resting on a stone that has been sung over too many times.",
+          "homeLocation": "wellspring",
+          "imagePrompt": "Miren Brightwell, hall-keeper of Wellspring, standing in a tiered gallery of pale stone with a worn grief-basin at her feet. Natural light, plain wool working clothes, caught mid-task rather than posed.",
+          "deathImagePrompt": "Miren Brightwell fallen beside a silent basin in the keeners' gallery, the candles still lit, the hall empty of singing for once.",
+          "gender": "she",
+          "sex": "female",
+          "age": 52,
+          "pronouns": "she/her",
+          "appearance": "A broad-shouldered woman of fifty-two, grey coming into dark hair pinned up plainly. Her dress is undyed linen with a keeper's cord knotted at the waist and a ring of old keys at the hip. Lines run from her nose to her mouth, the marks of long years of pressing her lips together during other people's songs. She carries a small clay basin of salt water.",
+          "disposition": "Patient, measured, and quietly stern. Meets a stranger with courtesy and a steady gaze, slow to trust, and gentler than her words sound once she has decided you are honest.",
+          "knowledge": [
+            "The keeners of Wellspring have sung over one hundred and four dead in the last ten years, and most of those songs were asked for by the grieving.",
+            "The keening is said to bind the dead to the living, and Miren has come to believe the binding is what keeps them from leaving.",
+            "The thirty-eight who walk the road out of the valley were all sung into it by the Halls."
+          ],
+          "gear": [
+            "a keeper's cord of knotted linen",
+            "a clay basin of salt water",
+            "a ring of old keys to the lower galleries"
+          ],
+          "assistTags": [
+            "calm",
+            "ward",
+            "quiet",
+            "reveal"
+          ],
+          "vocation": "KEEPER",
+          "domains": {
+            "primary": "threnodist"
+          },
+          "fullName": "Miren Anaïs Brightwell",
+          "nameKnown": "many",
+          "title": "Hall-keeper of Wellspring",
+          "legend": {
+            "tier": "heroic",
+            "alignment": "neither",
+            "presencePattern": {
+              "beats": [],
+              "rarity": "uncommon"
+            },
+            "signature": "Keeps the galleries of Wellspring where the keeners sing for the dead. She has buried too many people the songs were sung for, and she now believes the singing is what holds them to the living. She would end the keening before another name is spoken aloud.",
+            "threading": "",
+            "weight": 18
+          },
+          "peopleSource": "generated",
+          "domainsSource": "derived",
+          "personality": {
+            "warmth": 0.45,
+            "trust": 0.55,
+            "candor": 0.6,
+            "patience": 0.55
+          },
+          "madeFor": "made_the_song_before_the_fever"
+        }
+      ],
+      "items": [
+        {
+          "id": "thing_maud_s_sung_names_slate",
+          "name": "Maud's sung-names slate",
+          "kind": "misc",
+          "bonusTags": [],
+          "description": "A square of grey slate in a wooden frame, its surface cut with the names of every person Maud has sung, each with the day the song was sung and the day they died or lived. Most names have a second mark beside them, and the marks do not always agree with the song.",
+          "consumable": false,
+          "worth": "useful",
+          "opensQuest": "made_the_song_before_the_fever",
+          "madeFor": "made_the_song_before_the_fever"
+        }
+      ],
+      "seed": "maud_who_sings_before:she-has-begun-to-sing-for-someone-the-pl",
+      "madeFor": "She has begun to sing for someone the player knows. She comes to find them, begging them to prove her wrong.",
+      "from": {
+        "kind": "person",
+        "id": "maud_who_sings_before",
+        "name": "Maud of Grief House, Who Sings Before"
+      },
+      "madeBy": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:22:38.995Z"
+    }
+  },
+  "lastTick": "2026-12-19T10:22:38.995Z"
+}

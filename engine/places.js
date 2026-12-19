@@ -32,6 +32,30 @@ export function subPlaceSlug(fullName) { // registry:internal
  *  District. Returns { parentId, slug } or null. Pure. */
 /** ⛔ CCODE-971 (Aevi's P173): `here`, the place they stand in, is looked in first: a room of this town is this town's, whichever other place holds a
  *  room of that name. */
+/* ═════ ⛔ CCODE-1163 (Aevi's P173; Erik, 12-18: "yes a new place should be made by the game") — ONE PLACE, HOWEVER LONG ITS NAME ═════
+ * "The Far Landing", "The Far Landing Of The Chain Ferry", "The Far Bank Of The Chain Ferry" and "the far landing where Aubade keeps the chain" are one landing. The second was made as a town of its own a day and a half off, and Maren was
+ * stranded in it for five sessions. A name is its own words and what is said about it after them ("of…", "where…", "by…"): two are one place when their own words agree and what is said about them doesn't quarrel. */
+const SAID_OF_IT = /\s+(?:where|that|which|who|whose|with|by|beside|near|of|at|on|in|under|above|below|across|beyond|behind|over|from|to)\s+/i;
+const BY_THE_WATER = /^(?:landing|bank|shore|side|apron|quay|wharf|jetty)s?$/, LITTLE = /^(?:the|a|an|of|and|his|her|their|its|old|is|are)$/;
+const plainWords = (x) => String(x || "").toLowerCase().replace(/[’']s\b|[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean);
+/** A name as its own words and what is said of it. "The Far Landing Of The Chain Ferry" → `{ own: ["far", "landing"], said: ["chain", "ferry"] }`. Pure. */
+export function nameParts(name) {
+  const t = String(name || "").replace(/^\s*the\s+/i, ""), m = SAID_OF_IT.exec(t), own = plainWords(m && m.index > 0 ? t.slice(0, m.index) : t).filter(w => w !== "the"), said = m && m.index > 0 ? plainWords(t.slice(m.index + m[0].length)).filter(w => !LITTLE.test(w)) : [];
+  return { own, said };
+}
+/** ⛔ ARE THESE TWO NAMES ONE PLACE? Two words of its own at least ("the landing" is any town's), the same ones, where a landing, a bank and a quay are one kind of thing; and what is said of them agrees, or is said of one only. Pure. */
+export function samePlaceName(a, b) {
+  const x = nameParts(a), y = nameParts(b); if (!x.own.length || !y.own.length) return false; if (plainWords(a).filter(w => w !== "the").join(" ") === plainWords(b).filter(w => w !== "the").join(" ")) return true;
+  if (x.own.length < 2 || x.own.length !== y.own.length) return false; const last = x.own.length - 1; if (!x.own.every((w, i) => w === y.own[i] || (i === last && BY_THE_WATER.test(w) && BY_THE_WATER.test(y.own[i])))) return false;
+  return !x.said.length || !y.said.length || x.said.filter(w => y.said.includes(w)).length * 2 >= Math.min(x.said.length, y.said.length);
+}
+/** The room of this place a name means, however it is told: `{ slug, name }`, or null when none does, or more than one might. Pure. */
+export function roomMeant(rooms, ref) {
+  const list = Object.entries(rooms || {}).filter(([, r]) => r?.name), want = subPlaceSlug(String(ref || "")); if (!want) return null;
+  const exact = list.find(([slug, r]) => slug === want || subPlaceSlug(r.name) === want); if (exact) return { slug: exact[0], name: exact[1].name };
+  const hits = list.filter(([, r]) => samePlaceName(r.name, ref)); return hits.length === 1 ? { slug: hits[0][0], name: hits[0][1].name } : null;
+}
+
 export function findSubPlaceParent(character, nameOrSlug, { here = null } = {}) {
   const want = subPlaceSlug(String(nameOrSlug || ""));
   if (!want) return null;
@@ -42,6 +66,7 @@ export function findSubPlaceParent(character, nameOrSlug, { here = null } = {}) 
     for (const [slug, sp] of Object.entries(subs)) {
       if (subPlaceSlug(sp?.name || "") === want) return { parentId: sp.parentId || locId, slug };
     }
+    if (here && locId === here) { const room = roomMeant(subs, nameOrSlug); if (room) return { parentId: subs[room.slug].parentId || locId, slug: room.slug }; }   // CCODE-1163: a room of this town by a longer name, before anything of another's
   }
   return null;
 }
@@ -79,8 +104,8 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
       // MANUFACTURING duplicate places). Display name clamps on a word boundary;
       // an over-long slug keeps distinctness via a deterministic hash suffix.
       const fullName = String(u.subPlace.name || u.subPlace);
-      const name = smartClamp(fullName, 120);
-      const slug = subPlaceSlug(fullName);
+      const name = smartClamp(fullName.replace(/\s+(?:where|that|which|who|whose)\s+\p{Ll}.*$/u, ""), 120);   // CCODE-1163: what is said of a new room in small letters isn't its name
+      const slugAsSaid = subPlaceSlug(fullName);
       // SNG-154 CONTAINMENT: a sub-place belongs to a place, and until now that was inferred
       // per-write from wherever the engine last believed the character was standing — which is how
       // the back booth (inside the Low Lamp Inn) got filed under the Old Switchback, and how four
@@ -92,7 +117,7 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
       // into the ghost town `gen-the-far-landing-of-the-chain-ferry`, because that name found it before the room of Wellspring called The Far Landing. A room
       // inside a room of this town belongs to the town, and says which room it is in (`within`).
       const sameRoom = (a, b) => { const k = s => String(s || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(); return !!k(a) && k(a) === k(b); };
-      const roomHere = named ? Object.values(p.subPlaces || {}).find(s => sameRoom(s?.name, named)) || null : null;
+      const roomHere = named ? Object.values(p.subPlaces || {}).find(s => sameRoom(s?.name, named)) || roomMeant(p.subPlaces, named) : null;
       const namedId = named && !roomHere ? (ctx.resolveLocationId ? ctx.resolveLocationId(named, ctx.locations || {}) : null) : null;
       const mismatched = !!(named && namedId && namedId !== locationId);
       const host = mismatched
@@ -100,6 +125,7 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
         : p;
       const hostId = mismatched ? namedId : locationId;
       host.subPlaces = host.subPlaces || {};
+      const slug = host.subPlaces[slugAsSaid] ? slugAsSaid : roomMeant(host.subPlaces, fullName)?.slug || slugAsSaid;   // ⛔ CCODE-1163: never a second time under a longer name
       if (host.subPlaces[slug] || Object.keys(host.subPlaces).length < CAPS.subPlaces) {
         const prev = host.subPlaces[slug] || {};
         host.subPlaces[slug] = {
@@ -138,6 +164,11 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
   if (notes.length) p._containmentNotes = notes.slice(-4);
   return p;
 }
+
+/** How far a telling may take them on its own say, in days: across the water or over the hill. Anything longer is a road, with its days and its bread. */
+export const TOLD_THERE_DAYS = 1.5;
+/** ⛔ CCODE-1163 (F451): a telling sent them to a place and the engine kept them where they stood: kept for the card, so a short way already told isn't paid for and told again. Pure → `{ destId }` or undefined. */
+export const tellingTookThem = (destId, days) => (destId && Number.isFinite(Number(days)) && days != null && Number(days) <= TOLD_THERE_DAYS ? { destId } : undefined);
 
 /** CCODE-828 (§19b): a telling happened here on this day. It is the place the telling began in: one they walked to in it was told without anybody knowing how long they had been gone. Changes the save. */
 export function markSeen(character, locationId, day) { const p = character?.placeMemory?.[locationId]; if (p && day != null) p.seen = day; return p || null; }

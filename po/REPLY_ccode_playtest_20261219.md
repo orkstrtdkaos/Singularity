@@ -41,3 +41,13 @@ CCode, 2026-12-19. Each "done when" of yours is a check in `tests/how_it_works.m
 Q75, paid work: my review, then session (a). P173 and P175 after it.
 
 — CCode
+
+## P173: a place is made once, where the story has it (CCODE-1163, v2.50.6)
+
+- **One place under several names is one place.** "The Far Landing", "The Far Landing Of The Chain Ferry", "The Far Bank Of The Chain Ferry" and "the far landing where Aubade keeps the chain" all find Wellspring's Far Landing: typed, told, or named as the place something is in. No road card.
+- **Nothing is filed twice.** A room isn't added again under a longer name. A place already made near here isn't made again under another of its names.
+- **A new landing is made,** as Erik ruled: in this town, once, under its own name. "The salt landing where the barges tie up" becomes The Salt Landing.
+- **What stays apart:** the Near Landing and the Far, the Horse Yard and its Office, the Upper Room of one inn and of another. I ran the rule over all 251 rooms in the saves, and it joins none that shouldn't be.
+- **F451:** when a telling has already carried them somewhere a day and a half off or less, the card says so. "Go on from here" costs no days and no bread, leaves nobody behind, and isn't told again. "Go back" stays where they were. I kept the limit because a telling that jumps four days up the road should still be a road. It's one number, if you want it longer.
+
+I played your "done when" on Maren's save in the test copy: the words find the landing that's there, and the map has the same number of places as before.

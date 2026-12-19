@@ -164,7 +164,7 @@ import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany,
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
 import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, seatOf, canonicalPersonId, personArtSeed, applyNpcUpdates, repairKinRoles, metUnwritten, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
-import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat, markSeen } from "./engine/places.js";
+import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat, markSeen, roomMeant, samePlaceName, tellingTookThem } from "./engine/places.js";
 import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays, and what it sells moves on
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, figureArtRecord } from "./engine/whois.js";
@@ -281,7 +281,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.5";
+const APP_VERSION = "2.50.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -17059,6 +17059,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (round792) { logOpOutcome("moveTo", "refused-apart"); character._correctionAside = [character._correctionAside, spreadWords(round792)].filter(Boolean).join(" "); moveRef = null; }
   }
   let refusedMove = false; // CCODE-158: set when an unearned relocation is offered instead of imposed
+  if (!ask) delete character._toldThere;   // CCODE-1163: what the last telling did with their feet is the last telling's
   if (moveRef) {
     // SNG-117: the header follows the fiction even to a place with no record yet — resolve it, or MINT it
     // (a named-but-unrecorded destination like "the pass" becomes a real, travelable place). Never no-op
@@ -17117,8 +17118,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       const dest = CONTENT.locations[destId];
       refusedMove = true;
       logOpOutcome("moveTo", "refused-unearned"); placeNoted("fixed", dest?.name || moveRef); setOutUnseen(resolution?.action, dest?.name || moveRef);
-      character._pendingArrival = { ref: moveRef, name: dest?.name || moveRef, destId };
-      character._correctionAside = [character._correctionAside,
+      character._pendingArrival = { ref: moveRef, name: dest?.name || moveRef, destId }; character._toldThere = tellingTookThem(destId, daysTo(destId));
+      character._correctionAside = [character._correctionAside, character._toldThere ? "" :
         `You are still at ${CONTENT.locations[character.currentLocationId]?.name || "where you stood"} — the beat spoke of ${dest?.name || moveRef}, but you never set out. The road is yours to take.`]
         .filter(Boolean).join(" ");
       destId = null;
@@ -17137,8 +17138,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       } else if (plan387) {
         refusedMove = true;
         logOpOutcome("moveTo", "journey-planned"); if (!askedToTravel) setOutUnseen(resolution?.action, plan387.destName);
-        if (character.journey?.destId !== destId) logJourney(plan387);
-        character._correctionAside = [character._correctionAside, character.journey?.underway
+        if (character.journey?.destId !== destId) logJourney(plan387); if (!character.journey?.underway) character._toldThere = tellingTookThem(destId, chosenWay(plan387)?.days);
+        character._correctionAside = [character._correctionAside, character._toldThere ? "" : character.journey?.underway
           ? `You are still at ${CONTENT.locations[character.currentLocationId]?.name || "where the road stopped"} — the rest of the road to ${plan387.destName} is taken up from the journey card.`
           : `The way to ${plan387.destName} is ${waysBrief833(plan387)} — the journey is in your quest log. Ready yourself, then set out.`]
           .filter(Boolean).join(" ");
@@ -19164,6 +19165,12 @@ function questWhere(q, stage) {
  *   (2) GUESSED — a "travel" tag or a travel-phrase in the label/words. A guess must name a REAL/known
  *       place to count, so "go for his throat" (an attack) never becomes a phantom destination.
  *  Returns {ref,name,destId} or null; destId null (trusted only) means "mint on arrival." */
+/** ⛔ CCODE-1163 (P173): a room of the place they stand in, by any name it goes by. ⛑ Unless a real place of that very name is elsewhere on the map: then it is the place. */
+function aRoomHere1163(ref) {
+  const room = roomMeant(character?.placeMemory?.[character?.currentLocationId]?.subPlaces, ref); if (!room) return null;
+  const id = resolveLocationId(ref, CONTENT.locations || {}, { here: CONTENT.locations?.[character.currentLocationId] || null });
+  return id && id !== character.currentLocationId && !CONTENT.locations[id]?._gen && normName(CONTENT.locations[id]?.name) === normName(ref) ? null : room;
+}
 function travelIntentOf(action) {
   if (!action) return null;
   // ⛔ CCODE-464 — THEY WERE ASKED AND THEY SAID THEY ARE NOT LEAVING. Without this the answer is not an
@@ -19188,6 +19195,7 @@ function travelIntentOf(action) {
   // (1) trusted explicit destination from the free-text parser
   let ref = action.travelTo && String(action.travelTo).trim();
   if (ref && !NOT_A_PLACE.test(ref.replace(/^the\s+/i, "").trim())) {
+    if (aRoomHere1163(ref)) return null;   // CCODE-1163: "the far landing where Aubade keeps the chain" is this town's Far Landing
     const meant = placeMeantNow(ref), destId = meant?.id || null;   // CCODE-837: "the Choir" is the quest's Sunken Choir before it is the nearest thing with that word in it
     if (destId) { placeNoted(meant.by === "quest" ? "fixed" : "ok", ref); return { ref, name: CONTENT.locations[destId].name, destId }; } // a REAL place — trust it
     // SNG-228: destId null → would mint `ref` as a phantom place. First check it isn't a PERSON (Ossian):
@@ -19211,6 +19219,7 @@ function travelIntentOf(action) {
     if (!cand) return thereAlready(action);   // named a place, but not one around here — not a departure on a guess
   }
   if (!cand) return thereAlready(action);
+  if (aRoomHere1163(cand)) return null;
   const meant = placeMeantNow(cand);
   if (meant?.by === "quest") { placeNoted("fixed", cand); return meant.id === character?.currentLocationId ? null : { ref: cand, name: CONTENT.locations[meant.id].name, destId: meant.id, guessed: true }; }   // CCODE-837
   const all = CONTENT.locations || {}, hereLoc = all[character?.currentLocationId] || null, knows = (id) => isPlaceKnown(character, id, all), regionOf = (l) => l?.regionId || l?.region || null;
@@ -19425,8 +19434,20 @@ function toggleSpeakTurn(displayed = null) {
   renderPlay(turn, {});
 }
 
+/** ⛔ CCODE-1163 (Aevi's F451): THE TELLING HAS ALREADY TAKEN THEM THERE. The ferry was told, with Sol and Motet aboard; then its card charged a day and a ration, left the two behind, and told the ferry again. A short way the last telling
+ *  went is gone: no days, no bread, nobody left, and nothing told twice. A longer road is still a road. → true when it was one. */
+const toldThere1163 = (destId) => !!(destId && character?._toldThere?.destId === destId && CONTENT.locations?.[destId]);
+function goOnFromThere1163(destId) {
+  if (!toldThere1163(destId)) return false; const day = storyDay(), name = CONTENT.locations[destId].name, plan = character.journey;
+  delete character._toldThere; character._pendingArrival = null; takeAlongFrom(character, character.currentLocationId); character.currentLocationId = destId; sceneSubPlace = null;
+  addKnownPlace(destId); noteGeneratedAttention(destId, "revisit", day); notePlaceVisit(character, destId, day, name);
+  try { notePerception(character, destId, CONTENT.locations[destId], { visited: true, usedAbilityIds: [] }, CONTENT.rules); ensureLocationImage(destId); } catch { /* neither holds up an arrival */ }
+  if (plan?.destId === destId) completeJourneyOn(character, plan, `The telling had already come to ${name}.`);
+  saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, { aside: `You are at ${name}. The telling had already brought you, so it cost no time and nothing from your bag.` }); return true;
+}
 async function arriveAtPending() {
   const p = character._pendingArrival; if (!p || busy) return;
+  if (goOnFromThere1163(p.destId)) return;
   character._pendingArrival = null;
   const destId = (p.destId && CONTENT.locations[p.destId] ? p.destId : null) || resolveLocationId(p.ref, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null }) || mintTransitLocation(p.ref);
   if (planJourneyTo(destId)) return;   // ⛔ CCODE-387: a far arrival is a journey to ready, not a tap away
@@ -19480,6 +19501,10 @@ function mintTransitLocation(moveRef) {
   const id = "gen-" + slugify(ref);
   if (CONTENT.locations[id]) { addKnownPlace(id); return id; } // already a real place — reuse, never dup
   const here = CONTENT.locations[character.currentLocationId];
+  // ⛔ CCODE-1163 (P173; Erik: "yes a new place should be made by the game"): made ONCE. A room of this town by a longer name is that room, and a place already made near here under another of its names is that place.
+  if (here && aRoomHere1163(ref)) return here.id;
+  const made = Object.entries(character.generated?.location || {}).find(([gid, g]) => CONTENT.locations[gid] && !g?.supersededBy && (g?.regionId || null) === (here?.regionId || here?.region || null) && samePlaceName(g?.name, ref));
+  if (made) { addKnownPlace(made[0]); return made[0]; }
   const name = String(moveRef).replace(/[-_]+/g, " ").replace(/(?<!['’])\b\w/g, c => c.toUpperCase()).slice(0, 60);   // F362: and so the place was called "Stillwater'S Trouble"
   // SNG-154: if this name was already a sub-place somewhere, promotion PRESERVES that containment —
   // the new location remembers what it is inside of, and the map anchors it there instead of
@@ -19846,6 +19871,7 @@ async function setOutOnJourney() {
   if (await leaderDecides(l => `The party goes where ${l} goes.`, `set out for ${character?.journey?.destName || "the road"}`, character?.journey?.destId)) return;
   const plan = character?.journey;
   if (!plan || !CONTENT.locations[plan.destId]) return;
+  if (!activeEnc() && !plan.underway && goOnFromThere1163(plan.destId)) return;   // CCODE-1163
   if (activeEnc()) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Not while this is still happening — finish it, then take to the road." }); return; }
   if (plan.underway?.inGambit) { faceLegPlan(); return; }
   if (character.currentLocationId === plan.destId) {
@@ -35093,7 +35119,11 @@ function renderPlay(turn, opts = {}) {
     </div>`;
   }
   // ⛔ CCODE-387 — A JOURNEY IS PLANNED: what it is, the ways, and the door out. The character has not left.
-  if (character?.journey && !character.journey.underway && !activeEnc()) {
+  if (toldThere1163(character?.journey?.destId) && !character.journey.underway && !activeEnc()) {   // CCODE-1163: the story has them there already; nothing to ready, nobody to choose
+    const j = character.journey, from = CONTENT.locations[character.currentLocationId]?.name || j.fromName;
+    main += `<div class="journey-card" data-told-there><div class="jc-head">🧭 <strong>${esc(j.destName)}</strong></div><div class="jc-line">The story has already brought you here from ${esc(from)}. Going on costs no time and nothing from your bag.</div>
+      <div class="jc-actions"><button class="btn" id="journey-go">Go on from here</button> <button class="btn secondary" id="journey-cancel">Go back to ${esc(from)}</button></div></div>`;
+  } else if (character?.journey && !character.journey.underway && !activeEnc()) {
     const j = character.journey;
     const carried387 = provisionsCarried(character, CONTENT.rules, CONTENT.items || {});
     ensureLegsOn(j, { locations: CONTENT.locations, character, rules: CONTENT.rules, abilities: fullCatalog(), content: CONTENT });
@@ -35113,7 +35143,7 @@ function renderPlay(turn, opts = {}) {
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take
   if (character?._pendingArrival) {
     const p = character._pendingArrival;
-    main += `<div class="arrive-banner">You're on your way to <strong>${esc(p.name)}</strong>. <button class="btn arrive-btn" id="do-arrive">→ Arrive at ${esc(p.name)}</button></div>`;
+    main += `<div class="arrive-banner">${toldThere1163(p.destId) ? "The story has already brought you to" : "You're on your way to"} <strong>${esc(p.name)}</strong>. <button class="btn arrive-btn" id="do-arrive">→ Arrive at ${esc(p.name)}</button></div>`;
   }
   // ⛔ SNG-558 — THE OP WROTE HERE AND NOTHING EVER READ IT. `applyPartyOps` turns the GM's `join` into a PROPOSAL and
   // stores it on `pendingCompanyOffers`; company.js has carried the confession since SNG-390 — "the GM's `join` op writes

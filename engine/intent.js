@@ -288,7 +288,7 @@ function aThingShown(ref, shown) {
   return String(shown || "").split(/[.!?]+["”’]?\s+|\n+/).some(s => wholeWordIn(s, last) && !/\b(?:days?|weeks?|miles?|leagues?|valleys?|another|hours?|far|distant)\b/i.test(s));
 }
 export function isNearStep(ref, words = "", shown = "", people = []) {   // `shown`: the last telling and the setting; `people`: who is in the scene
-  const r = String(ref || "").trim(), w = String(words || "");
+  const r = String(ref || "").trim().replace(/\s+(?:where|that|which|who|whose)\s+\p{Ll}.*$/u, ""), w = String(words || "");   // CCODE-1163: "the salt landing where the barges tie up" is a landing
   if (!r || FAR_WORDS.test(farPart(w, r))) return false;
   if ([r, nounOf(r)].some(n => A_BUILDING.test(n) || A_SMALL_PLACE.test(n) || inWhatWasTold(n, shown) || aThingShown(n, shown)) || besideSomebody(r, people)) return true;
   return /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);

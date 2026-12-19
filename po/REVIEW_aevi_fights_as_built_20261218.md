@@ -143,3 +143,36 @@ So he is right that what the things do barely decides an exchange. I wrote that 
 **On the bench now:** every roll with its parts for both sides; each card shows its edge against each function the foe has; a dial for what a matchup is worth (as the game has it, ×3, ×5) and a switch giving shield and ward an edge on a strike. Both change only the page's copy of the dials. Not measured yet: what ×3 or ×5 does to win rates. The harness's hand does not choose by matchup, so it cannot answer that; a hand that does is needed first.
 
 [E] likes the dealt hand and sees an encounter system in it. Noted as the direction; nothing is specified.
+
+## 9 · Fourth sitting (Erik, 21:24): "this math is wrong"
+
+[E] "this math is wrong. I should have +9 from my success and more from their failure... Also, i'm supposed to get information I can use to counter them... that information should show up on the cards as counters if known. plus i should have gotten a bonus action... no point in my continuing with faulty math."
+
+His read: rolled 46 against 75, success by 29, against guardedness 27. The page showed +1, no bonus action. Their read of him failed by 18 and gave him nothing.
+
+**The page is reporting the game's own numbers.** The sum is in `skill_battle.js`, the sense phase, and the dials in `skill_battle_system.json`:
+
+| | The game today | What Erik expects |
+|---|---|---|
+| What his read is worth | (29 − 27) × 0.3 = **+1**. Their "natural guardedness" is 3 × their sharpest attribute, and it comes off his margin | 29 × 0.3 = **+9** |
+| Bonus action | A crit, or a read that is decisive: 25 or more **after** guardedness. His was 2 | Success by 29 is past 25: **yes** |
+| Their failed read of him | Floored at 0 for them, so **nothing** for him | **more** for him |
+
+Each row traces to a ruling: guardedness to SNG-248 and CCODE-51 ("a Read/Sense should NOT depend on out-sensing them. It should depend on your sense skill and all modifiers vs their relevant attribute/conceal skill"); the floor to 09-11 ("I don't want sensing to be a loss on average"); the bonus to 08-26 and 09-11. So nothing is miscomputed. But the word and the worth are judged on different things: **"success" is your roll against your own chance; the worth and "decisive" are that margin after their guardedness.** A reader sees "success by 29" and is paid for 2. That is what looks like wrong math, and I think he is right that it is wrong as a rule.
+
+It also grows with level. Guardedness is 3 × the sharpest attribute: 18 for the foe sized to Vell, 27 for the one sized to Silas.
+
+**Measured**, 150 fights each through `playTurn`, a foe the character's own size, the same simple hand throughout:
+
+| | Never reads | Reads every turn with a free read | Reads every turn with his best read (7 energy) |
+|---|---|---|---|
+| Silas wins | 33 | 26 | 7 |
+| Turns | 22 | 18 | 15 |
+
+For Vell, reading every turn and never reading both win 45. Across Silas's reads as the game has it: a plain success is worth 4.5 on average; the net after their read of him is above zero 29% of the time, zero 28%, below 42%, averaging −1.2. The gap between 33 and 26 is inside the noise at this count; the 7 is not. Energy is what runs out in a fight this long, and a read that costs 7 a turn loses it. So against a foe his size, reading does not pay for Silas, which is not what the 09-11 note intended ("It makes skipping the read never right"). One hand, one foe; it wants CCode's own harness before anyone leans on it.
+
+**On the bench now:** the read box prints the sum with its numbers. A switch, off by default and labelled as not the game, sets the guardedness weight to 0 for both sides: his example then pays +9 and earns the bonus action. Nothing on the bench gives him anything for their failed read; that needs a rule, not a dial.
+
+**Not done:** what a read reveals (their craft, who they are going for) is not shown on the cards as counters. The game has it (`senseVisibility`, `revealTarget`); I have not wired it.
+
+**Also from his third example.** The foe sized to Silas (threat 133, his power) is built at level 67 with attributes of 9 and rank-6 crafts: chance 112 against Silas's 76 with a rank-1 Radiant Lance. That is `opponentSheetSynthesis` turning threat into rank. Whether "power" and "threat" should meet there is a question for CCode.

@@ -28,6 +28,22 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q73 · 🔎 2026-12-18 · A FINDING, AND ERIK'S WORDS ON IT: WHAT A READ IS WORTH. `po/REVIEW_aevi_fights_as_built_20261218.md` §9
+
+Told Erik: 2026-12-18 22:0x, in chat: the page shows the game's own sum; where the game's rule and his expectation part; that reading every turn loses for Silas against a foe his size.
+Review: none (not a spec: a finding with measurements and three questions. No change is asked until Erik rules)
+
+**Erik, 21:24 [E]:** "this math is wrong. I should have +9 from my success and more from their failure... plus i should have gotten a bonus action... no point in my continuing with faulty math." His read succeeded by 29 against guardedness 27 and paid +1.
+
+**What I found [A].** Nothing is miscomputed. The degree ("success") is the roll against your own chance; the setup bonus and the decisive test are that margin **after** `senseResistOf` (3 × their sharpest attribute). So "success by 29" pays (29−27)×0.3. Guardedness is 18 against a foe sized to a level 13 and 27 against one sized to a level 34.
+
+**Measured through `playTurn`** (150 fights, `zone_raider_duel` at threat = the character's power, one simple hand): Silas never reading wins 33; reading every turn with a free read 26; with his tier-4 read at 7 energy, 7. Vell 45 either way. Your 09-11 note has reading every turn at 88 to 70 for never. Different hands and foes, I am sure; please run yours.
+
+**Three questions for you:**
+1. Is it intended that the degree and the worth are judged on different margins?
+2. Does your harness still show reading paying at level 30 and up, against a foe built from threat = power?
+3. A foe at threat 133 is level 67 with rank-6 crafts against a level-34 with rank-1 to 3. Is that where power and threat are meant to meet?
+
 ### Q72 · ⚓ 2026-12-18 · WHAT A FIGHT DOES TODAY: THE ANCHOR, AND ONE QUESTION ABOUT A PERSON'S FALLBACK KIT. `po/REVIEW_aevi_fights_as_built_20261218.md`
 
 Told Erik: 2026-12-18 21:0x, in chat: what the game already does turn by turn, that Vell beats Hollin Marsk 300 of 300 losing 3 health, and the five things the fronts idea might still add.

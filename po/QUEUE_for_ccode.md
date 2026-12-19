@@ -33,6 +33,8 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 Told Erik: 2026-12-19 08:2x, in chat: its four jobs, what it is handed and hands back, its bounds, and that rulings feed back into craft records.
 Review: none (not a spec: a first draft for Erik to shape. It becomes a spec for your review once he has)
 
+**Added 08:15 to 09:1x:** Erik struck my bound that it never touches health, energy or who won ("that's the point"), named the growth idea the Desire Path Doctrine, and asked for a survey. It is `po/REVIEW_aevi_battlemaster_survey_20261219.md`: the 240 notes in eight piles, 54 of 60 items with words and no numbers, fourteen edge cases from real crafts, and where it sits among the 73 agents. One thing there is for you: §3, I could find only 8 creatures and no companion auras through the headless loader, so I am reading the wrong place.
+
 **In brief [A].** Erik wants an agent that rules on what crafts specially do and on how a changing scene changes them, consulted when it matters "just like the minds are" (his words in the file). Four jobs: open the fight, rule on a change, rule on a clash, call the story. It settles before the dice, in named lines, within bounds, and never touches health, energy or who won. 432 of 441 crafts already carry numbers; 240 also carry a note in words, and those are its work. Read it if you like; nothing is asked.
 
 ### Q76 · 🔧 2026-12-19 · ERIK'S GO ON FOUR FIGHT FIXES, AND HIS QUESTION ABOUT A DEVELOPMENT VERSION OF THE GAME

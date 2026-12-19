@@ -6,6 +6,8 @@ Aevi, 2026-12-19. **A draft for Erik. Not reviewed, not for build.** It sets out
 
 [E] 12-19 07:55: "Ruling once at the beginning is likely a good thing, but I imagine that it will need to be consulted more rounds, just like the minds are... depending on what everyone is doing and how the scene is changing. someone could cause darkness in the area and now a bunch of skills use likely changes... that needs a call round to round. perhaps even at the end of the round because it will change what the skills can do, and during the round as they interact and nullify things or amplify things. We need to establish its agent functions, inputs and outputs. what and who from for why"
 
+**The survey under this draft:** `po/REVIEW_aevi_battlemaster_survey_20261219.md` (the 240 notes sorted, items, edge cases, the agent registry).
+
 ## 1 · Why it is needed, and how much
 
 The pool and the stances (`po/REVIEW_aevi_fights_as_built_20261218.md` §12 to §18) treat a craft as a verb in a stance. That is right for the common case and wrong for what makes a craft itself.
@@ -57,15 +59,17 @@ Job 1 always runs. Jobs 2 to 4 run only when something calls for them, "just lik
 3. **Bounded.** One ruling moves a roll by no more than a stance edge. All its rulings on one roll together by no more than two. Story calls have their own smaller cap, a round and a fight. Sizes to be set by measurement on the bench.
 4. **It may say a craft cannot be used, only for a condition it names**, and the condition must be something a side can change.
 5. **It cites.** Each ruling points at the craft's own note, a condition, or the place's record. A ruling with nothing to point at is not made.
-6. **It never touches health, energy, or who won.** Those are the engine's.
+6. ~~It never touches health, energy, or who won.~~ **Struck by Erik, 12-19 08:15:** "I don't agree with 'it never touches health, energy', who won, destruction of objects etc... that's the point. It specialized in the bespoke effects." It may rule on all of these, and on things made and destroyed. [A], offered in its place: what it does, it does as a **named effect the engine applies and the save records** (someone killed, a thing destroyed, a fight ended, energy drained), tied to the craft's or item's own words.
 7. **One rule for both sides.** A ruling on a craft holds whoever uses it.
 
-## 6 · Rulings become rules
+## 6 · Rulings become rules: the Desire Path Doctrine
+
+[E] 12-19 08:15: "i like the idea of growth over time (Desire Path Doctrine - we recognize how things are desired to be used and either make it that way or stop it)."
 
 Every ruling is written to a ledger: craft, verb, condition, what was ruled, why. Two uses.
 
 - The next fight starts from it, so Guardian Angel is not ruled afresh each time.
-- A ruling made the same way several times is a rule nobody has written down yet. It goes to the craft's own record as numbers, after a person has agreed, and the BattleMaster stops being asked. So it should get cheaper over time, and the 240 notes should shrink.
+- A ruling made the same way several times is a rule nobody has written down yet. It goes to the craft's own record as numbers, or is stopped, after a person has agreed, and the BattleMaster stops being asked. The door for that exists as of CCODE-1173: a craft the game made waits for a yes. So it should get cheaper over time, and the 240 notes should shrink.
 
 ## 7 · What it costs
 

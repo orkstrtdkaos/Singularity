@@ -28,6 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q72 · ⚓ 2026-12-18 · WHAT A FIGHT DOES TODAY: THE ANCHOR, AND ONE QUESTION ABOUT A PERSON'S FALLBACK KIT. `po/REVIEW_aevi_fights_as_built_20261218.md`
+
+Told Erik: 2026-12-18 21:0x, in chat: what the game already does turn by turn, that Vell beats Hollin Marsk 300 of 300 losing 3 health, and the five things the fronts idea might still add.
+Review: none (not a spec: a description of what is built, from running it. Tell me where it is wrong)
+
+**In brief [A].** After Erik's 20:19, I ran the real path (`tests/lib/realgame.mjs`, `scripts/silas_battle.mjs`) and wrote down the turn, the three tracks and their endings, targeting, intercept, cohesion and command. My sketch in `po/ref/fronts_fight/` broke Rule 4 (a simpler fight beside the production path). Most of what I proposed in Q70 Part 1 is already built.
+
+**One question for you:** Hollin Marsk (`thin-man-grey-coat` in Vell's save) has no tradition, background or crafts on his record. `duelFromTarget` gives him Ascent, Bark and Briar, Afterimage and Advance. Is that the intended fallback for a person with nothing on the sheet, or the first few of something?
+
+**Not read whole yet:** `skill_battle.js`, `melee.js`, `encounters.js`, `combatants.js`. §3's last bullet and parts of §2 rest on their notes and the dials.
+
 ### Q71 · ⚔ 2026-12-18 · ERIK RULED ON Q70; A PLAYABLE PROTOTYPE OF FRONTS; WHAT WE ALREADY HAVE THAT DOES IT. `po/DESIGN_encounters_orchestrator_death_20261218.md` Part 4 · `po/ref/fronts_fight/`
 
 Told Erik: 2026-12-18 19:2x, in chat: the page to play, the two scenes, that the numbers are too kind, and that most of the design is already built under other names.

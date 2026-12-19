@@ -1,0 +1,89 @@
+# What a fight does today
+
+Aevi, 2026-12-18, 20:25 to 21:00. The anchor Erik asked for at 20:19 before any more is tried: "This artifact would need to be anchored by how the game works, then intentionally try new things out."
+
+**How this was made.** By running the game's own fight path and reading the code it runs, in that order: `tests/lib/realgame.mjs` (the harness that drives the same functions the app drives), `scripts/silas_battle.mjs`, `engine/battle_turn.js` `playTurn` whole, `engine/group.js` whole, the dials in `content/packs/core/rules/skill_battle_system.json`, and the heads of `targeting.js`, `sense.js`, `intercept.js`. **Not yet read whole:** `skill_battle.js` (2,206 lines), `melee.js` (1,530), `encounters.js`, `combatants.js`. Anything below about those is from their notes and the dials, and is marked.
+
+## 0 · The rule I broke
+
+`docs/HOW_IT_WORKS.md`, Rule 4, Erik 2026-09-05: **"A harness drives the production path, never a simpler fight beside it."** "I want our test harnesses to simulate the real game as much as possible so we can get it right." Two real defects once lived in exactly that gap. `po/ref/fronts_fight/` is a simpler fight beside it. That is why it lost so much, and it is why its numbers mean nothing about the game.
+
+## 1 · One turn, as the game plays it
+
+A turn is three steps (CCODE-45): **sense, action, bonus.**
+
+1. **Sense.** Optional. You declare a reading craft, or you do not look. It is a contest: your read against what resists being read, which is their concealing craft if they have one and otherwise their sharpest attribute. The result is a tier, 0 to 3.
+   - Tier 0: you fight by feel and see only the aftermath. Tier 1: their intent, the craft's name, whether they are looking at you. Tier 2: a band on their roll, and **who they are going for by name**. Tier 3: nearly everything, and **why** they chose that target, "which is what makes baiting possible".
+   - A decisive read earns you a **bonus action**. So does obscuring successfully against their active read.
+   - **They read you whether or not you look** (Erik, 09-11). If their read earns it, they get a bonus action.
+   - A good read also buys a named bonus on your action roll.
+2. **Action.** You declare one craft at an intensity (conserve, standard, surge). They declare theirs: the engine picks it, never the storyteller, by what matches best against the last thing it saw you do. Both roll. The function matchup decides edges: knowing sees through deceiving, breaking beats shields and bindings, and so on. Only the winner of the exchange deals harm, and only with a harming verb.
+   - You may **weave** a second craft in (CCODE-37, "this is where braids really shine"): it adds a named bonus, its lasting effect lands too, it costs both energies, and it records the pair toward a braid.
+   - A move that lands **leaves something standing** for a few rounds (a guard up, an insight held), shown as a named line in the next roll.
+3. **Bonus.** Yours if you earned it, then theirs if they did.
+
+## 2 · What moves, and how it ends
+
+There are already three tracks, each with its own ending:
+
+| Track | What it is | How it ends a fight |
+|---|---|---|
+| **Health** | injury | at zero they are finished; whether that reads as fell or yielded is the encounter's call (`yieldAt`). At a lethal rung, a landed hit offers a kill, settled by a death save |
+| **Pressure** | position, being driven back | a break, at a threshold set by level, which eases the longer the fight runs (Erik, 09-11) |
+| **Energy** | what you have left | a side at zero forfeits, even if ahead |
+
+**Momentum is not an ending** (CCODE-38, Erik: "momentum should be a MODIFIER mechanic, not the primary exit encounter metric"). Whoever is ahead carries a roll bonus.
+
+Each **kind** of encounter (fight, chase, hazard, puzzle, standoff) has its own words and its own cost per pressure tick: "a chase takes wind, not blood; a standoff takes composure". A fight fled becomes a chase; a chase failed becomes a fight.
+
+When you go down, the incapacitation table decides by who put you there.
+
+## 3 · More than one of you
+
+- **A foe picks who to go for** (`targeting.js`): by threat dealt, the weakest, the healer, or mindlessly. The better policies need the foe to have read your side well enough. Your people can be hidden from it.
+- **You only know who if you looked.** From the Silas run: "hiding kept Silas safe and cost him the sight of the blow going somewhere else."
+- **Standing in front of someone** exists (`intercept.js`, `canInterveneFor`). The honest gap its own runner names: the only intercept craft today eats *conditions*; "the craft that takes a cut for someone is unwritten, and the engine is ready for it."
+- **A group is a set of capabilities, not a pool of hit points** (`group.js`, Erik's design). Losing the only healer is a cliff; losing one of six spears is a slope. `loadBearing` names the one whose loss costs most.
+- **Cohesion** is how much of what a group has it can bring. Attrition thins it; a leader down cuts it sharply; **officers raise it, above 1.0**, by tier; a fallen commander halves it and caps it at 0.8. The fight multiplies the group's contribution by it.
+- **The order of battle** picks each ally's act by stance (cautious, balanced, aggressive).
+- **Sizes** (from `melee.js`'s notes, not read whole): duel, skirmish, melee, legion; bands with contingents and conditions; captains and commanders who lift their people's strength by level; a plan a delegate drafts.
+
+## 4 · Two real fights, run today
+
+**Silas and his company against a reaver** (`node scripts/silas_battle.mjs`, three rounds, every name from the save). Round 1 he reads with Deathsense at tier 2: "IT IS GOING FOR SILAS"; his own braid lands for 5. Round 2 he hides instead of looking, beats its read, earns a bonus action, and does not see where the blow goes. Round 3 he reads again: it is going for Marrow; Veth steps in front, and the cut lands on Marrow anyway, because that guard catches conditions. Note that runner predates Rule 4 and calls the round function directly.
+
+Also from that file, Erik correcting CCode: "just because silas isn't physical doesn't mean he doesn't fight... he's lethal." His killing goes through mental and practical. **I made the same mistake about Vell** when I called her "no fighter". Her Weight of Truth is a breaking craft on mental.
+
+**Vell against Hollin Marsk**, through the real path, 300 times with the harness's stand-in hand:
+
+| | |
+|---|---|
+| Vell wins | 300 of 300 |
+| Turns | 3.6 |
+| Health she loses | 3 of 85 |
+| Energy she spends | 18 |
+| What she does | Weight of Truth 1,042 times, anything else 33 times |
+| Reads she takes | 1.2 a fight |
+| Bonus actions | hers 0.4, his 2.0 a fight |
+
+What that says, and what it does not: this fight is one craft pressed until he falls, and nothing is ever at risk. But the stand-in hand only knows how to press its sharpest harm, and Hollin is a nobody (threat 14, health 60) against a level-13. It does not show the fight is shallow for a player who uses the sense step, weaves, and faces something her size.
+
+**One thing to check, for CCode.** Hollin's record has no tradition, no background and no crafts. The game built him a kit of Ascent, Bark and Briar, Afterimage and Advance. A thin man in a grey coat sent to fetch a parcel fights with bark and briar. Is that the intended fallback for a person with nothing on their sheet?
+
+## 5 · So what was the fronts idea actually adding?
+
+Almost everything Erik asked for after playing my sketch was already in the game: contested reads in tiers, the foe choosing a target and you knowing only if you looked, standing in front of someone, the captain holding a line, allies acting by stance. And the game already has three tracks with three endings, which is most of what I meant by "fronts".
+
+What is left that the game may not have, each to be checked against the code before it is claimed:
+
+1. **Something to fight over that is not a body.** The night book, the ford. Today every track is about the two sides themselves.
+2. **An ending the other side chooses.** He runs, he yields because his nerve went, they break. `yieldAt` exists on health; I have not found a will that speech can move in a fight. In the Vell run her truth-telling is simply harm.
+3. **The player calling one ally's act**, where today stance chooses for all of them.
+4. **Pairs offered on the card**, with the count toward the braid shown. Weaving exists; whether the panel offers it this way I have not looked.
+5. **A fight over in three to five decisions.** The Vell fight already is. Whether a hard one is, I have not measured.
+
+## 6 · Next
+
+1. Finish the reading: `skill_battle.js` and `melee.js` whole.
+2. Rebuild the page on the game's own modules through `playTurn`, so that with nothing switched on it is the game. Check each of the five above against the code first, and drop any the game already does.
+3. Then one switch at a time, each measured against the unswitched game with the same harness.

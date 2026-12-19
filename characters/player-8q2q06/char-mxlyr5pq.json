@@ -1921,10 +1921,10 @@
         "watched Maren keep the night without asking anything"
       ],
       "skillsObserved": [
-        "counts a ring's bands by their wind",
-        "overlays two drawings against the lamp to read open against shut",
-        "reads a hand by its habit of sign and cut",
-        "holds a count steady through a long wait at a thin place"
+        "Band Reckoning",
+        "Lamp Collation",
+        "Hand Reading",
+        "The Long Watch"
       ],
       "status": "active",
       "sex": "female",
@@ -2136,101 +2136,205 @@
       "roleSince": 168,
       "statusNote": "On the Brine Stair sill with Maren, Motet and Marrow after the count.",
       "craftsAsked": {
-        "counts a ring's bands by their wind": 168,
-        "overlays two drawings against the lamp to read open against shut": 168,
-        "reads a hand by its habit of sign and cut": 168,
-        "holds a count steady through a long wait at a thin place": 168
+        "counts a ring's bands by their wind": 172,
+        "overlays two drawings against the lamp to read open against shut": 172,
+        "reads a hand by its habit of sign and cut": 172,
+        "holds a count steady through a long wait at a thin place": 172
       },
       "ownCrafts": {
-        "own-wind-band-count": {
-          "id": "own-wind-band-count",
-          "name": "Wind-Band Count",
-          "description": "Reads the layered bands of a ring by the direction and pattern of their wind to determine sequence, age, or origin. Cannot assess materials not structured in wound or banded form.",
+        "own-hand-reading": {
+          "id": "own-hand-reading",
+          "name": "Hand Reading",
+          "description": "Identifies a writer or carver by the habits in their strokes and cuts, such as pressure, slant, and the order of marks. It matches unknown work to a known hand.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "It cannot make a forgery undetectable or tell what the writer intended.",
+          "narrationHints": "Identifies a writer or carver by the habits in their strokes and cuts, such as pressure, slant, and the order of marks. It matches unknown work to a known hand.",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "tradition": "threnodist",
+          "tier": 1,
+          "harmRung": "none",
+          "tree": [
+            {
+              "rank": 1,
+              "name": "Known Habits",
+              "grants": "Recognises a familiar hand from its marks and habits.",
+              "cannot": "Cannot identify a hand it has never seen a sample of.",
+              "functions": [
+                "reveal",
+                "track"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 2,
+              "name": "Following the Hand",
+              "grants": "Traces a single writer or carver across several pieces of work, even when disguised.",
+              "cannot": "Cannot separate two writers who have trained in the same style.",
+              "functions": [
+                "reveal",
+                "track"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 3,
+              "name": "The Signed Stroke",
+              "grants": "Identifies a hand from a few marks and tells whether it was copied or forced.",
+              "cannot": "Cannot read a hand through marks that were made by a machine or a stencil.",
+              "functions": [
+                "reveal",
+                "track"
+              ],
+              "gains": "deepen",
+              "harmRung": "none",
+              "gainAxes": []
+            }
+          ],
+          "observedAs": "reads a hand by its habit of sign and cut",
+          "gainedDay": 172
+        },
+        "own-band-reckoning": {
+          "id": "own-band-reckoning",
+          "name": "Band Reckoning",
+          "description": "Reads the age and order of banded or ringed material by the grain and wind of its layers, giving a count without cutting into it. It reads only what the layers themselves record.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "It cannot read what the bands do not record, such as a count written somewhere else or the meaning behind the layers.",
+          "narrationHints": "Reads the age and order of banded or ringed material by the grain and wind of its layers, giving a count without cutting into it. It reads only what the layers themselves record.",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "tradition": "threnodist",
+          "tier": 1,
+          "harmRung": "none",
+          "tree": [
+            {
+              "rank": 1,
+              "name": "Counting the Grain",
+              "grants": "Counts the bands of a ring or coil at a glance and tells their rough order.",
+              "cannot": "Cannot tell the cause of any band or what happened during it.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 2,
+              "name": "Reading the Wind",
+              "grants": "Tells the season or conditions each band grew in, and spots a band that was forced or broken.",
+              "cannot": "Cannot read bands that have been sanded away or hidden under other material.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 3,
+              "name": "The Whole Count",
+              "grants": "Reads a full ring, however long, and matches its count against other rings to confirm a date.",
+              "cannot": "Cannot count what has no layers, and cannot reach past the material to events it did not record.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "deepen",
+              "harmRung": "none",
+              "gainAxes": []
+            }
+          ],
+          "observedAs": "counts a ring's bands by their wind",
+          "gainedDay": 172
+        },
+        "own-lamp-collation": {
+          "id": "own-lamp-collation",
+          "name": "Lamp Collation",
+          "description": "Lays two drawings or records over each other against a light so that what is open in one and closed in the other shows plainly. It finds the differences between two versions of the same thing.",
           "energyCost": 4,
           "attribute": "practical",
           "axes": {},
-          "notFor": "flat, unworked, or unbanded objects",
-          "narrationHints": "Reads the layered bands of a ring by the direction and pattern of their wind to determine sequence, age, or origin. Cannot assess materials not structured in wound or banded form.",
+          "notFor": "It cannot tell which version is true or why the difference exists.",
+          "narrationHints": "Lays two drawings or records over each other against a light so that what is open in one and closed in the other shows plainly. It finds the differences between two versions of the same thing.",
           "levelReq": 1,
           "powerSystem": "learned",
           "taughtBy": null,
           "functions": [
-            "reveal",
-            "track"
+            "reveal"
           ],
           "effectTags": [],
-          "observedAs": "counts a ring's bands by their wind",
-          "gainedDay": 168
-        },
-        "own-overlay-reading": {
-          "id": "own-overlay-reading",
-          "name": "Overlay Reading",
-          "description": "Aligns two drawings or diagrams held against a light source to find where their lines agree or diverge, revealing what a mechanism or form conceals when closed. Cannot work without at least two comparable renderings.",
-          "energyCost": 4,
-          "attribute": "mental",
-          "axes": {},
-          "notFor": "single documents or objects without a paired reference",
-          "narrationHints": "Aligns two drawings or diagrams held against a light source to find where their lines agree or diverge, revealing what a mechanism or form conceals when closed. Cannot work without at least two…",
-          "levelReq": 1,
-          "powerSystem": "learned",
-          "taughtBy": null,
-          "functions": [
-            "reveal",
-            "open"
+          "tradition": "threnodist",
+          "tier": 1,
+          "harmRung": "none",
+          "tree": [
+            {
+              "rank": 1,
+              "name": "Setting Two Sheets",
+              "grants": "Finds the differences between two drawings or records laid against a light.",
+              "cannot": "Cannot compare more than two sheets at once.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 2,
+              "name": "Reading Open and Shut",
+              "grants": "Sees which lines were added, erased, or closed off, even when the change is faint.",
+              "cannot": "Cannot recover a line that was scraped out completely.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 3,
+              "name": "The Full Overlay",
+              "grants": "Lays several records together and shows the sequence of changes across them.",
+              "cannot": "Cannot show what was meant to be left out of the record entirely.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "deepen",
+              "harmRung": "none",
+              "gainAxes": []
+            }
           ],
-          "effectTags": [],
           "observedAs": "overlays two drawings against the lamp to read open against shut",
-          "gainedDay": 168
-        },
-        "own-hand-reading": {
-          "id": "own-hand-reading",
-          "name": "Hand-Reading",
-          "description": "Studies the habitual marks, calluses, and cuts on a person's hands to identify their trade, repeated gestures, or long-held tools. Cannot determine intent or character beyond what physical habit plainly shows.",
-          "energyCost": 4,
-          "attribute": "mental",
-          "axes": {},
-          "notFor": "gloved hands, fresh wounds unrelated to habit, or character beyond occupation",
-          "narrationHints": "Studies the habitual marks, calluses, and cuts on a person's hands to identify their trade, repeated gestures, or long-held tools. Cannot determine intent or character beyond what physical habit…",
-          "levelReq": 1,
-          "powerSystem": "learned",
-          "taughtBy": null,
-          "functions": [
-            "reveal",
-            "track"
-          ],
-          "effectTags": [],
-          "observedAs": "reads a hand by its habit of sign and cut",
-          "gainedDay": 168
-        },
-        "own-keeping-the-count": {
-          "id": "own-keeping-the-count",
-          "name": "Keeping the Count",
-          "description": "The keeper maintains an exact tally of spiritual pressure or passage at a threshold, holding the running count in mind without drift across long vigils. It tracks accumulated numbers but does not interpret or act on what passes through.",
-          "energyCost": 4,
-          "attribute": "mental",
-          "axes": {},
-          "notFor": "Cannot seal, open, or influence the threshold itself, and cannot identify what is counted, only that it has been counted.",
-          "narrationHints": "The keeper maintains an exact tally of spiritual pressure or passage at a threshold, holding the running count in mind without drift across long vigils. It tracks accumulated numbers but does not…",
-          "levelReq": 1,
-          "powerSystem": "learned",
-          "taughtBy": null,
-          "functions": [
-            "sustain",
-            "track"
-          ],
-          "effectTags": [],
-          "observedAs": "holds a count steady through a long wait at a thin place",
-          "gainedDay": 168
+          "gainedDay": 172
         }
       },
       "abilities": [
         {
-          "abilityId": "own-wind-band-count",
+          "abilityId": "own-band-reckoning",
           "level": 1,
           "gainedDay": 4
         },
         {
-          "abilityId": "own-overlay-reading",
+          "abilityId": "own-lamp-collation",
           "level": 1,
           "gainedDay": 4
         },
@@ -2240,11 +2344,14 @@
           "gainedDay": 4
         },
         {
-          "abilityId": "own-keeping-the-count",
+          "abilityId": "long_watch",
           "level": 1,
-          "gainedDay": 5
+          "gainedDay": 172
         }
-      ]
+      ],
+      "seenAs": {
+        "holds a count steady through a long wait at a thin place": "long_watch"
+      }
     },
     "aubade-rondel-ferryman": {
       "id": "aubade-rondel-ferryman",
@@ -13845,8 +13952,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654088361,
-  "rev": 1183,
+  "updatedAt": 1797654100447,
+  "rev": 1186,
   "corrections": [
     {
       "kind": "purse",
@@ -20308,11 +20415,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 219,
+    "asked": 220,
     "failed": 1,
-    "ms": 330326,
-    "read": 801134,
-    "wrote": 18011,
+    "ms": 331799,
+    "read": 806350,
+    "wrote": 18029,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -22058,7 +22165,7 @@
         "costed": 43,
         "plain": 349664,
         "kept": 1005851,
-        "checked": 43,
+        "checked": 44,
         "read": 2670365,
         "midCosted": 33,
         "money": 1,
@@ -25895,12 +26002,12 @@
     },
     "n": 200,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 202,
-    "asked": 196,
+    "beats": 203,
+    "asked": 197,
     "failed": 0,
-    "ms": 311698,
-    "read": 294956,
-    "wrote": 23773,
+    "ms": 313084,
+    "read": 296952,
+    "wrote": 23835,
     "up": 42,
     "down": 34,
     "held": 34,

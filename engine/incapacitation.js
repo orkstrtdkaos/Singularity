@@ -171,12 +171,16 @@ export function fallSaid(character, plan = character?.lastIncapacitation) {
   if (!plan?.outcome) return null;
   const me = character?.name || "The character", list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`), n = Number(plan.daysDown) || 0;
   const later = n ? (n === 1 ? "a day" : `${n} days`) : "", gone = (plan.gearTaken || []).length ? ` Taken from you: ${list(plan.gearTaken)}.` : "";
+  // ⛔ CCODE-1155: what the threshold did, when it was played: who tried, with what, and whether it held
+  const th = plan.slain ? plan.threshold || null : null, tried = th?.tries?.length ? th.tries.map(t => `${t.name} ${t.how === "draught" ? `put their ${t.item} to their lips` : t.how === "mends" ? "worked over them with a craft that mends" : "held on with bare hands and their name"}, and it ${t.made ? "held" : "did not hold"}`).join("; ") : "";
+  if (th?.held) return { line: `You fall, and for a moment you are gone. ${th.by} holds you at the threshold${th.how === "draught" ? `, with your ${th.item}` : ""}, and you live, barely.${gone}`,
+    tell: `${me} was struck down dead here${plan.why ? ` (${plan.why})` : ""}, and was HELD AT THE THRESHOLD, at once, before the dark could take them. In order: ${tried}. Tell the fall, each try as it went, and the one that held, then the waking: alive, barely, in the same place. It was ${th.by} who did it, and both of them know what is owed.${(plan.gearTaken || []).length ? ` What they carried that is gone: ${(plan.gearTaken || []).join(", ")}.` : ""}` };
   const line = plan.slain ? `You fall, and you don't get up. ${me} is dead.${gone}`
     : plan.outcome === "revived" ? `You fall, overcome. ${plan.reviver || "Somebody"} brings you round${later ? `, ${later} on` : ""}.${gone}`
     : plan.outcome === "spared" ? `You fall, overcome, and are let live.${later ? ` You come round ${later} on.` : ""}${gone}`
     : `You fall, overcome, and are left where you lie.${later ? ` You come round ${later} on.` : ""}${gone}`;
   const took = (plan.gearTaken || []).length ? ` What they carried that is gone: ${list(plan.gearTaken)}.` : "", reason = plan.why ? ` (${plan.why})` : "";
-  const tell = plan.slain ? `${me} was KILLED here${reason}. They are dead, not hurt. Tell the death itself, then where they are now: in the dark, at the threshold. Do not wake them and do not return them to the scene. Nobody brings them back in this telling; the engine settles that.${took}`
+  const tell = plan.slain ? `${me} was KILLED here${reason}. They are dead, not hurt. Tell the death itself, then where they are now: in the dark, at the threshold. Do not wake them and do not return them to the scene. Nobody brings them back in this telling; the engine settles that.${tried ? ` Those beside them tried, in order: ${tried}. Tell each, briefly.` : th ? " Nobody was beside them." : ""}${took}`
     : plan.outcome === "revived" ? `${me} went down and lived${reason}: ${plan.reviver || "a companion"} brought them round${later ? `, and ${later} have gone by on the clock already` : ""}. Tell that.${took}`
     : `${me} went down and lived${reason}: ${plan.outcome === "spared" ? "they were let live" : "they were left where they fell"}${later ? `, and ${later} have gone by on the clock already` : ""}. Tell the waking too.${took}`;
   return { line, tell };
@@ -203,7 +207,7 @@ export function deathLine(character, currentDay = null, rules = {}) {
   const day = currentDay ?? character?.clock?.day ?? null;
   const depth = _depth(character, day, rules);
   const name = character?.name || "They";
-  if (depth >= 3) return `${name} is sealed. That road is closed now — their story is over.`;
+  if (depth >= 3) return `${name} is sealed. Nobody's craft reaches there. Only something mythical could.`;   // CCODE-1155 (Erik, 12-18: "until something mythical happens if you're sealed")
   const where = ["at the threshold", "in the near dark", "in the deep dark"][depth] || "in the dark";
   return `${name} is dead, ${where}. Someone can still reach them.`;
 }

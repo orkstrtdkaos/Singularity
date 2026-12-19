@@ -65,6 +65,7 @@ export function deathDepth(entity, currentDay = null, rules = {}) {
   const days = rawDays / sinkDivisor(ds, cfg);   // ⛔ CCODE-434: a slowed sinking, and a tended body
   let depth = days <= cfg.thresholdDays ? 0 : days <= cfg.nearDarkDays ? 1 : 2;
   if (ds.bodyStatus === "lost" || ds.bodyStatus === "unmade") depth = Math.max(depth, 2);
+  if (ds.under) depth = Math.max(depth, Number(ds.under) || 0);   // ⛔ CCODE-1155: the threshold was played at once and nobody held them (`threshold.js`), so they are past it whatever the calendar says
   return Math.min(3, depth);
 }
 
@@ -208,7 +209,7 @@ export function retrievalOdds(entity, { rank = 1, intensity = "standard", curren
     return { pct: 0, terms: [], at, reach: null, sealed: false, refusedByThem: true,
       why: "they have refused to come back, and that is honoured" };
   }
-  const gate = canReach(entity, { rank, intensity, currentDay, rules, bond, reach });
+  const gate = canReach(entity, { rank, intensity, currentDay, rules, bond, reach, pledged });
   if (!gate.ok) return { pct: 0, terms: [], at, reach: gate.reach ?? null, sealed: !!gate.sealed, why: gate.why };
   // ⚠️ EVERY DIAL NAMED LITERALLY, not fetched by a computed key. `unreadRuleConstants` looks for a
   // constant read BY NAME, and a clever accessor hides the whole block from it — which would make these
@@ -349,7 +350,7 @@ export function reachOf(rank, intensity = "standard") {
 /** Can this reach even be attempted? ⚠️ REFUSED IS NOT FAILED, and the distinction is the whole safety of
  *  the mechanic: a FAILURE sinks them, so being told "that is past your reach" must not cost the person you
  *  were reaching for. `resolveRetrieval(entity, "fail")` is the costly path; this is the free one. */
-export function canReach(entity, { rank = 1, intensity = "standard", currentDay = null, rules = {}, bond = 0, reach: stated = null } = {}) {
+export function canReach(entity, { rank = 1, intensity = "standard", currentDay = null, rules = {}, bond = 0, reach: stated = null, pledged = false } = {}) {
   if (!entity || entity.status !== "dead") return { ok: false, why: "there is nobody there to reach for" };
   const at = deathDepth(entity, currentDay, rules);
   if (at >= 3) return { ok: false, sealed: true, why: "they are sealed — no rank reaches this" };
@@ -363,7 +364,10 @@ export function canReach(entity, { rank = 1, intensity = "standard", currentDay 
   // dead of the roster, where the reacher is a FIGURE with a tier and no craft level at all: mapping a tier
   // onto a rank would be inventing a rule nobody has made, and passing rank 1 would silently close the near
   // and deep dark to every NPC retrieval in the game. It states the reach it has always had instead.
-  const reach = stated == null ? Math.min(2, reachOf(rank, intensity) + fromBond)
+  // ⛔ CCODE-1155 — A PROMISE SAID ALOUD REACHES ONE RUNG DEEPER (Erik, 2026-12-18 10:27, "I concur", on Aevi's reading: at the deep dark a rank-3 stranger rolled 32% and somebody at bond 8 who
+  // had promised to come couldn't try at all). It adds a rung as the bond's do, and never past the deep dark. The odds of a try are as they were.
+  const promised = pledged ? 1 : 0;
+  const reach = stated == null ? Math.min(2, reachOf(rank, intensity) + fromBond + promised)
     : Math.max(0, Math.min(2, Number(stated) || 0));
   if (reach < at) {
     // ⚠️ AND THE REFUSAL SAYS WHICH HALF WAS SHORT. "You would need rank 3" is unactionable advice for someone
@@ -381,7 +385,7 @@ export function canReach(entity, { rank = 1, intensity = "standard", currentDay 
       : `${DEATH_DEPTH_NAMES[at]} is past your reach — you would need rank ${at + 1}${at < 2 ? ", a surge, or someone closer to them" : ", or someone closer to them"}`;
     return { ok: false, refused: true, at, reach, fromBond, why };
   }
-  return { ok: true, at, reach, fromBond };
+  return { ok: true, at, reach, fromBond, ...(promised ? { promised } : {}) };
 }
 
 /** ⛔ SNG-567 §3.2 — HOW MANY RUNGS STANDING BUYS. Pure, and bounded by a ceiling so that a bond can carry a
@@ -511,7 +515,7 @@ export function whoComesFor(character, people = {}, { rules = {}, rankFor = null
     // ⚠️ ONE PROBE PER DEPTH, through the engine's own gate — never a recomputation of it.
     const reach = depths.map(d => {
       const probe = { status: "dead", deathState: { diedDay: (Number(currentDay) || 0) - 1, depthOverride: d } };
-      const r = canReach(probe, { rank, bond, rules, currentDay });
+      const r = canReach(probe, { rank, bond, rules, currentDay, pledged: !!pledge });
       return { depth: d, name: DEATH_DEPTH_NAMES[d], can: !!r.ok, why: r.why || null, short: r.short || null };
     });
     out.push({ id, name: n.name || id, bond, pledge, mutual: !!pledge?.mutual,
@@ -634,7 +638,7 @@ export function comersFor(character, { rules = {}, currentDay = null, rankFor = 
   const people = Object.fromEntries(Object.entries(character?.npcRegistry || {}).filter(([, n]) => n && n.status !== "dead" && n.status !== "departed"));
   const rows = whoComesFor(character, people, { rules, currentDay, rankFor });
   const oddsAt = (r, depth) => {
-    try { const o = retrievalOdds({ status: "dead", deathState: { diedDay: (Number(currentDay) || 0) - 1, depthOverride: depth } }, { rank: r.rank, bond: r.bond, rules, currentDay }); return o.pct || null; }
+    try { const o = retrievalOdds({ status: "dead", deathState: { diedDay: (Number(currentDay) || 0) - 1, depthOverride: depth } }, { rank: r.rank, bond: r.bond, rules, currentDay, pledged: !!r.pledge }); return o.pct || null; }
     catch { return null; }
   };
   return { rows, oddsAt };
@@ -646,7 +650,7 @@ export const fallenKey = (character) => `${character?.playerKey || "anon"}:${cha
 /** WHAT A PLAYER'S DEATH LEAVES IN THE ONE WORLD: who, where, when, the body, the cause, the depth; who would come (`comers`, the panel's rows, pledged
  *  first then by bond, each with the odds the panel shows at this depth); and their foes, whoever killed them and anyone they had made an enemy of
  *  (relationship −4 or worse). `outcome` stays empty until a rescue or a seal settles it. Null for anyone who isn't dead. Pure. */
-export function fallenRecord(character, { comers = [], oddsFor = null, killer = null, place = null, currentDay = null, rules = {}, at = null } = {}) {
+export function fallenRecord(character, { comers = [], oddsFor = null, killer = null, place = null, currentDay = null, rules = {}, at = null, daysFrom = null } = {}) {
   if (character?.status !== "dead") return null;
   const ds = character.deathState || {}, depth = deathDepth(character, currentDay, rules), foes = [];
   if (killer && (killer.id || killer.name)) foes.push({ id: killer.id || null, name: killer.name || killer.id, why: "killed them" });
@@ -658,9 +662,10 @@ export function fallenRecord(character, { comers = [], oddsFor = null, killer = 
     key: fallenKey(character), playerKey: character.playerKey || null, id: character.id || null, name: character.name || "someone",
     where: place ? { id: place.id || null, name: place.name || place.id || null } : null, day: ds.diedDay ?? currentDay ?? null,
     body: ds.bodyStatus || "intact", cause: ds.cause || null, depth,
+    ...(ds.under ? { under: ds.under, fellAt: ds.fellAt || null, tries: [], ...(ds.refusedAt ? { refusedAt: ds.refusedAt } : {}) } : {}),   // CCODE-1155: what the course of it is worked out from (`threshold.js`), the same in every game
     comers: (comers || []).filter(r => r?.pledge || r?.would).slice(0, 8).map(r => ({   // those who would come: pledged, or a bond that would bother; never a foe who merely could
  id: r.id, name: r.name, bond: Number(r.bond) || 0, pledged: !!r.pledge, mutual: !!r.mutual, would: !!r.would,
-      rank: r.rank ?? 1, canAtAll: !!r.canAtAll, reach: (r.reach || []).filter(x => x?.can).map(x => x.depth), pct: oddsFor ? (oddsFor(r, depth) ?? null) : null })),
+      rank: r.rank ?? 1, canAtAll: !!r.canAtAll, reach: (r.reach || []).filter(x => x?.can).map(x => x.depth), pct: oddsFor ? (oddsFor(r, depth) ?? null) : null, ...(daysFrom ? { days: daysFrom(r) } : {}) })),
     foes: foes.slice(0, 6), outcome: null, at,
   };
 }
@@ -672,12 +677,15 @@ export function mergeFallen(mine = {}, theirs = {}) {
     const t = out[k];
     if (!t) { out[k] = r; continue; }
     const rd = Number(r?.day) || 0, td = Number(t?.day) || 0;
-    out[k] = rd !== td ? (rd > td ? r : t) : (r?.outcome && !t?.outcome) ? r : (t?.outcome && !r?.outcome) ? t : (String(t?.at || "") <= String(r?.at || "") ? t : r);
+    const best = rd !== td ? (rd > td ? r : t) : (r?.outcome && !t?.outcome) ? r : (t?.outcome && !r?.outcome) ? t : (String(t?.at || "") <= String(r?.at || "") ? t : r), other = best === r ? t : r;
+    // CCODE-1155: one fall seen by two games keeps every reach anybody made for them, and a refusal either has heard of
+    const same = rd === td && best?.fellAt && best.fellAt === other?.fellAt, tries = same ? [...(best.tries || []), ...(other.tries || []).filter(x => !(best.tries || []).some(y => y.at === x.at && y.by === x.by))].sort((a, b) => a.at - b.at) : null;
+    out[k] = !same ? best : { ...best, tries, ...(best.refusedAt || other.refusedAt ? { refusedAt: Math.min(best.refusedAt || Infinity, other.refusedAt || Infinity) } : {}) };
   }
   return out;
 }
 /** Where a fallen record stands today, from its own day and body, as `deathDepth` would read the dead character. Pure. */
-const fallenAsDead = (f) => ({ status: "dead", deathState: { diedDay: f?.day ?? 0, bodyStatus: f?.body || "intact" } });
+const fallenAsDead = (f) => ({ status: "dead", deathState: { diedDay: f?.day ?? 0, bodyStatus: f?.body || "intact", ...(f?.under ? { under: f.under } : {}) } });
 /** Sealed by the clock as `deepenDeaths` seals the dead player's own record: the depth alone never reaches the seal. Pure. */
 const fallenSealed = (f, currentDay, rules) => { const p = fallenAsDead(f); deepenDeaths([p], currentDay, rules); return isSealed(p, currentDay, rules); };
 const comerLine = (c) => `${c.name} (bond ${c.bond}${c.pledged ? ", said they would come" : ""}${c.canAtAll ? `${c.pct ? `, ${c.pct}% where you are` : ""}` : ", cannot reach that deep"})`;
@@ -692,7 +700,8 @@ export function fallenSelfForGM(character, { comers = [], oddsFor = null, curren
     `${character.name || "The character"} is dead: fell${place?.name ? ` at ${place.name}` : ""}${st.cause ? ` (${st.cause})` : ""}, and is in ${st.depthName}${st.daysLeft != null ? `, ${st.daysLeft} day${st.daysLeft === 1 ? "" : "s"} before it goes deeper` : ""}.`,
     would.length ? `Who would come for them, by the engine's own numbers: ${would.map(c => comerLine({ ...c, pledged: !!c.pledge })).join("; ")}.` : "Nobody who would come can reach that deep yet.",
     cant.length ? `Who would come but cannot reach that deep: ${cant.map(c => c.name).join(", ")}.` : "",
-    "⛔ The engine settles a rescue, a failed reach and the seal. Tell only what it reports: nobody arrives, succeeds or fails because the story wants it. The player can still speak with the dead and wait in the dark.",
+    character.deathState?.under ? "⛔ The engine settles a rescue, a failed reach and the seal, in its own time, and the player is out of play until then. Tell the death and stop at the edge of the dark. Nobody arrives, and there is nothing for them to choose: give an empty list of choices."
+      : "⛔ The engine settles a rescue, a failed reach and the seal. Tell only what it reports: nobody arrives, succeeds or fails because the story wants it. The player can still speak with the dead and wait in the dark.",
   ].filter(Boolean).join("\n");
 }
 /** ⛔ CCODE-1147 (Aevi's Q68, K) — THE PLAYER IS TOLD, TOO: the same facts as the storyteller's block, in words on the page. `{ title, where, who, now }`, or null while they live. Pure. */
@@ -700,7 +709,7 @@ export function fallenSelfCard(character, { comers = [], oddsFor = null, current
   if (character?.status !== "dead") return null;
   const st = deathStandingFor(character, { currentDay, rules }), me = character.name || "Your character", days = (n) => `${n} day${n === 1 ? "" : "s"}`;
   const where = `${me} fell${place ? ` at ${place}` : ""}${st.cause ? `: ${st.cause}` : ""}.`;
-  if (st.sealed) return { title: `${me} is dead`, where, who: "", now: "That road is closed now. Their story is over." };
+  if (st.sealed) return { title: `${me} is dead`, where, who: "", now: "Nobody's craft reaches the sealed. Only something mythical could." };
   const would = (comers || []).filter(r => (r?.pledge || r?.would) && r.canAtAll).slice(0, 4).map(r => { const p = oddsFor ? oddsFor(r, st.depth) : null; return `${r.name}${p ? ` (${p}%)` : ""}`; });
   return { title: `${me} is dead`, where: `${where} They are ${st.depth ? "in" : "at"} ${st.depthName}${st.daysLeft != null ? `, with ${days(st.daysLeft)} before it goes deeper` : ""}.`,
     who: would.length ? `Who would come, and their chance of bringing them back: ${would.join(", ")}.` : "Nobody who would come can reach that deep yet.",
@@ -708,9 +717,9 @@ export function fallenSelfCard(character, { comers = [], oddsFor = null, current
 }
 /** ⛔ THE STORYTELLER, IN EVERY OTHER GAME: the fallen of the one world who can still be reached, the most recent first, at most three; never this
  *  character's own. Null when there are none or the mode isn't live. Pure. */
-export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, rules = {} } = {}) {
+export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, rules = {}, over = () => false } = {}) {
   if (comeForMode(rules) !== "live") return null;
-  const open = Object.values(fallen || {}).filter(f => f && f.key !== selfKey && !f.outcome && !fallenSealed(f, currentDay, rules))
+  const open = Object.values(fallen || {}).filter(f => f && f.key !== selfKey && !f.outcome && !over(f) && !fallenSealed(f, currentDay, rules))
     .sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0)).slice(0, 3);
   if (!open.length) return null;
   return [...open.map(f => { const d = deathDepth(fallenAsDead(f), currentDay, rules), who = (f.comers || []).filter(c => c.canAtAll).slice(0, 3).map(c => c.name);

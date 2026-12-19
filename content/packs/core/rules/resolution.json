@@ -1578,6 +1578,42 @@
  "death": {
   "comeFor": "live",
   "_comeFor": "⛔ CCODE-1128 (one list §8; Erik 12-17: when you die, the people who'd come for you set out on their own, in one world). off: the game before this, nothing written and nothing told. shadow: the fall is written into the one world and nobody is told. live: the storyteller and the news are told. A bad session is reverted with this, not fixed forward.",
+  "real": "on",
+  "_real": "⛔ CCODE-1155 (Erik, 12-18: \"death. We need it to be real\", and \"on the death shape.. yes\"). on: the threshold is played at once, by whoever is beside you; then you are out of play for real hours or days while the ones who would come for you travel. off: the game before this. A bad session is reverted with this.",
+  "threshold": {
+   "mends": 60, "hands": 25, "perRank": 5, "perBondRung": 5, "pledged": 5, "draught": 95, "thins": 15, "floor": 5, "ceiling": 80,
+   "_threshold": "⛔ The chance somebody beside you holds you at the threshold, with what they have: a craft that mends, or only their hands and your name (Erik, 12-16: \"you have to have the right equipment or a skill though... so it's not gauranteed\"); more for their rank, for what you are to them, and for a promise said aloud. A draught from your own pack that heals enough for the wound is all but sure. Each try after the first is `thins` harder. Measured on four characters as they stand: Splarf is held about 5 times in 10, Vell 6, Maren 8, and Silas, with three beside him who mend, nearly always."
+  },
+  "away": {
+   "near": { "least": 3, "perDay": 1, "most": 12 },
+   "deep": { "least": 24, "perDay": 6, "most": 96 },
+   "_away": "REAL HOURS before the ones who come reach you: `least`, and `perDay` more for each day of road between you, up to `most` (Erik, 12-18: \"hours at level 2 days after that\").",
+   "ashwarden": { "rank": 3, "hours": 72 },
+   "_ashwarden": "Nobody who would come, or nobody who can reach that deep: an Ashwarden walks for the ones nobody comes for, at a stranger's odds, after this many hours. 0 hours: nobody comes."
+  },
+  "marks": {
+   "near": [
+    "your hands are never quite warm",
+    "you wake, every night, at the hour you died",
+    "candles lean a little toward you",
+    "you remember one voice that was not any of theirs",
+    "you breathe out before you speak, as if checking that you can",
+    "still water shows you a moment late"
+   ],
+   "deep": [
+    "a streak of your hair has gone the colour of ash",
+    "you have lost one day of your childhood, and you know which by the hole it left",
+    "animals go quiet when you come in",
+    "you cannot stand to have a door closed on you",
+    "you cast less shadow than you should",
+    "the dead look up when you pass a grave"
+   ],
+   "_marks": "⬜ Aevi's to rewrite. One for each depth you sank to, for good, when you are fetched back. Somebody who goes looking for you and brings you home leaves none."
+  },
+  "questReturn": {
+   "skillPoints": 1,
+   "_skillPoints": "Brought home by somebody who set out on a quest for you, you come back the better for it (Aevi, Part 3 §12; Erik, 12-18: \"yes\")."
+  },
   "lastGiftWound": 0.1,
   "_lastGiftWound": "✅ CCODE-967 (Erik, 12-17: \"Starting healing draught can work too... if it can heal enough vs how much you are damaged\"). How badly the dead were hurt, when their record keeps no blow (none does yet): this share of their full health (npcStanding healthBase + healthPerLevel × level). A draught put into their hand by Last Gift saves them only if it heals at least that much. At 0.1 the ordinary kit's draught (8) turns back a death up to level 10 and falls short above it. First number: Aevi's and Erik's to turn.",
   "retrieval": {

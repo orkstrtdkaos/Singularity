@@ -70,6 +70,7 @@ import { giverRegistryId } from "./quests.js";   // ⛔ CCODE-463: a giver resol
 import { HOLDS_PATH, holdCardsOf, holdCardsChanged, mergeHoldCards } from "./sharedholds.js";   // CCODE-383: a hold nearby is known
 import { TRADES_PATH, settleOrders, refundOrders, mergeOrders } from "./holdtrade.js";   // CCODE-388: trading with another player's hold
 import { enterDeathState, deepenDeaths, deathDepth, isRetrievable, resolveRetrieval, rollRetrieval, fallenNews, fallenKey } from "./death.js"; // SNG-209: a killed figure ENTERS the death state; the clock sinks untended deaths toward sealed
+import { endNews } from "./threshold.js";   // CCODE-1155: how a fall came out
 import { absoluteWorldDay, worldDayAt, worldCount, readClock, positionedPlace } from "./worldtime.js";
 import { localsMendPass, mapThingOf, learnMapEvents, knownStateOf, ladderOf, MAP_STORE_PATH, unpublishedMapEvents, mergeMapEvents, adoptMapStore } from "./mapstate.js";   // ✅ SNG-679 Part R · R2 · S7: what the character learns
 import { postMendingJobs, reckoningPass, postHuntJobs, holdHitsPass, holdDebtPass, closeDamages } from "./mending.js";   // ✅ SNG-679 Part R · R6: mending is a job on the job list · R3: the reckoning
@@ -1107,7 +1108,7 @@ export async function runWorldTick({ character, content, currentDay, worldDay = 
   const holdHits731 = (() => { try { return holdHitsPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   const holdDebt731 = (() => { try { return holdDebtPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   // ⛔ CCODE-1128 (one list §8 (a)): another player's character fell in this one world; once per game, and never your own
-  const fallenNews1128 = (() => { try { ws.fallenTold = ws.fallenTold && typeof ws.fallenTold === "object" ? ws.fallenTold : {}; return fallenNews(ws.fallen || {}, ws.fallenTold, { selfKey: fallenKey(character), rules: content?.rules || {} }); } catch { return []; } })();
+  const fallenNews1128 = (() => { try { ws.fallenTold = ws.fallenTold && typeof ws.fallenTold === "object" ? ws.fallenTold : {}; const at1155 = { selfKey: fallenKey(character), rules: content?.rules || {} }; return [...fallenNews(ws.fallen || {}, ws.fallenTold, at1155), ...endNews(ws.fallen || {}, ws.fallenTold, { ...at1155, now: Date.now() })].slice(0, 4); } catch { return []; } })();
   const crises1148 = regionCrises(character, { content, worldDay });   // before the gate on the character's own day: its days are real ones
   const extraNews = [...mendNews680, ...crises1148, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 

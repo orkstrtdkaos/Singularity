@@ -13,6 +13,14 @@
     "level"
   ],
   "properties": {
+    "fall": { "type": ["object", "null"], "description": "CCODE-1155: the fall of somebody who is in the dark, as it was written when nobody held them at the threshold and as every game reads it (`death.js` fallenRecord, `threshold.js` courseOf). Gone when they wake." },
+    "deathMarks": { "type": "array", "items": { "type": "object" }, "description": "CCODE-1155: what the dark left on them for good, one for each depth they sank to: { depth, words, day }." },
+    "lifeOwed": { "type": "array", "items": { "type": "object" }, "description": "CCODE-1155: whom they owe their life: { to, name, day, how }." },
+    "deathAverted": { "type": ["object", "null"], "description": "CCODE-945, 1155: the last death that did not happen: by whom, with what, and every try at the threshold." },
+    "status": { "type": "string", "description": "dead when they are, by `enterDeathState`; otherwise active, or absent on a save that has never died." },
+    "deathState": { "type": ["object", "null"], "description": "SNG-209: the death they are in: { diedDay, bodyStatus, sealed, depthOverride, cause, heldOpenBy, willing, sinkFactor }; CCODE-1155: `under` (the depth they went to when nobody held them), `fellAt` (the moment, in real time), `tries` at the threshold, `heldTo`, `refusedAt`." },
+    "returnedFromDeath": { "type": ["object", "null"], "description": "SNG-209: the last time they came back; CCODE-1155: from where, by whom, how, after how many hours, and what they held on to." },
+    "warnedOfDeath": { "type": "boolean", "description": "CCODE-1155: they have been told, once, what going down for good means." },
     "partyUnsent": { "type": ["object", "null"], "description": "CCODE-775: turns of mine the shared scene never got (a tab on an old build may not write; a dead network cannot). Kept until they are there.", "properties": { "sceneId": { "type": "string" }, "beats": { "type": "array" }, "why": { "type": "string", "enum": ["stale", "failed"] } } },
     "service": {"type": "object", "description": "CCODE-1121 (Q54 §5b): the character's bonds with powers, by the power's id: `{kind: paid|sworn|pressed, since, terms, fee, refused, broken, ended}`. Standing stays in powerState."},
     "memoriesTaken": {"type": "array", "description": "CCODE-1124 (Q53 §3): memories a Fair Hunger took at its lure, `{of, by, wayBack, day, found}`, kept until found; the storyteller never lets them be recalled before."},

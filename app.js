@@ -129,6 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
 import { choseSettings, takeLaterSettings } from "./engine/settings.js";   // CCODE-1152: the later choice of how the story is told wins, on every device
 import { STACKS_FILE, inForm, formOf, formsOf, formNow, formsShown, meetForm, drawnAs, shareFavourite, takeBack, likesIt, stackOf, mayShare } from "./engine/picturestack.js";   // CCODE-1153: a stack of pictures for everybody, and one for each form
 import { storedAt, WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
@@ -274,7 +275,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.9";
+const APP_VERSION = "2.49.10";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5850,7 +5851,7 @@ function renderRoster() {
         ${rosterFace(c)}
         <div class="roster-who">
         <div class="roster-name"><strong>${esc(c.name)}</strong> <span class="hint">${esc(c.origin)} · level ${c.level}</span></div>
-        ${(() => { const dead = loadCharacter(c.id); return dead?.status === "dead" ? `<div class="hint">☠ ${esc(deathLine(dead, absoluteWorldDay(), CONTENT.rules || {}))}</div>` : ""; })()}
+        ${(() => { const dead = loadCharacter(c.id); return inTheDark(dead) ? (() => { const k = darkCard(dead.name, courseNow(dead), { now: Date.now() }); return `<div class="hint">☠ ${esc(k.title)}. ${esc(k.next || k.now)}</div>`; })() : dead?.status === "dead" ? `<div class="hint">☠ ${esc(deathLine(dead, absoluteWorldDay(), CONTENT.rules || {}))}</div>` : ""; })()}
         ${(() => {
           // ⛔ WHERE ERIK WOULD HAVE SEEN IT ON HIS PHONE. A device that is carrying this character nowhere, or
           // that has failed to send a copy up, says so HERE — before a session is played on a stale copy and
@@ -5895,6 +5896,7 @@ function renderRoster() {
       // SNG-309/SNG-209 — ⛔ ONLY A SEALED DEATH IS A TERMINUS. Death is a STATE at a DEPTH with a road
       // back; this alert used to fire on `c.dead`, which made every death final and contradicted the model
       // the rest of the game runs on. A retrievable death says where they are and that someone still can.
+      if (inTheDark(c)) { character = c; if (pull.note) saveCharacter(c); await renderTheDark({ fresh: true }); return; }   // CCODE-1155: out of play, and this is their page
       if (deathStopsPlay(c)) { alert(deathLine(c)); renderRoster(); return; }
       character = c;
       if (pull.note) character._reconcileNotes = [...(character._reconcileNotes || []), pull.note];
@@ -9601,7 +9603,8 @@ async function syncFallen({ now = false } = {}) {
   _fallenSyncing = true;
   try {
     let mine = null;
-    if (owe) {
+    if (owe && who.fall) mine = who.fall;   // CCODE-1155: the fall as it was written when it happened
+    else if (owe) {
       const { rows, oddsAt } = deathComersNow(), at = who.currentLocationId || null, loc = at ? CONTENT.locations?.[at] : null;
       mine = DeathModel.fallenRecord(who, { comers: rows, oddsFor: oddsAt, killer: ws.fallenBy || null, place: at ? { id: at, name: loc?.name || at } : null, currentDay: day, rules, at: new Date().toISOString() });
     }
@@ -9666,11 +9669,114 @@ async function syncPictureList() {
   } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _picturesSyncing = false; }
 }
+/* ═════ ⛔ CCODE-1155 (Erik, 12-18: "death. We need it to be real"; po/DESIGN_encounters_orchestrator_death_20261218.md, Part 3) ═════
+ * `engine/threshold.js` has the rules. Here: who is beside you, what was rolled, the fall as every game will read it, and the page in the dark. */
+/** Who is beside you and still standing, with what they could do for you at the threshold. */
+function besideNow() {
+  const rankOf = deathRankFor(absoluteWorldDay(), CONTENT.rules?.npcStanding), reg = character.npcRegistry || {};
+  return alliesOf(character, { catalog: fullCatalog(), fnIndex: FN_INDEX, companions: CONTENT.companions || {}, npcs: CONTENT.npcs || {}, stageOf: (id) => arcStageNow(CONTENT, character, id) })
+    .filter(a => !a.isPlayer && a.present && !a.downed).map(a => ({ id: a.id, name: compName({ id: a.id, name: a.name }) || a.name, bond: Math.max(Number(reg[a.id]?.relationship) || 0, Number(character.companionBonds?.[a.id]) || 0),
+      rank: rankOf(reg[a.id] || CONTENT.npcs?.[a.id] || a.record || {}), pledged: !!DeathModel.pledgeFrom(character, a.id), mends: (a.contributions || []).includes("RESTORE") }));
+}
+/** The days of road between somebody who would come and where the character fell. Beside them, none; where nobody knows, three. */
+function daysToFall(id, here, beside = new Set()) {
+  if (beside.has(id)) return 0;
+  const n = character.npcRegistry?.[id], from = n?.lastSeen?.locationId || CONTENT.npcs?.[id]?.homeLocation || null; if (!from || !here) return 3; if (from === here) return 0;
+  try { const r = roadRoute(from, here, CONTENT.locations || {}, { content: CONTENT }); return Number.isFinite(r?.days) ? Math.round(r.days * 10) / 10 : 3; } catch { return 3; }
+}
+/** THE THRESHOLD, AT ONCE: everybody beside them tries, and it is rolled. Held: true, and they live. Not held: the fall is written, as every game will read it, and the ones who would come set out. */
+function thresholdNow() {
+  const rules = CONTENT.rules || {}, day = absoluteWorldDay(), beside = besideNow(), tries = thresholdTries(character, beside, { rules, bodyStatus: character.deathState?.bodyStatus || "intact" }), play = playThreshold(tries), now = Date.now();
+  if (character.lastIncapacitation) character.lastIncapacitation.threshold = { held: play.held, by: play.by, how: play.how, item: play.item || null, tries: play.tries.map(({ name, how, item, pct, rolled, made }) => ({ name, how, ...(item ? { item } : {}), pct, rolled, made })) };
+  const r = settleThreshold(character, play, { now, day, rules });
+  if (!r.held) {
+    const { rows, oddsAt } = deathComersNow(), at = character.currentLocationId || null, near = new Set(beside.map(b => b.id)), ws = character.worldState || {};
+    character.fall = DeathModel.fallenRecord(character, { comers: rows, oddsFor: oddsAt, killer: ws.fallenBy || null, place: at ? { id: at, name: CONTENT.locations?.[at]?.name || at } : null, currentDay: day, rules, at: new Date(now).toISOString(), daysFrom: (c) => daysToFall(c.id, at, near) });
+    if (character.sharedSceneId) leftBehind1155();
+  }
+  saveCharacter(character);
+  return r.held;
+}
+/** A shared scene goes on without somebody who is in the dark: their seat is given up, or the others would wait for them. */
+function leftBehind1155() {
+  const id = character.sharedSceneId, me = character.id; if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
+  try { hidePartyBanner(); } catch { /* nothing was showing */ } sharedScene = null; character.sharedSceneId = null; delete character.partyTime; renderPartyPanel();
+  pushScene(id, s => removeMember(unseat(s, me), me));
+}
+const listOf1155 = (a) => (a.length < 2 ? esc(a.join("")) : `${a.slice(0, -1).map(esc).join(", ")} and ${esc(a[a.length - 1])}`);
+/** Is this character out of play, in the dark? */
+const inTheDark = (c) => c?.status === "dead" && !!c.deathState?.under && realDeath(CONTENT.rules);
+/** Their fall, with whatever reach other games have made for them since. */
+function fallNow(c = character) { const key = DeathModel.fallenKey(c), mine = c?.fall, theirs = c?.worldState?.fallen?.[key]; return !mine ? theirs || null : theirs && theirs.fellAt === mine.fellAt ? DeathModel.mergeFallen({ [key]: mine }, { [key]: theirs })[key] : mine; }
+const courseNow = (c = character) => courseOf(fallNow(c), { rules: CONTENT.rules || {}, now: Date.now() });
+let _darkTimer = null, _waking1155 = null;   // the words the storyteller is given for somebody who has just woken, for the next page of play
+/** THE PAGE IN THE DARK: where they are, who is on the way and when, what was tried, and what there is to do from here. */
+async function renderTheDark({ fresh = false } = {}) {
+  if (_darkTimer) { clearTimeout(_darkTimer); _darkTimer = null; }
+  const who = character; if (fresh) { try { await raceTimeout(syncFallen({ now: true }), 6000, "GH_TIMEOUT"); } catch { /* the fall's own record still says */ } if (character !== who) return; }
+  const now = Date.now(), course = courseNow(), card = darkCard(who.name, course, { now }), ds = who.deathState || {}, tries = ds.tries || [];
+  if (course.state === "sealed" || course.state === "refused") { if (!ds.sealed) { ds.sealed = true; saveCharacter(who); } }
+  else if (ds.under !== course.depth && course.state !== "back") { ds.under = course.depth; saveCharacter(who); }
+  const out = course.state === "coming" || course.state === "alone", at = CONTENT.locations?.[who.currentLocationId]?.name || "";
+  chrome(`<div class="screen dark-page">
+    ${who.portrait && !artOff() ? `<img class="dark-face" src="${esc(who.portrait)}" alt="${esc(who.name)}" data-lightbox="portrait" data-lookonly>` : ""}
+    <h2>${esc(card.title)}</h2>
+    <p>${esc(`${who.name} fell${at ? ` at ${at}` : ""}${ds.cause ? `: ${ds.cause}` : ""}.`)}</p>
+    ${tries.length ? `<details class="dark-tries"><summary>What was tried at the threshold</summary>${tries.map(t => `<p class="hint">${esc(trySaid(t))}</p>`).join("")}</details>` : `<p class="hint">Nobody was beside them.</p>`}
+    ${card.past.map(x => `<p>${esc(x)}</p>`).join("")}
+    <p><strong>${esc(card.now)}</strong></p>
+    ${card.next ? `<p>${esc(card.next)}</p>` : ""}
+    ${course.state === "back" ? `<div class="dark-acts"><button class="btn" id="dark-wake">Open your eyes</button></div>` : ""}
+    ${out ? `<div class="dark-acts">
+      <label class="hint" for="dark-held">What does ${esc(who.name)} hold on to, down there?</label>
+      <textarea id="dark-held" rows="2" maxlength="240" placeholder="A face, a promise, a smell of bread. It will be in the telling when they wake.">${esc(ds.heldTo || "")}</textarea>
+      <button class="btn secondary" id="dark-hold">Keep it</button> <span class="hint" id="dark-kept" role="status"></span></div>` : ""}
+    <div class="dark-acts">${course.state === "back" ? "" : `<button class="btn" id="dark-else">Play somebody else</button>`}
+      ${out ? `<button class="btn secondary" id="dark-refuse">Refuse to come back</button>` : ""}</div>
+    ${out ? `<p class="hint">${esc(who.name)} is out of play until then. The time is real: hours in the near dark, days in the deep.</p>` : ""}
+  </div>`);
+  const by = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  by("dark-wake", () => wakeNow1155(course));
+  by("dark-else", () => renderRoster());
+  by("dark-hold", () => { ds.heldTo = smartClamp(String(document.getElementById("dark-held").value || "").trim(), 240) || null; saveCharacter(who); document.getElementById("dark-kept").textContent = ds.heldTo ? "Kept." : "Let go."; });
+  by("dark-refuse", async () => {
+    if (!await askYes(`Refuse to come back?\n\n${who.name} stays. Everybody who has set out is told, and turns for home. Only something mythical could undo this.`, { yes: "Stay in the dark", no: "Not yet" })) return;
+    ds.willing = false; ds.refusedAt = Date.now(); ds.sealed = true; if (who.fall) who.fall.refusedAt = ds.refusedAt; saveCharacter(who); await sendFall1155(); renderTheDark();
+  });
+  if (out && course.next) _darkTimer = setTimeout(() => { if (character === who && document.querySelector(".dark-page") && document.activeElement?.id !== "dark-held") renderTheDark(); }, Math.max(15000, Math.min(60000, course.next.arrives - now + 500)));
+}
+/** What this game knows of its own fall, into the one world: a refusal, or that they woke. */
+async function sendFall1155() {
+  const key = DeathModel.fallenKey(character), mine = character.fall; if (!mine || !syncEnabled() || DeathModel.comeForMode(CONTENT.rules || {}) === "off") return;
+  try { await pushMergedFile(DeathModel.FALLEN_FILE, (fresh) => ({ schemaVersion: 1, region: "valley", fallen: DeathModel.mergeFallen({ [key]: mine }, fresh?.fallen || {}), lastTick: new Date().toISOString() }), `fallen: ${character.name || "someone"}`); } catch (err) { console.warn("[fallen]", err?.message || err); }   // prose-cap-ok: a console diagnostic
+}
+/** THEY OPEN THEIR EYES. The engine has settled who reached them and from where; the storyteller tells the waking. */
+async function wakeNow1155(course) {
+  const key = DeathModel.fallenKey(character), rules = CONTENT.rules || {}, day = absoluteWorldDay(), ds = character.deathState || {}, held = ds.heldTo || null, hours = Math.max(1, Math.round((course.at - (ds.fellAt || course.at)) / 3600000));
+  const r = comeBack(character, course, { day, rules, key }); if (!r.ok) { renderTheDark(); return; }
+  if (character.fall) character.fall.outcome = { state: "back", by: r.owes, how: r.how, at: course.at }; await sendFall1155(); delete character.fall;
+  try { advanceClock(character.clock, hours); } catch { /* their own clock stands */ }
+  noteRevivedIn1155(course); character.activeScene = null; saveCharacter(character);
+  const from = ["the threshold", "the near dark", "the deep dark"][course.depth], past = course.legs.map(l => legSaid(l, character.name)).join(" ");
+  const ask = `(${character.name} comes back to life now, in the same place they fell. ${r.owes.join(", ")} reached them in ${from}. ${r.how === "quest" ? "They set out on a quest for exactly this, and did it." : r.how === "stranger" ? "Nobody who loves them could come. It was an Ashwarden, who walks for the ones nobody comes for, and whom they do not know." : "They had set out the moment it happened."} How it went, settled already: ${past} ${hours} hours have gone by.${held ? ` What ${character.name} held on to in the dark, in the player's words: "${held}".` : ""}${r.marks.length ? ` What it left on them, for good: ${r.marks.map(m => m.words).join("; ")}.` : ""} Tell the waking as a scene: who is there, what they did, how it feels to be alive. Then the choices.)`;
+  _waking1155 = ask; await enterPlay();
+}
+/** Whoever fetched them is there when they wake, and it is remembered on their record. */
+function noteRevivedIn1155(course) { for (const b of course.by) { const n = b.id && character.npcRegistry?.[b.id]; if (!n) continue; n.history = [...(n.history || []), `[d${character.clock?.day ?? "?"}] Came into ${["the threshold", "the near dark", "the deep dark"][course.depth]} for ${character.name}, and brought them back.`].slice(-40); n.lastSeen = { locationId: character.currentLocationId, day: character.clock?.day ?? null }; } }
+/** Said once, before the first fight that could kill them, and never softened after. */
+function deathWarningHtml() {
+  if (character?.warnedOfDeath || !realDeath(CONTENT.rules) || !activeEnc() || encounterKind(activeEnc().def) !== "fight") return "";
+  return `<div class="enc-frame enc-strip enc-frame-decision" id="death-warning"><div class="enc-frame-top"><span class="enc-frame-title">A fight can kill ${esc(character.name)}</span></div>
+    <div class="enc-frame-win">If ${esc(character.name)} goes down for good, whoever is beside them gets one try each to hold them, and you see every chance and every roll. If nobody can, ${esc(character.name)} is in the dark for real hours, or days, while the people who would come for them set out. You play somebody else until then. This is said once.</div>
+    <div class="dec-roads"><button class="dec-road" id="death-warned"><span class="dec-road-name">I understand</span></button></div></div>`;
+}
+
 /** CCODE-1128: a fight that killed the player keeps who did it, and writes the fall into the one world at once. */
 function fallenAfterBattle(opp) {
   if (character?.status !== "dead") return;
   const ws = character.worldState = character.worldState && typeof character.worldState === "object" ? character.worldState : {};
   if (opp && (opp.id || opp.name)) ws.fallenBy = { id: opp.id || null, name: opp.name || opp.id };
+  if (realDeath(CONTENT.rules) && !character.deathState?.under) { try { if (thresholdNow()) return; } catch (err) { console.warn("[death] the threshold was not played:", err?.message || err); } }   // CCODE-1155: held: they live, and there is no fall to write
   if (!_fireTestDry) setTimeout(() => syncFallen({ now: true }), 0);
 }
 async function maybeTick() {
@@ -13274,6 +13380,8 @@ async function maybeAskLivedStages() {
 /** ⛔ CCODE-1147 (Aevi's Q68, K): nothing on the player's page said their character had died. */
 function deadStripHtml() {
   if (character?.status !== "dead") return "";
+  if (inTheDark(character)) return `<div class="enc-frame enc-strip enc-frame-decision" id="dead-strip"><div class="enc-frame-top"><span class="enc-frame-title">☠ ${esc(character.name)} is dead</span></div>${(character.deathState.tries || []).map(t => `<div class="enc-frame-win">${esc(trySaid(t))}</div>`).join("")}
+    <div class="dec-roads"><button class="dec-road" data-into-dark><span class="dec-road-name">Into the dark</span><span class="dec-road-hint">Where they are now, and who is already on the way.</span></button></div></div>`;
   let card = null; try { const { rows, oddsAt } = deathComersNow(); card = DeathModel.fallenSelfCard(character, { comers: rows, oddsFor: oddsAt, currentDay: absoluteWorldDay(), rules: CONTENT.rules }); } catch (err) { console.warn("[death] the card could not be drawn:", err?.message); }
   if (!card) return "";
   return `<div class="enc-frame enc-strip enc-frame-decision" id="dead-strip"><div class="enc-frame-top"><span class="enc-frame-title">☠ ${esc(card.title)}</span></div>${[card.where, card.who, card.now].filter(Boolean).map(x => `<div class="enc-frame-win">${esc(x)}</div>`).join("")}</div>`;
@@ -13379,6 +13487,13 @@ async function enterPlay() {
   {
     const own = takeUpOwnStory();
     if (own) { backfillAside = backfillAside ? backfillAside + "\n\n" + own : own; saveCharacter(character); }
+  }
+  const waking = _waking1155; _waking1155 = null;
+  if (waking) {   // CCODE-1155: somebody who has just come back from the dark: the first page is the waking
+    renderPlay(null, { thinking: "Somebody has hold of you…" });
+    const result = await runGM({ resolution: null, playerInput: waking, solo: true, settled: "all" }).catch(() => null);
+    if (result) renderPlay(result.turn, { newsFlash: news, aside: backfillAside }); else if (!busy) startScene(undefined, news, backfillAside);
+    return;
   }
   const left796 = character.closedOn, stillOpen = !character.activeScene && left796?.locationId === character.currentLocationId && !left796.lastTurn?._round && left796.lastTurn?.narration && left796.lastTurn.choices?.length;
   if (character.activeScene?.turns?.length || character.activeScene?.lastTurn?.narration) {   // CCODE-796: a scene the engine has only just cut has no beats yet, and is open all the same
@@ -18120,6 +18235,7 @@ async function onChoice(choice) {
         if (resolution.encReceiptLine && rr.state) { rr.state._lastReceipt = resolution.encReceiptLine; rr.state._lastDegree = resolution.degree || null; }   // CCODE-898: and how it went, for its colour
       } catch (e) { /* the receipt is a convenience — never block the round */ }
       if (outcome) endEncounter(outcome); else saveCharacter(character);
+      if (outcome === "incapacitated") { const f1155 = fallSaid(character); if (f1155) resolution.encounterReceipt = [resolution.encounterReceipt, f1155.tell].filter(Boolean).join("\n"); }   // CCODE-1155: what going down did, here too
     }
   }
   renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.exactWords || null, resolution } });   // F213 (Aevi, S35): a typed act that rolls shows the words typed too, as F171 did for one that doesn't
@@ -30372,10 +30488,16 @@ function deathWishesHtml() {
   // ⚠️ THE LADDER IS FOUR RUNGS AND `whoComesFor` PROBES THREE (its `depths` default is [0,1,2]) — the deep dark
   // is depth 3 and no rank reaches it, which is why `find` and not an index: a missing probe is "cannot", never a
   // silent zero.
+  const real1155 = realDeath(CONTENT.rules) && !st.dead, near1155 = real1155 ? besideNow() : [], beside1155 = real1155 ? thresholdTries(character, near1155, { rules: CONTENT.rules }) : [];
+  const party1155 = !real1155 ? "" : (() => { const set = new Set(near1155.map(b => b.id)), fall = { comers: rows.map(r => ({ id: r.id, name: r.name, bond: r.bond, rank: r.rank, pledged: !!r.pledge, would: r.would, days: daysToFall(r.id, character.currentLocationId, set) })) };
+    const at = (d) => { const p = partyFor(fall, d, CONTENT.rules); if (!p) return ""; const h = p.hours ?? hoursToReach(d, p.days, CONTENT.rules); return `${p.stranger ? "an Ashwarden, who walks for the ones nobody comes for" : listOf1155(p.names)}: <strong>${p.pct}%</strong>, after about ${h < 36 ? `${Math.round(h)} hours` : `${Math.round(h / 24)} days`}`; };
+    return `<p class="hint" style="margin:4px 0">If nobody holds you, you are out of play for real hours, or days, and they set out together. <strong>In the near dark</strong>, ${at(1) || "nobody"}. <strong>If that fails, in the deep dark</strong>, ${at(2) || "nobody"}. After that, you are sealed.</p>`; })();
   const rungRow = (L) => {
     const here = rows.map(r => ({ r, d: r.reach.find(x => x.depth === L.depth) })).filter(x => x.d && x.d.can).map(x => x.r);
     const pl = here.filter(r => r.pledge);
     const cd = here.filter(r => !r.pledge && r.would);
+    // ⛔ CCODE-1155: the threshold is played at once, by whoever is beside you, at chances of its own (`thresholdTries`): the same ones that are rolled
+    if (real1155 && L.depth === 0) return `<tr class="dw-row"><th scope="row" class="dw-rung">${esc(L.name)}</th><td class="dw-by">at once, by whoever is beside you</td><td class="dw-who">${beside1155.length ? beside1155.map(t => `<span class="dw-p" title="${esc(trySaid(t))}">${esc(t.name)}${t.how === "draught" ? `, with your ${esc(t.item)}` : ""} ${t.pct}%</span>`).join(" · ") : '<span class="dw-none">nobody is beside you now</span>'}</td></tr>`;
     const who = st.sealed && L.depth >= 3 ? "<em>sealed</em>"
       : L.depth >= 3 ? "<em>sealed</em>"
       : !here.length ? '<span class="dw-none">nobody you know reaches this</span>'
@@ -30415,6 +30537,7 @@ function deathWishesHtml() {
           held ? ` <strong>${esc(held)} is holding your name.</strong>` : ""}</p>`}
     <table class="dw-table"><thead><tr><th scope="col">rung</th><th scope="col">what reaches it</th><th scope="col">who of yours can</th></tr></thead>
       <tbody>${st.ladder.map(rungRow).join("")}</tbody></table>
+    ${party1155}
     <p class="hint" style="margin:4px 0">A reach that can be made is still a <strong>roll</strong> — and a failed one sinks them deeper, or seals them at the deep dark.</p>
     ${rows.length ? `<div class="wc-block">
       ${coming.length ? `<div class="wc-group"><span class="wc-head">Coming for you</span>${coming.map(r => line(r)).join("")}</div>` : ""}
@@ -30545,6 +30668,7 @@ function renderPartyTab() {
         ${roundHtml}<p class="hint">In a fight the GM is handed this every turn. Each ally's craft is chosen by their stance and what you prefer, rolled by the engine, and told as it fell. The fight's own numbers are unchanged.</p></div>`
       : `<p class="hint">Nobody walks at your side. <b>Ask someone to walk with you</b>, above — anyone you know who would come.</p>`}
     ${/* ✅ ERIK 2026-10-01 — "If it goes badly" lives here now, below the party, collapsed to its one line. */""}
+    ${(() => { const m = character.deathMarks || [], o = character.lifeOwed || []; return m.length || o.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">What the dark left</h3>${m.map(x => `<div class="codex-fact">${esc(`${x.words.charAt(0).toUpperCase()}${x.words.slice(1)}.`)}</div>`).join("")}${o.map(x => `<div class="codex-fact">You owe your life to ${esc(x.name)}, who ${esc(x.how)}.</div>`).join("")}</div>` : ""; })()}
     ${(() => { try { return deathWishesHtml(); } catch { return ""; } })()}
   </div>`);
   wireCharacterTabs();
@@ -34486,7 +34610,7 @@ function renderPlay(turn, opts = {}) {
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
         <div class="dec-roads">${roads}${av993.closed.map(o => `<span class="dec-road dec-road-shut" aria-disabled="true" style="opacity:.45;cursor:default"><span class="dec-road-name">${esc(o.name)}</span><span class="dec-road-hint">${esc(o.why || "")}</span></span>`).join("")}</div>${more}</div>`;
-    })()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
+    })()}${deathWarningHtml()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
     // so "your steward finished the forge" sat between a distant arc and a stranger's deed reading exactly
@@ -34710,6 +34834,7 @@ function renderPlay(turn, opts = {}) {
     // SKILL BATTLE the fight IS the option set (skillBattlePanel below) — the GM's stale story-choices are
     // suppressed so they don't sit under the moves. Ask-GM + the free-type field stay.
     if (activeEnc()?.state?.mode !== "skill_battle") {
+    if (inTheDark(character)) turn.choices = [];   // CCODE-1155: the page in the dark is where they go from here
     turn.choices = lethalOfferClamp(turn.choices, { ...(CONTENT.encounters || {}), ...(character.customEncounters || {}) }, CONTENT.rules);
     for (const c of turn.choices || []) {
       if (c.emergenceId && !validEmergenceId(character, CONTENT.emergence, CONTENT.rules, c.emergenceId)) c.emergenceId = null;
@@ -34818,7 +34943,7 @@ function renderPlay(turn, opts = {}) {
   }
   if (asked) { const at = main.lastIndexOf('<div class="choices">'); main = turn && at >= 0 ? `${main.slice(0, at)}${asked}<div class="choices waiting">${main.slice(at + '<div class="choices">'.length)}` : main + asked; }   // CCODE-789
   main += `</div>`;
-  if (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking)) {
+  if (!inTheDark(character) && (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking))) {
     // SNG-031: surface the (fully-built) gambit system on genuinely plan-apt turns
     const shut = !askMode && cantBecause(character);   // CCODE-808: nothing to type in but the question to the GM, which always works
     const apt = !askMode && !shut && isGambitApt(turn) && !gambitHintDismissed && gambitHintCooldown <= 0;
@@ -34961,6 +35086,7 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${compName(c)} drifts on — for now.` });
   };
+  { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); const w = document.getElementById("death-warned"); if (w) w.onclick = () => { character.warnedOfDeath = true; saveCharacter(character); document.getElementById("death-warning")?.remove(); }; }   // CCODE-1155
   // SNG-126: recruit a strong-bonded present NPC into your company (roles from their authored record),
   // and part ways with a recruited ally. partner is bond-derived (SNG-108), never set here.
   // ⛔ CCODE-797 (Aevi's F172): this put them in the company behind a yes or no of the PLAYER'S. Now it only says that they are to be asked, and they answer in the telling of whatever the player does next.

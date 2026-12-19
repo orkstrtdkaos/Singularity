@@ -302,6 +302,15 @@ Each case reports when the depth changes, the seal day, and the share brought ba
 
 Both run in prose today, with the odds told and rolled as the panel shows them. Once session (b) lands they run on the engine, and they're the play test for (b), (c) and (e). `before_the_salt`'s notes let it become the player's own fallen friend when there is one.
 
+**⛔ The shape changed on 2026-12-18 (Erik: "on the death shape.. yes"; `DESIGN_encounters_orchestrator_death_20261218.md` Part 3).** CCode builds it in three:
+1. **✅ CCODE-1155, v2.49.10 · ⬜ not yet seen live.** The threshold is played at once, by whoever is beside you. Then real time away: hours in the near dark, days in the deep. Those who would come set out together and roll at the panel's odds. This is sessions (b) and (d) in the new shape, with Refuse. The spoken promise reaching one rung deeper is in it. What is left for Aevi: `po/REPLY_ccode_death_20261218.md`.
+2. Carrying on as one of your own people, the quest to bring yourself back (session (f)), and choosing who you play afterwards.
+3. Releasing a character into the world.
+
+After those: the comers' minds (c), and sealing a foe and the race (e).
+
+**Rollback for the new shape:** `rules.death.real` = `on` | `off`.
+
 **Rollback:** `rules.death.comeFor` = `off` | `shadow` | `live`. Off is today's behaviour exactly. A bad session is reverted, not fixed forward.
 
 ⬜ **Erik:**

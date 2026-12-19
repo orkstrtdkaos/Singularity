@@ -69,6 +69,7 @@ import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wi
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
 import { priceLine } from "./economy.js";   // SNG-302: what a thing fetches HERE, so the GM can be honest about it
 import { reachableDeadForGM, comersFor, fallenSelfForGM, fallenForGM, fallenKey } from "./death.js"; // SNG-209: the dead who are NOT gone — reachable in the death state, latent hooks
+import { fallOver, returnedForGM } from "./threshold.js";   // CCODE-1155
 import { undeadForGM } from "./undeath.js";     // §48: and the ones who are not gone because they are standing up
 import { threatToPlayer, guardiansFor, worldRoster } from "./worldtick.js"; // SNG-310: the mark the world engine leaves for the GM to narrate
 import { regardForGM } from "./regard.js";   // CCODE-838
@@ -251,7 +252,10 @@ export const GM_CONTEXT = [
       return fallenSelfForGM(env.character, { comers: rows, oddsFor: oddsAt, currentDay: day, rules, place: at ? { id: at, name: env.CONTENT?.locations?.[at]?.name || at } : null }); } },
   { key: "fallenDetail", slot: "people", changes: "scene", builder: "death.fallenForGM", carries: ["other players' fallen who can still be reached", "who would come", "their foes"],
     reachedBy: "another player's character fell in this world, is not sealed, and nothing has settled it", spec: "one list §8 (a)", views: ["turn", "ask"],
-    build: (env) => fallenForGM(env.character?.worldState?.fallen || {}, { selfKey: fallenKey(env.character), currentDay: absoluteWorldDay(), rules: env.CONTENT?.rules || {} }) },
+    build: (env) => fallenForGM(env.character?.worldState?.fallen || {}, { selfKey: fallenKey(env.character), currentDay: absoluteWorldDay(), rules: env.CONTENT?.rules || {}, over: f => fallOver(f, { rules: env.CONTENT?.rules || {}, now: Date.now() }) }) },
+  { key: "returnedDetail", slot: "people", changes: "scene", builder: "threshold.returnedForGM", carries: ["that the character died and came back, and who fetched them", "the marks the dark left on them", "whom they owe their life"],
+    reachedBy: "a character who came back from the dark, or was held at the threshold", spec: "the death design, Part 3 (CCODE-1155)", views: ALL,
+    build: (env) => returnedForGM(env.character) },
   { key: "takenDetail", slot: "people", changes: "turn", builder: "hungers.takenForGM", carries: ["memories taken from the character", "the way back"],
     reachedBy: "a memory taken at a Fair Hunger's lure, not yet found", spec: "Q53 / SPEC_fair_hungers §3", views: ALL,
     build: (env) => takenForGM(env.character, { names: Object.fromEntries([...Object.values(env.CONTENT?.npcs || {}), ...Object.values(env.character?.npcRegistry || {})].filter(n => n?.id).map(n => [n.id, n.name])) }) },

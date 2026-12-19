@@ -122,3 +122,24 @@ Three things this says:
 3. The word and the result disagree at two rows: at 0.8 the card says "beneath you" and Vell goes down 1 time in 5; at 1.25 it says "a real fight" and she loses 5 in 6. This is with the harness's simple hand, which a player should beat. For CCode.
 
 **The bench.** `po/ref/fight_real/`: a page that plays the game's own `playTurn` with the game's content and the two saves. 120 fights on its trimmed data match the whole data move for move. Health, energy and their health go **down** as they are lost. Two switches, labelled as not in the game: a hand dealt each round (two reads, five actions, different every round) and a craft sitting out the round after it is used. Not in it yet: your people.
+
+## 8 · Third sitting (Erik, 21:08): what a read is worth, and what a matchup is worth
+
+[E] "some of my successful reads are still giving me -12 or -6 on my action... shouldn't success give me a bonus? and the thing that seems to be missing here is the matchup of movement or action to their action. a shield would more likely win against a strike, a move would get me out of range, etc... none of what the things do are taken into account. plus it's not showing the rolls... still, it's a pretty good way to test things. I kind of like the dealt cards... perhaps we can make an encounter system out of it."
+
+**The read.** The page worded it wrongly; the game's rule is this (`skill_battle.js`, the sense phase):
+- Your part = (how far your roll beat your chance, minus their guardedness) × 0.3, capped at 12, and never below 0 against a foe who is not actively hiding (Erik 09-11: "I don't want sensing to be a loss on average").
+- **They read you in the same step**, whether you look or not, and their part is worked out the same way.
+- What reaches your action is yours minus theirs. The game's own label for a negative is "they read you first".
+
+So a read that only just succeeds against guardedness 18 is worth 0, and if their read of you was worth 8 or 12, the line says −8 or −12. That minus is theirs, not a cost of your reading; not looking would have left it the same or worse. The page now shows the two parts and the net. **A question for Erik, not answered here:** should a plain success always be worth something, so the word and the number agree?
+
+**The matchup.** It is in the game and it is small. `functionMatchup.edges` is a table of one function against another, added straight to the chance out of 100. Its own note: "Range ~-3..+4". Against an attribute worth 60 and a rank worth 5 to 30, a matchup is 1 to 3 points. And two of Erik's examples:
+- **Shield against strike: no entry.** A defensive function only caps the attacker's edge at 0 to 3; it gains none of its own. (What a guard does do is leave a standing effect and soak harm.)
+- **Move against strike:** +1 for the mover, −2 for the striker, so 3 points.
+
+So he is right that what the things do barely decides an exchange. I wrote that table (SNG-254, 08-01) and its relationships are the design; its size is a dial.
+
+**On the bench now:** every roll with its parts for both sides; each card shows its edge against each function the foe has; a dial for what a matchup is worth (as the game has it, ×3, ×5) and a switch giving shield and ward an edge on a strike. Both change only the page's copy of the dials. Not measured yet: what ×3 or ×5 does to win rates. The harness's hand does not choose by matchup, so it cannot answer that; a hand that does is needed first.
+
+[E] likes the dealt hand and sees an encounter system in it. Noted as the direction; nothing is specified.

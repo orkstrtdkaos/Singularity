@@ -257,3 +257,5 @@ Silas holds two obscure crafts, Afterimage and Soul Stare. Vell holds none. Trie
 **What shuts off [E agrees with the instinct, detail owed]:** what has to be aimed at the hidden one. To be specified craft by craft, "because there's lots of types of concealment and commands limit actions too."
 
 **Still open [A]:** (a) under rule 5, whether a reader who is ahead learns anything, or a successful concealment always hides; (b) the pool's size; (c) the margins at which information comes and at which skills shut off; (d) whether a decisive margin still earns a bonus action on its own, now that rule 6 gives one.
+
+**Rule 5 settled (Erik, 22:12).** [E] "No. They basically cancel eachother's information out and just give the small penalty or bonus (depending on who has the greater margin)." So when a read and a concealment both succeed: the reader learns nothing, the concealer shuts nothing off, and all that is left is a small bonus or penalty, by whose margin is greater. Open point (a) in §12 is closed.

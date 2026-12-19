@@ -23,7 +23,7 @@ export const MADE_FILE = "world/quests/made.json";
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
 const said = (v, most = 400) => smartClamp(String(v ?? "").replace(/[⛔⚠️⛑⚑✅]/g, "").replace(/\s+/g, " ").trim(), most);
-export const MAKE = Object.freeze({ apart: 2.5, newPeople: 2, near: 4, least: 6, far: 30, active: 2, beats: 30, days: 1, openMine: 2, alike: 0.38 });
+export const MAKE = Object.freeze({ planned: 36, apart: 2.5, newPeople: 2, near: 4, least: 6, far: 30, active: 2, beats: 30, days: 1, openMine: 2, alike: 0.38 });
 /** `rules.create.door`: "off" makes nothing new this way. */
 export const creating = (rules = {}) => String(rules?.create?.door || "live") === "live";
 

@@ -3,7 +3,7 @@
 
 import { grantMartialKit } from "./engine/martial.js";
 import { takeGate, releaseGate, gatesHeldBy, gateHoldReadout, isLatticeGate, GATE_ACTS } from "./engine/gatehold.js";   // ✅ SNG-663 §2c: the 26 inherited arches, and what holding one costs
-import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
+import { noRoom, isPutAway, copiesToSpare, loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
 import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
 import { resistAgainst, againstOdds, resolveAgainst, outmatched } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
@@ -289,7 +289,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.52.5";
+const APP_VERSION = "2.52.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1261,6 +1261,26 @@ function loadIdentity() {
  *  device has wins on the next load, and this one is kept as a recovery copy when it does. Said once per session. */
 const PUSH_REFUSED_LINE = "Your save did not go up: another device has a fresher copy. Reload to take it in — nothing here is lost; this copy is kept as a recovery copy when you do.";
 let _pushRefusedSaid = false;
+/** The copy to open: the newest of the one here and the one in the shared world. One put away to make room is fetched back (CCODE-1179). */
+async function copyToOpen(id) {
+  const local = loadCharacter(id); if (local) return syncPullCharacter(local);
+  const e = listCharacters().find(x => x.id === id); let far = null; try { far = e && syncEnabled() ? await fetchRemoteCharacter(e.playerKey || profile?.playerKey, id) : null; } catch { far = null; }
+  if (!far) throw new Error("AWAY"); adoptRemoteCharacter(far); return { character: far, note: null };
+}
+/** ⛔ CCODE-1179: A DOOR THAT FAILS SAYS SO. The three ways into a character turned their button off, wrote "Loading…" on it, and left it so whatever went wrong. */
+function doorSays(btn, name, err) {
+  if (!btn?.isConnected) { queueMicrotask(() => { throw err; }); return; } console.error("[door]", err);   // past the door already: it is the page's own error, and is noted as one
+  const box = btn.closest(".roster-item") || btn.parentElement, why = noRoom(err) ? `This browser has no room left for ${name}. Nothing is lost: the save is in the shared world. Others here have turns that haven't gone up yet. Play one of them for a minute while you're online, then try again.`
+    : err?.message === "AWAY" ? `${name} is kept in the shared world, which couldn't be reached just now. Try again in a moment.` : `${name} couldn't be opened (${String(err?.message || err).slice(0, 90)}). Nothing is lost. Try again.`;
+  box.querySelector(".door-said")?.remove(); const p = document.createElement("div"); p.className = "hint door-said"; p.setAttribute("role", "alert"); p.style.cssText = "color:var(--warn,#e0b25a); flex-basis:100%"; p.textContent = why; box.append(p); if (getComputedStyle(box).display === "flex") box.style.flexWrap = "wrap";
+}
+/** No room, and what is here has turns the shared world hasn't: they are sent up, so their copies can make way. → how many went. */
+async function sendTheRest() {
+  if (!syncEnabled()) return 0; const spare = new Set(copiesToSpare().map(x => x.id)); let went = 0;
+  for (const e of listCharacters()) { const c = spare.has(e.id) ? null : loadCharacter(e.id), sent = Number(c?.updatedAt) || 0; if (!c || !sent) continue; noteTrying(c.id, sent); let r = null; try { r = await backupSaves(c, null); } catch (err) { r = { ok: false, reason: err?.message }; } noteLastPush(c.id, { at: Date.now(), rev: c.rev || 0, sent, ok: !!r?.ok, reason: r?.reason || null }); if (r?.ok) went++; }
+  return went;
+}
+const throughDoor = (btn, name, go) => async () => { const was = btn.textContent; btn.disabled = true; if (!btn.classList.contains("roster-del-icon")) btn.textContent = "Loading…"; try { try { await go(); } catch (err) { if (!noRoom(err) || !btn.isConnected || !(await sendTheRest())) throw err; await go(); } } catch (err) { doorSays(btn, name, err); btn.disabled = false; btn.textContent = was; } };
 async function syncPullCharacter(local) {
   if (!local || !syncEnabled()) return { character: local, note: null };
   let remote = null;
@@ -4727,7 +4747,7 @@ const LEG_RUNNERS = {
     // play as a named character if it exists, else fall back to the dev test hero
     const who = f.who;
     const found = who && listCharacters().find(e => (e.name || "").toLowerCase().includes(String(who).toLowerCase()));
-    if (found) { character = loadCharacter(found.id); saveCharacter(character); }
+    if (found && loadCharacter(found.id)) { character = loadCharacter(found.id); saveCharacter(character); }
     else ensureTestCharacter();
     renderCharacterScreen();
   },
@@ -5866,6 +5886,7 @@ function renderRoster() {
           // the two devices disagree. ⚠️ A device with no sync configured is playing that way on purpose: it is
           // stated once, plainly, and never as a warning.
           if (!syncEnabled()) return `<div class="hint">on this device only — sync is not set up here</div>`;
+          if (isPutAway(c.id)) return `<div class="hint">kept in the shared world, to make room here: Play brings them back</div>`;   // CCODE-1179
           const info = lastPushInfo(c.id);
           if (!info) return `<div class="hint">nothing sent up from this device yet — it goes up as you play</div>`;
           return info.ok || refusalOvertaken(info)   // CCODE-1106 (F299): a refusal older than what went up says nothing
@@ -5894,14 +5915,14 @@ function renderRoster() {
   if (discBtn) discBtn.onclick = () => renderDiscover();
   for (const id of ["switch-player", "switch-player-2"]) { const sw = document.getElementById(id); if (sw) sw.onclick = () => renderPlayerPick(); }
   document.getElementById("new-char").onclick = () => renderCreate();
-  for (const b of app.querySelectorAll("[data-release]")) b.onclick = async () => { b.disabled = true; const pull = await syncPullCharacter(loadCharacter(b.dataset.release)); renderRelease(migrate(pull.character)); };   // CCODE-1157: the newest copy of them
+  const nameIn = (id) => chars.find(c => c.id === id)?.name || "This character";
+  for (const b of app.querySelectorAll("[data-release]")) b.onclick = throughDoor(b, nameIn(b.dataset.release), async () => { const pull = await copyToOpen(b.dataset.release); renderRelease(migrate(pull.character)); });   // CCODE-1157: the newest copy of them
   for (const b of app.querySelectorAll("[data-take-up]")) b.onclick = () => takeUpAgain(b.dataset.takeUp);
   for (const btn of app.querySelectorAll("[data-play]")) {
-    btn.onclick = async () => {
-      btn.disabled = true; btn.textContent = "Loading…";
+    btn.onclick = throughDoor(btn, nameIn(btn.dataset.play), async () => {
       // SNG-BATCH-7 Phase 2: pull the authoritative latest from the sync repo BEFORE
       // migrate/play, so a stale local copy is replaced (never re-stamped as "fresh").
-      const pull = await syncPullCharacter(loadCharacter(btn.dataset.play));
+      const pull = await copyToOpen(btn.dataset.play);
       const c = migrate(pull.character);
       // SNG-309/SNG-209 — ⛔ ONLY A SEALED DEATH IS A TERMINUS. Death is a STATE at a DEPTH with a road
       // back; this alert used to fire on `c.dead`, which made every death final and contradicted the model
@@ -5911,8 +5932,8 @@ function renderRoster() {
       if (deathStopsPlay(c)) { alert(deathLine(c)); renderRoster(); return; }
       character = c;
       if (pull.note) character._reconcileNotes = [...(character._reconcileNotes || []), pull.note];
-      saveCharacter(character); enterPlay();
-    };
+      saveCharacter(character); await enterPlay();
+    });
   }
   // SNG-139: character delete — local to this device (shared-world sync copy untouched). Erik: it should NOT be
   // a one-tap button beside Play. Now a de-emphasized 🗑 that expands to a deliberate two-step INLINE confirm
@@ -6028,8 +6049,7 @@ async function renderDiscoverCharacters(entry) {
       <div><button class="btn" data-adopt="${esc(c.id)}">${here ? "Play" : "Adopt & play"}</button></div>
     </div>`;
   }).join("");
-  for (const b of body.querySelectorAll("[data-adopt]")) b.onclick = async () => {
-    b.disabled = true; b.textContent = "Loading…";
+  for (const b of body.querySelectorAll("[data-adopt]")) b.onclick = throughDoor(b, chars.find(x => x.id === b.dataset.adopt)?.name || "This character", async () => {
     const remote = chars.find(x => x.id === b.dataset.adopt);
     if (!remote) { renderDiscoverCharacters(entry); return; }
     // guard both directions: keep a newer local, take a newer remote, preserve a conflicting loser
@@ -6042,9 +6062,9 @@ async function renderDiscoverCharacters(entry) {
     character = c;
     saveCharacter(character);
     if (c.released) { character = null; renderRoster(); return; }   // CCODE-1157: they live in the world; the list says so, and can take them up
-    if (inTheDark(c)) { renderTheDark({ fresh: true }); return; }   // CCODE-1155
-    enterPlay();
-  };
+    if (inTheDark(c)) { await renderTheDark({ fresh: true }); return; }   // CCODE-1155
+    await enterPlay();
+  });
 }
 
 /** Additive-schema migration for pre-v0.2 saves: string inventories become item
@@ -6930,7 +6950,7 @@ function peopleVocabNow() {
 function allCharactersOnDevice() {
   const out = [];
   for (const entry of listCharacters()) {
-    try { const c = loadCharacter(entry.id); if (c) out.push(c); } catch { /* a broken save never blocks a mint */ }
+    try { const c = loadCharacter(entry.id); out.push(c || { id: entry.id, name: entry.name, playerKey: entry.playerKey, away: true }); } catch { /* a broken save never blocks a mint */ }
   }
   return out;
 }
@@ -10284,8 +10304,16 @@ async function syncQuests({ now = false } = {}) {
 const madeQuests = () => CONTENT.madeQuests || {};
 /** The file of made quests, read: its quests join the written ones behind their doors, and its people are in the world. */
 async function readMade() { const got = (await fetchRepoJSON(MADE_FILE).catch(() => null))?.quests; CONTENT.madeRead = absoluteWorldDay(); if (got) { CONTENT.madeQuests = mergeMade(madeQuests(), got); takeIn(CONTENT.madeQuests, CONTENT); } return madeQuests(); }
-/** Days from here to every named place, gates and all: a few at a time, so nothing on the page stands still. */
-async function daysToPlaces() { const out = {}; let n = 0; for (const l of Object.values(CONTENT.locations || {})) { if (!l?.id || !l.name || l._gen) continue; out[l.id] = daysTo(l.id); if (++n % 6 === 0) await new Promise(r => setTimeout(r, 0)); } return out; }
+/** Days from here to every named place, gates and all. ⛔ CCODE-1179: the whole way was planned to each of 169, across open country from somewhere off the roads, and the page stood still for five seconds.
+ *  Roads, gates and the straight line say roughly how far each is; only the nearest are planned as a journey is, one at a time, with room between for the page. */
+async function daysToPlaces() {
+  const here = character?.currentLocationId, locs = liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), ids = Object.values(CONTENT.locations || {}).filter(l => l?.id && l.name && !l._gen).map(l => l.id), rest = (ms) => new Promise(r => setTimeout(r, ms)), rough = {}, out = {};
+  for (let i = 0; i < ids.length; i++) { rough[ids[i]] = roughDays(here, ids[i], locs); if (i % 6 === 5) await rest(0); }
+  const near = new Set([...ids].sort((a, b) => (rough[a] ?? 99) - (rough[b] ?? 99)).slice(0, MAKE.planned));
+  for (const id of ids) { if (!near.has(id)) { out[id] = rough[id]; continue; } if (character?.currentLocationId !== here) return out; out[id] = daysTo(id); await rest(10); }
+  return out;
+}
+function roughDays(a, b, locs) { if (a === b) return 0; const d = [walkingDays(locs[a], locs[b])]; try { for (const o of routeBetween(a, b, locs, { traveller: character, character, rules: CONTENT.rules, content: CONTENT })?.options || []) d.push(o.days); } catch { /* the straight line says it */ } const n = d.filter(x => x != null && Number.isFinite(Number(x))).map(Number); return n.length ? Math.min(...n) : null; }
 /** Somebody a quest needs who isn't in the world yet, made as anybody is made. Nothing of them goes into this character's save: they are filed with the quest, for everybody. → the person, or null. */
 async function makePerson1171(part, c) {
   const at = CONTENT.locations?.[part.at] || hereNow(), maker = { id: c.id, name: c.name, level: c.level, currentLocationId: at.id, generated: {}, npcRegistry: c.npcRegistry }, day = absoluteWorldDay();
@@ -23716,7 +23744,7 @@ function wireWorldGlobe() {
     try {
       _travellers = listCharacters()
         .filter((e) => e.id !== character.id)
-        .map((e) => { try { return loadCharacter(e.id); } catch { return null; } })
+        .map((e) => { try { return loadCharacter(e.id) || { id: e.id, name: e.name, currentLocationId: e.at }; } catch { return null; } })
         .filter((c2) => c2 && c2.currentLocationId && CONTENT.locations?.[c2.currentLocationId])
         .map((c2) => ({ id: c2.id, name: c2.name, locationId: c2.currentLocationId }));
     } catch { _travellers = []; }
@@ -35641,7 +35669,7 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${compName(c)} drifts on — for now.` });
   };
-  { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); for (const b of app.querySelectorAll("[data-play-back]")) b.onclick = async () => { character.metAgain = b.dataset.playBack; saveCharacter(character); const d = loadCharacter(b.dataset.playBack); if (!d) return; character = migrate(d); if (inTheDark(character)) await renderTheDark({ fresh: true }); else await enterPlay(); };
+  { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); for (const b of app.querySelectorAll("[data-play-back]")) b.onclick = async () => { character.metAgain = b.dataset.playBack; saveCharacter(character); const d = (await copyToOpen(b.dataset.playBack).catch(() => null))?.character; if (!d) return; character = migrate(d); if (inTheDark(character)) await renderTheDark({ fresh: true }); else await enterPlay(); };
     { const on = app.querySelector("[data-play-on]"); if (on) on.onclick = () => { character.metAgain = character.carriedFrom?.characterId || null; saveCharacter(character); document.getElementById("back-strip")?.remove(); }; }   // CCODE-1156
     wireHires1160((line) => renderPlay(character.activeScene?.lastTurn || null, { aside: line }));
     const w = document.getElementById("death-warned"); if (w) w.onclick = () => { character.warnedOfDeath = true; saveCharacter(character); document.getElementById("death-warning")?.remove(); }; }   // CCODE-1155

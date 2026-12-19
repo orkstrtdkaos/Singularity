@@ -6,6 +6,7 @@
 import { APP_VERSION } from "./version.js";   // ⛔ every authored file carries the build, or a browser answers a new app.js from last release's cache
 import { resolveShapes } from "./companions.js";   // CCODE-1132: a shape authored by stage becomes that stage's bond, once
 import { answeredEventLine } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
+import { syncEnabled } from "./sync.js";   // CCODE-1179: a copy is put away only where it can be fetched again
 import { walkingDays } from "./worldmap.js";   // resolveLocationId: the nearest of several same-name places
 import { martialAbilityRecords } from "./martial.js";
 import { reconcileContent } from "./reconcile.js";
@@ -1427,15 +1428,7 @@ export function saveCharacter(c, { stamp = true } = {}) {
     e.cyclePath = where; e.cause = err;
     throw e;   // ⚠️ STILL FATAL. A save that did not happen must never be reported as one that did.
   }
-  try {
-    localStorage.setItem(LS.character(c.id), payload);
-  } catch (err) {
-    // CCODE-02: the character save is the one write that MUST land. If storage is full, the
-    // expendable tenants are the recovery snapshots — evict them all and retry before failing.
-    console.warn("[save] character write failed, evicting recovery snapshots and retrying:", err?.name || err);
-    for (const k of recoveryKeys()) { try { localStorage.removeItem(k); } catch { /* best-effort */ } }
-    localStorage.setItem(LS.character(c.id), payload); // still throws if genuinely out of room — the caller must see that
-  }
+  put(LS.character(c.id), payload, c.id);   // CCODE-02: the one write that MUST land. It still throws if there is genuinely no room: the caller must see that
   const idx = listCharacters().filter(e => e.id !== c.id);
   // ⛑ CCODE-355: the index carries WHOSE character it is, so the roster can show one player's characters without
   // parsing every save on the device (Silas's alone is over a megabyte).
@@ -1443,8 +1436,37 @@ export function saveCharacter(c, { stamp = true } = {}) {
   // WRITTEN, so the roster had nothing to sort on — the field lives on the save, and the whole point of this index is
   // that the roster never opens one. Stamped here, at the one door that writes it.
   idx.push({ id: c.id, name: c.name, level: c.level, origin: c.origin, playerKey: c.playerKey || null,
-    updatedAt: Number(c.updatedAt) || Date.now(), portrait: faceOf(c) });
-  localStorage.setItem(LS.characterIndex, JSON.stringify(idx));
+    updatedAt: Number(c.updatedAt) || Date.now(), portrait: faceOf(c), at: c.currentLocationId || null });
+  put(LS.characterIndex, JSON.stringify(idx), c.id);
+}
+
+/* ═════ ⛔ CCODE-1179 (Erik, 12-19: "my browser is hung on adopting and playing Loki") — ROOM. ═════
+ * A browser keeps about five million characters for a site, and seven characters' saves are four of them. The save that didn't fit threw, nobody caught it, and the button said "Loading…" for good.
+ * Now the copies the shared world already has, exactly as they are here, are put away first, the longest unplayed first: nothing is lost, the list still has them, and playing one fetches it. The recovery
+ * copies go only after that, the oldest first: they are kept nowhere else. ⛔ A copy with anything in it that hasn't gone up is never put away, and nothing is where there is no shared world to fetch it from. */
+export const noRoom = (err) => !!err && (/quota/i.test(`${err.name} ${err.message}`) || err.code === 22 || err.code === 1014);
+/** The `updatedAt` of the last copy of this one seen to land in the shared world, from this device. */
+const sentUp = (id) => { try { const p = JSON.parse(localStorage.getItem(`singularity.sync.lastPush.${id}`) || "null"); return Number(p?.lastOkSent ?? (p?.ok ? p.sent : 0)) || 0; } catch { return 0; } };
+/** The copies that can be put away, the longest unplayed first. Not `keep`, nor anybody the list has something to say of from their save: the dead, the ones let go, the ones who carry on after another. */
+export function copiesToSpare(keep = null) {
+  if (!syncEnabled()) return [];
+  return listCharacters().filter(e => e?.id && e.id !== keep).map(e => {
+    const c = loadCharacter(e.id), at = Number(c?.updatedAt) || 0;
+    return c && at > 0 && Math.max(Number(c.syncedAt) || 0, sentUp(e.id)) >= at && !c.released && !c.carriedFrom && !c.dead && c.status !== "dead" ? { id: e.id, name: c.name, at, where: c.currentLocationId || null } : null;
+  }).filter(Boolean).sort((a, b) => a.at - b.at);
+}
+/** On the list, and kept in the shared world only. */
+export const isPutAway = (id) => localStorage.getItem(LS.character(id)) == null && listCharacters().some(e => e.id === id);
+function put(key, value, keep = null) {
+  const fits = () => { try { localStorage.setItem(key, value); return true; } catch (err) { if (!noRoom(err)) throw err; return false; } };
+  if (fits()) return;
+  for (const s of copiesToSpare(keep)) {
+    localStorage.removeItem(LS.character(s.id)); console.warn(`[room] ${s.name}'s copy is put away: the shared world has it`);
+    if (key !== LS.characterIndex) { try { localStorage.setItem(LS.characterIndex, JSON.stringify(listCharacters().map(e => (e.id === s.id ? { ...e, at: s.where } : e)))); } catch { /* the list is as it was */ } }
+    if (fits()) return;
+  }
+  for (const k of recoveryKeys()) { localStorage.removeItem(k); console.warn("[room] a recovery copy had to go:", k); if (fits()) return; }
+  localStorage.setItem(key, value);
 }
 
 /** SNG-139: delete a character from THIS device — remove its save blob + drop it from the local index.
@@ -1519,28 +1541,15 @@ export function preserveRecovery(c, tag = "") {
     return null;
   }
   pruneRecovery(c.id, RECOVERY_KEEP - 1); // make room for the one we're about to write
-  try {
-    localStorage.setItem(key, payload);
-    return key;
-  } catch (err) {
-    console.warn("[recovery] snapshot write failed, evicting older copies and retrying:", err?.name || err);
-    pruneRecovery(c.id, 0);                                  // this character's older copies
-    for (const k of recoveryKeys()) { try { localStorage.removeItem(k); } catch { /* best-effort */ } } // then every character's
-    try {
-      localStorage.setItem(key, payload);
-      return key;
-    } catch (err2) {
-      console.warn("[recovery] snapshot skipped — storage full. Play continues; the remote copy is authoritative.", err2?.name || err2);
-      return null;
-    }
-  }
+  try { put(key, payload, c.id); return key; }   // CCODE-1179: what the shared world has makes way first, then the older recovery copies
+  catch (err) { console.warn("[recovery] snapshot skipped — storage full. Play continues; the remote copy is authoritative.", err?.name || err); return null; }
 }
 
 export function loadCharacter(id) {
   try { return JSON.parse(localStorage.getItem(LS.character(id))); } catch { return null; }
 }
 
-export function saveProfile(p) { localStorage.setItem(LS.profile(p.playerKey), JSON.stringify(p)); }
+export function saveProfile(p) { put(LS.profile(p.playerKey), JSON.stringify(p)); }
 /* ⛔ A PROFILE THAT PREDATES A FIELD IS NOT A PROFILE WITHOUT ONE. `newProfile` has written
  * `charactersPlayed: []` since v2, and both of app.js's writers do `profile.charactersPlayed.includes(...)`
  * with no guard — so an older or hand-made profile throws there and the CHARACTER IS LOST: `finish()` dies

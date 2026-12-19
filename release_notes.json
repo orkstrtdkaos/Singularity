@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.52.6",
+      "date": "2026-12-19",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A character no longer sticks on \"Loading…\"",
+          "summary": "When the browser was full, opening a character hung. Now saves the shared world already has make room, and come back when you play them. If a character can't open, the page says why."
+        }
+      ]
+    },
+    {
       "version": "2.52.5",
       "date": "2026-12-19",
       "entries": [

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 15,
-  "xp": 1425,
+  "xp": 1430,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -389,178 +389,252 @@
         "degree": "success",
         "at": "2026-12-19T04:29:29.224Z",
         "day": 13
+      },
+      {
+        "player": "I nod at the slate, and I don't make her say it twice. \"You hire these animals out to folk who've never set eyes on the strand,\" I tell Hesper. \"I draw maps for my living. What would a clean sheet of it be worth to you, stones and soft sand and water marked, to hang by your gate?\"",
+        "summary": "Maren offered Hesper a hand-drawn map of the strand road for the yard's gate; Hesper studied the sheet and offered a loft bed and a waived next hire in payment.",
+        "narration": "Hesper hangs the slate back on its nail before she answers, and it takes her a moment to understand she has been offered something. She doesn't haggle by reflex, which tells you the idea has landed. \"Folk ride out of here on my animals,\" she says, \"and come back leading them. Or don't come back.\" She turns to the rail, where a plank stands bare between two posts, and taps it with a knuckle. \"There. Where they'll see it with the bridle in their hand.\"\n\nYou take one of the two folded road-sheets from your belt and spread it flat on a hay bale, weighting the corners with your waterskin and a clod of dried mud. She leans in and reads it the way she reads a slate, a finger under each line. You show her the shingle stretches marked with a hatch for the mare's legs, the firm sand ridden clean, the cairn above the second river-mouth with the high side inked heavy. She stops at the water-edges, where you have set the tide-hour beside each crossing. \"That's what I'd have to ask three people for,\" she says. \"And they'd each tell me a different hour.\"\n\nShe names a price: a bed in the loft for as long as you want it, and your hire on the next horse waived. It is generous for a yard where the winter fodder comes by the sack, and she says it without softening it. \"Draw it fair and I'll have Pell's boy burn the frame.\" The mare noses at the edge of the sheet and Hesper pushes her muzzle away without looking up. The boy with the hay-fork has stopped beyond the rail and is staring at the map as if it were a door.",
+        "degree": "success",
+        "at": "2026-12-19T10:21:21.526Z",
+        "day": 13,
+        "names": [
+          {
+            "k": "p",
+            "id": "wellspring-yard-keeper",
+            "name": "Hesper Marlowe Dunn",
+            "said": "Hesper",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Hesper's thumb stops on the slate. She doesn't argue. She turns it toward the grey light, runs a nail down the column, and frowns at a short row of tally-scratches you can read upside down: thirteen, struck through, with a small hook beside it for *paid*. Her mouth tightens, and not at you.\n\n\"Thirteen,\" she says. \"There it is.\" She rubs the hook with her thumb as if it might come off. \"I wrote it the same night and then wrote the stabling under it without crossing it up. Two scrip for tonight, then, if you want the straw. The hire's clear.\" She says it flatly, the way she says everything, but she doesn't meet your eye for the length of one breath, and the mare nudges her shoulder as if to hurry her along.\n\nBehind you Marrow shifts on your shoulder and makes one dry sound in its throat. The hire is settled, and the only question left in the yard is whether the grey mare spends another night here or goes out under you now, with the afternoon already leaning toward evening and the strand road still two days of shingle from the Grief House.",
-      "sceneSummary": "Maren recalled paying the thirteen-scrip hire; Hesper checked her slate, found the mark, and cleared the hire, leaving only the choice of stabling a second night or riding out.",
+      "narration": "Hesper hangs the slate back on its nail before she answers, and it takes her a moment to understand she has been offered something. She doesn't haggle by reflex, which tells you the idea has landed. \"Folk ride out of here on my animals,\" she says, \"and come back leading them. Or don't come back.\" She turns to the rail, where a plank stands bare between two posts, and taps it with a knuckle. \"There. Where they'll see it with the bridle in their hand.\"\n\nYou take one of the two folded road-sheets from your belt and spread it flat on a hay bale, weighting the corners with your waterskin and a clod of dried mud. She leans in and reads it the way she reads a slate, a finger under each line. You show her the shingle stretches marked with a hatch for the mare's legs, the firm sand ridden clean, the cairn above the second river-mouth with the high side inked heavy. She stops at the water-edges, where you have set the tide-hour beside each crossing. \"That's what I'd have to ask three people for,\" she says. \"And they'd each tell me a different hour.\"\n\nShe names a price: a bed in the loft for as long as you want it, and your hire on the next horse waived. It is generous for a yard where the winter fodder comes by the sack, and she says it without softening it. \"Draw it fair and I'll have Pell's boy burn the frame.\" The mare noses at the edge of the sheet and Hesper pushes her muzzle away without looking up. The boy with the hay-fork has stopped beyond the rail and is staring at the map as if it were a door.",
+      "sceneSummary": "Maren offered Hesper a hand-drawn map of the strand road for the yard's gate; Hesper studied the sheet and offered a loft bed and a waived next hire in payment.",
       "choices": [
         {
-          "label": "Pay the two scrip and stable the mare one more night, leaving at first light",
+          "label": "Take her price and draw the gate copy now, on the hay bale, while the road is fresh in your hand",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "craft",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": false,
+          "ownWork": "trade",
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Ask Hesper to put the rest of it in writing too: which riders have come back late, and from where",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "normal",
+          "against": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Press the long middle of the road: ask whether any rider of hers has ever gone past the second river-mouth and come back to say",
+          "attribute": "social",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "hard",
+          "against": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Stable the mare for the night, take the loft bed, and set out at first light with the gate map already hung behind you",
           "attribute": "practical",
           "subAttribute": "wits",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "against": null,
           "intentTags": [
+            "travel",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "trivial": true,
           "ownWork": null,
-          "_n": 0
-        },
-        {
-          "label": "Saddle the mare and ride out now, camping on the shingle before dark",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "travel",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false,
-          "ownWork": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Hesper what she has heard of the strand road, since the yard hires out horses to everyone who has gone that way",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "persuade"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "ownWork": null,
-          "_n": 2
-        },
-        {
-          "label": "Offer to read the yard's hire slate end to end and mend any other short marks while she watches, for a free night's straw",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "against": null,
-          "intentTags": [
-            "study",
-            "negotiate"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "trivial": false,
-          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "energy": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "wellspring-yard-keeper",
-          "here": true,
-          "note": "Rechecked her slate when Maren asked, found the thirteen-scrip mark she had overlooked, and cleared the hire.",
-          "relationshipDelta": 0,
-          "statusNote": "at the horse yard, hire cleared, offering the grey mare another night's stabling at two scrip"
-        }
-      ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren's thirteen-scrip hire of the grey mare is paid and cleared on Hesper Marlowe Dunn's slate; only the optional second night's stabling at two scrip is owed if Maren takes it.",
+          "text": "Maren offered Hesper Marlowe Dunn a hand-drawn map of the strand road to hang at the horse yard gate; Hesper accepted and offered a loft bed and a waived next hire in payment.",
+          "by": "Maren Tollaway",
+          "to": "Hesper Marlowe Dunn",
+          "at": "The Horse Yard",
+          "seenBy": [
+            "Hesper Marlowe Dunn",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "add",
+          "text": "Hesper Marlowe Dunn will have a frame for the strand-road map burned by Pell's boy once Maren draws it fair.",
+          "due": "when Maren has drawn the gate copy",
           "by": "Hesper Marlowe Dunn",
           "to": "Maren Tollaway",
           "at": "The Horse Yard"
         }
       ],
-      "placeUpdates": [],
+      "workOps": [
+        {
+          "op": "agree",
+          "by": "hesper-marlowe-dunn",
+          "what": "a fair hand-drawn map of the strand road for the horse yard gate",
+          "kind": "a loft bed at the yard and the next horse hire waived",
+          "when": "done",
+          "why": "Hesper wants riders to see the stones, soft sand and tide-hours before they set out"
+        }
+      ],
       "scene": {
-        "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead.",
+        "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead; a road-sheet lies open on a hay bale between her and Hesper.",
         "room": "The Horse Yard",
         "npcsPresent": [
           {
             "name": "Hesper Marlowe Dunn",
-            "state": "at the rail, slate turned in her hand, hire cleared, waiting to hear whether Maren stays or rides"
+            "state": "bent over the spread road-sheet, one finger on the water-edge marks, offering a loft bed and a waived hire for a gate copy"
           },
           {
             "name": "Marrow",
-            "state": "on Maren's shoulder, watching the lane"
+            "state": "on Maren's shoulder, watching the sheet and the lane"
           },
           {
             "name": "a boy dragging a hay-fork",
-            "state": "passing down the lane beyond the rail"
+            "state": "stopped beyond the rail, staring at the map"
           }
         ],
         "objects": [
           "grey mare with a white blaze on a lead",
           "hay bales stacked at the rail",
           "hire slate on a nail by the lean-to",
-          "two folded road-sheets in Maren's belt"
+          "road-sheet spread on a hay bale, weighted with a waterskin and a mud clod",
+          "a bare plank between two posts by the gate"
         ],
         "threads": [
+          "Maren has offered Hesper a gate map of the strand road and Hesper has named her price",
           "Maren must choose between stabling the mare a second night and riding out now",
           "Maren means to leave for the Grief House by the strand road"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "wellspring-yard-keeper",
+          "here": true,
+          "note": "Accepted Maren's offer of a hand-drawn strand-road map for the gate; offered a loft bed and the next hire waived.",
+          "learned": [
+            "wants the strand road laid out for her riders so they stop asking three people for three different tide-hours"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "Hesper wants her riders to read the road before they ride it, and her hire animals to come back sound",
+            "did": "you offered her a clean sheet of the strand road for her gate, stones and sand and tide-hours marked"
+          }
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short exchange at the rail"
+        "why": "a short exchange over the map at the rail"
       },
       "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "wellspring-yard-keeper",
+          "name": "Hesper Marlowe Dunn",
+          "said": "Hesper",
+          "card": "npc"
+        }
+      ],
       "_order": "scene",
       "_tags": {
-        "tagged": 0,
+        "tagged": 1,
         "said": 2,
         "bare": [
-          "Grief House",
-          "Hesper"
+          "Pell"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead.",
+      "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead; a road-sheet lies open on a hay bale between her and Hesper.",
       "room": "The Horse Yard",
       "npcsPresent": [
         {
           "name": "Hesper Marlowe Dunn",
-          "state": "at the rail, slate turned in her hand, hire cleared, waiting to hear whether Maren stays or rides"
+          "state": "bent over the spread road-sheet, one finger on the water-edge marks, offering a loft bed and a waived hire for a gate co"
         },
         {
           "name": "Marrow",
-          "state": "on Maren's shoulder, watching the lane"
+          "state": "on Maren's shoulder, watching the sheet and the lane"
         },
         {
           "name": "a boy dragging a hay-fork",
-          "state": "passing down the lane beyond the rail"
+          "state": "stopped beyond the rail, staring at the map"
         }
       ],
       "objects": [
         "grey mare with a white blaze on a lead",
         "hay bales stacked at the rail",
         "hire slate on a nail by the lean-to",
-        "two folded road-sheets in Maren's belt"
+        "road-sheet spread on a hay bale, weighted with a waterskin and a mud clod",
+        "a bare plank between two posts by the gate"
       ],
       "threads": [
+        "Maren has offered Hesper a gate map of the strand road and Hesper has named her price",
         "Maren must choose between stabling the mare a second night and riding out now",
         "Maren means to leave for the Grief House by the strand road"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-horse-yard",
       "name": "The Horse Yard",
@@ -571,7 +645,8 @@
     "schemaVersion": 1,
     "day": 13,
     "hour": 16,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -2838,12 +2913,14 @@
         "[d11] Her demand was met: Maren left a name at the Halls.",
         "[d13] Checked the mare over at the rail and asked Maren to settle the hire today or stable her one more night.",
         "[d13] Answered Maren's question about the mare's needs on the long road and priced the second night at two scrip.",
-        "[d13] Rechecked her slate when Maren asked, found the thirteen-scrip mark she had overlooked, and cleared the hire."
+        "[d13] Rechecked her slate when Maren asked, found the thirteen-scrip mark she had overlooked, and cleared the hire.",
+        "[d13] Accepted Maren's offer of a hand-drawn strand-road map for the gate; offered a loft bed and the next hire waived."
       ],
       "knownFacts": [
         "Maren is bound for the Grief House",
         "Maren is good for the hire because Corvane Ledgerlow's scrip is clean",
-        "the grey mare came back sound"
+        "the grey mare came back sound",
+        "wants the strand road laid out for her riders so they stop asking three people for three different tide-hours"
       ],
       "skillsObserved": [
         "Read the Room"
@@ -2862,7 +2939,7 @@
         "locationId": "wellspring",
         "day": 13
       },
-      "met": 4,
+      "met": 5,
       "regard": {
         "days": [
           11
@@ -2878,11 +2955,35 @@
             "want": "what you promised them: Maren left no name at the Halls yet; the yard-keeper expects one before first light",
             "from": "record",
             "big": true
+          },
+          {
+            "day": 13,
+            "scene": "27:13",
+            "kind": "duty",
+            "did": "bound",
+            "by": 0,
+            "how": "pledged: Hesper Marlowe Dunn will have a frame for the strand-road map burned by Pell's boy once Maren draws it fair"
           }
-        ]
+        ],
+        "duty": {
+          "kind": "pledged",
+          "to": "you",
+          "ref": "pledge:due-25",
+          "terms": "Hesper Marlowe Dunn will have a frame for the strand-road map burned by Pell's boy once Maren draws it fair",
+          "since": 13,
+          "strength": 5,
+          "lean": 0,
+          "kept": 0,
+          "missed": 0
+        },
+        "strain": {
+          "n": 0,
+          "why": [],
+          "day": 13
+        }
       },
       "metLevels": 1,
-      "metToward": 0,
+      "metToward": 1,
       "craftsAsked": {
         "reads a traveller's means and word at a glance": 172
       },
@@ -6201,7 +6302,7 @@
         "day": 84
       }
     },
-    "turnsSinceOffer": 38,
+    "turnsSinceOffer": 39,
     "offscreenCursor": 9,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -13876,18 +13977,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 15.840763192152211,
-    "risky": 1.1693599786042157,
-    "social": 35.57186948394479,
-    "cautious": 12.898452171055487,
-    "strategic": 4.009568904315221,
-    "generous": 14.09383678215232,
-    "craft": 1.6703683013470676,
-    "carousing": 0.012204663685682108,
-    "patient": 1.0471956596841132,
-    "devotion": 0.037450180399854045,
-    "amorous": 0.9156893542464787,
-    "physical": 0.0381588629416183
+    "cerebral": 15.444744112348406,
+    "risky": 1.1401259791391103,
+    "social": 36.68257274684617,
+    "cautious": 12.5759908667791,
+    "strategic": 3.90932968170734,
+    "generous": 14.74149086259851,
+    "craft": 1.6286090938133908,
+    "carousing": 0.011899547093540054,
+    "patient": 1.0210157681920105,
+    "devotion": 0.03651392588985769,
+    "amorous": 0.8927971203903167,
+    "physical": 0.03720489136807784
   },
   "aptitudes": [
     "silver_tongue",
@@ -13899,7 +14000,7 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 262,
+  "actionCount": 263,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -14202,8 +14303,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797675618920,
-  "rev": 1221,
+  "updatedAt": 1797675681526,
+  "rev": 1222,
   "corrections": [
     {
       "kind": "purse",
@@ -18211,6 +18312,19 @@
         "wellspring-yard-keeper",
         "marrow"
       ]
+    },
+    {
+      "id": "f255",
+      "text": "Maren offered Hesper Marlowe Dunn a hand-drawn map of the strand road to hang at the horse yard gate; Hesper accepted and offered a loft bed and a waived next hire in payment.",
+      "day": 13,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Hesper Marlowe Dunn",
+      "at": "The Horse Yard",
+      "saw": [
+        "wellspring-yard-keeper",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -19000,9 +19114,17 @@
       "startDay": 172,
       "endDay": 172,
       "beats": 6
+    },
+    {
+      "id": "sess-5",
+      "startedAt": "2026-12-19T10:21:21.123Z",
+      "lastAt": "2026-12-19T10:21:21.123Z",
+      "startDay": 172,
+      "endDay": 172,
+      "beats": 1
     }
   ],
-  "_sincePair": 70,
+  "_sincePair": 71,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -19011,14 +19133,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I saddle the grey mare and walk her down to Aubade at his winch, and I tell him what I'm about. \"I'm going to sit by the water and let the thin place say what it's been trying to say. I'd sooner nobody waited on my account. If I hang the lamp out, that's me wanting company.\"",
-      "summary": "Maren saddled the grey mare, told Aubade at the winch she would sit by the water alone unless she hangs the lamp, and he agreed and began the crossing.",
-      "narration": "You throw the blanket over the mare's back and settle the saddle on it, and she stands for the girth with only one flick of her ear. The strap is stiff with rain. You work it through the buckle by feel, check the stirrup leathers, and walk her out of the gate with the reins loose in your hand. Her shoes ring on the wet cobbles. Marrow drops from the gatepost and keeps pace on the lane's edge, hopping when the puddles get wide.\n\nThe chain ferry is already at the near apron when you come down, and Aubade is at the winch with his sleeves dark to the elbow, working the chain through its guide. He looks at the mare, then at you, and waits, as he always does, for you to speak first. You tell him plainly: you are going to sit by the water and let the thin place say what it has been trying to say. You would sooner nobody waited on your account. If you hang the lamp out, that is you wanting company.\n\nHe takes it in without hurry. His hand stays on the chain. \"Lamp out, I come,\" he says. \"No lamp, I leave you be.\" He nods at the flat, and you lead the mare onto the boards. She takes the sway badly, so you stand at her head with your palm flat on her cheek while he cranks, and the chain clanks up out of the grey water link by link. The far landing slides toward you through the rain, the net-lofts dark above it and the shingle track pale at its foot.",
-      "degree": "success",
-      "at": "2026-12-18T12:21:48.913Z",
-      "day": 12
-    },
     {
       "player": "Ride the shingle track to the water and settle where the thin place can be heard",
       "summary": "Maren crossed on the chain ferry to the far landing and settled on the shingle bank to let the thin place speak.",
@@ -19083,20 +19197,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 265,
-    "choices": 264,
+    "sceneSummary": 266,
+    "choices": 265,
     "characterDeltas": 227,
-    "scene": 264,
-    "npcUpdates": 230,
+    "scene": 265,
+    "npcUpdates": 231,
     "codexUpdates": 120,
     "placeUpdates": 55,
-    "timeOps": 236,
-    "sceneEnded": 235,
+    "timeOps": 237,
+    "sceneEnded": 236,
     "questUpdates": 98,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 210,
+    "factUpdates": 211,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -19105,30 +19219,32 @@
     "moveTo": 43,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 218,
+    "_tags": 219,
     "ledgerEvents": 7,
     "_beats": 22,
-    "_order": 214,
-    "names": 158,
+    "_order": 215,
+    "names": 159,
     "debtOps": 1,
     "threadOps": 43,
-    "_suggest": 37,
+    "_suggest": 38,
     "gambitApt": 2,
     "deeds": 4,
     "offer": 2,
     "narration_full": 1,
-    "_drains": 2
+    "_drains": 2,
+    "workOps": 1
   },
-  "_opTurns": 265,
+  "_opTurns": 266,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
-    "at": "2026-12-19T04:21:28.883Z",
-    "build": "2.50.1",
+    "at": "2026-12-19T10:21:22.167Z",
+    "build": "2.52.3",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
+          "approach",
           "jobs",
           "storyBefore"
         ],
@@ -19229,19 +19345,19 @@
     ]
   },
   "skillUses": {
-    "persuade": 62,
+    "persuade": 63,
     "careful": 116,
     "study": 79,
     "scout": 26,
     "travel": 64,
-    "help": 54,
+    "help": 55,
     "rapport": 42,
     "craft": 7,
     "plan": 21,
     "obey": 1,
     "calm": 2,
     "defend": 1,
-    "negotiate": 26,
+    "negotiate": 27,
     "heal": 2,
     "give": 12,
     "rescue": 2,
@@ -19624,7 +19740,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 268,
+    "read": 269,
     "found": 2,
     "last": [
       {
@@ -19957,15 +20073,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 245,
-    "choices": 925,
-    "fitting": 604,
-    "hardestFits": 197,
-    "hard": 192,
-    "withCompany": 245,
+    "turns": 246,
+    "choices": 929,
+    "fitting": 606,
+    "hardestFits": 198,
+    "hard": 193,
+    "withCompany": 246,
     "theirs": 56,
     "reach": 6,
     "against": 9,
@@ -20774,6 +20890,25 @@
           "marrow"
         ]
       }
+    },
+    {
+      "id": "due-25",
+      "text": "Hesper Marlowe Dunn will have a frame for the strand-road map burned by Pell's boy once Maren draws it fair.",
+      "due": "when Maren has drawn the gate copy",
+      "day": 13,
+      "owes": {
+        "id": "wellspring-yard-keeper",
+        "name": "Hesper Marlowe Dunn"
+      },
+      "to": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "at": "The Horse Yard",
+      "saw": [
+        "wellspring-yard-keeper",
+        "marrow"
+      ]
     }
   ],
   "_continuity": {
@@ -22214,15 +22349,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 3,
-      "said": 5,
-      "bad": 0,
-      "bare": [
-        "Grief House",
-        "Maren"
-      ]
-    },
-    {
       "tagged": 1,
       "said": 3,
       "bad": 0,
@@ -22514,6 +22640,14 @@
         "Grief House",
         "Hesper"
       ]
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Pell"
+      ]
     }
   ],
   "_orderTrial": {
@@ -22550,10 +22684,10 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 50,
-        "costed": 48,
-        "plain": 393024,
-        "kept": 1041167,
+        "turns": 51,
+        "costed": 49,
+        "plain": 397732,
+        "kept": 1133905,
         "checked": 49,
         "read": 3082879,
         "midCosted": 38,
@@ -25803,11 +25937,24 @@
       "on": true,
       "seen": 13,
       "is": "mood"
+    },
+    {
+      "id": "m115",
+      "ask": "Maren has offered Hesper a gate map of the strand road and Hesper has named her price",
+      "asks": [
+        "Maren has offered Hesper a gate map of the strand road and Hesper has named her price"
+      ],
+      "day": 13,
+      "beats": 0,
+      "at": "wellspring",
+      "room": "The Horse Yard",
+      "on": true,
+      "seen": 13
     }
   ],
-  "_caseNo": 114,
+  "_caseNo": 115,
   "_wordsTold": {
-    "tellings": 214,
+    "tellings": 215,
     "said": 12,
     "bare": 12,
     "words": {
@@ -25902,10 +26049,11 @@
       },
       {
         "day": 13,
-        "open": 0,
+        "open": 1,
+        "waits": 1,
         "plans": 4,
         "closed": 31,
-        "told": 3
+        "told": 4
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -26398,7 +26546,7 @@
     },
     "unasked": 7
   },
-  "syncedAt": 1797664360964,
+  "syncedAt": 1797675618920,
   "_opLedger": {
     "threadOps": {
       "applied": 47,
@@ -26438,7 +26586,7 @@
         "over": true
       }
     },
-    "n": 205,
+    "n": 206,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 207,
     "asked": 201,
@@ -27103,14 +27251,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 1,
-      "odd": [
-        "Wellspring"
-      ]
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 0
     },
     {
@@ -27149,6 +27289,11 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 0
     },
@@ -27298,7 +27443,7 @@
       }
     }
   },
-  "_lastToldAt": 1797654568854,
+  "_lastToldAt": 1797675680897,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -27318,7 +27463,7 @@
   "hungers": {},
   "hungersReadDay": 172,
   "plotBoard": {
-    "beat": 30,
+    "beat": 31,
     "seen": {
       "arc:maren-tollaway_3_personal_arc": {
         "sig": "q0|0",
@@ -27397,7 +27542,7 @@
       }
     },
     "swirl": {
-      "n": 1,
+      "n": 2,
       "place": "wellspring",
       "with": "a boy dragging a hay-fork|hesper marlowe dunn|marrow"
     },
@@ -27417,10 +27562,6 @@
       "quest:the-thin-door-answers"
     ],
     "weights": [
-      {
-        "at": 19,
-        "w": "ordinary"
-      },
       {
         "at": 20,
         "w": "ordinary"
@@ -27464,10 +27605,14 @@
       {
         "at": 30,
         "w": "ordinary"
+      },
+      {
+        "at": 31,
+        "w": "ordinary"
       }
     ],
     "moved": [],
-    "at": "2026-12-19T04:29:29.223Z",
+    "at": "2026-12-19T10:21:21.520Z",
     "ledger": [
       {
         "at": 4,
@@ -27550,6 +27695,11 @@
           "A thin door closed by a reader's release does not reopen on the same path; the way home closes behind the one who ends it."
         ]
       }
+    },
+    "nextArc": {
+      "for": "maren-tollaway_3_personal_arc:again",
+      "tries": 1,
+      "at": 1797675681522
     }
   },
   "personalArcsPast": [
@@ -27613,12 +27763,27 @@
     "takes": "coin",
     "by": "read"
   },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  },
   "questDoors": {},
-  "_doorsDue": []
+  "paidWork": [
+    {
+      "id": "work-1",
+      "by": "Hesper Marlowe Dunn",
+      "byId": "wellspring-yard-keeper",
+      "what": "a fair hand-drawn map of the strand road for the horse yard gate",
+      "kind": "a loft bed at the yard and the next horse hire waived",
+      "when": "done",
+      "day": 13,
+      "beat": 262,
+      "status": "agreed"
+    }
+  ],
+  "_gotHere": [],
+  "approach": {
+    "noes": 0,
+    "day": 13,
+    "beat": 263,
+    "pending": true,
+    "size": "big",
+    "worth": 12.75
+  }
 }

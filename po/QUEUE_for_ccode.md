@@ -37,7 +37,9 @@ Review: none (not a spec: a prototype outside the game and a mapping note. The s
 
 **The prototype [A].** `po/ref/fronts_fight/`: `engine.js` is one rules file that plays both a knife fight (Vell) and a band holding a ford (Silas, Pell, the Fellowship). `node po/ref/fronts_fight/sim.mjs` plays 4,000 of each. Nothing in the game is touched.
 
-**For you, when you have a minute, no build:** (1) is §17's table right about what `encounterFrame`, `orderofbattle`, `wovenBonus` and `legionClash` already do? (2) how hard is it for a frame to hold several meters? (3) FIGHT_FAMILIES has six roles and leaves out INFLUENCE and SUSTAIN: on purpose?
+**Second pass, 19:47 [A] (§19):** Erik played it and liked the structure. Added at his word: contested reads, a captain who holds a band's will, allies acting for themselves and calling for aid, and a beast that words do not reach. Told Erik in chat at 20:2x.
+
+**For you, when you have a minute, no build:** (1) is §17's table right about what `encounterFrame`, `orderofbattle`, `wovenBonus` and `legionClash` already do? (2) how hard is it for a frame to hold several meters? (3) FIGHT_FAMILIES has six roles and leaves out INFLUENCE and SUSTAIN: on purpose? (4) §19.2: a captain lifts strength today and does nothing for will or rout. Is there anything I missed that has him hold them?
 
 **Owed by me:** the orchestrator shadow-trial spec (§18); a second tuning of the numbers after Erik plays.
 

@@ -1,7 +1,7 @@
 /* ENCOUNTERS AS FRONTS: a playable prototype. Aevi, 2026-12-18. Pure: no page, no clock, dice from a seed.
    One set of rules, two scenes. Three fronts each: BLOOD (theirs and yours), NERVE (theirs), and a PRIZE that is a tug between you.
    A card has a ROLE (the rule it follows) and a scene gives it a name, a craft and its words. Numbers are a first guess; sim.mjs plays them. */
-const RULES = { hurtMax: 4, nerveMax: 5, prizeWin: 2, rounds: 5, readSure: 90 };
+const RULES = { hurtMax: 3, nerveMax: 5, prizeWin: 2, rounds: 6, readSure: 90, allyHurtMax: 2, repeat: 20 };
 const SCENES = {
   stair: {
     id: "stair", title: "The knife on the stair", scale: "One against one, with friends at your back",
@@ -96,75 +96,177 @@ const SCENES = {
       down:   { head: "Your line breaks", text: "The Fellowship gives, all at once, the way a bank gives. You are one man in a crowd going backwards.", keeps: "The band is broken. What happens to Silas himself is the going-down table's to say, one figure among them." } },
   },
 };
+
+/* ---- SECOND PASS (Erik, 19:47): reads are contested, a captain holds a band's will, allies act for themselves and call for aid, and a foe words don't reach. ---- */
+const ALLY = (name, own, ownSay, p, order, orderSay, uses, more) => Object.assign({ name, own, ownSay, p, order, orderSay, uses }, more || {});
+Object.assign(SCENES.stair, {
+  conceal: 15, readBase: 75, readerAlly: "quill",
+  allies: {
+    quill: ALLY("Quill", "study", "keeps his notes open at your shoulder: your read is 15 likelier while he stands", 0, "boost", "Read his own words back: your telling is 20 likelier and lands one harder", 2, { does: "reads the man's own words back from his notes" }),
+    hessa: ALLY("Hessa Dunmarrow", "strike", "means to close with him herself", 50, "block", "Crowd him off the lectern: he can't reach the book or Tor this round", 2, { does: "crowds him off the lectern" }),
+    corv:  ALLY("Corv Quarrie", "guard", "is watching the knife hand, ready to step in for whoever it goes for", 40, "soak", "Step in for certain: the cut lands on Corv", 2, { does: "steps into the knife's way" }) },
+});
+delete SCENES.stair.helpers;
+Object.assign(SCENES.ford, {
+  conceal: 10, readBase: 80, readerAlly: "marrow", foeHurtMax: 7,
+  captain: { name: "their captain, Orrin Gralloch-sworn", holds: "While he stands, their will cannot fill, and he talks one step of it back each round.", rally: 60,
+    cutOff: "You are between the captain and his men. For two rounds nobody is telling them to stand.", back: "The captain has fought his way back to his front rank.", down: "Their captain is down in the shallows, and every one of them saw it.", rallies: "The captain walks his front rank, naming men. Their will −1.", cap: "Their will would have broken there. The captain's voice holds it one step short." },
+  allies: {
+    marrow: ALLY("Marrow", "study", "watches from the ridge-pole: your read is 15 likelier while it does", 0, "boost", "Sit on the one who dies first: your telling is 20 likelier and lands one harder", 2, { does: "drops onto the shoulder of the one who dies first, and looks at him" }),
+    pell:   ALLY("Pell Ran Marsh", "strike", "means to break their front rank with the sledge", 55, "captain", "Go for their captain: 45 in 100 to put him down", 3, { does: "goes through their front rank for the captain" }),
+    dara:   ALLY("Dara Holt, the Ditch-Mother", "hold", "has her diggers shoring the shallow edge", 55, "block", "Drop the bank for certain: nobody takes the ford's edge or the weir this round", 2, { does: "has her diggers drop the bank they've been cutting all morning" }) },
+});
+delete SCENES.ford.helpers;
+SCENES.ford.cards.strip.say = "Cuts their captain off from his men for two rounds, if it lands or half lands. If the charge is false, it dies as well: their will +2.";
+SCENES.ford.pairs["marrow+word"] = { name: "The Attended End", say: "Marrow shows them who, while you tell them how." };
+SCENES.stair.pairs["quill+word"] = SCENES.stair.pairs["quill+word"]; 
+/* A foe that words do not reach. The creature is a sample of mine, not from the bestiary. */
+SCENES.drake = {
+  id: "drake", title: "The thing in the culvert", scale: "A beast that does not care what is true",
+  you: "Vell Saumblau", youAre: "a truth-teller of the Verists, level 13. Her words do nothing here.", energy: 192, foe: "a culvert-drake", foeIs: "long, wet and hungry, and it has no opinion about honesty",
+  deaf: true, foeHurtMax: 5, conceal: 0, readBase: 80, readerAlly: "quill",
+  fronts: { foeHurt: "Its blood", youHurt: "Your blood", nerve: "Its hunger, spent", prize: "The way out", prizeYours: "the stair is clear", prizeTheirs: "it is between you and the stair" },
+  stakes: "It wants to eat. You want everyone up the stair. Nothing you can say will change its mind: a beast gives up only when it is hurt.",
+  open: ["The water in the culvert stands up.", "It is longer than the cart and it unfolds toward the lamp. Hessa already has the boat-hook off the wall.", "You open your mouth to tell it what it is, and understand that it will not matter."],
+  read: { craft: "Plain Seeing", cost: 6, title: "Read it first" },
+  intents: {
+    cut:   { plain: "It is going to strike at {T}.", hint: "It is coiling. It will strike at someone." },
+    grab:  { plain: "It is sliding to put itself across the foot of the stair.", hint: "It is moving, low, along the wall." },
+    feint: { plain: "The lunge is a feint. It is going for the stair.", hint: "It is coiling. It will strike at someone." },
+    press: { plain: "It is going for the lamp, to have you in the dark.", hint: "Its head keeps turning to the light." },
+    bolt:  { plain: "It has had enough. It is going back into the water.", hint: "It has stopped advancing." } },
+  cards: {
+    word:   { title: "Tell it what it is", craft: "Unbearable Word", family: "INFLUENCE", energy: 12, base: 60, say: "It does not hear you. This does nothing here." },
+    ground: { title: "Stand between it and them", craft: "True Ground", family: "PROTECT", energy: 8, base: 80, say: "Stops its strike on you. If you have read it, on whoever it is really going for." },
+    book:   { title: "Get everyone to the stair", craft: null, family: "MOVE", energy: 0, base: 60, say: "The way out +1. If it is going there too, the quicker has it." },
+    weight: { title: "Show Hessa where it is soft", craft: "Plain Seeing", family: "KNOW", energy: 6, base: 75, say: "Everyone on your side is 20 likelier this round, and your next card too. This is how a truth-teller fights a beast." },
+    strip:  { title: "Call the feint", craft: "Stripped Bare", family: "KNOW", energy: 10, base: 60, say: "If the lunge is a feint, nobody falls for it and Hessa gets a free blow. Otherwise nothing." },
+    close:  { title: "Go at it yourself", craft: null, family: "HARM", energy: 0, base: 25, say: "Its blood +1 if it lands. If it fails while it is striking at you, it is worse." } },
+  allies: {
+    quill: ALLY("Quill", "study", "holds the lamp high: your read is 15 likelier while he stands", 0, "block", "Keep the lamp out of its reach and the stair lit: it takes neither this round", 2, { does: "backs up the stair with the lamp held over his head" }),
+    hessa: ALLY("Hessa Dunmarrow", "strike", "means to put the boat-hook in it", 50, "strike2", "Commit: 70 in 100 to hurt it, and she is the one it turns on next", 3, { does: "goes in with the boat-hook two-handed" }),
+    corv:  ALLY("Corv Quarrie", "guard", "is ready to haul whoever it goes for out of the way", 40, "soak", "Take it for certain: the strike lands on Corv", 2, { does: "puts himself in front" }) },
+  pairs: { "read+ground": { name: "Seen Coming", say: "You guard whoever it is really going for." }, "read+book": { name: "Before It Moves", say: "Everyone is on the stair before it gets there." }, "read+weight": { name: "The Soft Place", say: "You have seen exactly where. 15 likelier." }, "read+strip": { name: "The Lie, Named", say: "20 likelier." } },
+  t: { cutGuard: "It strikes at empty stone. Hessa gets a blow in as it recoils.", cutSoak: "It takes Corv across the shoulder and shakes him.", cut: "It strikes.", braced: "You braced for a strike that never came.", takeBlock: "It goes for the stair and Quill's lamp is in its face.", takeLost: "It reaches the foot of the stair and you are all already on it.", takeTie: "You and it reach the foot of the stair together. Nobody has it.", take: "It is across the foot of the stair.",
+       pressBlock: "It snaps at the lamp and Quill has it out of reach.", pressLost: "It goes for the lamp and the lamp is already halfway up the stair.", press: "The lamp goes over. Half the culvert is dark.", bolt: "It pours back into the water.", stopped: "Whatever it meant to do, it does not get to do it.", feintDies: "You call the feint and nobody moves. Hessa puts the hook in it as it turns.",
+       turnNerve: "It is bleeding into the water and it has started to hang back.", turnBlood: "Your arm is open and the lamp looks further away than it was.", turnLose: "It is between you and the stair.", turnWin: "Corv has a foot on the bottom step and a hand out for the next of you." },
+  ends: {
+    yields: { head: "It has had enough", text: "It hangs in the culvert mouth a moment longer, bleeding, deciding. Then the water closes over it and is only water.", keeps: "It is alive and it knows this place feeds badly. You never once reached it with a word." },
+    safe:   { head: "Everyone is up the stair", text: "The door at the stair head takes three of you to shut. Something heavy tries it once from below and then does not try again.", keeps: "Nobody killed it. The culvert is its now, and somebody will have to come back." },
+    fled:   { head: "It goes back down", text: "It pours back into the water as fast as it came, and the culvert is only a culvert.", keeps: "It is alive, and hurt, and it will remember the boat-hook." },
+    falls:  { head: "It is dead", text: "It takes a long time to stop moving. Hessa stands on its neck until it does.", keeps: "Hessa killed it and everyone saw. Your part was telling her where." },
+    broken: { head: "Stand-off", text: "It will not come on and it will not go. You back up the stair one step at a time with the lamp between you.", keeps: "Nothing is settled. It still wants what it wanted." },
+    chase:  { head: "It has the stair", text: "It lies across the bottom step like a dropped rope, and the only other way out is the water it came from.", keeps: "The fight is over and the escape begins: a hazard to cross, in the game's own terms." },
+    down:   { head: "You go down", text: "Cold water, and the lamp very small. Somebody has you by the collar.", keeps: "The threshold: your own last act, then Quill, Hessa and Corv each trying, with every chance shown." } },
+};
 function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function newFight(seed = 7, sceneId = "stair") {
-  const sc = SCENES[sceneId], s = { seed, scene: sceneId, rnd: rngFrom(seed), round: 1, you: { hurt: 0, energy: sc.energy }, foe: { hurt: 0, nerve: 0 }, prize: 0, edge: 0, read: false,
-    helpers: Object.fromEntries(Object.entries(sc.helpers).map(([k, h]) => [k, { left: h.uses, out: false }])), pairs: {}, log: [], over: null, turned: {} };
-  s.intent = pickIntent(s); return s;
+  const sc = SCENES[sceneId], s = { seed, scene: sceneId, rnd: rngFrom(seed), round: 1, you: { hurt: 0, energy: sc.energy }, foe: { hurt: 0, nerve: 0 }, prize: 0, edge: 0, read: 0, readTried: false, behind: false,
+    allies: Object.fromEntries(Object.entries(sc.allies).map(([k, h]) => [k, { left: h.uses, hurt: 0, out: false }])), captain: sc.captain ? { up: true, cutOff: 0 } : null, threat: null, pairs: {}, log: [], over: null, turned: {} };
+  nextIntent(s); return s;
 }
-/* THEIR OWN MIND, as a rule: they came for the prize, would rather not be hurt, and run when their nerve is nearly gone. */
-function pickIntent(s) {
-  const r = s.rnd(), f = s.foe;
-  if (f.nerve >= 4 || f.hurt >= 3) return r < 0.65 ? "bolt" : "cut";
-  if (s.prize <= -1) return r < 0.6 ? "grab" : "cut";
-  if (s.prize >= 1) return r < 0.45 ? "press" : r < 0.75 ? "cut" : "feint";
-  return r < 0.35 ? "cut" : r < 0.6 ? "grab" : r < 0.85 ? "feint" : "press";
+const foeMax = (s) => SCENES[s.scene].foeHurtMax || 4;
+const standing = (s) => Object.keys(s.allies).filter(k => !s.allies[k].out);
+/* THEIR OWN MIND, as a rule. They came for the prize, would rather not be hurt, run when nearly spent, and go for whoever hurt them last. */
+function nextIntent(s) {
+  const r = s.rnd(), f = s.foe, r2 = s.rnd(), r3 = s.rnd(); let it;
+  if (f.nerve >= RULES.nerveMax - 1 || f.hurt >= foeMax(s) - 1) it = r < 0.6 ? "bolt" : "cut";
+  else if (s.prize <= -1) it = r < 0.55 ? "grab" : "cut";
+  else if (s.prize >= 1) it = r < 0.4 ? "press" : r < 0.75 ? "cut" : "feint";
+  else it = r < 0.35 ? "cut" : r < 0.6 ? "grab" : r < 0.82 ? "feint" : "press";
+  const al = standing(s); let target = "you";
+  if (it === "cut" && al.length) { if (s.threat && !s.allies[s.threat]?.out && r2 < 0.6) target = s.threat; else if (r2 > 0.6) target = al[Math.floor(r3 * al.length)]; }
+  s.intent = it; s.target = target; s.read = 0; s.readTried = false; s.decoy = ["cut", "grab", "feint", "press"].filter(x => x !== it)[Math.floor(r3 * 3)];
 }
-function helperOk(s, h) { return !!(h && s.helpers[h] && s.helpers[h].left > 0 && !s.helpers[h].out); }
-function chanceOf(s, cardId, helper) {
-  const sc = SCENES[s.scene], c = sc.cards[cardId], h = helperOk(s, helper) ? sc.helpers[helper] : null; let p = c.base + (s.edge ? 20 : 0);
-  if (s.read && cardId === "word") p += 25; if (s.read && cardId === "strip") p += 20; if (s.read && (cardId === "book" || cardId === "ground")) p = Math.max(p, RULES.readSure);
-  if (h && h.role === "boost" && (cardId === "word" || cardId === "weight")) p += 20;
-  p += s.foe.hurt * 4 - s.you.hurt * 5;
+function allyOk(s, h) { return !!(h && s.allies[h] && !s.allies[h].out); }
+function canOrder(s, h) { return allyOk(s, h) && s.allies[h].left > 0; }
+/* THE READ IS A CONTEST. Their concealment, and a feint above all, resists it. Four results: nothing (and they have the step on you), narrowed to two, plain, plain with an edge. */
+function readChance(s) { const sc = SCENES[s.scene]; let p = sc.readBase - (sc.conceal || 0) - (s.intent === "feint" ? 15 : 0) + (allyOk(s, sc.readerAlly) ? 15 : 0) - s.you.hurt * 5; return Math.max(10, Math.min(95, p)); }
+function readThem(s) {
+  const sc = SCENES[s.scene]; if (s.readTried || s.over || s.you.energy < sc.read.cost) return null; s.readTried = true; s.you.energy -= sc.read.cost;
+  const p = readChance(s), roll = Math.floor(s.rnd() * 100) + 1; s.read = roll <= p - 30 ? 3 : roll <= p ? 2 : roll <= p + 20 ? 1 : 0; s.behind = s.read === 0; s.readRoll = { p, roll }; return s.read;
+}
+function intentLine(s) {
+  const sc = SCENES[s.scene], I = sc.intents, name = s.target === "you" ? "you" : sc.allies[s.target].name, fill = (t) => t.replace("{T}", name);
+  const call = s.intent === "cut" && s.target !== "you" ? ` ${name} calls out: "On me!"` : "";
+  if (s.read >= 2) return { kind: "plain", t: fill(I[s.intent].plain) + (s.intent === "cut" && s.target !== "you" && !I.cut.plain.includes("{T}") ? ` Not at you: at ${name}.` : "") + (s.read === 3 ? " You saw it early: your card is 10 likelier." : "") };
+  if (s.read === 1) { const two = s.rnd2 || (s.rnd2 = [s.intent, s.decoy].sort()); return { kind: "partial", t: "You half read it. It is one of two: " + two.map(k => fill(I[k].plain)).join(" Or: ") + call }; }
+  if (s.readTried) return { kind: "fail", t: "You could not read it, and it cost you the step: your card is 10 less likely. " + fill(I[s.intent].hint) + call };
+  return { kind: "hint", t: fill(I[s.intent].hint) + call };
+}
+function chanceOf(s, cardId, order) {
+  const sc = SCENES[s.scene], c = sc.cards[cardId], o = canOrder(s, order) ? sc.allies[order].order : null, R = s.read >= 2; let p = c.base + (s.edge ? 20 : 0);
+  if (R && cardId === "word") p += 25; if (R && cardId === "strip") p += 20; if (R && cardId === "weight" && sc.pairs["read+weight"]) p += 15; if (R && (cardId === "book" || cardId === "ground")) p = Math.max(p, RULES.readSure);
+  if (o === "boost" && (cardId === "word" || cardId === "weight")) p += 20;
+  if (s.read === 3) p += 10; if (s.behind) p -= 10; if (s.lastCard === cardId) p -= RULES.repeat; p += s.foe.hurt * 4 - s.you.hurt * 5;
   return Math.max(5, Math.min(95, Math.round(p)));
 }
 const WORDS = (p) => p >= 85 ? "near certain" : p >= 68 ? "likely" : p >= 50 ? "better than even" : p >= 35 ? "against you" : "a long shot";
-function pairsFor(s, cardId, helper) {
-  const sc = SCENES[s.scene], out = []; if (s.read && sc.pairs["read+" + cardId]) out.push("read+" + cardId);
-  if (helperOk(s, helper) && sc.pairs[helper + "+" + cardId]) out.push(helper + "+" + cardId); return out;
+function pairsFor(s, cardId, order) {
+  const sc = SCENES[s.scene], out = []; if (s.read >= 2 && sc.pairs["read+" + cardId]) out.push("read+" + cardId);
+  if (canOrder(s, order) && sc.allies[order].order === "boost" && sc.pairs[order + "+" + cardId]) out.push(order + "+" + cardId); return out;
 }
-function readThem(s) { const c = SCENES[s.scene].read.cost; if (s.read || s.over || s.you.energy < c) return false; s.read = true; s.you.energy -= c; return true; }
-/* ONE ROUND: your card, at most one helper, their intent. Returns the round's lines. */
-function playRound(s, cardId, helper = null) {
+/* ONE ROUND: your people act for themselves unless you ask one for something else; then your card; then theirs. */
+function playRound(s, cardId, order = null) {
   if (s.over) return [];
-  const sc = SCENES[s.scene], c = sc.cards[cardId], it = s.intent, T = sc.t, F = sc.fronts, lines = [], h = helperOk(s, helper) ? helper : null, H = h ? sc.helpers[h] : null;
+  const sc = SCENES[s.scene], c = sc.cards[cardId], it = s.intent, T = sc.t, F = sc.fronts, lines = [], o = canOrder(s, order) ? order : null, O = o ? sc.allies[o] : null, R = s.read >= 2;
   if (s.you.energy < c.energy) return [{ k: "no", t: "You haven't the energy for that." }];
-  const p = chanceOf(s, cardId, h), pairs = pairsFor(s, cardId, h), wasRead = s.read;
-  s.you.energy -= c.energy; if (h) s.helpers[h].left--;
-  const roll = Math.floor(s.rnd() * 100) + 1, deg = roll <= p - 30 ? "full" : roll <= p ? "lands" : roll <= p + 15 ? "half" : "fails", hit = deg === "full" || deg === "lands";
-  for (const k of pairs) s.pairs[k] = (s.pairs[k] || 0) + 1; s.edge = 0;
-  lines.push({ k: "you", t: `${H ? H.name + " " + H.does + ". " : ""}${c.title}${c.craft ? " (" + c.craft + ")" : ""}: ${WORDS(p)}, ${p} in 100. Rolled ${roll}: ${deg === "full" ? "it lands hard" : deg === "lands" ? "it lands" : deg === "half" ? "it half lands" : "it fails"}.` });
+  const p = chanceOf(s, cardId, o), pairs = pairsFor(s, cardId, o), wasRead = s.read, hadEdge = s.edge;
+  s.you.energy -= c.energy; if (o) s.allies[o].left--;
+  const d100 = () => Math.floor(s.rnd() * 100) + 1, roll = d100(), deg = roll <= p - 30 ? "full" : roll <= p ? "lands" : roll <= p + 15 ? "half" : "fails", hit = deg === "full" || deg === "lands";
+  for (const k of pairs) s.pairs[k] = (s.pairs[k] || 0) + 1; s.edge = 0; s.behind = false; s.lastCard = cardId;
+  let stopped = false, guardYou = false, guardAll = false, race = null, blocked = false, soaker = null, allyGuard = null, show = 0; const cap = s.captain, capHolds = () => cap && cap.up && cap.cutOff <= 0;
+  const nerve = (n, who) => { if (n <= 0) return; if (sc.deaf && who !== "blood") return;
+    let to = s.foe.nerve + n; if (capHolds() && to >= RULES.nerveMax) { to = RULES.nerveMax - 1; lines.push({ k: "cap", t: cap.cap }); }
+    if (to > s.foe.nerve) { lines.push({ k: "front", t: `${who && who !== "blood" ? who + ": " : ""}${F.nerve} +${to - s.foe.nerve}.` }); s.foe.nerve = to; } };
+  const bleed = (n, who) => { s.foe.hurt += n; lines.push({ k: "front", t: `${who}: ${F.foeHurt} +${n}.` }); if (sc.deaf) nerve(n, "blood"); };
+  /* your card first, so that showing the way helps the people who act after you */
+  lines.push({ k: "you", t: `${c.title}${c.craft ? " (" + c.craft + ")" : ""}: ${WORDS(p)}, ${p} in 100. Rolled ${roll}: ${deg === "full" ? "it lands hard" : deg === "lands" ? "it lands" : deg === "half" ? "it half lands" : "it fails"}.` });
   for (const k of pairs) lines.push({ k: "pair", t: sc.pairs[k].owned ? `A braid you already own: ${sc.pairs[k].name}.` : `A pair: ${sc.pairs[k].name}. Used ${s.pairs[k]} of the 5 times that make it a braid.` });
-  let stopped = false, guarded = false, race = null; const boost = H && H.role === "boost";
-  const nerve = (n, why) => { if (n > 0) { s.foe.nerve += n; lines.push({ k: "front", t: `${why ? why + " " : ""}${F.nerve} +${n}.` }); } };
-  if (cardId === "word") nerve((hit ? (wasRead ? 3 : 2) : deg === "half" ? 1 : 0) + (hit && boost ? 1 : 0));
-  if (cardId === "weight") { if (hit) { nerve(1 + (boost ? 1 : 0)); s.edge = 1; lines.push({ k: "front", t: "Your next card is likelier." }); } }
-  if (cardId === "strip") { if (it === "feint" && deg !== "fails") { s.foe.nerve += 2; stopped = true; lines.push({ k: "front", t: T.feintDies }); } else if (hit) nerve(1); }
-  if (cardId === "ground") { guarded = deg !== "fails"; if (wasRead && guarded) { stopped = it !== "bolt"; s.edge = 1; if (it === "cut") { s.foe.nerve += 1; lines.push({ k: "him", t: T.cutGuard }); } } }
+  const boost = O && O.order === "boost";
+  if (cardId === "word") { if (sc.deaf) lines.push({ k: "him", t: "It does not hear you." }); else nerve((hit ? (R ? 3 : 2) : deg === "half" ? 1 : 0) + (hit && boost ? 1 : 0)); }
+  if (cardId === "weight" && hit) { if (!sc.deaf) nerve(1 + (boost ? 1 : 0)); s.edge = 1; show = 20; lines.push({ k: "front", t: "Everyone on your side is likelier this round, and your next card too." }); }
+  if (cardId === "strip") { const ok = deg !== "fails";
+    if (cap && cap.up && ok) { cap.cutOff = 2; lines.push({ k: "front", t: cap.cutOff && cap.cutOff === 2 ? sc.captain.cutOff : "" }); }
+    if (it === "feint" && ok) { stopped = true; lines.push({ k: "front", t: T.feintDies }); if (sc.deaf) bleed(1, "Hessa"); else nerve(2); } else if (hit && !cap && !sc.deaf) nerve(1); }
+  if (cardId === "ground") { guardYou = deg !== "fails"; guardAll = guardYou && R; if (guardAll) s.edge = 1; }
   if (cardId === "book") race = hit ? "you" : deg === "half" ? "nobody" : "them";
-  if (cardId === "close" && hit) { s.foe.hurt += 1; lines.push({ k: "front", t: `${F.foeHurt} +1.` }); }
-  const block = H && H.role === "block", soak = H && H.role === "soak";
+  if (cardId === "close" && hit) bleed(1, "You");
+  /* your people */
+  for (const k of standing(s)) { const A = sc.allies[k], act = k === o ? A.order : A.own, pp = Math.min(95, (A.p || 0) + show), r = d100();
+    if (k === o) lines.push({ k: "ally", t: `You ask ${A.name}: ${A.name} ${A.does}.` });
+    if (act === "strike" || act === "strike2") { const q = act === "strike2" ? Math.min(95, 70 + show) : pp; if (r <= q) { bleed(1, A.name); s.threat = k; } else lines.push({ k: "ally", t: `${A.name} goes in and does not land it.` }); if (act === "strike2") s.threat = k; }
+    else if (act === "captain") { if (cap && cap.up && r <= Math.min(95, 45 + show + (cap.cutOff > 0 ? 25 : 0))) { cap.up = false; lines.push({ k: "front", t: sc.captain.down }); nerve(1); } else lines.push({ k: "ally", t: `${A.name} cannot reach him.` }); s.threat = k; }
+    else if (act === "hold") { if (r <= pp) { blocked = true; lines.push({ k: "ally", t: `${A.name} ${A.ownSay.replace(/^has |^is /, "holds: ")}.` }); } }
+    else if (act === "block") blocked = true;
+    else if (act === "guard") { if (r <= pp) allyGuard = k; }
+    else if (act === "soak") soaker = k; }
+  /* theirs */
+  const tgt = s.target, tName = tgt === "you" ? "you" : sc.allies[tgt].name, hurtAlly = (k, n) => { const a = s.allies[k]; a.hurt += n; if (a.hurt >= RULES.allyHurtMax) { a.out = true; lines.push({ k: "him", t: `${sc.allies[k].name} is out of this.` }); } };
   if (it === "cut" && !stopped) {
-    if (guarded) { s.foe.nerve += 1; lines.push({ k: "him", t: T.cutGuard }); }
-    else if (soak) { s.helpers[h].out = true; lines.push({ k: "him", t: T.cutSoak }); }
-    else { const n = cardId === "close" && !hit ? 2 : 1; s.you.hurt += n; lines.push({ k: "him", t: `${T.cut} ${F.youHurt} +${n}.` }); }
+    const guarded = tgt === "you" ? guardYou : guardAll;
+    if (guarded) { lines.push({ k: "him", t: T.cutGuard }); if (sc.deaf) bleed(1, "Hessa"); else nerve(1); }
+    else if (soaker && !s.allies[soaker].out) { lines.push({ k: "him", t: T.cutSoak }); hurtAlly(soaker, 1); }
+    else if (allyGuard && allyGuard !== tgt) lines.push({ k: "ally", t: `${sc.allies[allyGuard].name} gets ${tgt === "you" ? "you" : tName} out of the way of it.` });
+    else if (tgt === "you") { const n = cardId === "close" && !hit ? 2 : 1; s.you.hurt += n; lines.push({ k: "him", t: `${T.cut} ${F.youHurt} +${n}.` }); }
+    else { lines.push({ k: "him", t: `${T.cut} It is ${tName} who takes it${guardYou && !R ? ", while you were guarding yourself" : ""}.` }); hurtAlly(tgt, 1); }
   } else if ((it === "grab" || it === "feint") && !stopped) {
-    if (it === "feint" && guarded && !wasRead) lines.push({ k: "him", t: T.braced });
-    if (block) lines.push({ k: "him", t: T.takeBlock }); else if (race === "you") lines.push({ k: "him", t: T.takeLost }); else if (race === "nobody") lines.push({ k: "him", t: T.takeTie });
-    else { s.prize -= 1; lines.push({ k: "him", t: `${T.take} ${F.prize} −1.` }); }
+    if (it === "feint" && guardYou && !R) lines.push({ k: "him", t: T.braced });
+    if (blocked) lines.push({ k: "him", t: T.takeBlock }); else if (race === "you") lines.push({ k: "him", t: T.takeLost }); else if (race === "nobody") lines.push({ k: "him", t: T.takeTie }); else { s.prize -= 1; lines.push({ k: "him", t: `${T.take} ${F.prize} −1.` }); }
   } else if (it === "press" && !stopped) {
-    if (block) lines.push({ k: "him", t: T.pressBlock }); else if (race === "you") lines.push({ k: "him", t: T.pressLost }); else { s.prize -= 1; lines.push({ k: "him", t: `${T.press} ${F.prize} −1.` }); }
+    if (blocked) lines.push({ k: "him", t: T.pressBlock }); else if (race === "you") lines.push({ k: "him", t: T.pressLost }); else { s.prize -= 1; lines.push({ k: "him", t: `${T.press} ${F.prize} −1.` }); }
   } else if (it === "bolt") { lines.push({ k: "him", t: T.bolt }); s.bolted = true; }
-  else if (stopped && !(cardId === "ground" && it === "cut") && cardId !== "strip") lines.push({ k: "him", t: T.stopped });
   if (race === "you") { s.prize += 1; lines.push({ k: "front", t: `${F.prize} +1.` }); }
+  /* the captain: he holds them, and talks a step of it back */
+  if (cap && cap.up && !s.bolted) { if (cap.cutOff > 0) { cap.cutOff--; if (cap.cutOff === 0) lines.push({ k: "cap", t: sc.captain.back }); } else if (s.foe.nerve > 0 && d100() <= sc.captain.rally) { s.foe.nerve--; lines.push({ k: "cap", t: sc.captain.rallies }); } }
   const turn = (k, t) => { if (!s.turned[k]) { s.turned[k] = 1; lines.push({ k: "turn", t }); } };
-  if (s.you.hurt >= RULES.hurtMax) s.over = "down"; else if (s.foe.nerve >= RULES.nerveMax) s.over = "yields"; else if (s.foe.hurt >= RULES.hurtMax) s.over = "falls";
+  if (s.you.hurt >= RULES.hurtMax) s.over = "down"; else if (s.foe.nerve >= RULES.nerveMax) s.over = "yields"; else if (s.foe.hurt >= foeMax(s)) s.over = "falls";
   else if (s.bolted) s.over = s.prize < 0 ? "chase" : "fled"; else if (s.prize <= -RULES.prizeWin) s.over = "chase"; else if (s.prize >= RULES.prizeWin) s.over = "safe"; else if (s.round >= RULES.rounds) s.over = "broken";
-  s.log.push({ round: s.round, card: cardId, helper: h, read: wasRead, intent: it, lines });
+  s.log.push({ round: s.round, card: cardId, order: o, read: wasRead, intent: it, lines: lines.filter(l => l.t) });
   if (!s.over) {
-    if (s.foe.nerve >= 4) turn("nerve", T.turnNerve); if (s.you.hurt >= 3) turn("blood", T.turnBlood); if (s.prize <= -1) turn("lose", T.turnLose); if (s.prize >= 1) turn("win", T.turnWin);
-    s.round++; s.read = false; s.intent = pickIntent(s);
+    if (s.foe.nerve >= RULES.nerveMax - 1) turn("nerve", T.turnNerve); if (s.you.hurt >= 3) turn("blood", T.turnBlood); if (s.prize <= -1) turn("lose", T.turnLose); if (s.prize >= 1) turn("win", T.turnWin);
+    s.round++; s.rnd2 = null; nextIntent(s);
   }
   return lines;
 }
-if (typeof module !== "undefined") module.exports = { RULES, SCENES, newFight, playRound, readThem, chanceOf, WORDS, pairsFor, pickIntent, helperOk };
+if (typeof module !== "undefined") module.exports = { RULES, SCENES, newFight, playRound, readThem, readChance, intentLine, foeMax, chanceOf, WORDS, pairsFor, allyOk, canOrder, standing };

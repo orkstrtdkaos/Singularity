@@ -14280,8 +14280,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797675885433,
-  "rev": 1242,
+  "updatedAt": 1797675887745,
+  "rev": 1245,
   "corrections": [
     {
       "kind": "purse",
@@ -20939,11 +20939,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 229,
-    "failed": 1,
-    "ms": 348099,
-    "read": 853677,
-    "wrote": 18871,
+    "asked": 230,
+    "failed": 2,
+    "ms": 350903,
+    "read": 858749,
+    "wrote": 19051,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -26042,7 +26042,8 @@
       "at": "wellspring",
       "room": "The Netting Sheds",
       "on": true,
-      "seen": 13
+      "seen": 13,
+      "is": "mood"
     }
   ],
   "_caseNo": 118,
@@ -26263,13 +26264,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 73,
+    "asked": 74,
     "failed": 0,
     "cut": 4,
     "mystery": 49,
     "back": 22,
     "owed": 11,
-    "mood": 18,
+    "mood": 19,
     "same": 16,
     "clues": 31,
     "loose": 4,
@@ -26278,18 +26279,10 @@
     "left": 0,
     "cold": 4,
     "moved": 13,
-    "ms": 1091860,
-    "read": 481627,
-    "wrote": 93806,
+    "ms": 1093693,
+    "read": 489577,
+    "wrote": 93977,
     "log": [
-      {
-        "day": 11,
-        "id": "m96",
-        "ask": "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over",
-        "is": "mystery",
-        "to": null,
-        "why": "It is a private grief with no link to the Halls, the tide, or the kept thing."
-      },
       {
         "day": 11,
         "id": "m97",
@@ -26492,29 +26485,16 @@
         "id": "m117",
         "ask": "Hesper will have a frame up at the yard gate for the strand-road map before the light goes",
         "is": "mood"
+      },
+      {
+        "day": 13,
+        "id": "m118",
+        "ask": "Carol is worn out and has said so",
+        "is": "mood"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-19T04:23:53.218Z",
-        "day": 12,
-        "wrote": 617,
-        "ms": 3973,
-        "asked": 1,
-        "chars": 1680,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1620,
-            "clues": 3
-          }
-        ]
-      },
       {
         "at": "2026-12-19T04:24:56.612Z",
         "day": 13,
@@ -26609,6 +26589,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-19T10:24:47.411Z",
+        "day": 13,
+        "wrote": 171,
+        "ms": 1833,
+        "asked": 1,
+        "chars": 432,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 384,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
@@ -26676,12 +26675,12 @@
     },
     "n": 210,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 211,
-    "asked": 205,
+    "beats": 212,
+    "asked": 206,
     "failed": 0,
-    "ms": 326228,
-    "read": 313147,
-    "wrote": 24697,
+    "ms": 328367,
+    "read": 315131,
+    "wrote": 24828,
     "up": 44,
     "down": 34,
     "held": 35,
@@ -27178,13 +27177,6 @@
     ],
     "refused": [
       {
-        "day": 9,
-        "name": "Motet Tidewell",
-        "by": "you said you were leaving, and that you wanted to hear it once",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
         "day": 10,
         "name": "Motet Tidewell",
         "by": "you sat the night out with her on the sill, notebook shut",
@@ -27314,6 +27306,13 @@
         "day": 13,
         "name": "Hesper Marlowe Dunn",
         "by": "you offered to draw her a map of the strand for her gate",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 13,
+        "name": "Carol Lyall",
+        "by": "you asked me straight how I am, not about the rib",
         "why": "that was talk",
         "mind": true
       }

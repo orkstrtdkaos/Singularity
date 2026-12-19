@@ -1496,7 +1496,7 @@
         "Carol will not speak of the shed aloud and answers to her hands instead"
       ],
       "skillsObserved": [
-        "trusts her own hands over a patient's account"
+        "True Account"
       ],
       "status": "active",
       "sex": "female",
@@ -1519,39 +1519,20 @@
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%20of%20the%20fishers'%20quarter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=80700&nologo=true",
       "_portraitTier": "devoted",
       "craftsAsked": {
-        "trusts her own hands over a patient's account": 168
-      },
-      "ownCrafts": {
-        "own-bonesetting": {
-          "id": "own-bonesetting",
-          "name": "Bonesetting",
-          "description": "Carol works broken and displaced bones back into place by touch and trained judgment, reading injury through her hands rather than a patient's words. She can set fractures, relocate joints, and splint damaged limbs, but only where the injury is structural and reachable.",
-          "energyCost": 4,
-          "attribute": "practical",
-          "axes": {},
-          "notFor": "wounds of flesh, illness, or any harm she cannot feel with her hands",
-          "narrationHints": "Carol works broken and displaced bones back into place by touch and trained judgment, reading injury through her hands rather than a patient's words. She can set fractures, relocate joints, and…",
-          "levelReq": 1,
-          "powerSystem": "learned",
-          "taughtBy": null,
-          "functions": [
-            "mend",
-            "heal"
-          ],
-          "effectTags": [],
-          "observedAs": "trusts her own hands over a patient's account",
-          "gainedDay": 168
-        }
+        "trusts her own hands over a patient's account": 172
       },
       "abilities": [
         {
-          "abilityId": "own-bonesetting",
+          "abilityId": "true_account",
           "level": 1,
-          "gainedDay": 4
+          "gainedDay": 172
         }
       ],
       "regard": {},
-      "homeLocation": "wellspring"
+      "homeLocation": "wellspring",
+      "seenAs": {
+        "trusts her own hands over a patient's account": "true_account"
+      }
     },
     "pell-anselm": {
       "id": "pell-anselm",
@@ -14206,8 +14187,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654293541,
-  "rev": 1201,
+  "updatedAt": 1797654299461,
+  "rev": 1205,
   "corrections": [
     {
       "kind": "purse",
@@ -17197,7 +17178,12 @@
       ],
       "told": [
         "sol-tidewell-old-counts"
-      ]
+      ],
+      "over": {
+        "day": 13,
+        "came": "kept",
+        "how": "On day 9 Motet privately spoke with Ysenkar at the shingle bend, and Maren, Motet and Marrow then walked back to the Brine Stair."
+      }
     },
     {
       "id": "f184",
@@ -20819,15 +20805,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 222,
+    "asked": 223,
     "failed": 1,
-    "ms": 335317,
-    "read": 817445,
-    "wrote": 18109,
+    "ms": 337584,
+    "read": 822445,
+    "wrote": 18287,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 126,
+    "dropped": 128,
     "log": [
       {
         "day": 8,
@@ -21074,18 +21060,6 @@
     ],
     "refused": [
       {
-        "day": 11,
-        "kind": "against",
-        "words": "the ledger's line on her simply ends",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 11,
-        "kind": "new",
-        "words": "The gap in the record is the place where she sat, and it is always the same",
-        "why": "those words aren't in the telling"
-      },
-      {
         "day": 12,
         "kind": "against",
         "words": "takes no messages through the desk, and avoids anyone who comes asking for a voice",
@@ -21132,6 +21106,18 @@
         "kind": "new",
         "words": "a faint pressure on the inside of the ear like a held note",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 13,
+        "kind": "against",
+        "words": "The Halls' door has your name, and the slate has the hire.",
+        "why": "somebody only says it"
+      },
+      {
+        "day": 13,
+        "kind": "against",
+        "words": "Settle it, or stable her one more night and settle it in the morning.",
+        "why": "somebody only says it"
       }
     ],
     "new": 62,
@@ -22592,7 +22578,7 @@
         "costed": 46,
         "plain": 373925,
         "kept": 1041167,
-        "checked": 46,
+        "checked": 47,
         "read": 2900883,
         "midCosted": 36,
         "money": 1,
@@ -25824,7 +25810,8 @@
       "at": "wellspring",
       "room": "The Horse Yard",
       "on": true,
-      "seen": 13
+      "seen": 13,
+      "is": "owed"
     }
   ],
   "_caseNo": 113,
@@ -25931,17 +25918,17 @@
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
-    "asked": 12,
+    "asked": 13,
     "failed": 0,
-    "things": 14,
-    "kept": 7,
+    "things": 15,
+    "kept": 8,
     "broken": 1,
     "now": 0,
     "quiet": 6,
     "dropped": 1,
-    "ms": 20821,
-    "read": 32421,
-    "wrote": 1580,
+    "ms": 22429,
+    "read": 35300,
+    "wrote": 1708,
     "log": [
       {
         "day": 4,
@@ -26025,17 +26012,24 @@
         "came": "kept",
         "how": "Aubade ferried Maren to the far landing on day 12 and left her alone by the water as agreed.",
         "words": "leaving her alone by the water as agreed"
+      },
+      {
+        "day": 13,
+        "text": "Maren told Motet Tidewell she will look for Ysenkar only to tell her the leaf was opened where it should have been, not to bring her back; Motet agreed to walk the strand road with her.",
+        "came": "kept",
+        "how": "On day 9 Motet privately spoke with Ysenkar at the shingle bend, and Maren, Motet and Marrow then walked back to the Brine Stair.",
+        "words": "Maren, Motet and Marrow went back over the chain ferry and the strand road to the Brine Stair"
       }
     ]
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 68,
+    "asked": 69,
     "failed": 0,
     "cut": 4,
     "mystery": 49,
     "back": 22,
-    "owed": 8,
+    "owed": 9,
     "mood": 16,
     "same": 16,
     "clues": 31,
@@ -26045,18 +26039,10 @@
     "left": 0,
     "cold": 4,
     "moved": 13,
-    "ms": 1083814,
-    "read": 443706,
-    "wrote": 93265,
+    "ms": 1086733,
+    "read": 450186,
+    "wrote": 93342,
     "log": [
-      {
-        "day": 10,
-        "id": "m92",
-        "ask": "Maren leaves for the Grief House at first light tomorrow on the hired mare",
-        "is": "over",
-        "by": "told",
-        "beats": 3
-      },
       {
         "day": 11,
         "id": "m94",
@@ -26267,29 +26253,16 @@
         "is": "over",
         "by": "somebody",
         "beats": 2
+      },
+      {
+        "day": 13,
+        "id": "m113",
+        "ask": "the hire for the grey mare is to be settled with Hesper and the Halls",
+        "is": "owed"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-18T10:23:18.145Z",
-        "day": 12,
-        "wrote": 732,
-        "ms": 4363,
-        "asked": 1,
-        "chars": 2030,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1967,
-            "clues": 4
-          }
-        ]
-      },
       {
         "at": "2026-12-18T12:21:51.040Z",
         "day": 12,
@@ -26394,6 +26367,25 @@
             "is": "mystery",
             "chars": 1620,
             "clues": 3
+          }
+        ]
+      },
+      {
+        "at": "2026-12-19T04:24:56.612Z",
+        "day": 13,
+        "wrote": 77,
+        "ms": 2919,
+        "asked": 1,
+        "chars": 176,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "owed",
+            "chars": 140,
+            "clues": 0
           }
         ]
       }

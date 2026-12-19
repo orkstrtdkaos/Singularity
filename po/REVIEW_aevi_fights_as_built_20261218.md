@@ -374,3 +374,32 @@ Asked: how much weaker should the adapted use be? My lean: half the stance edge.
 **Not built:** the equal split. The game resolves one verb per declaration, so sharing a craft's effect across its verbs is a rule for the engine, not something the page can lay over it.
 
 **Where the action step stands, all [E] unless marked:** stance sets the big swing and the verb table a small extra; a ring of four (Guard, Control, Move, Break) with strike outside it, beaten by guard and move and beating the slow; an edge is worth the same against the other side; a craft with several verbs is played aimed, adapted (half edge) or split; one succeeding and one failing is the full effect and the loser driven back, with no bonus action; when neither attacked nothing moves. Edge size 10 is [A], unmeasured.
+
+## 19 · End of the sitting (23:25): CCode's review, the BattleMaster, and where to pick up
+
+**CCode's review, `po/REPLY_ccode_reads_20261218.md`, read.** What it settles and what it opens:
+
+- **The pool works** in his harness (300 fights a number, four characters). His pool hands the whole of a one-sided result to one number; my bench halves it. So my 20 sits between his 6 and 12, and there doing neither comes out level with reading for Vell and Silas and worse for Loki: "attractive, and not always right", which is what Erik asked for at 22:16.
+- **The bonus action is upside down.** It is a whole extra exchange in which the foe acts too, and you lose about twice as much health in one you earned as in one the foe earned. It takes back about half of what the pool gives. His fix, unmeasured: only the one who earned it acts.
+- **Energy decides these fights.** A read that costs energy loses more than it wins under every rule he tried. A craft read has to buy something a plain look cannot.
+- **The penalty has to land on their roll.** The action step is handed one signed number; rules 3 to 6 need two. This is the limit my bench states.
+- **A decisive margin earning a bonus action:** he says leave it out; everybody won less. Erik has since ruled a crit earns one (22:16); CCode's numbers do not include the crit rule. To be reconciled.
+- **Degree against worth:** "two rulings, months apart, that nobody laid side by side. Under the pool it goes away."
+- **Concealing in the sense step:** I had read it right; a player could not pick one without typing. Fixed in v2.50.1.
+- **The threat words** now stop "a real fight" at 1.1 of your power and "above you" at 1.5 (v2.50.1).
+- **Written duels** are not sized; fifteen all under a level 13 is "a gap in the writing: there is nobody written above you."
+- **Open, his:** everybody has three plain ways to look and no plain way to hide. Vell holds none of the sixteen hiding crafts.
+
+Also built tonight by CCode and not yet read closely by me: the first part of a death that is real (CCODE-1155, `po/REPLY_ccode_death_20261218.md`), and his answers to the other session's evening commits (`po/REPLY_ccode_evening_20261218.md`).
+
+**The BattleMaster (Erik, 23:25).** [E] "I think we're very close to a real trial of this in game, but i'm concerned that this is oversimplifying what special things the crafts/skills can do, so we'll need a BattleMaster agent to adjudicate the special effects and make calls that can change the numeric outcomes to better the story."
+
+[A], first thoughts only: yes, and it is the fight's own case of the orchestrator in Part 2 of the design note (settle first, tell last). Two conditions I would hold it to, both already the game's own: its calls are made **before** the dice and enter the roll as **named lines the player can see** ("never a hidden fudge"), and each is **bounded**, so a ruling can tilt an exchange and cannot decide one. What it adds over stances is exactly what stances flatten: that Guardian Angel arrives from across a city, that Shared Weight takes a fear and not a blade, that a braid does two things at once.
+
+**To pick up in the morning:**
+1. The BattleMaster: what it is handed, what it may return, its bounds. A spec for CCode's review.
+2. The bonus action: try "only the one who earned it acts" on the bench.
+3. Two numbers into the action step, so a penalty lands on their roll. CCode calls it a small change that belongs in the build.
+4. A plain way to hide, for everybody.
+5. Your people on the bench.
+6. Sizes still mine and unmeasured: the stance edge of 10; press at 5 and 10.

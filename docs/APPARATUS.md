@@ -1,7 +1,7 @@
 # THE APPARATUS — every harness, what it is for, and whether it runs
 
 ⛔ **ERIK, 2026-08-29: *"I want this to be a well oiled factory."*** ⚠️ **A factory you cannot see is not
-well oiled.** 123 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
+well oiled.** 124 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
 were gates, which were reports, and which had quietly stopped being wired into anything.
 
 ```bash
@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-19 · v2.52.2 · 123 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-19 · v2.52.3 · 124 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -247,6 +247,7 @@ worthless.
 | `scripts/repair_self_variants` | 🔧 TOOL | — | CCODE-04 data repair |
 | `scripts/seed_travelers` | 🔧 TOOL | — | SNG-595: seed `world/travelers |
 | `scripts/silas_battle` | 🔧 TOOL | — | CCODE-259 |
+| `scripts/stale_records` | 🔧 TOOL | — | RECORDS WHOSE WORDS DISAGREE WITH THE WORLD |
 | `scripts/subject` | 🔧 TOOL | — | SPEC_associativity: ONE SUBJECT, EVERY LAYER, AND THE ABSENCES |
 | `scripts/targeting_ruling_sim` | 🔧 TOOL | — | CCODE-308 |
 | `scripts/tasks_feed` | 🔧 TOOL | — | THE GAME'S MODEL JOBS, AS ONE FEED (`docs/agents/tasks |

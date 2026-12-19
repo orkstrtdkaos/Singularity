@@ -1797,6 +1797,7 @@ export function structuredQuestsForGM(character, opts = {}) {
       // the one place the prompt has to be crisp about which kind of truth this is.
       if (text) line += `\n  GM-EYES-ONLY — ${what} (NEVER state this plainly; it is what the character is here to work out. Deliver OBSERVATIONS and withhold the INTERPRETATION): ${String(text).replace(/^\s*GM[- ]EYES[- ]ONLY\s*:?\s*/i, "")}`;
     }
+    if (q.thing?.name) line += `\n  IT TURNS ON A THING: ${q.thing.name}. ${q.thing.what} When the story began it was at ${opts.locations?.[q.thing.at]?.name || String(q.thing.at || "").replace(/_/g, " ")}. If it comes into the character's hands, send it by exactly that name.`;   // CCODE-1176
     if (stage?.id && !q.awaitingResolution) {
       line += `\n  CURRENT STAGE ID: "${stage.id}" — if the character's actions THIS BEAT ${stage.condition ? "satisfy that condition" : "do what it asks"}, emit stageOps for it.`;
       // SNG-239: hand the GM the EARNED REVEAL this stage unlocks — the plain truth to STATE (not a secret to

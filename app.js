@@ -288,7 +288,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.52.2";
+const APP_VERSION = "2.52.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -10310,7 +10310,7 @@ async function growAQuest({ force = false, asked = null } = {}) {
     if (!p.ok) return failed(`the plan: ${p.faults.join("; ")}`); const plan = p.plan, made = [];
     for (const part of plan.parts) if (part.key) { const who = (await makePerson1171(part, c)) || (await makePerson1171(part, c)); if (!who) return failed(`nobody was made for "${part.as}"`); made.push(who); part.id = who.id; part.name = who.name; }
     const cast = [...new Set([plan.giver, ...plan.parts.map(x => x.id)])].map(id => made.find(m => m.id === id) || CONTENT.npcs[id]).filter(Boolean), axes = [...new Set(all.filter(q => !q._made).map(q => q.axis).filter(Boolean))], never = allCharactersOnDevice().map(x => x?.name).filter(Boolean);
-    let got = null, again = null; for (let n = 0; n < 2 && !got?.ok; n++) { got = checkQuest(await ask("quest-write", questAsk(plan, { people: cast, places, exemplar: library.find(s => s.id === plan.shape)?.exemplar, axes, peoples, feed, again })), plan, { people: cast, places, quests: all, axes, peoples, never, region: need.kind === "place" ? CONTENT.locations[need.id]?.regionId : CONTENT.locations[need.at]?.regionId, madeIds: Object.keys(madeQuests()) }); again = got.faults.join("; "); }
+    let got = null, again = null; for (let n = 0; n < 2 && !got?.ok; n++) { got = checkQuest(await ask("quest-write", questAsk(plan, { people: cast, places, exemplar: library.find(s => s.id === plan.shape)?.exemplar, axes, peoples, feed, again })), plan, { people: cast, places, quests: all, axes, peoples, never, region: need.kind === "place" ? CONTENT.locations[need.id]?.regionId : CONTENT.locations[need.at]?.regionId, madeIds: Object.keys(madeQuests()), items: CONTENT.items || {} }); again = got.faults.join("; "); }
     if (!got?.ok) return failed(`the quest: ${again}`);
     const row = filedAs(got.def, { people: made, need, by: { key, name: c.name }, worldDay: day, at: new Date().toISOString() }); let filed = false, now = null;
     await pushMergedFile(MADE_FILE, (fresh) => { now = fresh?.quests || {}; filed = !now[row.def.id] && !Object.values(now).some(m => m.seed && m.seed === row.seed); return filed ? { schemaVersion: 1, quests: (now = mergeMade(now, { [row.def.id]: row })), lastTick: row.at } : null; }, `quests: ${row.def.name}, new in the world`);

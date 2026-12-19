@@ -85,6 +85,35 @@ Now it's one person, made once, as anybody is made: an Ashwarden, living in the 
 
 They're made the first time a death turns on them, so nobody exists yet. If you'd rather write that person yourself, do. Give them `madeFor: "to walk into the dark for somebody who has died"` under `_canon` and the game will use yours.
 
+## The fifth part: a thing a quest turns on (CCODE-1176, v2.52.3)
+
+A made quest may turn on **one thing somebody can hold**. The Quest Keeper names it, says what it is, and says where it is when the story begins. It's filed with the quest as a real item. Whoever comes to hold it, wherever they are, has the quest opened to them, as your Tithe-Book does. The storyteller is told what it is and where it was.
+
+I asked again from two of the first plans. Both came back with one: **a sealed dispatch tube**, and **Tessin's reading slate**.
+
+**A rule of mine that was wrong,** found by that trial. A stage's `change` is what was earned, and is meant to be said plainly. I was sending quests back for it, as if it gave the truth away. Both good quests were refused. What's checked now is what a player reads *before* they've earned it: the premise, the stakes, the ways, and what to do.
+
+## For you: 16 lines that still say the river is running bad (§13 (d))
+
+`node scripts/stale_records.mjs` lists them, and will for any crisis the world answers. Silas answered this one on world day 26.
+
+| Who or what | The line |
+|---|---|
+| Castellan Brannoch | `wants`: "whatever fouled his river is finished" (this may be meant: he doesn't trust it). `questSeeds[0]`: a year's crossing for the name of whoever is fouling the river |
+| Elder Resonance | `wants`: "Peaceful resolution of the water crisis…". `knowledge[1]`: what the surveys show |
+| The water-keeper | `wants`: someone to trace the contamination. `knowledge[1]` |
+| Warden Coll | `knowledge[4]`: the water crisis connects to a larger pole-pull |
+| Edvar Crane | `knowledge[2]` (reads as past, and may be fine) |
+| The High Luminary | `fears`: that the contamination is neither civilization's doing |
+| Millbrook | `questSeeds[0]`: Mara's errands lead into the contamination mystery |
+| Radiant Plateau, Edge District | `questSeeds[1]`: the night the contamination began |
+| Echo River Crossing | `encounterFlavor`, and the tag `contamination-visible` |
+| The Reclamation Site | the tag `contamination-visible` |
+| The Sunken Choir | `descriptionSeed` |
+| The Harmonic Heights (power) | `secretsGM[0]`: internal packets about it overnight |
+
+**The seeds matter most now,** because new quests grow from them. The Creator is told the river runs clean, but it's better not to hand it a seed that says otherwise.
+
 ## Next
 
 - Things a quest turns on: an object made with it, that can be its door.

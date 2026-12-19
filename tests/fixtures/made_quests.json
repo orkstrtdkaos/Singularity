@@ -744,5 +744,349 @@
     ]
    }
   }
- ]
+ ],
+ "things": [
+  {
+   "trial": 1,
+   "quest": {
+    "name": "The Envoy Who Was Warmed Away",
+    "axis": "falsehood_truth",
+    "traditions": [
+     "syllogist",
+     "somatic"
+    ],
+    "premise": "Orsolya Vael, a Syllogist envoy, came to Wellspring to argue her people's terms, and she has been staying for months in the house of the philosopher who calls himself the One Who Stayed Embodied. Her dispatches home have changed in manner, and her people mean to sign on the strength of the latest one. The One Called Athena asks you to go and see for yourself before the courier leaves. She cannot go: she was asked for her counsel only after the Syllogists had already settled their course, and anything she says now will be heard as an order, which is the one thing Orsolya will not forgive.",
+    "stakes": "Iselde Wend leaves the Tide Steps with the sealed report at the dawn tide three days from now, and the Syllogists sign on the fourth day after it reaches them. If nobody acts, they sign terms built on figures that lean the way Wellspring wants, and they will not find out until the first season's accounts come due. Orsolya, meanwhile, goes on losing the habit of proof, and nobody will have told her so while she could still choose.",
+    "truth": "Nobody is harming Orsolya. She asked the philosopher, years ago and again this spring, to teach her to think without proof for a while, and he has done it gently and honestly. Her latest dispatch bends toward Wellspring, and she knows it did when she wrote it, but she has since read it so often that she can no longer tell which lines are true. Iselde has read every dispatch she carries and has said nothing, because she is afraid of being the one who names a friend a liar. Orsolya's first dispatch, written in her old strict hand, survives as a fair copy in the hour-room of the Slow Hour, and the difference between the two is plain to anyone who reads both.",
+    "thing": {
+     "name": "Sealed Dispatch Tube",
+     "what": "A waxed leather tube the length of a forearm, closed with a blue Syllogist seal and a loop of damp-stained cord, carried over Iselde's shoulder.",
+     "at": "wellspring_gate_yard"
+    },
+    "image": "A courier in a salt-stained coat stands on broad wet steps at the edge of a tidal pool, a leather tube under her arm, while a woman in plain grey robes sits on the bottom step with her sandals in the water and does not look at her; the low sun comes flat across the water.",
+    "knownBy": [
+     {
+      "id": "iselde_the_wanderer",
+      "why": "she has read every dispatch and is afraid for both of them"
+     },
+     {
+      "id": "the_one_who_stayed_embodied",
+      "why": "he is worried and will say so if asked kindly"
+     }
+    ],
+    "calledHere": [
+     "Tide Steps"
+    ],
+    "stages": [
+     {
+      "title": "What the courier carries",
+      "objective": "Speak with Iselde Wend at the Tide Steps before she leaves, and ask what she is carrying home and how the dispatches have been lately.",
+      "condition": "Find Iselde on the steps and gain her trust. She will not hand the tube over, and she will not say outright that it is wrong, but she will tell you the last three dispatches read warmer than the first, and that Orsolya now lodges at the philosopher's house on the water side of Wellspring.",
+      "change": "Codex: Iselde leaves at the dawn tide in three days with Orsolya Vael's latest dispatch, and the dispatches have changed in tone since the first.",
+      "locationId": "wellspring_gate_yard",
+      "site": "the bottom steps, by the courier's pack",
+      "there": "Iselde Wend, her pack, and the sealed tube she will not put down."
+     },
+     {
+      "title": "The envoy at her host's table",
+      "objective": "Go to the philosopher's open hall in Wellspring and talk with Orsolya Vael about the terms she is arguing.",
+      "condition": "Use Iselde's word that you come about the dispatches, or the philosopher's own welcome. Orsolya will talk readily about the terms and will not talk about how she wrote them, and she will mention that her first dispatch was lodged in the Slow Hour as Syllogist custom requires.",
+      "change": "Codex: Orsolya Vael is well, is content, and has chosen to be here; her first dispatch was lodged in the hour-room at the Slow Hour.",
+      "locationId": "wellspring",
+      "site": "the philosopher's hall, in the tiered seats facing the water",
+      "there": "Orsolya Vael, the One Who Stayed Embodied, and a lamp they keep lit between them as they talk."
+     },
+     {
+      "title": "The first dispatch",
+      "objective": "Go to the Slow Hour, find the hour-room, and bring back the fair copy of Orsolya's first dispatch.",
+      "condition": "The keeper of the hour-room gives up a lodged copy only for a Syllogist's own word or a good reason from one who has spoken with her. Orsolya's word that she lodged it, or Iselde's that she carries it, is enough. Force will not open the cabinet; a forged request will be found out by the keeper's own seals.",
+      "change": "You hold Orsolya's first dispatch in her old strict hand, and you can set it beside the one Iselde carries.",
+      "locationId": "the_slow_hour",
+      "site": "the hour-room under the lowest clock-tower, where lodged papers are kept",
+      "there": "The hour-room keeper, a cabinet of dated copies, and pendulums ticking through the open stage above."
+     },
+     {
+      "title": "What is said before the tide",
+      "objective": "Show the two dispatches to Orsolya, with the philosopher present, before Iselde leaves, and decide what you do next.",
+      "condition": "You must have the first dispatch in hand. Orsolya must be shown both, in private or in front of her host or at the Tide Steps in front of Iselde; each way costs differently. Iselde's departure cannot be put off past the dawn tide.",
+      "change": "The report is corrected, left to stand by Orsolya's own choice, or opened to the Syllogists, and Iselde carries something home.",
+      "locationId": "wellspring_gate_yard",
+      "site": "the Tide Steps, at the edge of the pool, the night before the tide",
+      "there": "Iselde with her tube, Orsolya, the philosopher, and whoever you have brought."
+     }
+    ],
+    "routes": [
+     "Care: sit with Orsolya, show her the two dispatches in private, and ask what she wants to be true; it may get a corrected report and it will cost her her host's trust and a part of what she has become.",
+     "Guile: persuade Iselde to carry both dispatches under one seal, with a short note that the second was written warm; it gets the Syllogists the truth without a scene, and costs Iselde her standing as a courier who carries only what she is given.",
+     "Force: take the tube from Iselde, or read the dispatch aloud on the Tide Steps; it stops the lie at once, and shames Orsolya and her host in front of everyone who passes."
+    ],
+    "outcomes": [
+     {
+      "name": "The Report Set Right",
+      "summary": "Orsolya writes the dispatch again in her own strict way, and goes home with Iselde.",
+      "narration": [
+       "Orsolya rewrites the figures the way she once would have, and the Syllogists will sign on true terms. She leaves Wellspring at the dawn tide beside Iselde, and she is quieter than she was.",
+       "The philosopher stands on the Tide Steps until the boat is out of sight, and he has lost the friend he spent a year making room for."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "orsolya_vael",
+        "state": "returning",
+        "note": "wrote the report true again and went home, unable to be what she was"
+       },
+       {
+        "type": "npc_state",
+        "npc": "the_one_who_stayed_embodied",
+        "state": "bereft",
+        "note": "lost the friend he had been teaching to think more softly"
+       },
+       {
+        "type": "person",
+        "npc": "iselde_the_wanderer",
+        "delta": 2
+       },
+       {
+        "type": "xp",
+        "amount": 40
+       }
+      ]
+     },
+     {
+      "name": "She Stays",
+      "summary": "Orsolya asks you to let her stay in Wellspring on her own terms, and Iselde carries the dispatch as written.",
+      "narration": [
+       "Orsolya sends a letter resigning her post, and she remains in the philosopher's house, whole in her own way and no longer anyone's envoy.",
+       "Iselde must walk into the Syllogists' hall and tell them the treaty they are about to sign rests on a report she knew was bent, and she will not be thanked for it."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "orsolya_vael",
+        "state": "staying",
+        "note": "resigned her post and chose Wellspring and a softer way of thinking"
+       },
+       {
+        "type": "npc_state",
+        "npc": "iselde_the_wanderer",
+        "state": "carrying a burden",
+        "note": "must tell the Syllogists the report was bent"
+       },
+       {
+        "type": "disposition",
+        "people": "syllogist",
+        "delta": -2
+       },
+       {
+        "type": "codex_fact",
+        "topic": "orsolya_vael",
+        "fact": "Orsolya Vael resigned as envoy and chose to stay at Wellspring."
+       }
+      ]
+     },
+     {
+      "name": "Read Aloud",
+      "summary": "The two dispatches are read side by side in the open, and the treaty fails.",
+      "narration": [
+       "Everyone on the Tide Steps hears the difference, the Syllogists withdraw their terms, and nobody signs a lie.",
+       "Orsolya is called a traitor by her own people, the philosopher is called a corrupter by his, and both leave the water side of Wellspring under their neighbours' stares."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "orsolya_vael",
+        "state": "shamed",
+        "note": "her bent report was read aloud before she could mend it"
+       },
+       {
+        "type": "npc_state",
+        "npc": "the_one_who_stayed_embodied",
+        "state": "shamed",
+        "note": "blamed in public for unmaking an envoy"
+       },
+       {
+        "type": "disposition",
+        "people": "syllogist",
+        "delta": 1
+       },
+       {
+        "type": "codex_fact",
+        "topic": "wellspring_treaty",
+        "fact": "The Syllogist treaty with Wellspring failed when the envoy's bent dispatch was read aloud beside her first."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "trial": 2,
+   "quest": {
+    "name": "Logged Low, Lost in the Fog",
+    "axis": "falsehood_truth",
+    "traditions": [
+     "harmonic"
+    ],
+    "premise": "Tessin Orrel, an apprentice of the Lower Terrace, has not come back, and the Warden Council's log says she was lost at careless solo practice. Maren Vasse, the tuning-warden who wrote the entry, has asked you to find out what the Council ought to be told before she decides how it is logged. She cannot go herself, because her own hand is on the entry and a warden who leaves the Terrace unlogged is a warden the Council will ask about.",
+    "stakes": "The fog at the Drift's Edge is thickening, and Tessin took bread for two days and one night. If she is not found by the second dusk she will not hear the way back. The Terraces' water goes on failing under the Lower Terrace, and the old surveys that said so stay in a locked drawer while the record says a careless girl wandered off.",
+    "truth": "Tessin was measuring the failing water beneath the Terraces and found that Elder Resonance's own surveys had shown the same fault years ago. She went to the Drift's Edge to take one more reading, one nobody on the Council could argue with. The Elder did not order the entry, but she is relieved by it, and Maren wrote 'solo practice' because it was the smallest true-sounding thing she could write. Farren Quire, her teacher, knows exactly what she was measuring and has not yet said so, because he cannot prove it without her readings.",
+    "thing": {
+     "name": "Tessin's Reading Slate",
+     "what": "A flat slate the size of a hand, notched along one edge and strung with three fine tuned wires, carried in a leather sleeve.",
+     "at": "the_drifts_edge"
+    },
+    "image": "A pale fog front crosses open upland grass, broken field walls half swallowed by it, colourless figures standing with open mouths along its edge, and a young woman in an apprentice's grey kneels at a stone with a slate across her knees and a tuning rod in the ground beside her, in flat grey light.",
+    "knownBy": [
+     {
+      "id": "farren",
+      "why": "he taught her and fears he sent her out with the wrong question"
+     }
+    ],
+    "calledHere": [
+     "Drift's Edge"
+    ],
+    "stages": [
+     {
+      "title": "The entry in the log",
+      "objective": "Speak with Maren Vasse on the Lower Terrace and read the entry that says Tessin was lost at solo practice.",
+      "condition": "Maren will show the entry and tell you what she knows: Tessin's last signed-out time, and that her teacher is Farren Quire on the Second Terrace. She will not say whether she believes the entry.",
+      "change": "Codex: Tessin Orrel is logged as lost at solo practice; her teacher is Farren Quire.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "the tuning-warden's cataloguing room, where the Council's logs are written",
+      "there": "Maren Vasse, the open log, and a rack of tuned rods with Tessin's missing from its place."
+     },
+     {
+      "title": "What she was measuring",
+      "objective": "Go to Farren Quire and ask him what Tessin was working on before she left.",
+      "condition": "Farren is in the log as her teacher, so Maren's word that you ask on the Terrace's behalf will get you in. He will say she was measuring the water beneath the Terraces, give you a tone to walk the fog by, and tell you which field wall she took.",
+      "change": "Codex: Tessin was measuring the failing water under the Terraces and took a last reading at the Drift's Edge; Farren has given you the tone to walk the fog by.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "Farren's rooms on the Second Terrace, among his old geometry plates",
+      "there": "Farren Quire, a long table of drawn plates, and a rod he strikes to teach you the tone."
+     },
+     {
+      "title": "Find Tessin in the fog",
+      "objective": "Walk the field walls to the Drift's Edge and find Tessin Orrel before the second dusk.",
+      "condition": "Use Farren's tone and the field wall he named. Without the tone the fog muffles every call; with it you can hear her rod answer. She will not come easily, because she wants her readings believed and will not leave the slate.",
+      "change": "Tessin is found and has her readings; you can carry her and the slate back, or leave her the choice.",
+      "locationId": "the_drifts_edge",
+      "site": "the broken field wall nearest the pale fog front",
+      "there": "Tessin Orrel, her slate, her tuning rod set in the ground, and the standing figures in the fog."
+     },
+     {
+      "title": "What the Council hears",
+      "objective": "Bring Tessin and her slate back to the Lower Terrace and decide, with Maren, what is read to the Council and by whom.",
+      "condition": "You must hold Tessin's slate or her word. Maren will not alter the entry on hearsay. Elder Resonance will come to hear it if the Council is called, and will offer a quiet way out if she can.",
+      "change": "The entry is struck, read aloud against the old surveys, or left to stand.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "the Council's hall on the Lower Terrace, among the hanging chimes",
+      "there": "Maren Vasse, Elder Resonance, Farren, Tessin if she is alive and well, and the Council in its seats."
+     }
+    ],
+    "routes": [
+     "Care: bring Tessin back and let her decide what is said; she is safe and her readings are heard, but the Elder will fight her for it.",
+     "Guile: have Maren strike the entry quietly and put Tessin's readings in the Council's hands as if found; it saves Tessin and spares the Elder's standing, and the surveys stay in the drawer.",
+     "Force: take the slate and read the old surveys aloud at the Council yourself; it opens the water crisis at once and it ends Elder Resonance's standing and Maren's post."
+    ],
+    "outcomes": [
+     {
+      "name": "The Surveys Read Aloud",
+      "summary": "Tessin comes back with her readings and the old surveys are read before the Council.",
+      "narration": [
+       "The Council hears both together, and the water crisis is faced openly for the first time.",
+       "Elder Resonance steps down from her seat, and Maren must answer for the entry she wrote."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "elder_resonance",
+        "state": "fallen",
+        "note": "lost her standing when her old surveys were read aloud"
+       },
+       {
+        "type": "npc_state",
+        "npc": "tuning-warden-lower-terrace",
+        "state": "answering",
+        "note": "must answer to the Council for the entry"
+       },
+       {
+        "type": "ally",
+        "npc": "tessin_orrel",
+        "note": "her readings were believed because you brought them back"
+       },
+       {
+        "type": "disposition",
+        "people": "harmonic",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "name": "Struck Out Quietly",
+      "summary": "Tessin is safe and the entry is struck, but the surveys stay buried.",
+      "narration": [
+       "The record is corrected without a word of why, Tessin keeps her place as apprentice, and the Elder keeps hers.",
+       "The Terraces' water goes on failing, and Farren is left knowing the truth with nothing he can use."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "tessin_orrel",
+        "state": "safe",
+        "note": "returned and her place kept"
+       },
+       {
+        "type": "npc_state",
+        "npc": "farren",
+        "state": "silenced",
+        "note": "holds the truth and cannot use it"
+       },
+       {
+        "type": "person",
+        "npc": "elder_resonance",
+        "delta": 1
+       },
+       {
+        "type": "codex_fact",
+        "topic": "terrace_water",
+        "fact": "The Lower Terrace's water is failing and the old surveys that showed it remain unread."
+       }
+      ]
+     },
+     {
+      "name": "The Fog Keeps Her",
+      "summary": "You do not reach the Drift's Edge in time, and the record stands as written.",
+      "narration": [
+       "Tessin is not found, the entry stays in the log, and her slate is never seen again.",
+       "Farren knows what she was measuring and Maren knows what she wrote, and each is left with it."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "tessin_orrel",
+        "state": "lost",
+        "note": "stayed too long at the Drift's Edge and was not found"
+       },
+       {
+        "type": "npc_state",
+        "npc": "farren",
+        "state": "grieving",
+        "note": "lost his apprentice and the proof she carried"
+       },
+       {
+        "type": "person",
+        "npc": "tuning-warden-lower-terrace",
+        "delta": -1
+       },
+       {
+        "type": "xp",
+        "amount": 20
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "_things": "CCODE-1176: two more answers, from the same plans, once a quest could turn on a thing."
 }

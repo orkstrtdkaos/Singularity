@@ -475,7 +475,7 @@ need ("a quest: seal a villain at the Last Cairn")
 
 | | Goal | Done when |
 |---|---|---|
-| (a) | **The plan and the Registrar,** for the three kinds `generate` already has (person, place, object). Shadow first: plans logged, nothing filed. | Given the need "seal a villain at the Last Cairn", the Creator plans the parts this morning's quest used: villain, follower, retriever, place by id, craft by id. It reuses the place. |
+| (a) | **The plan and the Registrar,** for the three kinds `generate` already has (person, place, object). Shadow first: plans logged, nothing filed. | Given the need "seal a villain at the Last Cairn", the Creator plans the parts this morning's quest used: villain, follower, retriever, place by id, craft by id. It reuses the place. **✅ people, CCODE-1171, v2.51.3; things, CCODE-1176, v2.52.3 · ⬜ not yet seen live** (places are only ever ones that are there) |
 | (b) | **Filed into the one world, and told.** | A person made in Maren's world shows in a second test player's registry and on the People list, with `madeFor`. **✅ CCODE-1171, v2.51.3, for a quest and the people it needs · ⬜ not yet seen live** |
 | (c) | **Quest and ripple makers.** | A made quest passes content CI's quest checks unchanged; a made ripple lands in `changes` and moves on the world tick. **✅ quests: CCODE-1171, v2.51.3; ripples: CCODE-1172, v2.51.4 · ⬜ not yet seen live** |
 | (d) | **The skill maker,** waiting on Erik's approval. | A made craft sits inside its tradition's lanes, is marked `madeInPlay`, and can't be learned in another world until approved. **✅ CCODE-1173, v2.52.0 · ⬜ not yet seen live** (8 from Maren's story wait on Erik) |
@@ -589,7 +589,7 @@ Neither is a door.
 | (a) | **The digest,** and power minds read it. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | The Castellany's next think, in shadow, doesn't name a poisoned river. Its aim reads the clean river and the works upstream. |
 | (b) | **Want steps, scene minds and the storyteller** read it, filtered by what each knows. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | Brannoch in a scene at the bridge talks about the clean river and his dawn tests. |
 | (c) | **Arcs, one state per world.** **✅ CCODE-1139, v2.48.1 · ⬜ not yet seen live** (grown: one world engine, a monthly turn and a heads-up; `po/PLAN_ccode_one_world_engine.md`) | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
-| (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. |
+| (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. **✅ CCODE-1176, v2.52.3: `node scripts/stale_records.mjs`, 16 lines for Aevi (`po/REPLY_ccode_creator_20261219.md`)** |
 
 ✅ **Canon, [E] ruled 2026-12-18 07:41 ("Absolutely").** Silas answered the crisis on day 26 by rewriting the works' instruction, and the river runs clean. Cellaceron's world later woke the presence below (day 84). In one world the later act stands: **the presence is awake and walking**, it remembers who woke it, and *What Wakes Beneath* stands at its last stage, Awake. Session (c) writes that as the arc's one state, and the digest tells every mind. Whether it starts back up is for later.
 

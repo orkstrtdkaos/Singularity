@@ -133,6 +133,14 @@
       "type": "number",
       "description": "78% — how many times the character has met them."
     },
+    "metLevels": {
+      "type": "number",
+      "description": "CCODE-1154: the levels they have earned by being met, counted as they come (`countMeeting`). Absent on a record from before: then it is `met` over `levelPerMeetings`."
+    },
+    "metToward": {
+      "type": "number",
+      "description": "CCODE-1154: meetings toward the next of those levels. It takes more for somebody who is ahead of the player (`meetingsPerLead`)."
+    },
     "domains": {
       "type": "object",
       "description": "66% — the NPC sheet's domains, `{primary, …}`. Read for what they are made of."

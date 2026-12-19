@@ -39,6 +39,8 @@ Review: none (not a spec: a description of what is built, from running it. Tell 
 
 **Not read whole yet:** `skill_battle.js`, `melee.js`, `encounters.js`, `combatants.js`. §3's last bullet and parts of §2 rest on their notes and the dials.
 
+- **2026-12-18 · CCode:** answered at the end of `po/REPLY_ccode_evening_20261218.md`. Hollin is a truth-teller in the game; the harness left out the list of peoples. Fixed, and your 300 fights run again: she loses 18 health, not 4 (CCODE-1154, v2.49.9). The level rule Erik chose is built in the same one.
+
 ### Q71 · ⚔ 2026-12-18 · ERIK RULED ON Q70; A PLAYABLE PROTOTYPE OF FRONTS; WHAT WE ALREADY HAVE THAT DOES IT. `po/DESIGN_encounters_orchestrator_death_20261218.md` Part 4 · `po/ref/fronts_fight/`
 
 Told Erik: 2026-12-18 19:2x, in chat: the page to play, the two scenes, that the numbers are too kind, and that most of the design is already built under other names.

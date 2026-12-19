@@ -32309,7 +32309,7 @@ console.log("\n── §385 · a person is minted once, and correctly ──");
 
   /* ---- 2 · ⛔ WHICH RECORD KEEPS WHAT ---- */
   check("§385: ⛔ `met` IS A COUNT OF INTERACTIONS AND IT SUMS — Aevi's rule says \"the earlier `met`\", which in the units of the FIELD took Orla from four interactions to one",
-    deep.npcRegistry.keeper.met === 5 && /n\.met = \(Number\(n\.met\) \|\| 0\) \+ 1/.test(rd("engine/npcs.js")),
+    deep.npcRegistry.keeper.met === 5 && /entry\.met = was \+ 1;/.test(rd("engine/npcsheet.js")) && /countMeeting\(n, \{/.test(rd("engine/npcs.js")),   // CCODE-1154: counted in one place, with the level it may bring
     `met ${deep.npcRegistry.keeper.met}`);
   check("§385: ⛑ …the HIGHER bond, the EARLIER first meeting, the LATER sighting, and the dropped id in `formerIds` so an op written against it still finds them",
     deep.npcRegistry.keeper.relationship === 2
@@ -51184,6 +51184,37 @@ console.log("\n── §788 · a stack of pictures for everybody, and one for ea
   check("§788: ⛔ a picture is shared by pressing its heart and no other way; it goes through the one door every shared file does; a favourite of somebody else's isn't this player's to discard",
     (app.match(/likePicture\(/g) || []).length === 2 && door(/await pushMergedFile\(STACKS_FILE, \(fresh\) =>/) && door(/\$\{canDiscard && !it\.shared \? `<button class="lightbox-discard"/) && door(/shown\?\.what !== "canon" && syncEnabled\(\) && mayShare\(it\.url\) \? favouriteKey\(it\.regen\)/));
   check("§788: a companion's shape has its own seed, the way every form does, and a chosen gender's face still never becomes the family's", K.companionArtSeed(K.companionAs(aevi, { companionBonds: { aevi: three } })) === "companion-aevi@physical" && door(/if \(\/\^companion-\.\+-\(female\|male\|neither\)\(@\|\$\)\/\.test\(raw\)\) return null;/));
+}
+
+/* ═════ §789 — A COMPANION'S LEAD COSTS MORE MEETINGS, AND THE HARNESS FIGHTS THE MAN THE GAME DOES (CCODE-1154; Erik and Aevi, 12-18) ═════
+ * Erik, on Cevaine at 25 beside a level-5 Splarf: "Cevaine IS higher level than Splarf, but shouldn't be a run away. This is something we need to tune." And yes to this rule, with the curves in front of him.
+ * Aevi's Q72: why does a thin man in a grey coat fight with bark and briar? */
+console.log("\n── §789 · a lead costs more meetings, and the harness's fight is the game's (CCODE-1154) ──");
+{
+  const S = await import("../engine/npcsheet.js"), N = await import("../engine/npcs.js"), C = await (await import("./headless_content.mjs")).loadContentHeadless(), cfg = C.rules.npcStanding, off = { ...cfg, meetingsPerLead: 0 };
+  const lv = (e, o = {}) => S.derivedLevel(e, { day: 172, cfg, ...o }), run = (e, n, playerLevel, c = cfg) => { for (let i = 0; i < n; i++) S.countMeeting(e, { playerLevel: typeof playerLevel === "function" ? playerLevel(i) : playerLevel, day: 172, cfg: c }); return e; };
+  check("§789: ⛔ the next level takes four meetings while they are no further on than the player, and four more for each level they are ahead; the number is the content's", cfg.levelPerMeetings === 4 && cfg.meetingsPerLead === 4 && [-3, 0, 1, 2, 10].map(l => S.meetingsToNext(l, cfg)).join() === "4,4,8,12,44" && S.meetingsToNext(10, off) === 4);
+  // eighty-two meetings beside somebody who goes from 1 to 5, as Cevaine's were
+  const beside = i => 1 + Math.floor(i / 20), before = run({ id: "a", tier: "notable" }, 82, beside, off), now = run({ id: "a", tier: "notable" }, 82, beside);
+  check(`§789: ⛔ beside a player who goes from 1 to 5, eighty-two meetings took her from 5 to ${lv(before)}; now to ${lv(now)}: ahead, and no runaway`, lv(before) === 25 && lv(now) > 5 && lv(now) <= 10 && before.met === 82 && now.met === 82, { before, now });
+  const old = { id: "c", tier: "notable", met: 82 }, was = lv(old); let low = was; for (let i = 0; i < 200; i++) { run(old, 1, 5 + Math.floor(i / 24)); low = Math.min(low, lv(old)); }
+  check("§789: ⛔ nobody is lowered: a record from before starts from the levels it had, and from there it only rises, slowly", was === 25 && low === was && lv(old) > was && lv(old) <= was + 4 && old.met === 282, { was, after: lv(old), old });
+  const behind = run({ id: "b" }, 40, 30), alone = run({ id: "b" }, 40, null); check("§789: somebody the player is ahead of rises as they always did, a level every four meetings", behind.metLevels === 10 && alone.metLevels === 10 && lv(behind) === S.derivedLevel({ id: "b", met: 40 }, { day: 172, cfg }));
+  const aged = { id: "d", tier: "notable", met: 82, metLevels: 4, firstMet: { day: 1, worldDay: 172 - 3 * cfg.levelPerDaysKnown }, standing: 50, completions: 2 };
+  check("§789: ⛔ time known, standing and work are not touched by it: those are the calendar and what they did", lv(aged) - lv({ ...aged, firstMet: null }) === 3 && lv(aged) - lv({ ...aged, standing: 0 }) === Math.round(50 / cfg.levelPerStanding) && lv(aged) > lv({ ...aged, completions: 0 }));
+  // through the game's own door, and kept in the save
+  const ch = { id: "c", name: "Splarf", level: 5, npcRegistry: { cev: { id: "cev", name: "Cevaine", tier: "notable", met: 82, relationship: 8, history: [], knownFacts: [] } } }, up = (o) => N.applyNpcUpdates(ch, [{ op: "update", npcId: "cev", here: true, ...o }], { day: 6, worldDay: 172, rules: C.rules, npcs: {} }), e = ch.npcRegistry.cev;
+  for (let i = 0; i < 12; i++) up({}); const twelve = [e.met, e.metLevels, e.metToward]; up({ here: false });
+  check("§789: ⛔ a beat with them in it is counted there, against the player's own level; twelve beats at twenty ahead bring nothing yet, and being only talked about isn't a meeting", twelve.join() === "94,20,14" && e.met === 94 && lv(e) === 25 && (rd("engine/npcs.js").match(/countMeeting\(/g) || []).length === 1 && !/n\.met = \(Number\(n\.met\) \|\| 0\) \+ 1/.test(rd("engine/npcs.js")), { twelve, e });
+  const two = { id: "c", name: "X", level: 9, npcRegistry: { a1: { id: "a1", name: "Orla Yardley", met: 30, metLevels: 3, metToward: 2, relationship: 2, history: [], knownFacts: [] }, a2: { id: "a2", name: "the weaver", met: 9, relationship: 1, history: [], knownFacts: [] } } };
+  N.mergePeople(two, "a1", "a2"); const k = two.npcRegistry.a1; check("§789: two records of one person made one keep the levels both had earned", (k.met === 39 && k.metLevels === 5 && k.metToward === 3 && !two.npcRegistry.a2), k);
+  const V = rj("schemas/person.schema.json").properties; check("§789: the save's schema has both", V.metLevels?.type === "number" && V.metToward?.type === "number");
+  // the harness
+  const args = (src) => { const i = src.indexOf("duelFromTarget(character, target, {"), t = src.slice(src.indexOf("{", i)).replace(/\/\/.*$/gm, ""), keys = []; let d = 0, part = ""; for (const ch of t) { if ("{([".includes(ch)) { d++; if (d === 1) continue; } if ("})]".includes(ch) && !--d) break; if (ch === "," && d === 1) { keys.push(part); part = ""; } else part += ch; } return new Set([...keys, part].map(k => k.trim().split(/\s*:/)[0].trim()).filter(Boolean)); };
+  const game = args(rd("app.js")), ours = args(rd("tests/lib/realgame.mjs")); check("§789: ⛔ the harness hands a fight everything the game does", game.size >= 11 && [...game].every(x => ours.has(x)), [...game].filter(x => !ours.has(x)));
+  const R = await import("./lib/realgame.mjs"), me = JSON.parse(rd("tests/fixtures/saves/player-s9z9u1__char-msgpisca.json")), grey = { id: "grey", name: "Grey Coat", role: "man in a grey coat", met: 4, domains: { primary: "verist" }, history: [], knownFacts: [] }; me.npcRegistry.grey = grey; me.activeEncounter = null;
+  const kit = [...new Set(R.playDuel({ character: me, target: { id: "grey", name: "Grey Coat" }, content: C, rng: R.mulberry32(1), day: 172 }).def.opponent.skills.filter(s => C.abilities[s.id]).map(s => s.id))], reach = kit.every(id => ["verist", null, undefined].includes(C.abilities[id].tradition) || (S.battleSkillsFor && (C.traditionIndex.byId[C.abilities[id].tradition]))), his = kit.filter(id => C.abilities[id].tradition === "verist");
+  check(`§789: …so a truth-teller fights as one: ${his.map(id => C.abilities[id].name).join(", ") || "nothing of his people's"}`, reach && his.length >= 2 && !kit.includes("bark_and_briar"), kit);
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

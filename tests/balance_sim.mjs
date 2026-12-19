@@ -86,7 +86,7 @@ console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===
   const { readdirSync, existsSync } = await import("node:fs");
   const { loadContentHeadless } = await import("./headless_content.mjs");
   const { levelOfPerson, unitsOf } = await import("../engine/fellowship.js");
-  const { workLevels } = await import("../engine/workcredit.js");
+  const { workLevels } = await import("../engine/workcredit.js"), { levelsMet } = await import("../engine/npcsheet.js");
   const { absoluteWorldDay, clockWorldPairs, clockNowPair, worldDayOfClockDay } = await import("../engine/worldtime.js");
   // what step 103 does on load, done to the copy this report reads
   const dated = (s) => { const pairs = clockWorldPairs(s), now = clockNowPair(s); for (const n of Object.values(s.npcRegistry || {})) { const fm = n?.firstMet; if (fm && typeof fm === "object" && fm.worldDay == null && fm.day != null) { const wd = worldDayOfClockDay(pairs, Number(fm.day), { now }); if (wd != null) fm.worldDay = wd; } } return s; };
@@ -113,7 +113,7 @@ console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===
       const lvl = n0(levelOfPerson(s, id, { content: C, worldDay: today, cfg }));
       const later = n0(levelOfPerson(s, id, { content: C, worldDay: today + 96, cfg }));
       const timeless = n0(levelOfPerson(s, id, { content: C, worldDay: null, cfg }));
-      return { lvl, later, cal: Math.max(0, lvl - timeless), meet: Math.floor(n0(n.met || 1) / Math.max(1, n0(cfg.levelPerMeetings) || 4)), work: workLevels(n, cfg) };
+      return { lvl, later, cal: Math.max(0, lvl - timeless), meet: levelsMet(n, cfg), work: workLevels(n, cfg) };
     }).filter(r => r.lvl > 0);
     if (!rows.length) continue;
     const lv = rows.map(r => r.lvl).sort((a, b) => a - b), med = lv[Math.floor(lv.length / 2)];

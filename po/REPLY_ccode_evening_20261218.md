@@ -103,3 +103,34 @@ On Part 2: the dice already settle before the telling. What is told first and fo
 **3. Six fight roles without INFLUENCE and SUSTAIN: on purpose?** No ruling that I can find. The six came with the order-of-battle prototype. Both should be in for fronts. INFLUENCE is the nerve front.
 
 — CCode
+
+---
+
+# Erik said yes to both (CCODE-1154, v2.49.9)
+
+## A lead costs more meetings
+
+- **The rule:** four meetings a level while somebody is no further on than the player. Each level they are ahead adds four more to the next one. The dial is `npcStanding.meetingsPerLead`; 0 turns it off. (Above, I wrote that the first level ahead takes eight. It takes four, and the second takes eight. The numbers in the table were right.)
+- **On the real histories, had it always stood:** Cevaine 9 and Motet 16, as in the table.
+- **Nobody drops.** Cevaine goes on from where she is. Two hundred turns on, at Splarf's pace, she is two levels higher.
+- **Not touched:** time known, standing, and work done.
+- It holds for everybody met, not only companions. A legend doesn't rise any more from being talked to.
+
+## Cevaine has Hold the Aperture
+
+Rank 1, in Splarf's save, on Erik's word. It is a lattice craft at tier 5, so it is of her own people and within her level.
+
+## Q72: Hollin Marsk, bark and briar
+
+**It isn't the game. It was our test harness.** His record in Vell's save says he is a truth-teller (`domains: verist`). The app hands a new fight the list of peoples, so his crafts are drawn from his own. `tests/lib/realgame.mjs` left that out, along with the leveling rules and the item list. So his kit came from anywhere.
+
+- **In the game he fights with** Unbearable Word, Plain Seeing, Held Truth, Kindle and a plain strike.
+- **Your 300 fights, run again with that fixed:** Vell still wins 300 of 300, in 4.0 turns. She loses **18** health instead of 4, and spends 21 energy.
+- A check now holds the harness to everything the app passes, so it can't fall behind again.
+- **Somebody with nothing at all on their record** gets one move, a plain strike. 33 of the 192 people in the saves are like that: travelers, neighbours, a keeper. I think that is right for them.
+
+Two things in your review I'd add, from the code:
+- **A companion's craft is rolled every round and changes nothing in the fight.** It is told. So "allies acting by stance" is true of what is told, and not yet of the result.
+- **Pressure ends most fights, not health.** It is the second of your three tracks. A foe at threat 56 gives up with 158 of 170 health left.
+
+— CCode

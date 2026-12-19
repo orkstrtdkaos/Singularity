@@ -64,7 +64,7 @@ export function simplePlayerPolicy({ rng = Math.random, meterMax = 16 } = {}) {
 }
 
 /** One duel, the way the game plays it. Returns { outcome, turns, transcript, plan, character, def }. */
-export function playDuel({ character, target, content, rng = Math.random, policy = null, maxTurns = 40, day = 1, def: givenDef = null } = {}) {
+export function playDuel({ character, target, content, rng = Math.random, policy = null, maxTurns = 40, day = 1, def: givenDef = null, stageOf = null } = {}) {
   const rules = content.rules, sb = content.skillBattle?.engine, steps = content.intensity?.steps, catalog = { ...(content.abilities || {}), ...(character.customAbilities || {}) };
   const pick = policy || simplePlayerPolicy({ rng, meterMax: sb?.momentum?.meterMax ?? 16 });
   // ⚑ AN AUTHORED ENCOUNTER CAN BE DRIVEN TOO. `duelFromTarget` builds a def from a PERSON; an encounter
@@ -72,7 +72,9 @@ export function playDuel({ character, target, content, rng = Math.random, policy
   // ⚠️ The seat is identical either way — that is the whole point of this file.
   const { def } = givenDef
     ? { def: givenDef }
-    : duelFromTarget(character, target, { catalog, npcs: content.npcs || {}, cfg: rules?.npcStanding || {}, day, sb, here: null, lethal: false });
+    : duelFromTarget(character, target, { catalog, npcs: content.npcs || {}, cfg: rules?.npcStanding || {}, day, sb, here: null, lethal: false,
+      // ⛔ CCODE-1154 (Aevi's Q72): and what the app hands it besides. Without the people of the world a person's crafts were drawn from anywhere: a thin man in a grey coat, a truth-teller by his record, fought with Ascent and Bark and Briar
+      items: content.items || {}, leveling: rules?.leveling || null, traditionIndex: content.traditionIndex || null, stageOf });
   // ⚠️ THE OTHER SIDE COMES FROM THE ENGINE'S OWN DECIDER, exactly as the app gets it. A harness that
   // built its own opponent would be measuring a fight the game never runs — and `startEncounter` with a null
   // sheet yields a state with no `opponentSheet` at all, which `opponentPolicy` then crashes on.

@@ -14,7 +14,7 @@ import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone 
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
 import { personName, mintedWants, nameOf, isPlaceholderName } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
 import { drivesOf, readLine } from "./npcgrown.js";
-import { authoredFor } from "./npcsheet.js";
+import { authoredFor, countMeeting, levelsMet } from "./npcsheet.js";
 import { shapeSaid, meetForm, formNow } from "./picturestack.js";   // CCODE-1153
 import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
@@ -1037,7 +1037,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     // SNG-333 — ⚠️ COUNT THE MEETINGS. Erik: "if you interface with the NPCs then it should count those
     // interactions and keep the ones you meet more than once from dropping off." This is the only new
     // field, and it is written at the one place every interaction already passes through.
-    if (here !== false) { n.met = (Number(n.met) || 0) + 1; const d = metNow(n.description); if (d !== n.description) n.description = d; }   // CCODE-849: met, so no longer "not yet met"
+    if (here !== false) { countMeeting(n, { playerLevel: character?.level ?? null, day: worldDayFor(ctx), cfg: ctx.rules?.npcStanding || {}, authored: authoredFor(n, { npcs: ctx.npcs || {} }) }); const d = metNow(n.description); if (d !== n.description) n.description = d; }   // CCODE-849: met, so no longer "not yet met"
     // ✅ SNG-664 §2.2 — AND THE GM CAN FINALLY SAY "NOT THEM". `distinctFrom` was read in four places and written only
     // by one hand-rolled reconcile step; the matcher has honoured it since CCODE-423 and nothing in play could set it.
     if (Array.isArray(u.distinctFrom) && u.distinctFrom.length) {
@@ -2107,7 +2107,11 @@ export function mergePeople(character, keepId, dropId, { why = null, day = null 
   // took Orla from four interactions to one and would have taken Vail from seven to one. Two records of one person
   // split the interactions between them, so the count SUMS.
   const km = num(keep.met) || 0, dm = num(drop.met) || 0;
-  if (dm > 0) { keep.met = km + dm; moved.push(`met ${km} + ${dm} interactions`); }
+  if (dm > 0) {
+    // CCODE-1154: and the levels each half earned from them, with what each had toward the next
+    if (keep.metLevels != null || drop.metLevels != null) { const of = (r, m) => (m > 0 ? levelsMet(r) : 0), toward = (r, m) => num(r.metToward) ?? m % 4; [keep.metLevels, keep.metToward] = [of(keep, km) + of(drop, dm), toward(keep, km) + toward(drop, dm)]; }
+    keep.met = km + dm; moved.push(`met ${km} + ${dm} interactions`);
+  }
   // ⛑ …AND THE DAY, which is where the meeting actually is: the earliest first meeting, the latest sighting.
   for (const f of ["metDay", "firstMetDay"]) {
     const kv = num(keep[f]), dv = num(drop[f]);
@@ -2184,7 +2188,7 @@ export function mergePeople(character, keepId, dropId, { why = null, day = null 
   // ⛔ AND NEVER THE FLAGS THAT SAY "THIS IS A STRANGER". My first draft copied `nameUnknown: true` off the
   // descriptor record onto Orla Yardley — the merge undoing the reveal it exists to record — and `met`, `lastSeen`
   // and the ledger fields are all decided above by their own rules, so a blind copy must not reach them either.
-  const NEVER_COPY = new Set(["id", "aliases", "formerIds", "_mergedFrom", "nameUnknown", "name", "met", "lastSeen",
+  const NEVER_COPY = new Set(["id", "aliases", "formerIds", "_mergedFrom", "nameUnknown", "name", "met", "metLevels", "metToward", "lastSeen",
     "relationship", "firstMet", "metDay", "firstMetDay", "trueName", "nameRevealed", "linkedByReveal"]);
   for (const [k, v] of Object.entries(drop)) {
     if (NEVER_COPY.has(k) || v == null) continue;

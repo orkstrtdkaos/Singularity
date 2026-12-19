@@ -84,8 +84,27 @@ export function tierFromRole(entry, { cfg = {} } = {}) {
   return order.includes(d) ? { tier: d, why: "no signal — the table's default" } : null;
 }
 
+/* ═════ ⛔ CCODE-1154 (Erik, 2026-12-18, on Cevaine at 25 beside a level-5 Splarf: "Cevaine IS higher level than Splarf, but shouldn't be a run away. This is something we need to tune"; and his yes to this
+ *  rule the same night) — A LEAD OVER THE PLAYER COSTS MORE MEETINGS. A level came for every four meetings whoever was ahead, and somebody who travels with you is met almost every turn: measured on three
+ *  games, they took about 4 turns a level and the player 13 to 24. So the levels earned by being met are counted as they are earned (`metLevels`, with the meetings toward the next in `metToward`): four
+ *  meetings a level while they are no further on than the player, and `meetingsPerLead` more for each level they are ahead. Nobody is stopped, and nobody is lowered: a record from before this starts
+ *  from the levels it had. ⛔ Time, standing and work are not touched: those are the world's calendar and what they did. ═════ */
+/** The levels somebody has from being met. A record that predates the count reads them from its meetings, as it always did. Pure. */
+export const levelsMet = (entry, cfg = {}) => (entry?.metLevels != null ? Math.max(0, num(entry.metLevels, 0)) : Math.floor(num(entry?.met, 1) / Math.max(1, num(cfg?.levelPerMeetings, 4))));
+/** How many meetings the next level takes somebody who is `lead` levels past the player. Pure. */
+export const meetingsToNext = (lead, cfg = {}) => Math.max(1, num(cfg?.levelPerMeetings, 4)) + Math.max(0, Math.floor(num(lead, 0))) * Math.max(0, num(cfg?.meetingsPerLead, 0));
+/** One more meeting, and the level it may bring. The one place a meeting is counted. Changes `entry`; → true when it brought one. */
+export function countMeeting(entry, { playerLevel = null, day = null, cfg = {}, authored = null } = {}) {
+  if (!entry) return false;
+  const was = num(entry.met, 0);
+  if (entry.metLevels == null) { const per = Math.max(1, num(cfg?.levelPerMeetings, 4)); entry.metLevels = Math.floor(was / per); entry.metToward = was % per; }
+  entry.met = was + 1; entry.metToward = num(entry.metToward, 0) + 1;
+  const lead = playerLevel == null ? 0 : derivedLevel(entry, { day, cfg, authored }) - num(playerLevel, 1);
+  if (entry.metToward < meetingsToNext(lead, cfg)) return false;
+  entry.metLevels += 1; entry.metToward = 0; return true;
+}
+
 export function derivedLevel(entry, { day = null, cfg = {}, authored = null } = {}) {
-  const met = num(entry?.met, 1);
   // ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine.")
   // TIME KNOWN RUNS ON THE WORLD CLOCK AT BOTH ENDS, FROM WHEN THEY WERE MINTED. `day` is today's world day; the start is
   // `mintedWorldDay` (stamped since 2.39.23, and not moved when somebody only heard of is met at last), else the meeting's
@@ -99,9 +118,8 @@ export function derivedLevel(entry, { day = null, cfg = {}, authored = null } = 
   const known = day == null ? 0
     : metWorld != null ? Math.max(0, num(day, 0) - metWorld)
     : fm?.day != null ? Math.max(0, num(day, 0) - num(fm.day, 0)) : 0;
-  const perMeet = num(cfg.levelPerMeetings, 4);       // a level per N meetings
   const perSeason = num(cfg.levelPerDaysKnown, 96);   // and a level per season of acquaintance
-  const fromDeeds = Math.floor(met / Math.max(1, perMeet));
+  const fromDeeds = levelsMet(entry, cfg);            // a level per N meetings, more for somebody ahead of the player (CCODE-1154)
   const fromTime = Math.floor(known / Math.max(1, perSeason));
   const standing = Math.max(0, Math.round(num(entry?.standing, 0) / Math.max(1, num(cfg.levelPerStanding, 25))));
   // ✅ R37a/b (Erik 2026-09-04): THE THREE TERMS STACK — acquaintance (above) and what the person has DONE: a completed

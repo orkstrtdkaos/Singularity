@@ -106,13 +106,31 @@
     },
     "power_table_of_kept_terms": {
       "stances": {},
-      "plan": [],
+      "plan": [
+        {
+          "do": "Post the court-day terms at the Hub Yard house so every petitioner sees the price before swearing.",
+          "verb": "inform"
+        },
+        {
+          "do": "Send brokers to meet petitioners at the Crossing and name each term aloud before the witness.",
+          "verb": "quest"
+        },
+        {
+          "do": "Let the witness split tally-sticks for every settled claim, so each side keeps a record.",
+          "verb": "inform"
+        }
+      ],
       "step": 0,
-      "aim": null,
+      "aim": "Hold the Council of Mavens' court day at The Crossing to its own terms, and keep its reputation for honest dealing intact.",
       "jolts": [],
-      "claim": {
-        "by": "char-msgpisca",
-        "at": "2026-12-19T07:11:48.065Z"
+      "why": "Its trade depends on being the one honest broker, and a court day where Mavens make claims is a chance to be seen keeping terms in public.",
+      "arc": "arc_the_long_petition",
+      "wantsFromYouNow": "Come to the Table, say what you want and what you will give, and put your hand down while the witness writes it.",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-19T07:11:51.416Z",
+        "day": 172,
+        "by": "char-msgpisca"
       }
     },
     "power_halls_of_wellspring": {
@@ -210,5 +228,5 @@
       ]
     }
   },
-  "lastTick": "2026-12-19T07:11:48.065Z"
+  "lastTick": "2026-12-19T07:11:51.612Z"
 }

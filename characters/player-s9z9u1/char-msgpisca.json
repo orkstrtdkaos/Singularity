@@ -2532,10 +2532,10 @@
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4126,
-    "lastSharedReadAt": "2026-12-18T22:03:53.460Z",
-    "lastTickWorldDay": 171,
-    "lastCanonWorldDay": 171,
+    "lastGenCount": 4135,
+    "lastSharedReadAt": "2026-12-19T07:11:40.691Z",
+    "lastTickWorldDay": 172,
+    "lastCanonWorldDay": 172,
     "pressureQueue": [],
     "turnsSinceOffer": 63,
     "recentOffers": [
@@ -2560,7 +2560,7 @@
         "from": "Cevaine's deliberate awareness of being seen, and the stories that teach you distance is not refusal"
       }
     ],
-    "offscreenCursor": 4,
+    "offscreenCursor": 0,
     "retrievalWanted": [],
     "arcRetrievals": [],
     "careIdle": {
@@ -9060,12 +9060,12 @@
     },
     "offscreenBacklog": {
       "hoss-on-the-path": {
-        "days": 127,
+        "days": 128,
         "since": 75,
         "want": null
       },
       "halvex-coil": {
-        "days": 79,
+        "days": 80,
         "since": 96,
         "want": null
       },
@@ -9077,11 +9077,6 @@
       "person-d9f15497a71b44d7": {
         "days": 70,
         "since": 99,
-        "want": null
-      },
-      "the-last-seraph": {
-        "days": 6,
-        "since": 168,
         "want": null
       },
       "person-daf1562a9d614dae": {
@@ -9105,23 +9100,13 @@
         "want": null
       },
       "the-hundred-hands": {
-        "days": 1,
+        "days": 2,
         "since": 171,
         "want": null
       },
-      "the-appetite": {
+      "waystation-caretaker": {
         "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "the-raw-chord": {
-        "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "first-flame-ateph": {
-        "days": 1,
-        "since": 171,
+        "since": 172,
         "want": null
       }
     },
@@ -9259,15 +9244,27 @@
         "lastOutcome": "stall"
       },
       "the-appetite": {
-        "progress": 1,
+        "progress": 2,
         "status": "active",
-        "updatedWorldDay": 170,
+        "updatedWorldDay": 172,
         "lastOutcome": "progress"
       },
       "the-raw-chord": {
         "progress": 0,
         "status": "active",
-        "updatedWorldDay": 170,
+        "updatedWorldDay": 172,
+        "lastOutcome": "stall"
+      },
+      "the-last-seraph": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 172,
+        "lastOutcome": "stall"
+      },
+      "first-flame-ateph": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 172,
         "lastOutcome": "stall"
       }
     },
@@ -10138,7 +10135,7 @@
         }
       }
     },
-    "quarteredAtCount": 4055,
+    "quarteredAtCount": 4135,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -10162,8 +10159,8 @@
         ]
       }
     },
-    "fatesReadWorldDay": 171,
-    "updatesToldTo": "2.49.4",
+    "fatesReadWorldDay": 172,
+    "updatesToldTo": "2.50.9",
     "newsLog": [
       {
         "day": 4,
@@ -12303,6 +12300,14 @@
         "tellClose": true,
         "whoId": "cevaine",
         "loggedAt": "2026-12-18T22:04:02.852Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.50.9",
+        "worldDay": 172,
+        "text": "The game was updated to v2.50.9 — 8 new, 7 fixed, 2 changed.",
+        "loggedAt": "2026-12-19T07:11:50.963Z"
       }
     ],
     "seatsTaken": {
@@ -12623,10 +12628,32 @@
       },
       "power_table_of_kept_terms": {
         "stances": {},
-        "plan": [],
+        "plan": [
+          {
+            "do": "Post the court-day terms at the Hub Yard house so every petitioner sees the price before swearing.",
+            "verb": "inform"
+          },
+          {
+            "do": "Send brokers to meet petitioners at the Crossing and name each term aloud before the witness.",
+            "verb": "quest"
+          },
+          {
+            "do": "Let the witness split tally-sticks for every settled claim, so each side keeps a record.",
+            "verb": "inform"
+          }
+        ],
         "step": 0,
-        "aim": null,
-        "jolts": []
+        "aim": "Hold the Council of Mavens' court day at The Crossing to its own terms, and keep its reputation for honest dealing intact.",
+        "jolts": [],
+        "why": "Its trade depends on being the one honest broker, and a court day where Mavens make claims is a chance to be seen keeping terms in public.",
+        "arc": "arc_the_long_petition",
+        "wantsFromYouNow": "Come to the Table, say what you want and what you will give, and put your hand down while the witness writes it.",
+        "season": "late-spring",
+        "thought": {
+          "at": "2026-12-19T07:11:51.416Z",
+          "day": 172,
+          "by": "char-msgpisca"
+        }
       },
       "power_halls_of_wellspring": {
         "stances": {
@@ -12724,8 +12751,8 @@
       }
     },
     "fallen": {},
-    "fallenReadDay": 171,
-    "powerMindsDay": 171,
+    "fallenReadDay": 172,
+    "powerMindsDay": 172,
     "powerMindsSeen": 0,
     "worldArcs": {
       "_note": "CCODE-1139: where every world arc stands, for everybody. Kept by the daily job (scripts/world_engine.mjs); a game only adds its character's pushes. See engine/worldengine.js.",
@@ -13132,11 +13159,18 @@
           "text": "The Threshold-Keeper has taken up Rooted Stance — the story showed it, and now it is theirs.",
           "worldDay": 171
         }
+      ],
+      "person:the-appetite": [
+        {
+          "text": "The Appetite: The wrongness in appetite and dream crept a little further among those nearby, a few more sleepers waking hungry for something they couldn't name.",
+          "worldDay": 172
+        }
       ]
     },
     "worldDeeds": {},
     "deedsSeen": [],
-    "gatesPassDay": 171
+    "gatesPassDay": 172,
+    "settledTold": []
   },
   "domains": {
     "primary": "numinous",
@@ -14070,7 +14104,8 @@
         "kind": "person",
         "facts": [
           "[d5] [while away] The Appetite stirs beneath things — a faint wrongness in appetite and dream for those nearby — but it has not yet found the shape of what it wants to reach for.",
-          "[d6] [while away] The faint wrongness in appetite and dream spread a little further among those nearby, a slight sharpening of its hunger toward some shape it has not yet named."
+          "[d6] [while away] The faint wrongness in appetite and dream spread a little further among those nearby, a slight sharpening of its hunger toward some shape it has not yet named.",
+          "[d6] [while away] The wrongness in appetite and dream crept a little further among those nearby, a few more sleepers waking hungry for something they couldn't name."
         ],
         "links": [],
         "aliases": [],
@@ -14111,7 +14146,8 @@
         "kind": "person",
         "facts": [
           "[d5] [while away] The Raw Chord has not yet found its first true vector into the world — the pressure builds, but nothing has cracked open to receive it.",
-          "[d6] [while away] The pressure beneath the Raw Chord built quietly over the day, but no fracture opened and nothing yet received its first true vector into the world."
+          "[d6] [while away] The pressure beneath the Raw Chord built quietly over the day, but no fracture opened and nothing yet received its first true vector into the world.",
+          "[d6] [while away] The pressure beneath it held and built without finding a fracture, and nothing took its first vector into the world."
         ],
         "links": [],
         "aliases": [],
@@ -14124,13 +14160,14 @@
         "label": "The Last Seraph of the Pre-Transition Choir",
         "kind": "person",
         "facts": [
-          "[d5] [while away] The Last Seraph kept the higher law unchanged through another span of days, with no sign yet of whether the keeping was worth it."
+          "[d5] [while away] The Last Seraph kept the higher law unchanged through another span of days, with no sign yet of whether the keeping was worth it.",
+          "[d6] [while away] The Last Seraph kept the higher law unchanged for another day, with no sign yet whether the keeping mattered."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 5,
         "entityId": "the-last-seraph",
-        "updatedDay": 5
+        "updatedDay": 6
       },
       "person-38142c095a11e40d": {
         "id": "person-38142c095a11e40d",
@@ -14212,7 +14249,8 @@
         "label": "Ateph of the First Flame",
         "kind": "person",
         "facts": [
-          "[d6] [while away] Ateph kept her gift close and unspoken through the day, turning over the memory of Valen's sword without yet taking any step to shield her fire from becoming a weapon."
+          "[d6] [while away] Ateph kept her gift close and unspoken through the day, turning over the memory of Valen's sword without yet taking any step to shield her fire from becoming a weapon.",
+          "[d6] [while away] Ateph kept her gift close and unspoken, still turning over the memory of Valen's sword without taking a step to shield her fire from becoming a weapon."
         ],
         "links": [],
         "aliases": [],
@@ -14566,7 +14604,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 107,
+  "reconcileVersion": 109,
   "gallery": [
     {
       "kind": "moment",
@@ -15031,8 +15069,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797647691325,
-  "rev": 676,
+  "updatedAt": 1797664336037,
+  "rev": 684,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16197,7 +16235,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797631591964,
+  "syncedAt": 1797647691325,
   "corrections": [
     {
       "kind": "gender",
@@ -16279,41 +16317,41 @@
     "good_samaritan": 1
   },
   "_suggestCache": {
-    "level": 4,
+    "level": 5,
     "picks": [
       {
-        "abilityId": "stillness_field",
-        "why": "Your kit is almost all reading, talking and sustaining, but nothing holds a space still around you; Stillness Field gives you a quiet pocket that lets your social and cautious play work under pressure, and it rolls craft, your strong side.",
+        "abilityId": "steady_hands",
+        "why": "You already lean on Steady the Soul to calm others, but nothing in your kit steadies a body actively coming apart in front of you (bleeding, seizing, mid-panic at the edge of a fight); Steady Hands rolls agility 4, one of your strongest, and fills that hole.",
         "fit": "gap"
       },
       {
-        "abilityId": "steady_hands",
-        "why": "You already reach for Steady the Soul and Unbroken Practice to hold people together, and Steady Hands extends that into the hands-on moment when someone is coming apart, rolling agility, one of your best attributes.",
+        "abilityId": "stillness_field",
+        "why": "Your strategic, cautious play has you reading every situation, but you have no way to make a place quiet around you or your allies; Stillness Field rolls craft 4 and is a cheap 2 points, and it is from your own neighbouring peoples so it sits naturally in your numinous tradition.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "echo_sense",
+        "why": "Wayfinding (17 uses) and Numen-Sense do your scouting, but you have no sensing that works through walls or darkness; Echo Sense rolls insight 4 and would deepen the perception-first way you already play, though it is a reach outside your own peoples.",
         "fit": "synergy"
       },
       {
-        "abilityId": "public_grief",
-        "why": "Your amorous and social play-style runs on rapport, and Public Grief opens a feeling wide enough to carry your Storykeeper and Beastfriend work, rolling rapport at 4 where you are strong.",
-        "fit": "strength"
-      },
-      {
         "abilityId": "resonant_shield",
-        "why": "Resonant Shield is one of your declared aspirations at 0 of 10, and it gives you a barrier against incoming force, a defence your offence-light, cautious kit lacks.",
+        "why": "Your Resonant Shield aspiration sits at 0/10, and it is reachable right now; given your cautious play and how heavily you rely on Steady the Soul and Unbroken Practice, this is the clearest way to start building the defence you said you wanted.",
         "fit": "aspiration"
       }
     ],
-    "note": "The field is broad this level; the picks lean toward the defensive and social gaps your kit leaves open.",
+    "note": "The field is broad this level; the aspiration and the gap picks are the strongest, and Resonant Shield (0/10) is the one you have explicitly declared.",
     "uses": {
       "beastfriend": 3,
-      "storykeeper": 5,
-      "numen_sense": 11,
-      "steady_soul": 8,
-      "unbroken_practice": 2,
-      "the_kept_dark": 2,
-      "wayfinding": 14,
-      "greenlore": 13
+      "storykeeper": 6,
+      "numen_sense": 15,
+      "steady_soul": 11,
+      "unbroken_practice": 3,
+      "the_kept_dark": 3,
+      "wayfinding": 17,
+      "greenlore": 14
     },
-    "points": 5
+    "points": 7
   },
   "abilityImages": {
     "the_dimmed_meaning": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Dimmed%20Meaning%3A%20Strip%20numinous%20weight%20from%20a%20working%2C%20a%20symbol%2C%20or%20a%20belief%20%E2%80%94%20when%20meaning%20departs%2C%20what%20it%20was%20holding%20falls.%20%E2%80%94%20rendered%20in%20the%20aesthetic%20of%20the%20numinous%20tradition%3A%20pale%20gold%2C%20veil-white%2C%20thinning-air%20blue%3B%20almost%20nothing%20%E2%80%94%20meaning%20without%20matter%2C%20thinning%20veils%3B%20a%20light%20with%20no%20source%2C%20the%20mystic%20rumor%3B%20immaterial%2C%20half-there%2C%20reverent%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=1024&height=512&seed=93075&nologo=true",
@@ -21562,7 +21600,7 @@
     }
   ],
   "hungers": {},
-  "hungersReadDay": 171,
+  "hungersReadDay": 172,
   "levelRefill": {
     "level": 5,
     "beat": 118
@@ -21659,5 +21697,21 @@
       "because": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue…",
       "was": "My name, Estry Whitlock, and what I was before the roots."
     }
-  ]
+  ],
+  "trade": {
+    "does": "Walks a circuit of valley farms and outposts mending pumps, harness, and millstones",
+    "crafts": [
+      "greenlore"
+    ],
+    "who": [
+      "valley-floor farmers with broken hand pumps",
+      "outpost households with cracked ox harness",
+      "millers whose stone housings have split"
+    ],
+    "small": "Re-seating a loose pump valve or stitching a torn harness strap",
+    "usual": "Two or three household repairs along the circuit, taking grain or meal in return",
+    "big": "A full millstone housing rebuilt, or a photonic lamp's cracked crystal mount replaced",
+    "takes": "coin",
+    "by": "read"
+  }
 }

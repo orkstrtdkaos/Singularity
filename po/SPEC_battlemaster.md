@@ -6,6 +6,8 @@ Aevi, 2026-12-19. **A draft for Erik. Not reviewed, not for build.** It sets out
 
 [E] 12-19 07:55: "Ruling once at the beginning is likely a good thing, but I imagine that it will need to be consulted more rounds, just like the minds are... depending on what everyone is doing and how the scene is changing. someone could cause darkness in the area and now a bunch of skills use likely changes... that needs a call round to round. perhaps even at the end of the round because it will change what the skills can do, and during the round as they interact and nullify things or amplify things. We need to establish its agent functions, inputs and outputs. what and who from for why"
 
+**Rulings by hand, and what the content needs built:** `po/REVIEW_aevi_battlemaster_rulings_20261219.md`.
+
 **The survey under this draft:** `po/REVIEW_aevi_battlemaster_survey_20261219.md` (the 240 notes sorted, items, edge cases, the agent registry).
 
 ## 1 · Why it is needed, and how much
@@ -59,7 +61,7 @@ Job 1 always runs. Jobs 2 to 4 run only when something calls for them, "just lik
 3. **Bounded.** One ruling moves a roll by no more than a stance edge. All its rulings on one roll together by no more than two. Story calls have their own smaller cap, a round and a fight. Sizes to be set by measurement on the bench.
 4. **It may say a craft cannot be used, only for a condition it names**, and the condition must be something a side can change.
 5. **It cites.** Each ruling points at the craft's own note, a condition, or the place's record. A ruling with nothing to point at is not made.
-6. ~~It never touches health, energy, or who won.~~ **Struck by Erik, 12-19 08:15:** "I don't agree with 'it never touches health, energy', who won, destruction of objects etc... that's the point. It specialized in the bespoke effects." It may rule on all of these, and on things made and destroyed. [A], offered in its place: what it does, it does as a **named effect the engine applies and the save records** (someone killed, a thing destroyed, a fight ended, energy drained), tied to the craft's or item's own words.
+6. ~~It never touches health, energy, or who won.~~ **Struck by Erik, 12-19 08:15:** "I don't agree with 'it never touches health, energy', who won, destruction of objects etc... that's the point. It specialized in the bespoke effects." It may rule on all of these, and on things made and destroyed. **Accepted by Erik, 12-19 08:39** ("I agree with that bound"): what it does, it does as a **named effect the engine applies and the save records** (someone killed, a thing destroyed, a fight ended, energy drained), tied to the craft's or item's own words.
 7. **One rule for both sides.** A ruling on a craft holds whoever uses it.
 
 ## 6 · Rulings become rules: the Desire Path Doctrine

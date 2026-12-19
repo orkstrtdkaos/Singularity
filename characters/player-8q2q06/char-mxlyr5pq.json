@@ -3100,7 +3100,8 @@
             "name": "Silas Weir"
           },
           "worldDay": 26
-        }
+        },
+        "sinceWorldDay": 171
       }
     },
     "arcStages": {
@@ -3120,52 +3121,6 @@
       "falsehood_truth": -0.05
     },
     "news": [
-      {
-        "day": 9,
-        "worldDay": 170,
-        "text": "Halvex Coil, the Rewriter was between The One Who Has Not Forgotten and The Choirmaster Who Would Not Return at The Thinning when the knife came, which was not an accident, and met it with a working called Convergent Strike. The One is an avenger of the Umbrals, fighting from the dark they brought, and left without finishing the murder.",
-        "tier": "event",
-        "section": "world",
-        "kind": "strike",
-        "winnerId": "halvex_coil",
-        "loserId": "the_long_grudge",
-        "outcome": "guarded",
-        "figureId": "the_unbodied_choir_master",
-        "locationId": "the_thinning",
-        "arcId": "arc_what_wakes_beneath",
-        "strike": "quiet"
-      },
-      {
-        "day": 9,
-        "worldDay": 170,
-        "text": "The knife meant for The Still Lattice at The Grand Lattice found Overseer Grael of the Edge District first. The One Called Loki sent it, a broker of the Bargainers, terms still shifting as it goes — Overseer Grael of the Edge District was of the Lattice-Cities. Somebody in the valley knows the face.",
-        "tier": "event",
-        "section": "world",
-        "kind": "strike",
-        "winnerId": "overseer_grael",
-        "loserId": "the_one_called_loki",
-        "outcome": "guarded",
-        "figureId": "the_still_lattice",
-        "locationId": "the_grand_lattice",
-        "arcId": "arc_block_bleed",
-        "strike": "quiet"
-      },
-      {
-        "day": 9,
-        "worldDay": 170,
-        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 9,
-        "worldDay": 170,
-        "text": "Word from The Service Ways — Halvex Coil, the Rewriter: tuning instruments he does not play.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "the_service_ways"
-      },
       {
         "day": 9,
         "worldDay": 170,
@@ -3321,10 +3276,54 @@
         "section": "elsewhere",
         "regionId": "the_feeling_coast",
         "communityId": "threnodist.deep"
+      },
+      {
+        "day": 12,
+        "worldDay": 172,
+        "text": "Travelers' accounts of The Second Manifestation now agree: The Blooming. New domains are appearing and old ones bleeding at the edges; creatures out of native fiction are being seen awake.",
+        "tier": "event",
+        "section": "world",
+        "arcId": "arc_manifestation_storm",
+        "locationId": "tumbledown_market",
+        "placedBy": "arcHinge"
+      },
+      {
+        "day": 12,
+        "worldDay": 171,
+        "text": "The Kind Liar turned The Raw Chord back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_kind_liar",
+        "loserId": "the_raw_chord",
+        "outcome": "stopped",
+        "locationId": "the_kindly_court",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 12,
+        "worldDay": 171,
+        "text": "The Glad Dissolution and The Still Lattice met and nothing was settled — which suits The Glad Dissolution and does not suit The Still Lattice.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_glad_dissolution",
+        "loserId": "the_still_lattice",
+        "outcome": "stopped",
+        "locationId": "the_churn_edge",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 12,
+        "worldDay": 172,
+        "text": "Wenna Rook has hit trouble — A landing inspector turned Wenna away from the far net-lofts, saying the place had no open mending work for a newcomer this season.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "wenna-rook"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.47.2",
+    "updatesToldTo": "2.50.1",
     "quarteredAtCount": 4070,
     "seatsTaken": {
       "Chaos / Order": {
@@ -3355,7 +3354,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4116,
+    "lastGenCount": 4132,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -3417,7 +3416,7 @@
         "mason.leaden"
       ]
     },
-    "lastSharedReadAt": "2026-12-18T12:20:02.809Z",
+    "lastSharedReadAt": "2026-12-19T04:20:14.729Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -4180,12 +4179,12 @@
       },
       "the_still_lattice": {
         "status": "stopped",
-        "sinceWorldDay": 83,
-        "stoppedUntilDay": 86,
-        "stoppedBy": "cinder_vael",
+        "sinceWorldDay": 171,
+        "stoppedUntilDay": 174,
+        "stoppedBy": "the_glad_dissolution",
         "fateBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
         }
       },
       "the_last_walker": {
@@ -4378,11 +4377,21 @@
       },
       "person-d9f15497a71b44d7": {
         "status": "active"
+      },
+      "the_raw_chord": {
+        "status": "stopped",
+        "sinceWorldDay": 171,
+        "stoppedUntilDay": 174,
+        "stoppedBy": "the_kind_liar",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
       }
     },
-    "fatesReadWorldDay": 171,
-    "lastTickWorldDay": 171,
-    "lastCanonWorldDay": 171,
+    "fatesReadWorldDay": 172,
+    "lastTickWorldDay": 172,
+    "lastCanonWorldDay": 172,
     "heldAbroad": [],
     "pressureQueue": [
       {
@@ -5687,6 +5696,62 @@
         "regionId": "the_feeling_coast",
         "communityId": "threnodist.deep",
         "loggedAt": "2026-12-18T10:20:32.596Z"
+      },
+      {
+        "day": 12,
+        "worldDay": 172,
+        "text": "Travelers' accounts of The Second Manifestation now agree: The Blooming. New domains are appearing and old ones bleeding at the edges; creatures out of native fiction are being seen awake.",
+        "tier": "event",
+        "section": "world",
+        "arcId": "arc_manifestation_storm",
+        "locationId": "tumbledown_market",
+        "placedBy": "arcHinge",
+        "loggedAt": "2026-12-19T04:20:27.255Z"
+      },
+      {
+        "day": 12,
+        "worldDay": 171,
+        "text": "The Kind Liar turned The Raw Chord back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_kind_liar",
+        "loserId": "the_raw_chord",
+        "outcome": "stopped",
+        "locationId": "the_kindly_court",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-19T04:20:27.255Z"
+      },
+      {
+        "day": 12,
+        "worldDay": 171,
+        "text": "The Glad Dissolution and The Still Lattice met and nothing was settled — which suits The Glad Dissolution and does not suit The Still Lattice.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_glad_dissolution",
+        "loserId": "the_still_lattice",
+        "outcome": "stopped",
+        "locationId": "the_churn_edge",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-19T04:20:27.255Z"
+      },
+      {
+        "day": 12,
+        "worldDay": 172,
+        "text": "Wenna Rook has hit trouble — A landing inspector turned Wenna away from the far net-lofts, saying the place had no open mending work for a newcomer this season.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "wenna-rook",
+        "loggedAt": "2026-12-19T04:20:27.255Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.50.1",
+        "worldDay": 172,
+        "text": "The game was updated to v2.50.1 — 15 new, 15 fixed, 2 changed.",
+        "loggedAt": "2026-12-19T04:20:27.255Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -5695,7 +5760,7 @@
       }
     },
     "turnsSinceOffer": 32,
-    "offscreenCursor": 5,
+    "offscreenCursor": 9,
     "retrievalWanted": [],
     "arcRetrievals": [],
     "careIdle": {
@@ -8110,39 +8175,13 @@
       }
     },
     "figureCareer": {
-      "the_scouring_hand": {
-        "deeds": 4,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_farwalker": {
-        "deeds": 3,
+      "cinder_vael": {
+        "deeds": 17,
         "losses": 1,
-        "wins": 0,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_gate_that_gapes": {
-        "deeds": 7,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
+        "stageMoves": 1,
         "guards": 0,
         "protectedDeaths": 0,
         "negWeight": 0,
@@ -8150,87 +8189,9 @@
         "spread": 0
       },
       "sister_alder": {
-        "deeds": 14,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 3,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_unbodied_choir_master": {
-        "deeds": 16,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 1,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_raw_chord": {
-        "deeds": 9,
-        "losses": 2,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "halcyon_the_finished": {
-        "deeds": 4,
-        "losses": 2,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_lost_chord_seeker": {
-        "deeds": 6,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 1,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-efeb8943b0a0dd2b": {
-        "deeds": 3,
-        "losses": 3,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "halvex_coil": {
-        "deeds": 14,
-        "losses": 1,
-        "wins": 2,
+        "deeds": 23,
+        "losses": 4,
+        "wins": 3,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8240,75 +8201,23 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "maren_ossitide": {
-        "deeds": 13,
+      "halcyon_the_finished": {
+        "deeds": 26,
         "losses": 4,
-        "wins": 0,
+        "wins": 5,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
-        "guards": 0,
+        "guards": 1,
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
         "spread": 0
       },
-      "the_burning_certainty": {
-        "deeds": 7,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_last_seraph": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_long_grudge": {
-        "deeds": 5,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_one_called_loki": {
-        "deeds": 6,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "morvane_the_harvest": {
+      "the_unbodied_choir_master": {
         "deeds": 21,
-        "losses": 0,
-        "wins": 3,
+        "losses": 4,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8318,10 +8227,36 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_unbending_witness": {
-        "deeds": 7,
-        "losses": 1,
-        "wins": 1,
+      "the_raw_chord": {
+        "deeds": 61,
+        "losses": 3,
+        "wins": 8,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_last_mercy": {
+        "deeds": 21,
+        "losses": 3,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 2,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_scouring_hand": {
+        "deeds": 44,
+        "losses": 4,
+        "wins": 5,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 1,
@@ -8331,62 +8266,23 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_undefeated": {
-        "deeds": 1,
-        "losses": 1,
-        "wins": 0,
+      "halvex_coil": {
+        "deeds": 61,
+        "losses": 4,
+        "wins": 10,
         "deaths": 0,
         "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
+        "stageMoves": 1,
+        "guards": 1,
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
         "spread": 0
       },
-      "the_two_who_are_one": {
-        "deeds": 1,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_starless": {
-        "deeds": 12,
-        "losses": 0,
-        "wins": 3,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_penitent_maw": {
-        "deeds": 3,
+      "maren_ossitide": {
+        "deeds": 14,
         "losses": 2,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_last_walker": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8397,9 +8293,9 @@
         "spread": 0
       },
       "neth_the_stayed": {
-        "deeds": 5,
-        "losses": 0,
-        "wins": 0,
+        "deeds": 14,
+        "losses": 5,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8410,63 +8306,11 @@
         "spread": 0
       },
       "the_last_choirmistress": {
-        "deeds": 5,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_cogitant_ninefold": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_last_mercy": {
-        "deeds": 2,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_lidded_calm": {
-        "deeds": 9,
-        "losses": 0,
+        "deeds": 11,
+        "losses": 7,
         "wins": 1,
         "deaths": 0,
         "retrieved": 0,
-        "stageMoves": 1,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_clockmother": {
-        "deeds": 5,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
         "stageMoves": 0,
         "guards": 0,
         "protectedDeaths": 0,
@@ -8474,88 +8318,10 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_hundred_hands": {
-        "deeds": 3,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_one_who_stayed_embodied": {
-        "deeds": 3,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_cornerstone": {
-        "deeds": 2,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "prodigal_gearheart": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_apostate_choir": {
-        "deeds": 5,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_pattern_prophet": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_one_called_athena": {
-        "deeds": 5,
-        "losses": 1,
-        "wins": 0,
+      "the_glad_dissolution": {
+        "deeds": 23,
+        "losses": 12,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8566,87 +8332,9 @@
         "spread": 0
       },
       "sunwrack_valen": {
-        "deeds": 12,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "cinder_vael": {
-        "deeds": 4,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-5e7fbd40733ed12e": {
-        "deeds": 3,
-        "losses": 2,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-daf1562a9d614dae": {
-        "deeds": 6,
-        "losses": 1,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "overseer_grael": {
-        "deeds": 8,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 1,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_glad_dissolution": {
-        "deeds": 0,
-        "losses": 2,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "ember_who_banks_the_fire": {
-        "deeds": 7,
-        "losses": 1,
-        "wins": 1,
+        "deeds": 88,
+        "losses": 4,
+        "wins": 19,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 1,
@@ -8654,102 +8342,41 @@
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
-        "spread": 0
+        "spread": 0,
+        "bestFoe": {
+          "name": "The One Called Zeus",
+          "band": 2
+        }
       },
-      "thornmother_sealed": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
+      "ember_who_banks_the_fire": {
+        "deeds": 26,
+        "losses": 2,
+        "wins": 3,
         "deaths": 0,
         "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_one_called_ares": {
-        "deeds": 5,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_hollow_king": {
-        "deeds": 8,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
+        "stageMoves": 2,
         "guards": 1,
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
         "spread": 0
       },
-      "the_still_lattice": {
-        "deeds": 9,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-617fc1f9d32fdabd": {
-        "deeds": 3,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-d9f15497a71b44d7": {
-        "deeds": 6,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "vessa_truename": {
-        "deeds": 2,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
       "the_deep_lantern": {
-        "deeds": 8,
+        "deeds": 16,
         "losses": 1,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_starless": {
+        "deeds": 34,
+        "losses": 0,
         "wins": 1,
         "deaths": 0,
         "retrieved": 0,
@@ -8761,9 +8388,9 @@
         "spread": 0
       },
       "the_weeping_archive": {
-        "deeds": 2,
-        "losses": 1,
-        "wins": 0,
+        "deeds": 18,
+        "losses": 3,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8774,8 +8401,47 @@
         "spread": 0
       },
       "the_edge_that_holds": {
-        "deeds": 2,
-        "losses": 0,
+        "deeds": 37,
+        "losses": 2,
+        "wins": 7,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 2,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "vessa_truename": {
+        "deeds": 23,
+        "losses": 1,
+        "wins": 4,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "keeper_the_unsaid": {
+        "deeds": 15,
+        "losses": 3,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_hollow_king": {
+        "deeds": 15,
+        "losses": 4,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
@@ -8786,10 +8452,118 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "keeper_the_unsaid": {
-        "deeds": 2,
-        "losses": 0,
+      "thornmother_sealed": {
+        "deeds": 35,
+        "losses": 1,
+        "wins": 5,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0,
+        "bestFoe": {
+          "name": "Saehara the Undefeated",
+          "band": 2
+        }
+      },
+      "the_last_walker": {
+        "deeds": 15,
+        "losses": 2,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_cogitant_ninefold": {
+        "deeds": 11,
+        "losses": 4,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_lidded_calm": {
+        "deeds": 23,
+        "losses": 2,
         "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unbending_witness": {
+        "deeds": 25,
+        "losses": 0,
+        "wins": 5,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_last_seraph": {
+        "deeds": 11,
+        "losses": 6,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_clockmother": {
+        "deeds": 29,
+        "losses": 1,
+        "wins": 5,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_hundred_hands": {
+        "deeds": 11,
+        "losses": 8,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_who_stayed_embodied": {
+        "deeds": 11,
+        "losses": 3,
+        "wins": 1,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8800,9 +8574,9 @@
         "spread": 0
       },
       "the_kind_liar": {
-        "deeds": 2,
+        "deeds": 13,
         "losses": 0,
-        "wins": 0,
+        "wins": 2,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8812,21 +8586,8 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_open_figure": {
-        "deeds": 1,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "first_flame_ateph": {
-        "deeds": 5,
+      "the_cornerstone": {
+        "deeds": 8,
         "losses": 1,
         "wins": 1,
         "deaths": 0,
@@ -8838,8 +8599,86 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_first_moot": {
-        "deeds": 2,
+      "the_open_figure": {
+        "deeds": 11,
+        "losses": 1,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_farwalker": {
+        "deeds": 22,
+        "losses": 3,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "first_flame_ateph": {
+        "deeds": 7,
+        "losses": 2,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "prodigal_gearheart": {
+        "deeds": 12,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_undefeated": {
+        "deeds": 14,
+        "losses": 7,
+        "wins": 1,
+        "deaths": 1,
+        "retrieved": 1,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_apostate_choir": {
+        "deeds": 11,
+        "losses": 2,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_two_who_are_one": {
+        "deeds": 8,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -8852,12 +8691,25 @@
         "spread": 0
       },
       "iselde_the_wanderer": {
-        "deeds": 1,
-        "losses": 0,
-        "wins": 0,
+        "deeds": 11,
+        "losses": 1,
+        "wins": 1,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_long_grudge": {
+        "deeds": 25,
+        "losses": 9,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
         "guards": 0,
         "protectedDeaths": 0,
         "negWeight": 0,
@@ -8865,20 +8717,7 @@
         "spread": 0
       },
       "the_archive_that_walks": {
-        "deeds": 2,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_bridgewright": {
-        "deeds": 2,
+        "deeds": 8,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -8891,7 +8730,33 @@
         "spread": 0
       },
       "the_war_ender": {
-        "deeds": 2,
+        "deeds": 8,
+        "losses": 11,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_penitent_maw": {
+        "deeds": 17,
+        "losses": 9,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_pattern_prophet": {
+        "deeds": 12,
         "losses": 1,
         "wins": 0,
         "deaths": 0,
@@ -8903,8 +8768,138 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_one_called_zeus": {
-        "deeds": 5,
+      "the_burning_certainty": {
+        "deeds": 39,
+        "losses": 4,
+        "wins": 4,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_gate_that_gapes": {
+        "deeds": 25,
+        "losses": 2,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_edge_seeker": {
+        "deeds": 7,
+        "losses": 5,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_hour_hoarder": {
+        "deeds": 17,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 2,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "overseer_grael": {
+        "deeds": 22,
+        "losses": 0,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unravelled_mind": {
+        "deeds": 24,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_called_loki": {
+        "deeds": 9,
+        "losses": 2,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_appetite": {
+        "deeds": 30,
+        "losses": 1,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_called_athena": {
+        "deeds": 13,
+        "losses": 6,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_still_lattice": {
+        "deeds": 42,
+        "losses": 0,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 1,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_bridgewright": {
+        "deeds": 11,
         "losses": 0,
         "wins": 0,
         "deaths": 0,
@@ -8916,34 +8911,99 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "harrow_the_hollowing": {
-        "deeds": 6,
-        "losses": 0,
-        "wins": 1,
+      "the_first_moot": {
+        "deeds": 7,
+        "losses": 1,
+        "wins": 0,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
         "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_doubting_lattice": {
+        "deeds": 9,
+        "losses": 4,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unbound_churn": {
+        "deeds": 13,
+        "losses": 3,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_called_zeus": {
+        "deeds": 10,
+        "losses": 9,
+        "wins": 0,
+        "deaths": 1,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_called_ares": {
+        "deeds": 21,
+        "losses": 3,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "morvane_the_harvest": {
+        "deeds": 36,
+        "losses": 0,
+        "wins": 3,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "harrow_the_hollowing": {
+        "deeds": 24,
+        "losses": 0,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
         "spread": 0
       },
       "the_ender_who_forgot": {
-        "deeds": 5,
-        "losses": 0,
-        "wins": 1,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_appetite": {
-        "deeds": 5,
+        "deeds": 25,
         "losses": 1,
         "wins": 0,
         "deaths": 0,
@@ -8956,9 +9016,9 @@
         "spread": 0
       },
       "the_ninefold_ascendant": {
-        "deeds": 9,
-        "losses": 0,
-        "wins": 1,
+        "deeds": 48,
+        "losses": 1,
+        "wins": 6,
         "deaths": 0,
         "retrieved": 0,
         "stageMoves": 0,
@@ -8969,7 +9029,7 @@
         "spread": 0
       },
       "the_final_argument": {
-        "deeds": 8,
+        "deeds": 24,
         "losses": 0,
         "wins": 1,
         "deaths": 0,
@@ -8982,47 +9042,8 @@
         "spread": 0
       },
       "the_oathbreaker_sel": {
-        "deeds": 2,
+        "deeds": 14,
         "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_unravelled_mind": {
-        "deeds": 2,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_hundred_faces": {
-        "deeds": 4,
-        "losses": 1,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "person-d64cc46f179b367f": {
-        "deeds": 1,
-        "losses": 3,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
@@ -9034,8 +9055,8 @@
         "spread": 0
       },
       "the_nine_year_master": {
-        "deeds": 4,
-        "losses": 0,
+        "deeds": 7,
+        "losses": 5,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
@@ -9046,34 +9067,21 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_edge_seeker": {
-        "deeds": 4,
-        "losses": 1,
+      "the_hundred_faces": {
+        "deeds": 12,
+        "losses": 6,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
-        "stageMoves": 0,
+        "stageMoves": 1,
         "guards": 0,
         "protectedDeaths": 0,
         "negWeight": 0,
         "totalWeight": 0,
         "spread": 0
       },
-      "person-38142c095a11e40d": {
-        "deeds": 1,
-        "losses": 0,
-        "wins": 0,
-        "deaths": 0,
-        "retrieved": 0,
-        "stageMoves": 0,
-        "guards": 0,
-        "protectedDeaths": 0,
-        "negWeight": 0,
-        "totalWeight": 0,
-        "spread": 0
-      },
-      "the_hour_hoarder": {
-        "deeds": 4,
+      "the_lost_chord_seeker": {
+        "deeds": 8,
         "losses": 0,
         "wins": 1,
         "deaths": 0,
@@ -9085,7 +9093,7 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_doubting_lattice": {
+      "__player__": {
         "deeds": 3,
         "losses": 0,
         "wins": 0,
@@ -9098,9 +9106,61 @@
         "totalWeight": 0,
         "spread": 0
       },
-      "the_unbound_churn": {
-        "deeds": 3,
+      "person-617fc1f9d32fdabd": {
+        "deeds": 20,
         "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-5e7fbd40733ed12e": {
+        "deeds": 20,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-daf1562a9d614dae": {
+        "deeds": 7,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-d9f15497a71b44d7": {
+        "deeds": 7,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-efeb8943b0a0dd2b": {
+        "deeds": 0,
+        "losses": 1,
         "wins": 0,
         "deaths": 0,
         "retrieved": 0,
@@ -9113,17 +9173,13 @@
       }
     },
     "epicArcPushes": {
-      "the_farwalker": {
-        "arcId": "arc_manifestation_storm",
-        "push": -1.4089361702127663
-      },
-      "the_gate_that_gapes": {
+      "cinder_vael": {
         "arcId": "arc_manifestation_storm",
         "push": 6
       },
-      "the_scouring_hand": {
+      "sister_alder": {
         "arcId": "arc_manifestation_storm",
-        "push": -4.518722519148937
+        "push": -6
       },
       "the_unbodied_choir_master": {
         "arcId": "arc_manifestation_storm",
@@ -9133,89 +9189,61 @@
         "arcId": "arc_manifestation_storm",
         "push": 6
       },
-      "sister_alder": {
+      "halcyon_the_finished": {
         "arcId": "arc_manifestation_storm",
         "push": -6
       },
-      "the_lost_chord_seeker": {
+      "the_farwalker": {
         "arcId": "arc_manifestation_storm",
-        "push": 1.7734586747918937
+        "push": 6
       },
-      "person-efeb8943b0a0dd2b": {
-        "arcId": "arc_manifestation_storm",
-        "push": -0.8548707564343737
-      },
-      "halcyon_the_finished": {
-        "arcId": "arc_manifestation_storm",
-        "push": -4.606694330318786
-      },
-      "cinder_vael": {
+      "the_gate_that_gapes": {
         "arcId": "arc_manifestation_storm",
         "push": 6
       },
       "the_nine_year_master": {
         "arcId": "arc_manifestation_storm",
-        "push": 1.292170094702989
+        "push": 3.423057697544535
       },
       "the_edge_seeker": {
         "arcId": "arc_manifestation_storm",
-        "push": 1.12160029106272
+        "push": 2.230179583786816
+      },
+      "the_lost_chord_seeker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 6
       },
       "the_hundred_faces": {
         "arcId": "arc_manifestation_storm",
-        "push": 1.117276301381526
+        "push": 5.037665740231673
       },
       "the_last_mercy": {
         "arcId": "arc_manifestation_storm",
-        "push": -4.5760000000000005
+        "push": -6
       },
-      "the_pattern_prophet": {
+      "the_scouring_hand": {
         "arcId": "arc_manifestation_storm",
-        "push": -2.0341365411761982
+        "push": -5.775446863204376
       },
       "the_open_figure": {
         "arcId": "arc_manifestation_storm",
-        "push": -1.0007211251612904
+        "push": -6
       },
       "iselde_the_wanderer": {
         "arcId": "arc_manifestation_storm",
-        "push": -1.8162734733421038
+        "push": -6
+      },
+      "the_pattern_prophet": {
+        "arcId": "arc_manifestation_storm",
+        "push": -6
       },
       "halvex_coil": {
         "arcId": "arc_what_wakes_beneath",
-        "push": 1.6872720005814732
+        "push": 6
       },
       "maren_ossitide": {
         "arcId": "arc_what_wakes_beneath",
         "push": -6
-      },
-      "the_burning_certainty": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": 6
-      },
-      "the_last_seraph": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": -4.4399999999999995
-      },
-      "the_long_grudge": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": -2.296476804721787
-      },
-      "morvane_the_harvest": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": 6
-      },
-      "harrow_the_hollowing": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": 6
-      },
-      "the_hour_hoarder": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": 5.365642900483721
-      },
-      "the_oathbreaker_sel": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": 2.3507522600352115
       },
       "neth_the_stayed": {
         "arcId": "arc_what_wakes_beneath",
@@ -9225,23 +9253,15 @@
         "arcId": "arc_what_wakes_beneath",
         "push": -6
       },
-      "the_cogitant_ninefold": {
+      "harrow_the_hollowing": {
         "arcId": "arc_what_wakes_beneath",
-        "push": -2.448
+        "push": 6
       },
-      "the_clockmother": {
+      "the_burning_certainty": {
         "arcId": "arc_what_wakes_beneath",
-        "push": -6
+        "push": 6
       },
-      "the_apostate_choir": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": -2.3148035573784265
-      },
-      "the_one_called_athena": {
-        "arcId": "arc_what_wakes_beneath",
-        "push": -2.19561132465616
-      },
-      "sunwrack_valen": {
+      "the_hour_hoarder": {
         "arcId": "arc_what_wakes_beneath",
         "push": 6
       },
@@ -9249,85 +9269,65 @@
         "arcId": "arc_what_wakes_beneath",
         "push": 6
       },
-      "the_one_called_loki": {
-        "arcId": "arc_block_bleed",
-        "push": 2.4017776842554985
+      "the_oathbreaker_sel": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 6
+      },
+      "the_cogitant_ninefold": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -6
+      },
+      "the_last_seraph": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -6
+      },
+      "the_clockmother": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -6
+      },
+      "the_apostate_choir": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -4.698773475740083
+      },
+      "the_long_grudge": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -5.9044674401120645
+      },
+      "sunwrack_valen": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 6
       },
       "the_glad_dissolution": {
         "arcId": "arc_block_bleed",
-        "push": 1.268106
+        "push": 6
       },
       "the_doubting_lattice": {
         "arcId": "arc_block_bleed",
-        "push": 4.433955368510997
+        "push": 6
       },
       "the_unbound_churn": {
         "arcId": "arc_block_bleed",
-        "push": 2.2169776842554985
-      },
-      "overseer_grael": {
-        "arcId": "arc_block_bleed",
-        "push": -0.1585841662201935
+        "push": 5.854379232249836
       },
       "the_still_lattice": {
         "arcId": "arc_block_bleed",
-        "push": -2.7795417074462865
+        "push": 0.4101217873884879
       },
       "the_cornerstone": {
         "arcId": "arc_block_bleed",
-        "push": -4.825314575610275
+        "push": -5.648841273089198
       },
       "prodigal_gearheart": {
         "arcId": "arc_block_bleed",
-        "push": -2.025061834557348
+        "push": -6
       },
       "the_bridgewright": {
         "arcId": "arc_block_bleed",
-        "push": -2.3113816369485902
-      },
-      "the_unbending_witness": {
-        "arcId": "arc_the_poles_pull",
         "push": -6
       },
-      "the_undefeated": {
-        "arcId": "arc_the_poles_pull",
-        "push": -0.36942507870967745
-      },
-      "the_starless": {
-        "arcId": "arc_the_poles_pull",
-        "push": 6
-      },
-      "the_penitent_maw": {
-        "arcId": "arc_the_poles_pull",
-        "push": -1.9845769078861548
-      },
-      "the_ender_who_forgot": {
-        "arcId": "arc_the_poles_pull",
-        "push": 6
-      },
-      "the_appetite": {
-        "arcId": "arc_the_poles_pull",
-        "push": 6
-      },
-      "the_unravelled_mind": {
-        "arcId": "arc_the_poles_pull",
-        "push": 2.3209038696314317
-      },
-      "the_one_called_ares": {
-        "arcId": "arc_the_poles_pull",
-        "push": 2.162584650749623
-      },
-      "person-5e7fbd40733ed12e": {
-        "arcId": "arc_the_poles_pull",
-        "push": 2.844258839692558
-      },
-      "person-d9f15497a71b44d7": {
-        "arcId": "arc_the_poles_pull",
-        "push": 1.8082900351936018
-      },
-      "vessa_truename": {
-        "arcId": "arc_the_poles_pull",
-        "push": -2.7338870916016105
+      "overseer_grael": {
+        "arcId": "arc_block_bleed",
+        "push": 2.108678774422838
       },
       "ember_who_banks_the_fire": {
         "arcId": "arc_the_poles_pull",
@@ -9335,57 +9335,93 @@
       },
       "the_deep_lantern": {
         "arcId": "arc_the_poles_pull",
-        "push": -5.568539299911886
+        "push": -6
+      },
+      "the_starless": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
       },
       "the_weeping_archive": {
         "arcId": "arc_the_poles_pull",
-        "push": -3.118783091612903
+        "push": -6
       },
       "the_edge_that_holds": {
         "arcId": "arc_the_poles_pull",
-        "push": -5.811007557680207
-      },
-      "keeper_the_unsaid": {
-        "arcId": "arc_the_poles_pull",
-        "push": -2.1368139664459664
-      },
-      "the_hundred_hands": {
-        "arcId": "arc_the_poles_pull",
-        "push": -4.994153420535167
-      },
-      "the_one_who_stayed_embodied": {
-        "arcId": "arc_the_poles_pull",
-        "push": -1.4080000000000001
-      },
-      "the_kind_liar": {
-        "arcId": "arc_the_poles_pull",
-        "push": -1.8029372391166334
-      },
-      "first_flame_ateph": {
-        "arcId": "arc_the_poles_pull",
-        "push": -3.8671499689865434
-      },
-      "the_archive_that_walks": {
-        "arcId": "arc_the_poles_pull",
-        "push": -3.605874478233267
-      },
-      "the_war_ender": {
-        "arcId": "arc_the_poles_pull",
-        "push": -2.628287091601611
-      },
-      "the_one_called_zeus": {
-        "arcId": "arc_the_poles_pull",
-        "push": -1.648997035535336
+        "push": -6
       },
       "the_hollow_king": {
         "arcId": "arc_the_poles_pull",
         "push": 6
       },
+      "vessa_truename": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "keeper_the_unsaid": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_ender_who_forgot": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
       "the_lidded_calm": {
         "arcId": "arc_the_poles_pull",
-        "push": 0.8863584916843819
+        "push": 6
+      },
+      "the_appetite": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
       },
       "the_final_argument": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "the_unravelled_mind": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "the_unbending_witness": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_hundred_hands": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_one_who_stayed_embodied": {
+        "arcId": "arc_the_poles_pull",
+        "push": -4.5595777961746595
+      },
+      "the_kind_liar": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "first_flame_ateph": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_undefeated": {
+        "arcId": "arc_the_poles_pull",
+        "push": -2.949026085148396
+      },
+      "the_two_who_are_one": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_archive_that_walks": {
+        "arcId": "arc_the_poles_pull",
+        "push": -6
+      },
+      "the_war_ender": {
+        "arcId": "arc_the_poles_pull",
+        "push": -4.067607903330213
+      },
+      "the_penitent_maw": {
+        "arcId": "arc_the_poles_pull",
+        "push": -4.786168169588287
+      },
+      "morvane_the_harvest": {
         "arcId": "arc_the_poles_pull",
         "push": 6
       },
@@ -9393,29 +9429,57 @@
         "arcId": "arc_the_poles_pull",
         "push": 6
       },
-      "person-617fc1f9d32fdabd": {
-        "arcId": "arc_the_poles_pull",
-        "push": 1.2743585752528517
-      },
-      "person-daf1562a9d614dae": {
-        "arcId": "arc_the_poles_pull",
-        "push": 0.9651002839797795
-      },
       "the_last_walker": {
         "arcId": "arc_green_schism",
-        "push": -1.1883558241808516
+        "push": -6
       },
       "the_first_moot": {
         "arcId": "arc_green_schism",
-        "push": -1.0007211251612904
+        "push": -5.154622284218672
       },
-      "person-d64cc46f179b367f": {
+      "the_one_called_athena": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -3.700456784375821
+      },
+      "the_one_called_loki": {
+        "arcId": "arc_block_bleed",
+        "push": 0.20323441389914634
+      },
+      "the_one_called_zeus": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.0472727272727274
+      },
+      "the_one_called_ares": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "person-617fc1f9d32fdabd": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "person-5e7fbd40733ed12e": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "person-daf1562a9d614dae": {
+        "arcId": "arc_the_poles_pull",
+        "push": 5.347318820773744
+      },
+      "person-d9f15497a71b44d7": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "person-efeb8943b0a0dd2b": {
         "arcId": "arc_manifestation_storm",
-        "push": -0.03149729689447653
+        "push": 0.8605090909090909
       },
       "person-38142c095a11e40d": {
         "arcId": "arc_manifestation_storm",
-        "push": -0.02771762126713931
+        "push": 0.2208
+      },
+      "person-d64cc46f179b367f": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.4416
       }
     },
     "arcContests": {
@@ -9424,67 +9488,50 @@
         "proWins": 0,
         "conWins": 1,
         "fought": 2,
-        "worked": 19
+        "worked": 16
       },
       "arc_what_wakes_beneath": {
-        "duels": 2,
-        "proWins": 2,
-        "conWins": 0,
-        "fought": 6,
-        "worked": 15
-      },
-      "arc_the_poles_pull": {
         "duels": 1,
         "proWins": 1,
         "conWins": 0,
-        "fought": 3,
-        "worked": 21
-      },
-      "arc_green_schism": {
-        "duels": 0,
-        "proWins": 0,
-        "conWins": 0,
-        "fought": 0,
-        "worked": 2
+        "fought": 4,
+        "worked": 9
       },
       "arc_block_bleed": {
         "duels": 0,
         "proWins": 0,
         "conWins": 0,
         "fought": 0,
-        "worked": 3
+        "worked": 13
+      },
+      "arc_the_poles_pull": {
+        "duels": 0,
+        "proWins": 0,
+        "conWins": 0,
+        "fought": 0,
+        "worked": 19
       }
     },
     "arcChallenges": [],
     "arcCasualties": [
       {
         "arcId": "arc_manifestation_storm",
-        "winner": "the_deep_lantern",
-        "loser": "the_edge_seeker",
-        "kind": "wounded",
-        "locationId": "the_unlanded",
-        "abilityId": "shadow_work",
-        "winnerTier": "epic",
-        "loserTier": "heroic"
-      },
-      {
-        "arcId": "arc_the_poles_pull",
-        "winner": "morvane_the_harvest",
-        "loser": "the_war_ender",
+        "winner": "halcyon_the_finished",
+        "loser": "the_farwalker",
         "kind": "stopped",
-        "locationId": "the_stillhold",
-        "abilityId": "calling_back",
-        "winnerTier": "legendary",
-        "loserTier": "heroic"
+        "locationId": "the_long_span",
+        "abilityId": "weapon_at_hand",
+        "winnerTier": "epic",
+        "loserTier": "epic"
       }
     ],
     "arcStrikes": [],
     "arcVacancies": {
-      "arc_what_wakes_beneath": 10,
-      "arc_the_poles_pull": 18,
-      "arc_block_bleed": 15,
+      "arc_the_poles_pull": 10,
+      "arc_block_bleed": 3,
+      "arc_manifestation_storm": 10,
       "arc_green_schism": 6,
-      "arc_manifestation_storm": 16
+      "arc_what_wakes_beneath": 7
     },
     "arcStageSeen": {
       "arc_manifestation_storm": 4,
@@ -9494,9 +9541,9 @@
       "arc_green_schism": 1
     },
     "personalCoverage": {
-      "lived": 61,
-      "onThePage": 61,
-      "neglected": 0
+      "lived": 50,
+      "onThePage": 50,
+      "neglected": 8
     },
     "strikeCoverage": {
       "traditions": 24,
@@ -9519,31 +9566,19 @@
       {
         "id": "sister_alder",
         "name": "Sister Alder, the Ward That Does Not Break",
-        "pursuit": "learning a faster road",
+        "pursuit": "the ones she did not reach in time, whose names she keeps",
         "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "id": "halvex_coil",
-        "name": "Halvex Coil, the Rewriter",
-        "pursuit": "removing an inefficiency that was a person",
-        "locationId": "the_service_ways"
       },
       {
         "id": "overseer_grael",
         "name": "Overseer Grael of the Edge District",
-        "pursuit": "a daughter who thinks he is a clerk",
+        "pursuit": "keeping the board tidy",
         "locationId": "radiant_plateau_edge"
-      },
-      {
-        "id": "maren_ossitide",
-        "name": "Maren Ossitide, Who Buried the Drowned Year",
-        "pursuit": "keeping a garden that needs no attending",
-        "locationId": "the_quiet_ground"
       },
       {
         "id": "the_hollow_king",
         "name": "The Hollow King of the Wild Half",
-        "pursuit": "waiting to be asked",
+        "pursuit": "holding court for no one",
         "locationId": "the_maw"
       },
       {
@@ -9555,7 +9590,7 @@
       {
         "id": "neth_the_stayed",
         "name": "Neth, Who Has Buried More Than She Has Known",
-        "pursuit": "writing down the names of the ones she reached in time",
+        "pursuit": "sleeping, badly, for the first time in four days",
         "locationId": "the_quiet_ground"
       },
       {
@@ -9565,9 +9600,15 @@
         "locationId": "the_long_grey"
       },
       {
+        "id": "halcyon_the_finished",
+        "name": "Halcyon, Who Built One Perfect Thing",
+        "pursuit": "sitting with a finished work and not adding to it",
+        "locationId": "the_forge_eternal"
+      },
+      {
         "id": "vessa_truename",
         "name": "Vessa Who Trades in True Names",
-        "pursuit": "playing cards badly and on purpose, to watch people cheat",
+        "pursuit": "auditing her own old bargains for the one she got wrong",
         "locationId": "the_bargain_gate"
       },
       {
@@ -9577,46 +9618,28 @@
         "locationId": "the_numen"
       },
       {
-        "id": "the_unbodied_choir_master",
-        "name": "The Choirmaster Who Would Not Return",
-        "pursuit": "gathering the willing",
-        "locationId": "the_thinning"
-      },
-      {
-        "id": "sunwrack_valen",
-        "name": "Valen Sunwrack, Who Left No Shadow Standing",
-        "pursuit": "refusing sleep",
-        "locationId": "the_blaze"
-      },
-      {
         "id": "ember_who_banks_the_fire",
         "name": "Ember, Who Banks the Fire",
-        "pursuit": "teaching a child to carry flame safely",
+        "pursuit": "arguing with Valen by letter and not sending it",
         "locationId": "glasshome"
       },
       {
-        "id": "the_deep_lantern",
-        "name": "The Deep Lantern, Who Walks Where Light Won't",
-        "pursuit": "mapping the Underlight's ways for no one",
-        "locationId": "the_underlight"
+        "id": "the_weeping_archive",
+        "name": "The Weeping Archive",
+        "pursuit": "carrying something she has not put down",
+        "locationId": "the_grief_house"
       },
       {
-        "id": "the_starless",
-        "name": "The Starless One",
-        "pursuit": "deepening a dark that was already total",
-        "locationId": "the_slow_stair"
+        "id": "the_last_mercy",
+        "name": "The Last Mercy",
+        "pursuit": "gardening, and being unsentimental about thinning",
+        "locationId": "the_clearing_ground"
       },
       {
-        "id": "the_raw_chord",
-        "name": "The Raw Chord",
-        "pursuit": "seeking out a feeling she has not had",
-        "locationId": "the_wellspring_deep"
-      },
-      {
-        "id": "harrow_the_hollowing",
-        "name": "Harrow, Who Makes People Into Mechanisms",
-        "pursuit": "improving a mechanism that was not asked to be improved",
-        "locationId": "pressureholt"
+        "id": "the_scouring_hand",
+        "name": "The Scouring Hand",
+        "pursuit": "unmaking something small and unnecessary",
+        "locationId": "the_scour"
       },
       {
         "id": "the_edge_that_holds",
@@ -9625,40 +9648,34 @@
         "locationId": "the_redline"
       },
       {
-        "id": "the_ender_who_forgot",
-        "name": "The Ender Who Forgot Why",
-        "pursuit": "ending something and not remembering why",
-        "locationId": "the_marchward"
+        "id": "keeper_the_unsaid",
+        "name": "The Keeper of the Unsaid",
+        "pursuit": "checking that the peace has held",
+        "locationId": "the_stillhold"
       },
       {
         "id": "the_lidded_calm",
         "name": "The Lidded Calm",
-        "pursuit": "sleeping soundly, which she notices",
+        "pursuit": "quieting a room that was arguing usefully",
         "locationId": "the_stillhold"
       },
       {
         "id": "the_unbending_witness",
         "name": "Seraphine the Unbending Witness",
-        "pursuit": "losing a friendship over it and not regretting it out loud",
+        "pursuit": "saying the true thing to someone who did not want it",
         "locationId": "the_unblinking_stone"
       },
       {
-        "id": "the_burning_certainty",
-        "name": "The Burning Certainty",
-        "pursuit": "burning what fails the test",
-        "locationId": "choirheight"
+        "id": "the_last_seraph",
+        "name": "The Last Seraph of the Pre-Transition Choir",
+        "pursuit": "tending a chapter that no longer meets",
+        "locationId": "the_unfallen"
       },
       {
         "id": "the_clockmother",
         "name": "The Clockmother, Who Keeps the Deep Hour",
         "pursuit": "refusing to spend an hour she could",
         "locationId": "the_slow_hour"
-      },
-      {
-        "id": "the_hour_hoarder",
-        "name": "The Hour-Hoarder",
-        "pursuit": "counting what it has cost",
-        "locationId": "the_stopped"
       },
       {
         "id": "the_hundred_hands",
@@ -9669,38 +9686,38 @@
       {
         "id": "the_appetite",
         "name": "The Appetite",
-        "pursuit": "taking more than was offered",
+        "pursuit": "being briefly, genuinely satisfied and finding it unbearable",
         "locationId": "the_appetite_halls"
       },
       {
-        "id": "the_ninefold_ascendant",
-        "name": "The Unbodied",
-        "pursuit": "forgetting what a hand was for",
-        "locationId": "the_cogitarium"
-      },
-      {
-        "id": "the_still_lattice",
-        "name": "The Still Lattice",
-        "pursuit": "correcting a configuration nobody asked about",
-        "locationId": "the_grand_lattice"
+        "id": "the_glad_dissolution",
+        "name": "The Glad Dissolution",
+        "pursuit": "making something and letting it go",
+        "locationId": "the_churn_edge"
       },
       {
         "id": "the_final_argument",
         "name": "The Final Argument",
-        "pursuit": "reasoning a feeling out of someone",
+        "pursuit": "proving a thing that did not need proving",
         "locationId": "the_proof_halls"
       },
       {
         "id": "the_kind_liar",
         "name": "The Kind Liar",
-        "pursuit": "telling a kind fiction and watching it land",
+        "pursuit": "checking whether the kindness held",
         "locationId": "the_kindly_court"
       },
       {
-        "id": "the_cornerstone",
-        "name": "The Cornerstone",
-        "pursuit": "dry-stone walling, for the pleasure of a thing that holds",
-        "locationId": "bedrock"
+        "id": "the_open_figure",
+        "name": "The Open Figure",
+        "pursuit": "refusing to finish a figure",
+        "locationId": "the_untethered"
+      },
+      {
+        "id": "the_farwalker",
+        "name": "The Farwalker",
+        "pursuit": "walking a distance to prove it is crossable",
+        "locationId": "the_long_span"
       },
       {
         "id": "the_gate_that_gapes",
@@ -9711,79 +9728,55 @@
       {
         "id": "first_flame_ateph",
         "name": "Ateph of the First Flame",
-        "pursuit": "watching what her gift became",
+        "pursuit": "refusing to teach the strike",
         "locationId": "the_lensward"
-      },
-      {
-        "id": "the_oathbreaker_sel",
-        "name": "Sel Who Broke the Warding",
-        "pursuit": "leaving before thanks",
-        "locationId": "the_mercy_house"
-      },
-      {
-        "id": "the_nine_year_master",
-        "name": "The Nine-Year Master",
-        "pursuit": "seeking out a fight she might lose",
-        "locationId": "the_great_coliseum"
       },
       {
         "id": "prodigal_gearheart",
         "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
-        "pursuit": "starting again the next morning",
+        "pursuit": "failing to match it",
         "locationId": "the_gearlands_verge"
-      },
-      {
-        "id": "the_edge_seeker",
-        "name": "The One Who Walks Toward the Edge",
-        "pursuit": "going further than last time",
-        "locationId": "the_unlanded"
       },
       {
         "id": "the_lost_chord_seeker",
         "name": "Seeker of the Lost Chord",
-        "pursuit": "nearly hearing it",
+        "pursuit": "listening for it in ordinary sound",
         "locationId": "wellspring"
       },
       {
-        "id": "the_doubting_lattice",
-        "name": "The One Who Doubts the Proof",
-        "pursuit": "introducing a small disorder",
-        "locationId": "the_unplanned_room"
-      },
-      {
-        "id": "the_apostate_choir",
-        "name": "The Apostate of the Choir",
-        "pursuit": "not saying she has lost it",
-        "locationId": "the_lampless_hermitage"
+        "id": "the_two_who_are_one",
+        "name": "The Two Who Are One",
+        "pursuit": "each other, which is the whole of it",
+        "locationId": "the_grief_house"
       },
       {
         "id": "iselde_the_wanderer",
         "name": "Iselde Wend, She Who Reads the Long Roads",
-        "pursuit": "leaving before she is settled",
+        "pursuit": "two places that stopped speaking, and she carries word between them",
         "locationId": "the_wayhouse"
       },
       {
         "id": "the_unravelled_mind",
         "name": "The Unravelled Mind",
-        "pursuit": "being understood by one person for one moment",
+        "pursuit": "losing it mid-sentence",
         "locationId": "the_cogitarium"
       },
       {
         "id": "the_hundred_faces",
         "name": "The One With a Hundred Faces",
-        "pursuit": "being someone else for a day",
+        "pursuit": "forgetting which one is hers",
         "locationId": "the_hall_of_mirrors"
       },
       {
         "id": "the_long_grudge",
         "name": "The One Who Has Not Forgotten",
-        "pursuit": "wondering what she is afterward",
+        "pursuit": "counting the debt",
         "locationId": "the_lampless_market"
       },
       {
         "id": "the_archive_that_walks",
         "name": "The Archive That Walks",
-        "pursuit": "memorising a true thing nobody wants",
+        "pursuit": "carrying it further",
         "locationId": "the_told_ground"
       },
       {
@@ -9801,7 +9794,7 @@
       {
         "id": "the_penitent_maw",
         "name": "The Penitent Maw",
-        "pursuit": "finding the ones she cannot reach",
+        "pursuit": "paying for it herself",
         "locationId": "the_bargain_gate"
       },
       {
@@ -9813,20 +9806,8 @@
       {
         "id": "the_unbound_churn",
         "name": "The Unbound",
-        "pursuit": "refusing an offer to stay",
+        "pursuit": "leaving somewhere good",
         "locationId": "the_wend"
-      },
-      {
-        "id": "the_one_called_zeus",
-        "name": "The One Called Zeus",
-        "pursuit": "reading old oaths to see which he still keeps",
-        "locationId": "the_wayhouse"
-      },
-      {
-        "id": "the_one_called_loki",
-        "name": "The One Called Loki",
-        "pursuit": "letting a clever fulfilment stand",
-        "locationId": "the_wayhouse"
       },
       {
         "id": "the_one_called_athena",
@@ -9837,7 +9818,7 @@
       {
         "id": "the_one_called_ares",
         "name": "The One Called Ares",
-        "pursuit": "training alone, past any need for it",
+        "pursuit": "being called for the one thing",
         "locationId": "the_wayhouse"
       },
       {
@@ -9849,13 +9830,13 @@
       {
         "id": "person-5e7fbd40733ed12e",
         "name": "Ganna the Edgeholder",
-        "pursuit": "learning what the old one knew",
+        "pursuit": "waiting for someone who is not coming",
         "locationId": "the_great_coliseum"
       },
       {
         "id": "person-daf1562a9d614dae",
         "name": "Cinder the Unshadowed",
-        "pursuit": "asking after the ones who did not",
+        "pursuit": "avoiding where it happened",
         "locationId": "the_blaze"
       },
       {
@@ -9873,7 +9854,7 @@
       {
         "id": "person-38142c095a11e40d",
         "name": "Dain Garrick the Scarred",
-        "pursuit": "visiting where it happened",
+        "pursuit": "asking after the ones who did not",
         "locationId": "the_great_coliseum"
       },
       {
@@ -9883,8 +9864,75 @@
         "locationId": "the_great_coliseum"
       }
     ],
-    "neglectedLives": [],
-    "figureTier": {},
+    "neglectedLives": [
+      {
+        "id": "halvex_coil",
+        "name": "Halvex Coil, the Rewriter",
+        "arcId": "arc_what_wakes_beneath",
+        "locationId": "the_service_ways"
+      },
+      {
+        "id": "the_starless",
+        "name": "The Starless One",
+        "arcId": "arc_the_poles_pull",
+        "locationId": "the_slow_stair"
+      },
+      {
+        "id": "the_raw_chord",
+        "name": "The Raw Chord",
+        "arcId": "arc_the_poles_pull",
+        "locationId": "the_wellspring_deep"
+      },
+      {
+        "id": "the_ender_who_forgot",
+        "name": "The Ender Who Forgot Why",
+        "arcId": "arc_the_poles_pull",
+        "locationId": "the_marchward"
+      },
+      {
+        "id": "the_burning_certainty",
+        "name": "The Burning Certainty",
+        "arcId": "arc_what_wakes_beneath",
+        "locationId": "choirheight"
+      },
+      {
+        "id": "the_hour_hoarder",
+        "name": "The Hour-Hoarder",
+        "arcId": "arc_what_wakes_beneath",
+        "locationId": "the_stopped"
+      },
+      {
+        "id": "the_still_lattice",
+        "name": "The Still Lattice",
+        "arcId": "arc_block_bleed",
+        "locationId": "the_grand_lattice"
+      },
+      {
+        "id": "the_oathbreaker_sel",
+        "name": "Sel Who Broke the Warding",
+        "arcId": "arc_what_wakes_beneath",
+        "locationId": "the_mercy_house"
+      }
+    ],
+    "figureTier": {
+      "the_deep_lantern": "heroic",
+      "the_starless": "epic",
+      "the_last_seraph": "heroic",
+      "halvex_coil": "epic",
+      "the_war_ender": "riffraff",
+      "the_one_called_ares": "heroic",
+      "the_open_figure": "notable",
+      "the_one_called_loki": "notable",
+      "the_cogitant_ninefold": "notable",
+      "person-617fc1f9d32fdabd": "heroic",
+      "person-5e7fbd40733ed12e": "heroic",
+      "vessa_truename": "epic",
+      "the_glad_dissolution": "epic",
+      "the_unravelled_mind": "epic",
+      "the_long_grudge": "epic",
+      "overseer_grael": "epic",
+      "person-daf1562a9d614dae": "notable"
+    },
     "outOfAction": {
       "sister_alder": 0,
       "halvex_coil": 1,
@@ -9965,29 +10013,53 @@
       "person-d64cc46f179b367f": 0
     },
     "unavenged": {
-      "halcyon_the_finished": {
-        "by": "the_unbodied_choir_master",
-        "byName": "The Choirmaster Who Would Not Return",
-        "sinceDay": 169,
-        "winsAt": 1
-      },
-      "the_glad_dissolution": {
-        "by": "the_still_lattice",
-        "byName": "The Still Lattice",
-        "sinceDay": 169,
+      "the_one_called_zeus": {
+        "by": "sunwrack_valen",
+        "byName": "Valen Sunwrack, Who Left No Shadow Standing",
+        "sinceDay": 81,
         "winsAt": 0
       },
-      "the_edge_seeker": {
-        "by": "the_deep_lantern",
-        "byName": "The Deep Lantern, Who Walks Where Light Won't",
-        "sinceDay": 171,
+      "the_undefeated": {
+        "by": "the_starless",
+        "byName": "The Starless One",
+        "sinceDay": 81,
+        "winsAt": 1
+      },
+      "the_last_choirmistress": {
+        "by": "halvex_coil",
+        "byName": "Halvex Coil, the Rewriter",
+        "sinceDay": 88,
+        "winsAt": 1
+      },
+      "the_hundred_hands": {
+        "by": "the_still_lattice",
+        "byName": "The Still Lattice",
+        "sinceDay": 164,
         "winsAt": 0
       },
       "the_war_ender": {
-        "by": "morvane_the_harvest",
-        "byName": "Morvane of the Harvest Hand",
-        "sinceDay": 171,
-        "winsAt": 0
+        "by": "the_still_lattice",
+        "byName": "The Still Lattice",
+        "sinceDay": 164,
+        "winsAt": 1
+      },
+      "the_scouring_hand": {
+        "by": "the_unbending_witness",
+        "byName": "Seraphine the Unbending Witness",
+        "sinceDay": 164,
+        "winsAt": 5
+      },
+      "the_farwalker": {
+        "by": "halcyon_the_finished",
+        "byName": "Halcyon, Who Built One Perfect Thing",
+        "sinceDay": 170,
+        "winsAt": 3
+      },
+      "the_unbodied_choir_master": {
+        "by": "the_last_choirmistress",
+        "byName": "The Last Choirmistress",
+        "sinceDay": 170,
+        "winsAt": 2
       }
     },
     "tierLostFor": {},
@@ -10067,27 +10139,7 @@
         "want": null
       },
       "carol-lyall-bonesetter": {
-        "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "wellspring-yard-keeper": {
-        "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "hall-keeper-wellspring-door": {
-        "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "grieving-woman-halls-arcade": {
-        "days": 1,
-        "since": 171,
-        "want": null
-      },
-      "wenna-rook": {
-        "days": 1,
+        "days": 2,
         "since": 171,
         "want": null
       },
@@ -10102,8 +10154,38 @@
         "want": null
       },
       "ember-who-banks-the-fire": {
-        "days": 1,
+        "days": 2,
         "since": 171,
+        "want": null
+      },
+      "ilse-threnodist-wellspring": {
+        "days": 1,
+        "since": 172,
+        "want": null
+      },
+      "pell-anselm": {
+        "days": 1,
+        "since": 172,
+        "want": null
+      },
+      "corvane-ledgerlow": {
+        "days": 1,
+        "since": 172,
+        "want": null
+      },
+      "ysenkar-vael": {
+        "days": 1,
+        "since": 172,
+        "want": null
+      },
+      "merrin-tallows-sister": {
+        "days": 1,
+        "since": 172,
+        "want": null
+      },
+      "merrin-tallow": {
+        "days": 1,
+        "since": 172,
         "want": null
       }
     },
@@ -10185,6 +10267,30 @@
         "status": "active",
         "updatedWorldDay": 171,
         "lastOutcome": "stall"
+      },
+      "wellspring-yard-keeper": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 172,
+        "lastOutcome": "stall"
+      },
+      "hall-keeper-wellspring-door": {
+        "progress": 1,
+        "status": "active",
+        "updatedWorldDay": 172,
+        "lastOutcome": "progress"
+      },
+      "grieving-woman-halls-arcade": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 172,
+        "lastOutcome": "stall"
+      },
+      "wenna-rook": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 172,
+        "lastOutcome": "problem"
       }
     },
     "crusades": {
@@ -10197,35 +10303,35 @@
       }
     },
     "figureExposure": {
-      "the_deep_lantern": {
-        "arcId": "arc_the_poles_pull",
-        "knownTo": "morvane_the_harvest",
-        "worldDay": 168,
-        "untilDay": 348
-      },
-      "the_starless": {
+      "the_still_lattice": {
         "arcId": "arc_manifestation_storm",
-        "knownTo": "the_deep_lantern",
-        "worldDay": 169,
-        "untilDay": 349
+        "knownTo": "the_hour_hoarder",
+        "worldDay": 39,
+        "untilDay": 219
       },
       "the_hundred_faces": {
         "arcId": "arc_manifestation_storm",
-        "knownTo": "halvex_coil",
-        "worldDay": 170,
-        "untilDay": 350
+        "knownTo": "the_scouring_hand",
+        "worldDay": 169,
+        "untilDay": 349
+      },
+      "vessa_truename": {
+        "arcId": "arc_block_bleed",
+        "knownTo": "the_glad_dissolution",
+        "worldDay": 67,
+        "untilDay": 247
+      },
+      "the_deep_lantern": {
+        "arcId": "arc_manifestation_storm",
+        "knownTo": "the_raw_chord",
+        "worldDay": 71,
+        "untilDay": 251
       },
       "the_long_grudge": {
         "arcId": "arc_what_wakes_beneath",
-        "knownTo": "the_unbodied_choir_master",
-        "worldDay": 170,
-        "untilDay": 350
-      },
-      "the_one_called_loki": {
-        "arcId": "arc_block_bleed",
-        "knownTo": "the_still_lattice",
-        "worldDay": 170,
-        "untilDay": 350
+        "knownTo": "morvane_the_harvest",
+        "worldDay": 169,
+        "untilDay": 349
       }
     },
     "arcTurnings": [
@@ -10282,37 +10388,89 @@
       }
     ],
     "figureDormant": {
-      "the_scouring_hand": {
-        "sinceDay": 168,
+      "the_unbodied_choir_master": {
+        "sinceDay": 46,
         "tier": "legendary"
       },
-      "the_undefeated": {
-        "sinceDay": 168,
-        "tier": "heroic"
-      },
-      "the_two_who_are_one": {
-        "sinceDay": 168,
-        "tier": "heroic"
+      "the_one_called_loki": {
+        "sinceDay": 46,
+        "tier": "notable"
       },
       "cinder_vael": {
-        "sinceDay": 170,
-        "tier": "legendary"
-      },
-      "halcyon_the_finished": {
-        "sinceDay": 170,
+        "sinceDay": 68,
         "tier": "epic"
       },
+      "the_cornerstone": {
+        "sinceDay": 69,
+        "tier": "epic"
+      },
+      "the_edge_seeker": {
+        "sinceDay": 70,
+        "tier": "heroic"
+      },
+      "the_doubting_lattice": {
+        "sinceDay": 73,
+        "tier": "heroic"
+      },
       "thornmother_sealed": {
-        "sinceDay": 170,
+        "sinceDay": 74,
         "tier": "legendary"
+      },
+      "the_cogitant_ninefold": {
+        "sinceDay": 78,
+        "tier": "notable"
+      },
+      "the_one_who_stayed_embodied": {
+        "sinceDay": 78,
+        "tier": "heroic"
+      },
+      "the_nine_year_master": {
+        "sinceDay": 80,
+        "tier": "heroic"
+      },
+      "the_deep_lantern": {
+        "sinceDay": 81,
+        "tier": "heroic"
+      },
+      "harrow_the_hollowing": {
+        "sinceDay": 81,
+        "tier": "legendary"
+      },
+      "the_ninefold_ascendant": {
+        "sinceDay": 81,
+        "tier": "legendary"
+      },
+      "the_first_moot": {
+        "sinceDay": 81,
+        "tier": "heroic"
+      },
+      "the_apostate_choir": {
+        "sinceDay": 81,
+        "tier": "heroic"
+      },
+      "the_undefeated": {
+        "sinceDay": 82,
+        "tier": "heroic"
+      },
+      "the_one_called_zeus": {
+        "sinceDay": 82,
+        "tier": "heroic"
+      },
+      "maren_ossitide": {
+        "sinceDay": 88,
+        "tier": "legendary"
+      },
+      "sunwrack_valen": {
+        "sinceDay": 88,
+        "tier": "legendary"
+      },
+      "halvex_coil": {
+        "sinceDay": 170,
+        "tier": "epic"
       },
       "the_weeping_archive": {
         "sinceDay": 170,
         "tier": "epic"
-      },
-      "the_cogitant_ninefold": {
-        "sinceDay": 170,
-        "tier": "heroic"
       },
       "the_last_mercy": {
         "sinceDay": 170,
@@ -10324,35 +10482,15 @@
       },
       "the_last_seraph": {
         "sinceDay": 170,
-        "tier": "epic"
-      },
-      "the_one_who_stayed_embodied": {
-        "sinceDay": 170,
         "tier": "heroic"
       },
       "the_glad_dissolution": {
         "sinceDay": 170,
-        "tier": "heroic"
+        "tier": "epic"
       },
       "the_open_figure": {
         "sinceDay": 170,
-        "tier": "heroic"
-      },
-      "the_farwalker": {
-        "sinceDay": 170,
-        "tier": "epic"
-      },
-      "the_first_moot": {
-        "sinceDay": 170,
-        "tier": "heroic"
-      },
-      "maren_ossitide": {
-        "sinceDay": 171,
-        "tier": "legendary"
-      },
-      "the_last_walker": {
-        "sinceDay": 171,
-        "tier": "heroic"
+        "tier": "notable"
       }
     },
     "dormancyThisPass": {
@@ -10472,10 +10610,1000 @@
             "leftOff": []
           }
         ]
+      },
+      "power_undercount": {
+        "stances": {
+          "power_radiant_plateau": "owing",
+          "warden-coll": "wary",
+          "broker_sain": "wary"
+        },
+        "plan": [
+          {
+            "do": "Watch the new arrivals at the Crossing and learn who carries coin.",
+            "verb": "inform"
+          },
+          {
+            "do": "Lift purses and small goods from the crowds around the Hundred Markets.",
+            "verb": "steal"
+          },
+          {
+            "do": "Move the loot through Dusklow and Lowmarket fences.",
+            "verb": "fence"
+          },
+          {
+            "do": "Bring the new holders under its tenth, or threaten their walls.",
+            "verb": "extort"
+          }
+        ],
+        "step": 0,
+        "aim": "Quietly take a tenth of the new wealth settling near the Crossing, through a storeroom and a blind eye.",
+        "jolts": [],
+        "why": "It feeds on the Hundred Markets and any fresh money, so it works to be the count under every count.",
+        "arc": "arc_the_widening",
+        "wantsFromYouNow": "A storeroom at your post and a blind eye, for a tenth of whatever passes through it.",
+        "season": "late-spring",
+        "thought": {
+          "at": "2026-12-18T18:09:44.451Z",
+          "day": 171,
+          "by": "char-msgpisca"
+        }
+      },
+      "power_council_of_mavens": {
+        "stances": {},
+        "plan": [
+          {
+            "do": "Open the benches to every tradition's voice and hear claims in full.",
+            "verb": "inform"
+          },
+          {
+            "do": "Weigh each crown, hold and debt against the proof brought before the Mavens.",
+            "verb": "protect"
+          },
+          {
+            "do": "Post the recognised claims along the roads so they are believed beyond the Crossing.",
+            "verb": "inform"
+          },
+          {
+            "do": "Watch the houses for voices listening for the Hollow Court and turn them away.",
+            "verb": "patrol"
+          }
+        ],
+        "step": 0,
+        "aim": "Keep the Crossing the place every claim is weighed, so its recognition stays the currency of trust.",
+        "jolts": [],
+        "why": "Its recognition only means something while every tradition still brings claims to its benches, and refusals keep the weighing honest.",
+        "arc": "arc_the_long_petition",
+        "wantsFromYouNow": "A claim you can weigh: proof of what you hold and how you came by it, said openly, and patience while they decide.",
+        "hosting": "a court day",
+        "season": "late-spring",
+        "thought": {
+          "at": "2026-12-18T18:09:46.851Z",
+          "day": 171,
+          "by": "char-msgpisca"
+        },
+        "gatherings": [
+          {
+            "id": "g-power_council_of_mavens-174",
+            "powerId": "power_council_of_mavens",
+            "what": "a court day",
+            "at": "the_crossing",
+            "day": 174,
+            "season": "late-spring",
+            "guests": [
+              {
+                "id": "the_nine_year_master",
+                "name": "The Nine-Year Master",
+                "kind": "legend",
+                "why": "neither who lives in its reach"
+              },
+              {
+                "id": "the_undefeated",
+                "name": "Saehara the Undefeated",
+                "kind": "legend",
+                "why": "hero who lives in its reach"
+              },
+              {
+                "id": "master_quell",
+                "name": "Master Quell",
+                "kind": "person",
+                "why": "a lovely regular at its table"
+              }
+            ],
+            "leftOff": []
+          }
+        ]
+      },
+      "power_table_of_kept_terms": {
+        "stances": {},
+        "plan": [],
+        "step": 0,
+        "aim": null,
+        "jolts": []
       }
     },
-    "powerMindsDay": 171,
-    "powerMindsSeen": 0
+    "powerMindsDay": 172,
+    "powerMindsSeen": 0,
+    "gatesPassDay": 172,
+    "fallenTold": {},
+    "worldArcs": {
+      "_note": "CCODE-1139: where every world arc stands, for everybody. Kept by the daily job (scripts/world_engine.mjs); a game only adds its character's pushes. See engine/worldengine.js.",
+      "schemaVersion": 1,
+      "region": "valley",
+      "lastDay": 171,
+      "turn": 180,
+      "arcs": {
+        "arc_the_poles_pull": {
+          "stage": 1,
+          "since": 73,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_what_wakes_beneath": {
+          "stage": 4,
+          "since": 84,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_manifestation_storm": {
+          "stage": 2,
+          "since": 28,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_block_bleed": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_green_schism": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_the_disagreement": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_the_long_petition": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_the_glare": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_the_long_sleep": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        },
+        "arc_the_widening": {
+          "stage": 1,
+          "since": null,
+          "carry": 0,
+          "off": 0,
+          "pushes": [],
+          "history": []
+        }
+      },
+      "lastTick": "2026-12-18T18:42:39.606Z"
+    },
+    "arcSent": {
+      "arc_what_wakes_beneath": 0,
+      "the_second_manifestation": 0,
+      "arc_manifestation_storm": 0
+    },
+    "offstageFacts": {
+      "name": "Maren Tollaway",
+      "level": 15,
+      "day": 172,
+      "with": [],
+      "nemesis": null,
+      "knows": []
+    },
+    "figureCares": {
+      "halvex_coil": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 4
+        },
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_unbodied_choir_master": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 4
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "sister_alder": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "maren_ossitide": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_hollow_king": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_last_walker": [
+        {
+          "arcId": "arc_green_schism",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "neth_the_stayed": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_last_choirmistress": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "ember_who_banks_the_fire": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_starless": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 3
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_cogitant_ninefold": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_ender_who_forgot": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 3
+        }
+      ],
+      "the_lidded_calm": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_last_seraph": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_clockmother": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_appetite": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_glad_dissolution": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": 1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_open_figure": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "iselde_the_wanderer": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_bridgewright": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "the_pattern_prophet": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "cinder_vael": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 4
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_block_bleed",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "harrow_the_hollowing": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 3
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_hour_hoarder": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_ninefold_ascendant": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 3
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_cornerstone": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_first_moot": [
+        {
+          "arcId": "arc_green_schism",
+          "dir": -1,
+          "weight": 2
+        }
+      ],
+      "prodigal_gearheart": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_lost_chord_seeker": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_unravelled_mind": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_unbound_churn": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_edge_that_holds": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_hundred_hands": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 3
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_green_schism",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_edge_seeker": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_apostate_choir": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_farwalker": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "sunwrack_valen": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 4
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_scouring_hand": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 3
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 1
+        }
+      ],
+      "the_kind_liar": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "first_flame_ateph": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_two_who_are_one": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_archive_that_walks": [
+        {
+          "arcId": "arc_block_bleed",
+          "dir": -1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "the_penitent_maw": [
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "thornmother_sealed": [
+        {
+          "arcId": "arc_green_schism",
+          "dir": 1,
+          "weight": 4
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "person-617fc1f9d32fdabd": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "person-5e7fbd40733ed12e": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1,
+          "weight": 2
+        }
+      ],
+      "the_undefeated": [
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 1
+        },
+        {
+          "arcId": "arc_the_poles_pull",
+          "dir": -1,
+          "weight": 2
+        }
+      ]
+    },
+    "worldPowers": {
+      "power_gralloch_crown": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 23,
+        "grewDay": 170
+      },
+      "power_undercount": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_echo_bridge": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_ender_host": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_radiant_plateau": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_harmonic_heights": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_millbrook_council": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_glass_assembly": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 28,
+        "grewDay": 171
+      },
+      "power_grovehome_moot": {
+        "wins": 0,
+        "losses": 0,
+        "lost": {
+          "0": 40
+        },
+        "shrankDay": 171
+      },
+      "power_the_ceaseless": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 10,
+        "grewDay": 170,
+        "lost": {
+          "0": 22
+        },
+        "shrankDay": 171
+      },
+      "power_scaffold_court": {
+        "wins": 2,
+        "losses": 0
+      },
+      "power_pressureholt_schedule": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_cairnhold_wardens": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_the_scour": {
+        "wins": 0,
+        "losses": 1,
+        "lost": {
+          "0": 28
+        },
+        "shrankDay": 171
+      },
+      "power_grand_lattice": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hollow_court": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_seraphic_orders": {
+        "wins": 2,
+        "losses": 0,
+        "grownHeads": 44,
+        "grewDay": 171
+      },
+      "power_deepwood_moot": {
+        "wins": 0,
+        "losses": 0,
+        "lost": {
+          "0": 8
+        },
+        "shrankDay": 171
+      },
+      "power_switchback_tollmen": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_edge_riders": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_keelmouth_slip": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 9,
+        "grewDay": 171
+      },
+      "power_firstsight_barony": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_blaze_unshadowed": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_flesh_temple": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 18,
+        "grewDay": 171
+      },
+      "power_vacated_custody": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_long_choir": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 12,
+        "grewDay": 170
+      },
+      "power_harvest_hand": {
+        "wins": 2,
+        "losses": 0,
+        "grownHeads": 12,
+        "grewDay": 171
+      },
+      "power_the_scouring": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 16,
+        "grewDay": 170,
+        "lost": {
+          "0": 16
+        },
+        "shrankDay": 171
+      },
+      "power_harborward": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 14,
+        "grewDay": 171
+      },
+      "power_keepers_of_the_slow_hour": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_wayhouse_compact": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_bedrock_assize": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hand_of_the_open_figure": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_the_bloodless_hold": {
+        "wins": 1,
+        "losses": 0,
+        "grownHeads": 16,
+        "grewDay": 171
+      },
+      "power_keepers_of_the_told_ground": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 10,
+        "grewDay": 171
+      },
+      "power_halls_of_wellspring": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_court_of_the_turned_coat": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_council_of_mavens": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_stillhold_calm": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_the_ones_called": {
+        "wins": 0,
+        "losses": 0,
+        "grownHeads": 7,
+        "grewDay": 171
+      },
+      "power_table_of_kept_terms": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_anvilhall": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_long_delve": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_greyspire": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_deepmark": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_undermere": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_evenwood": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_silverbough": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_highmere": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_windspire": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_coral_court": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_saltmarch": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_greywater_kin": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_tidewrought": {
+        "wins": 1,
+        "losses": 0
+      },
+      "power_drowned_crown": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_leviathan_road": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_sunfold": {
+        "wins": 0,
+        "losses": 0
+      },
+      "power_hanging_weather": {
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "offstageDay": 170,
+    "offstageTook": [],
+    "worldDeeds": {},
+    "deedsSeen": [],
+    "lately": {
+      "person:hall-keeper-wellspring-door": [
+        {
+          "text": "Ilsabet Marren Quay: Ilsabet took the larder keys from the old steward for a morning's inventory, a first small hold on the duties of the door.",
+          "worldDay": 172
+        }
+      ]
+    },
+    "settledTold": [],
+    "fallen": {},
+    "fallenReadDay": 172
   },
   "domains": {
     "primary": "figurist",
@@ -11234,10 +12362,6 @@
         "label": "The Thin Door",
         "kind": "mystery",
         "facts": [
-          "[d8] The first keeper's road continues past the rib of old stone down the cold side of the hill, marked by a dressed palm-sized stone set at walking-hand height; it ends for now at a broken shelf above a scree fan, from which three ways lead on.",
-          "[d8] The first keeper's cold-side road ends at a gap in an old wall at the Broken Shelf, deliberately sealed with newer stone, with a knotted cord and the hook-and-pit mark left in its joint to be found by whoever came next.",
-          "[d8] Maren left the first keeper's sealed gap shut and carried the finding back to Motet Tidewell on the high ledge: the keeping was left whole behind a deliberate seal, and the keeper walked out alive.",
-          "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did.",
           "[d11] Speaking through the thin place has a price the Halls know: the earlier door-keeper who voiced a winter's drowned lost her hearing for a loved name and the record of her stops without a word, so a voice put to use and put down is safe and one kept going empties the person.",
           "[d11] Merrin Tallow, the Halls' door-keeper before Ilsabet, described speaking through the thin place as being a doorway with everyone coming through at once and no way to ask them to wait; the worst was the quiet after, when she could not tell which voices had been hers.",
           "[d11] Merrin Tallow, who once voiced the drowned through the thin place, is still living, in her sister's net-loft up the east stair in the fishers' quarter; she avoids anyone who comes asking for a voice.",
@@ -11261,14 +12385,10 @@
         "createdDay": 1,
         "entityId": "the-thin-door",
         "updatedDay": 12,
-        "summary": "The sealed slot on the hillside parts fully to the stone gap's wind, opening onto a smooth stone floor under grey light with a metal taste rising from it. Thirty paces in, the light turns from a blank wall and shadows lie back toward the doorway. The held thing ahead is described by Marrow as slow, made, and not natural, and it will not say whether it is a person; its patience reads as both held and holding, and it does not treat asking what it wants lightly, so it is best kept company and asked again rather than freed or left. Its keepers and the rings disagree on the record: Motet Tidewell names Ysenkar as the one who tied the closed ring and kept the shut count, and says the held thing…",
+        "summary": "The held patience in the opened seam is slow and not cruel, and it is made, though whether it is a person is unknown. It is not asking to be freed or left alone; it wants to be asked what it wants and kept company while it decides, and it cannot yet separate its wanting from its fear. Ysenkar, who wore the smaller door, tied the closed ring and kept the shut count, and Motet says the held thing is why Ysenkar never returned. The shut count is only partly known: the tally-cord agrees with Sol's count through the fourth band, and the last knot hides the rest, so Maren, Motet and Sol agreed to keep it incomplete. The facts conflict on whether the first keeper's name was ever personally known…",
         "summarisedAt": 8,
         "summaryDay": 12,
         "archive": [
-          "[d4] Marrow reads the held thing in the opened seam as slow, not cruel, and made; it will not say whether it is a person.",
-          "[d4] The held patience in the opened seam wants to be asked what it wants and kept company while it decides; it cannot yet part its wanting from its fear.",
-          "[d4] The patience held in the opened seam is not asking to be freed or to be left. Without its fear it wants to be asked again, by someone who stays.",
-          "[d4] The grey light in the opened seam falls through a narrow slot cut on purpose high in the left wall, so that what is held here is not left in the dark. The held patience half-answered about the stranger who never said a feeling aloud: a flicker of recognition, no word on whether they went on.",
           "[d4] The slot that lets grey light into the opened seam is cut to throw its light down and back toward the doorway; the Storm-Glass reads that angle and goes blind toward the dark ahead.",
           "[d4] Maren decided not to cross into the dark past the turn of the light, standing at the sill of the opened seam to ask it, daily, what it wants.",
           "[d4] Motet Tidewell names Ysenkar, who wears the smaller door, as the hand that tied the closed ring, kept the shut count and took it away; Motet says the held thing in the opened seam is why Ysenkar never returned.",
@@ -11312,7 +12432,11 @@
           "[d8] Ysenkar wrote a margin line on the closed-ring leaf, in the pre-hall script with a hook and pit drawn in its corner, and told Motet Tidewell never to open it until she stood where the hook was cut; Motet opened it on the high ledge, where the hook is cut a second time.",
           "[d8] Ysenkar's margin line, read aloud by Motet on the high ledge, says the first keeper set the keeping whole and walked out by the cold side of the hill, leaving it to be counted one short by whoever came after; Marrow confirms no ending lies in the stone.",
           "[d8] Beneath the fresh slide in the cold-side gully lies the buried line of a walked path, found by True Figure, climbing one squared step toward a rib of old stone with a worn pale place at hand height; it is the likely route of the first keeper's walking out.",
-          "[d8] The buried walked path crosses the cold-side gully to a rib of old stone; at its foot lies a dressed resting slab beneath a hand-worn pale place, and the rock breathes the same cold air as the chamber above the salt-works."
+          "[d8] The buried walked path crosses the cold-side gully to a rib of old stone; at its foot lies a dressed resting slab beneath a hand-worn pale place, and the rock breathes the same cold air as the chamber above the salt-works.",
+          "[d8] The first keeper's road continues past the rib of old stone down the cold side of the hill, marked by a dressed palm-sized stone set at walking-hand height; it ends for now at a broken shelf above a scree fan, from which three ways lead on.",
+          "[d8] The first keeper's cold-side road ends at a gap in an old wall at the Broken Shelf, deliberately sealed with newer stone, with a knotted cord and the hook-and-pit mark left in its joint to be found by whoever came next.",
+          "[d8] Maren left the first keeper's sealed gap shut and carried the finding back to Motet Tidewell on the high ledge: the keeping was left whole behind a deliberate seal, and the keeper walked out alive.",
+          "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did."
         ]
       },
       "motet-tidewell-brine-stair": {
@@ -11569,13 +12693,14 @@
         "label": "Hesper Marlowe Dunn",
         "kind": "person",
         "facts": [
-          "[d10] yard-keeper"
+          "[d10] yard-keeper",
+          "[d12] [while away] Hesper spent the day going over the yard's ledgers and tallying stores, with no real step yet toward becoming yard-keeper."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 10,
         "entityId": "wellspring-yard-keeper",
-        "updatedDay": 10
+        "updatedDay": 12
       },
       "hall-keeper-wellspring-door": {
         "id": "hall-keeper-wellspring-door",
@@ -11583,7 +12708,8 @@
         "kind": "person",
         "facts": [
           "[d11] Door-keeper of the Halls of Wellspring",
-          "[d11] Keeps the door and the larder of the Halls of Wellspring and takes a voice as fair payment for provisions."
+          "[d11] Keeps the door and the larder of the Halls of Wellspring and takes a voice as fair payment for provisions.",
+          "[d12] [while away] Ilsabet took the larder keys from the old steward for a morning's inventory, a first small hold on the duties of the door."
         ],
         "links": [
           "wellspring",
@@ -11592,33 +12718,35 @@
         "aliases": [],
         "createdDay": 11,
         "entityId": "hall-keeper-wellspring-door",
-        "updatedDay": 11
+        "updatedDay": 12
       },
       "grieving-woman-halls-arcade": {
         "id": "grieving-woman-halls-arcade",
         "label": "Verity Anselle Rook",
         "kind": "person",
         "facts": [
-          "[d11] a mourner in the Halls of Wellspring"
+          "[d11] a mourner in the Halls of Wellspring",
+          "[d12] [while away] Verity kept to her place in the arcade through the day, still unsure whether anyone there would accept her as a mourner."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 11,
         "entityId": "grieving-woman-halls-arcade",
-        "updatedDay": 11
+        "updatedDay": 12
       },
       "wenna-rook": {
         "id": "wenna-rook",
         "label": "Wenna Rook",
         "kind": "person",
         "facts": [
-          "[d11] net-mender in the far landing net-lofts, Dellan Rook's sister"
+          "[d11] net-mender in the far landing net-lofts, Dellan Rook's sister",
+          "[d12] [while away] A landing inspector turned Wenna away from the far net-lofts, saying the place had no open mending work for a newcomer this season."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 11,
         "entityId": "wenna-rook",
-        "updatedDay": 11
+        "updatedDay": 12
       },
       "dellan-rook": {
         "id": "dellan-rook",
@@ -12376,7 +13504,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 106,
+  "reconcileVersion": 107,
   "purse": {
     "crystal": 0,
     "coin": 8,
@@ -12628,8 +13756,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797596829565,
-  "rev": 1176,
+  "updatedAt": 1797654027255,
+  "rev": 1182,
   "corrections": [
     {
       "kind": "purse",
@@ -25534,7 +26662,7 @@
   ],
   "_pendingLedger": [],
   "hungers": {},
-  "hungersReadDay": 171,
+  "hungersReadDay": 172,
   "plotBoard": {
     "beat": 24,
     "seen": {

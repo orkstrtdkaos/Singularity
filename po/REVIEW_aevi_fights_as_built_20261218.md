@@ -259,3 +259,34 @@ Silas holds two obscure crafts, Afterimage and Soul Stare. Vell holds none. Trie
 **Still open [A]:** (a) under rule 5, whether a reader who is ahead learns anything, or a successful concealment always hides; (b) the pool's size; (c) the margins at which information comes and at which skills shut off; (d) whether a decisive margin still earns a bonus action on its own, now that rule 6 gives one.
 
 **Rule 5 settled (Erik, 22:12).** [E] "No. They basically cancel eachother's information out and just give the small penalty or bonus (depending on who has the greater margin)." So when a read and a concealment both succeed: the reader learns nothing, the concealer shuts nothing off, and all that is left is a small bonus or penalty, by whose margin is greater. Open point (a) in §12 is closed.
+
+## 13 · The pool's size, and the pool on the bench (Erik, 22:16)
+
+[E] "Pick a pool size that makes sense... i want the bounding case to be opposite action fail vs succeed. That has to really shift the odds in favor of the successful side. I dont know that 12 and 12 is enough. All bonus when the sensor succeeds and concealer fails. All penalty when conceal succeeds and read fails. yes decisive action can win a bonus action on its own. For both sides... but perhaps only on a crit. I want doing nothing to be attractive."
+
+**Rulings taken from that:** a crit earns a bonus action on its own, for either side (open point (d) of §12, closed). The bounding case is opposite choices, one succeeding and one failing.
+
+**The size: 20 [A], from measurement.** One action through the real `playTurn`, a foe the character's own size, 1,500 tries each, with the sense step handing over a fixed amount. In the bounding case you carry +pool and they carry −pool:
+
+| Bonus to you and the same penalty to them | Vell wins the exchange | harm she deals : takes | Silas wins the exchange | harm he deals : takes |
+|---|---|---|---|---|
+| nothing | 43 | 4.7 : 10.0 | 18 | 3.6 : 26.7 |
+| 12 and 12 | 66 | 7.6 : 5.7 | 38 | 7.6 : 19.7 |
+| **20 and 20** | **77** | **9.3 : 3.7** | **53** | **10.9 : 14.5** |
+| 30 and 30 | 90 | 11.5 : 1.6 | 70 | 14.8 : 9.1 |
+
+And the same the other way: at 20 against her, Vell wins 14 in 100; at 30, 5.
+
+At 12 an even exchange goes to two in three: a help, short of what he asked. At 30 one roll in the sense step has all but decided the exchange. At 20 an even exchange becomes three in four and the harm ratio turns over, and Silas against a foe who beats him four times in five comes up to even. That is "really shifts the odds" without the sense step being the fight.
+
+**Is doing nothing attractive at 20?** What each choice risks, from the rules:
+
+| You | The worst that can follow | 
+|---|---|
+| Do neither | They succeed alone: 20 one way, no bonus action for them. Costs no energy |
+| Read, and fail against their read | 20 one way, and they earn a bonus action |
+| Read or conceal, and fail against the opposite | 20 and 20, and they earn a bonus action |
+
+So doing neither caps the loss at half the bounding case, never hands over a bonus action, and is free. It is the right choice when your chance at the read is poor or your energy is short, which is what Silas's 33 against 26 and 7 in §9 was already saying. Whether it is attractive enough against a foe who reads every turn is for play to show.
+
+**On the bench:** a switch, "The shared pool", at 20. It replaces what the sense step hands the action step with the pool's result, and the bonus actions with rule 6 and the crit. "Do not look" becomes the third choice and rolls nothing. Not in it: skills shutting off, and information lost when both conceal. One limit stated on the page: the game carries one number between the steps, so "+20 to you, nothing to them" reaches the rolls as +10 and −10, the same gap.

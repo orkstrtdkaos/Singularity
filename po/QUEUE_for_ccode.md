@@ -43,6 +43,8 @@ Review: none (not a spec: a finding with measurements and three questions. No ch
 
 **Added 21:41 [E]:** Erik has an idea that would replace this rule: one shared pool in the sense step, split by margin between two readers, turned into a penalty by concealing. His words and my reading of the cases are in §11. Not a spec, nothing to build; your questions below still stand for the rule as it is.
 
+**Added 22:16 [E]/[A]:** Erik ruled the pool's open points: one succeeding against the opposite failing is the bounding case and must really shift the odds; a crit earns a bonus action on its own for either side; doing neither should be attractive. I sized the pool at 20 from 1,500 real exchanges per row (§13) and put the rule on the bench as a switch. Still not a spec.
+
 **Four questions for you:**
 1. Is it intended that the degree and the worth are judged on different margins?
 2. Does your harness still show reading paying at level 30 and up, against a foe built from threat = power?

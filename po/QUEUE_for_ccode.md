@@ -28,6 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q74 · 🔎 2026-12-18 · A FINDING WITH ERIK'S WORD ON IT: DRIVEN BACK WHEN NOBODY ATTACKED. `po/REVIEW_aevi_fights_as_built_20261218.md` §15
+
+Told Erik: 2026-12-18 23:0x, in chat: that the game drives a side back on margin alone, whatever was declared, and that this is with you.
+Review: none (not a spec: one finding and one question)
+
+**Erik, 22:43 [E]:** "in the case where i warded and they resisted, and had a greater margin, i shouldn't get driven back."
+
+**What the code does [A].** `overwhelmed = !senseStep && (|momentum| >= meterMax || (delta >= crush && roundWinner))`. Momentum moves by the margin gap on every action exchange. Nothing asks whether either side declared a harming verb. So ward against resist can fill the meter and cost the loser health.
+
+**Question:** is there a reason momentum should move when neither side attacked? If not, the smallest change I can see is: no momentum and no pressure from an exchange in which neither declaration is in the fight's harm list. Yours to judge; not asked for until Erik confirms the wider action rules he is now working out (§15).
+
 ### Q73 · 🔎 2026-12-18 · A FINDING, AND ERIK'S WORDS ON IT: WHAT A READ IS WORTH. `po/REVIEW_aevi_fights_as_built_20261218.md` §9
 
 Told Erik: 2026-12-18 22:0x, in chat: the page shows the game's own sum; where the game's rule and his expectation part; that reading every turn loses for Silas against a foe his size.

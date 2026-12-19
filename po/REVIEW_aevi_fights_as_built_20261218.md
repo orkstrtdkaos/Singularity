@@ -311,3 +311,17 @@ Rough worth against a foe who reads and succeeds three times in four: pressing c
 **Feinting [A], as a second step if he wants it:** a press made with a deceiving craft that succeeds makes their successful read learn the wrong thing: it shows them a next move you are not going to make. That gives a real triangle (a read beats a concealment that fails; a concealment beats a press; a feint spoils a read) and uses the foe's own preview against it.
 
 Not on the bench yet.
+
+## 15 · Press on the bench; being driven back when nobody attacked (Erik, 22:43 and 22:45)
+
+[E] 22:43: "in the case where i warded and they resisted, and had a greater margin, i shouldn't get driven back. I like this paper, rock, scissors triangle. a successful press should reduce the bonus of a read (time is cut down) or penalty by 50%? let's try it in the test page."
+
+[E] 22:45: "i want this same kind of thinking to apply to the actions as well... so ask me questions on how we do that - we'll need to take into account the multiple tags and types of action a skill can have."
+
+**Press, as built on the bench** (under the pool switch only):
+- Rolled with a craft you could act with (a strike, break, move or deceive), at that craft's own chance, worked out by the game's code on a copy so nothing else is disturbed. It costs that craft's energy, and the foe has then seen what you do.
+- Always +5 on your action; +10 in place of that if it lands [A's reading; Erik has not said "in place of" or "on top of"]; a crit earns a surprise bonus action.
+- It does not defend: their read or concealment still lands. **If your press landed, theirs is halved** [E].
+- The foe never presses on the bench; the game chooses its sense act and has no such choice.
+
+**Driven back when nobody attacked: a finding for CCode.** In `skill_battle.js` a side is driven back when momentum fills the meter or one exchange is won by a crushing margin. Neither test looks at what was declared. So a ward against a resist moves momentum by the gap in margins like any other exchange and can drive the loser back, costing health. Erik: it should not. The bench cannot switch this off cleanly, since the health, the pressure count and the momentum reset all happen inside the round.

@@ -8,4 +8,4 @@ Aevi, 2026-12-18. For `po/DESIGN_encounters_orchestrator_death_20261218.md`, Par
 - `show.mjs <scene> <seed>`: prints one fight round by round.
 
 Not the game. It uses none of `engine/skill_battle.js`; names, crafts and people are from the saves, and the scenes, numbers and words are mine.
-Known wrong: the numbers are too kind (see the design note, section 1b).
+Known wrong: it is not anchored in the game. It ignores cohesion (`engine/group.js`), the three-step turn, typed wards and intercept, and invents a captain rule the game already has in a better form. See the design note, section 20. A direction to explore, nothing more.

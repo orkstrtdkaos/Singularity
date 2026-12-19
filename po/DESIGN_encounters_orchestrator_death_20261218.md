@@ -272,3 +272,24 @@ Not written yet. Next from me, as a spec for CCode's review: a shadow trial wher
 Also added: the same card twice running is 20 less likely (they have seen it).
 
 **Still too safe.** In 4,000 fights of each scene the careful player goes down 0 times and loses a friend about once in a hundred. On the stair a player who never reads and speaks with Quill's help still wins 73 in 100, because one man has no captain. A lone foe needs something of his own that holds him: what he is paid, who he fears. I have not built that.
+
+## 20 · Correction, and where the prototype stands (Erik, 20:19)
+
+[E] "I'm pretty sure the leader of a band in a legion holds them together... so i don't think you have it right. This artifact would need to be anchored by how the game works, then intentionally try new things out... right now we've lost too much for it to be more valuable than an interesting direction to explore."
+
+**§19.2 is wrong, and so was what I told Erik.** I searched `melee.js` for the word and stopped. The rule is in `engine/group.js`, which I had not opened:
+
+- A group has **cohesion**: how much of what it has it can actually bring. Structure sets the base; attrition thins it gradually; a leader down and a lost capability each cut it sharply.
+- **Command raises it, above 1.0** (CCODE-324, Erik 08-30): each standing officer adds by tier, on the same ladder as attention (mythic 3, legendary 2, epic 1, heroic 0.5, riffraff 0.25) times 0.15.
+- **A fallen commander is worse than never having one** (CCODE-325): cohesion is halved and then capped at 0.8, so killing a losing unit's commander never steadies it.
+- `skill_battle.js` multiplies what the folded group adds by cohesion (CCODE-323), and says "the line is coming apart" below 1.
+- `loadBearing` names the member whose loss costs a group most.
+
+So the captain already holds a band together, and it is already "another reason to target them". What I built beside it (a cap on will, a rally roll) is a second rule doing the same job worse. Q71's question 4 to CCode is withdrawn.
+
+**Where that leaves the prototype [A].** Erik is right. It is a sketch of a direction and nothing more. I wrote the rules from the design and then looked for matches in the game, which is the wrong way round, and it lost cohesion, the three-step turn, typed wards, intercept, the order of battle and everything else already tuned. The numbers in §16b and §19 describe my sketch, not the game.
+
+**Next, in this order:**
+1. Read the fight code whole, not by search: `skill_battle`, `battle_turn`, `sense`, `group`, `intercept`, `orderofbattle`, `melee`, `encounterFrame`, `damagetypes`, `activecrafts`, `foemind`, `gambit`. Write down what a fight does today, step by step, from a real run of Vell and of Silas with the Fellowship.
+2. Rebuild the page on the game's own modules, so that with nothing switched on it plays exactly as the game does.
+3. Add each new idea as one labelled switch (several meters at once; ends named per meter; calling one ally; pairs shown on the card), so each can be judged against the real thing and measured alone.

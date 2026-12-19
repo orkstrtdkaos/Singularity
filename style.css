@@ -2970,3 +2970,4 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .hire-row:first-of-type { border-top: none; }
 .money-due { margin-top: 10px; }
 .due-row { padding: 4px 0; }
+.due-row .link-btn, #trade-line .link-btn { min-height: 24px; padding: 4px; }   /* F457: "let it go" and "change" were 15px tall */

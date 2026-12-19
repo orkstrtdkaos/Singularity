@@ -2398,7 +2398,7 @@
         "knows Maren has laid out the strand road in full, with the tide-hour at each water-edge crossing"
       ],
       "skillsObserved": [
-        "checks a horse's shoe and legs by hand"
+        "Hoof and Leg Reading"
       ],
       "status": "active",
       "sex": "male",
@@ -2567,7 +2567,72 @@
       "workCredit": 1.333,
       "completions": 1,
       "metLevels": 7,
-      "metToward": 1
+      "metToward": 1,
+      "craftsAsked": {
+        "checks a horse's shoe and legs by hand": 172
+      },
+      "ownCrafts": {
+        "own-hoof-and-leg-reading": {
+          "id": "own-hoof-and-leg-reading",
+          "name": "Hoof and Leg Reading",
+          "description": "Runs the hands along a horse's legs and over its shoes to find heat, swelling, cracks, and loose iron before they fail. It reads only the body under the hands, not the animal's temper or what it will do next.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "Diagnosing what lies inside the hoof, or judging a horse that will not be handled.",
+          "narrationHints": "Runs the hands along a horse's legs and over its shoes to find heat, swelling, cracks, and loose iron before they fail. It reads only the body under the hands, not the animal's temper or what it…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "tradition": "threnodist",
+          "tier": 1,
+          "harmRung": "none",
+          "tree": [
+            {
+              "rank": 1,
+              "name": "Sound Check",
+              "grants": "Finds heat, swelling, loose shoes, and tender spots on a horse you can touch and lay hands on.",
+              "cannot": "Sees inside the hoof or the joint, and cannot tell a sound horse from a lame one that hides its pain.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 2,
+              "name": "Strain Sense",
+              "grants": "Feels an old or hidden strain in the legs and back, and tells which leg is carrying wrong after a few steps.",
+              "cannot": "Heals what it finds, and reads nothing beyond the horse's body.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "broaden",
+              "harmRung": "none",
+              "gainAxes": []
+            },
+            {
+              "rank": 3,
+              "name": "Whole Reading",
+              "grants": "Reads the soundness of any beast it can touch, including a harnessed team, from a few touches along the body.",
+              "cannot": "Reads the animal's mind or intent, and cannot fix what it finds.",
+              "functions": [
+                "reveal"
+              ],
+              "gains": "deepen",
+              "harmRung": "none",
+              "gainAxes": []
+            }
+          ],
+          "observedAs": "checks a horse's shoe and legs by hand",
+          "gainedDay": 172
+        }
+      }
     },
     "ysenkar-vael": {
       "id": "ysenkar-vael",
@@ -13963,8 +14028,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654159426,
-  "rev": 1187,
+  "updatedAt": 1797654165795,
+  "rev": 1191,
   "corrections": [
     {
       "kind": "purse",
@@ -20444,24 +20509,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 220,
+    "asked": 221,
     "failed": 1,
-    "ms": 331799,
-    "read": 806350,
-    "wrote": 18029,
+    "ms": 333683,
+    "read": 811930,
+    "wrote": 18091,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 126,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T11:04:00.257Z",
-        "kind": "new",
-        "words": "Leave it out of the book. It was left out on purpose",
-        "thread": "m70",
-        "so": "whether you will write the first keeper's name down or leave it unwritten"
-      },
       {
         "day": 8,
         "at": "2026-12-16T12:53:43.705Z",
@@ -20695,6 +20752,14 @@
         "words": "It is slow and patient, and it is turned toward you the way a face turns toward a voice it half-remembers.",
         "thread": "m34",
         "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 12,
+        "at": "2026-12-19T04:22:40.908Z",
+        "kind": "new",
+        "words": "set the hour beside each crossing, so you can see which of them you meet making and which ebbing",
+        "thread": "m110",
+        "so": "Maren has the shore drawn and the water left blank; the line of the tide-cuts is unfinished"
       }
     ],
     "refused": [
@@ -20759,7 +20824,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 61,
+    "new": 62,
     "error": "the answer had no list in it"
   },
   "braids": [
@@ -22192,7 +22257,7 @@
         "costed": 44,
         "plain": 357487,
         "kept": 1005851,
-        "checked": 44,
+        "checked": 45,
         "read": 2757783,
         "midCosted": 34,
         "money": 1,
@@ -25415,7 +25480,8 @@
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "on": true,
-      "seen": 12
+      "seen": 12,
+      "is": "mood"
     }
   ],
   "_caseNo": 111,
@@ -25613,13 +25679,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 66,
+    "asked": 67,
     "failed": 0,
     "cut": 4,
     "mystery": 48,
     "back": 22,
     "owed": 8,
-    "mood": 15,
+    "mood": 16,
     "same": 16,
     "clues": 31,
     "loose": 4,
@@ -25628,17 +25694,10 @@
     "left": 0,
     "cold": 3,
     "moved": 12,
-    "ms": 1078080,
-    "read": 427151,
-    "wrote": 92531,
+    "ms": 1079841,
+    "read": 435427,
+    "wrote": 92648,
     "log": [
-      {
-        "day": 10,
-        "id": "m93",
-        "ask": "Maren leaves for the Grief House the morning after tomorrow",
-        "is": "same",
-        "to": "m92"
-      },
       {
         "day": 10,
         "id": "m2",
@@ -25851,28 +25910,16 @@
         "is": "mystery",
         "to": null,
         "why": "It is its own small matter of the page: a tide-cut that moves under the pencil, soon forgotten once the water is left blank."
+      },
+      {
+        "day": 12,
+        "id": "m111",
+        "ask": "the long middle of the road to the Grief House is drawn only as a line, with no one who has walked it",
+        "is": "mood"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-18T08:25:08.393Z",
-        "day": 12,
-        "wrote": 31,
-        "ms": 1074,
-        "asked": 1,
-        "chars": 49,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "same",
-            "chars": 31
-          }
-        ]
-      },
       {
         "at": "2026-12-18T10:21:39.454Z",
         "day": 12,
@@ -25979,6 +26026,25 @@
             "clues": 3
           }
         ]
+      },
+      {
+        "at": "2026-12-19T04:22:41.372Z",
+        "day": 12,
+        "wrote": 117,
+        "ms": 1761,
+        "asked": 1,
+        "chars": 251,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 203,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
@@ -26042,12 +26108,12 @@
     },
     "n": 201,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 203,
-    "asked": 197,
+    "beats": 204,
+    "asked": 198,
     "failed": 0,
-    "ms": 313084,
-    "read": 296952,
-    "wrote": 23835,
+    "ms": 315017,
+    "read": 298888,
+    "wrote": 23939,
     "up": 42,
     "down": 34,
     "held": 34,

@@ -343,6 +343,22 @@
    ]
   },
   {
+   "stage": "telling",
+   "name": "Those who loved them",
+   "kind": "model",
+   "task": "rescue-mind",
+   "model": "Haiku 5.5",
+   "cap": 300,
+   "waits": "no",
+   "when": "Once for each of the closest four who would come, and up to two enemies made in play, at the moment a character goes into the dark",
+   "takes": "Who this one person is, what was between them, what happened, who else is deciding, and how good the chances are, in words.",
+   "gives": "What they do (go, fetch somebody who knows the way, sing, stay by the body, or not come), why, a line of their own, and what they would do if the first try fails. A foe: close the way, gather for it, or leave it.",
+   "where": "engine/comers.js, app.js askTheComers",
+   "status": "built",
+   "note": "What comes of it is worked out by rules, at the numbers the page shows.",
+   "covers": []
+  },
+  {
    "stage": "people",
    "name": "What they do for a living",
    "kind": "model",

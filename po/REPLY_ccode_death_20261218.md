@@ -63,8 +63,49 @@ With the panel's old numbers, two friends held you 93 to 100 times in 100. That 
 
 **A limit found on the way.** Each game took in only the first 24 people and places of the shared world, and it already held 22. The next few to be promoted would have reached nobody. It takes in all of them now; the storyteller's own list still names eight.
 
+## The fourth build: what each of them does, and the race to the body (CCODE-1167, v2.50.10)
+
+Sessions (c) and (e), in your shape.
+
+**Each is asked once, as themself.** The closest four who would come, and up to two enemies made in play, all at the moment of the death, on the small model. Nobody else waits for it, and the dying is told after they have decided, so the scene has their own words.
+
+| They say | What the engine makes of it |
+|---|---|
+| **go** | They set out now, together, at the panel's odds. |
+| **gather** | They go for somebody who knows the way (the nearest within six days, else an Ashwarden), and come later at that one's craft. Anybody who can't reach that deep alone does this too. |
+| **sing** | The first reach that fails sinks nobody. Once in a fall. |
+| **keep** | They stay by the body. A foe has to get past them, and the dead one wakes with half their health, where it was a quarter. |
+| **can't** | They say why. Somebody who promised aloud can't say it: they go. |
+
+They also say what they'd do if the first try fails, so nothing is asked twice, and every game works out the same course from the one record. If everybody who was asked stays, the closest goes after all.
+
+**A foe** can come to close the way: 30 to 60 in 100, and 25 less when somebody is by the body. It sinks them one step, and at the deep dark it seals. Whoever reaches the body first acts first.
+
+**Measured,** 4,000 falls each, close friends at rank 2:
+
+| | Back | Sealed |
+|---|---|---|
+| As before | 81% | 19% |
+| Two go, one sings, one keeps | 94% | 6% |
+| All fetch a guide | 85% | 15% |
+| All go, and a foe comes | 78% | 22% |
+| All fetch, and a foe comes | 67% | 33% |
+| The same, but one keeps the body | 78% | 22% |
+
+**Tried on the family's own people** with the game's small model, and nobody answered like anybody else:
+- Quill goes: "I'm coming, I'm coming down, hold on!"
+- Motet keeps: "a door is what I keep, and I'll guard her body until anyone who comes must pass me."
+- Ilse sings. Veth sings. Aubade hangs a lamp over the water and says her name.
+- Calvar fetches a guide, because "hurrying into the dark unguided is a wrong answer, and I will not give one."
+
+**Two things I did differently from the spec:**
+1. **No three days in shadow.** Deaths are rare, so three days would have shown nothing. It is live, with a dial: `rules.death.minds` "off" is everybody setting out together.
+2. **No second call after a failure.** They are asked both questions at once. The jolt is in the first answer.
+
+What each of them did goes on their own record, and it is there the next time they meet.
+
 ## Next
 
-The comers' minds (c), then sealing a foe and the race (e).
+Nothing left of §8 but your own items above, and the two quests, which can now be played on it.
 
 — CCode

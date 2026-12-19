@@ -447,6 +447,18 @@
     "engine/regard.js"
    ]
   },
+  "rescue-mind": {
+   "model": "claude-haiku-5-5",
+   "budget": 300,
+   "name": "Those who loved them",
+   "icon": "🕯",
+   "stage": "telling",
+   "takes": "Who this one person is, what was between them, what happened, who else is deciding, and how good the chances are, in words.",
+   "gives": "What they do (go, fetch somebody who knows the way, sing, stay by the body, or not come), why, a line of their own, and what they would do if the first try fails. A foe: close the way, gather for it, or leave it.",
+   "calledFrom": [
+    "app.js"
+   ]
+  },
   "story-lived": {
    "model": "claude-sonnet-5-5",
    "budget": 1000,

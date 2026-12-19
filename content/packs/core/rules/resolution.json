@@ -1584,10 +1584,18 @@
    "mends": 60, "hands": 25, "perRank": 5, "perBondRung": 5, "pledged": 5, "draught": 95, "thins": 15, "floor": 5, "ceiling": 80,
    "_threshold": "⛔ The chance somebody beside you holds you at the threshold, with what they have: a craft that mends, or only their hands and your name (Erik, 12-16: \"you have to have the right equipment or a skill though... so it's not gauranteed\"); more for their rank, for what you are to them, and for a promise said aloud. A draught from your own pack that heals enough for the wound is all but sure. Each try after the first is `thins` harder. Measured on four characters as they stand: Splarf is held about 5 times in 10, Vell 6, Maren 8, and Silas, with three beside him who mend, nearly always."
   },
+  "minds": "live",
+  "_minds": "⛔ CCODE-1167 (one list §8 (c), (e); Erik 12-17: \"they have minds now\"). live: the closest four who would come are each asked once, at the death, what they do: go, fetch somebody who knows the way, sing and hold the name, stay by the body, or not come; and up to two enemies made in play, whether they come to close the way. off: everybody sets out together. A bad session is reverted with this.",
+  "holds": 1,
+  "_holds": "How many failed reaches a held name forgives, in one fall: each would have sunk them a step.",
+  "foe": { "base": 30, "perRank": 10, "gathered": 15, "kept": 25, "floor": 5, "ceiling": 60, "least": 8, "perDay": 2, "most": 36, "gathers": 8 },
+  "_foe": "A foe at the body: the chance in 100 of closing the way by one step, more for their rank and for people behind them, less by `kept` when somebody stays by the body; and the real hours before they get there: `least`, `perDay` of road, up to `most`, and `gathers` more when they bring people.",
   "away": {
    "near": { "least": 3, "perDay": 1, "most": 12 },
    "deep": { "least": 24, "perDay": 6, "most": 96 },
    "_away": "REAL HOURS before the ones who come reach you: `least`, and `perDay` more for each day of road between you, up to `most` (Erik, 12-18: \"hours at level 2 days after that\").",
+   "fetch": { "near": 6, "deep": 24, "rank": 3 },
+   "_fetch": "Going for somebody who knows the way first: the real hours it adds, and how good an Ashwarden is when nobody nearer is known.",
    "ashwarden": { "rank": 3, "hours": 72 },
    "_ashwarden": "Nobody who would come, or nobody who can reach that deep: an Ashwarden walks for the ones nobody comes for, at a stranger's odds, after this many hours. 0 hours: nobody comes."
   },

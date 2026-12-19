@@ -274,9 +274,9 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 |---|---|---|
 | (a) | The bond fix, the fallen record, the GM told, the news | The driver lists Huginn at bond 10. A killed test character writes `theFallen` with comers. Both GM prompts carry their block. **✅ CCODE-1128, v2.47.4 · ⬜ not yet seen live** (the driver's raven is Marrow; the record is `world/fallen/valley.json`) |
 | (b) | Rescue missions without minds: pledged go, others sing; travel, attempt, retry, settled once | Over 2,000 seeded runs the share brought back matches the panel's projection within 2 points. No seal before day 120 without a failed deep-dark reach or a refusal. |
-| (c) | The minds: go, gather, sing, keep, can't; allies; jolts. Shadow for three days, then live | A logged death shows a *gather* that raised the party's odds above the leader's alone. |
+| (c) | The minds: go, gather, sing, keep, can't; allies; jolts. Shadow for three days, then live | A logged death shows a *gather* that raised the party's odds above the leader's alone. **✅ CCODE-1167, v2.50.10 · ⬜ not yet seen live** (live from the start; the dial is `rules.death.minds`) |
 | (d) | The dead player's screen: who's coming, Answer, Witness, Refuse | A refusal seals and stands every mission down. An attempt is told once as a scene. |
-| (e) | Sealing a foe, and the race | A rescue and a seal heading for one body: the first to arrive acts first. |
+| (e) | Sealing a foe, and the race | A rescue and a seal heading for one body: the first to arrive acts first. **✅ CCODE-1167, v2.50.10 · ⬜ not yet seen live** |
 | (f) | Other players join: `retrieve` can target `theFallen` | A second player at the body rolls at the odds the panel shows for them. |
 
 **⛔ The simulator test covers what keeps a death reachable longer** (Erik, 06:48: *"a person has somebody… watch over your body and mourn or sing for you… that prolongs how long you can be saved"*). The driver `po/drive_player_death.mjs` and the sim's party test run these cases on every session from (b):

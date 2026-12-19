@@ -26,7 +26,7 @@ export function lifeOf(character, { most = 5 } = {}) {
   return { from: smartClamp(said(bio.hometown), 80) || null, drive: smartClamp(said(bio.motivation) || said(character?.personalArc?.premise) || said(character?.whyHere), 220) || null, close, deeds, kept };
 }
 
-/** THE ASK. `f`: `{ place, placeLook, cause, killer, tries, depth, about: { id: "who they are and how they look" }, coming: [names], stranger, last (the telling just read), people, ratingLine }`. Pure → `{ system, user }`. */
+/** THE ASK. `f`: `{ place, placeLook, cause, killer, tries, depth, about: { id: "who they are and how they look" }, coming: [names], did: [{ name, does, says, beside }], stranger, last (the telling just read), people, ratingLine }`. Pure → `{ system, user }`. */
 export function deathSceneAsk(character, f = {}) {
   const me = character?.name || "the character", life = lifeOf(character);
   const system = `You are the storyteller of SINGULARITY. A character somebody has played for a long time has just died, and you tell the dying. It is one scene, and it should be the best thing you write for them: rich, exact, unhurried, and true to who they were.
@@ -55,6 +55,7 @@ After the scene, on a line of its own, write PICTURE: and then one sentence sayi
     tries.length ? `THE HANDS THAT TRIED, IN ORDER:\n${tries.join("\n")}` : "NOBODY WAS BESIDE THEM. They are alone for this.",
     `WHO THEY WERE (use one or two, lightly):\n${[life.from && `- From ${life.from}.`, life.drive && `- What drove them: ${life.drive}`, life.close.length && `- Who mattered most: ${list(life.close)}.`, life.deeds.length && `- What they did: ${life.deeds.join("; ")}.`, life.kept.length && `- What they carried: ${list(life.kept)}.`].filter(Boolean).join("\n") || "- Little is written of them. Keep to the body and the place."}`,
     `WHERE THEY GO: ${DARK[f.depth >= 2 ? 2 : 1]}${f.lostBody ? " Their body was carried off, and nobody knows where it lies." : ""}`,
+    arr(f.did).length ? `WHAT EACH OF THEM DID, the moment it happened (settled; use what is theirs, and their own words where they are given):\n${arr(f.did).map(d => `- ${said(d.does)}${d.says ? ` "${smartClamp(said(d.says), 200)}"` : ""}${d.beside ? " (beside the body)" : " (elsewhere: never at the body, unless it says they stayed by it)"}`).join("\n")}` : "",
     arr(f.coming).length ? `WHO HAS SET OUT AFTER THEM: ${list(f.coming)}. ${tries.length ? "Only the hands named above were beside them at the end" : "None of them was there at the end"}; the others are elsewhere, have heard, and are on their way. Never put them at the body.` : f.stranger ? "WHO HAS SET OUT AFTER THEM: nobody who loved them. Somewhere an Ashwarden, a stranger, has heard, and has put on a coat." : "NOBODY HAS SET OUT."].filter(Boolean).join("\n\n");
   return { system, user };
 }

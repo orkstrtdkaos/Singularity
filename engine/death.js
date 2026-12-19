@@ -1,6 +1,7 @@
 // engine/death.js — SNG-209: death is a STATE, not a terminus.
 
 import { smartClamp } from "./namematch.js";   // SNG-653: the GM's own words about a pledge, clamped at a word boundary
+import { whatTheyDid } from "./comers.js";   // CCODE-1167
 import { raisingPenalty, priorRaisingsOf } from "./undeath.js";   // §48.7: each return costs more than the last, and eventually it cannot be paid
 //
 // A dead entity is not removed from the world — it is IN THE DEATH STATE at a DEPTH, still on the board,
@@ -680,7 +681,8 @@ export function mergeFallen(mine = {}, theirs = {}) {
     const best = rd !== td ? (rd > td ? r : t) : (r?.outcome && !t?.outcome) ? r : (t?.outcome && !r?.outcome) ? t : (String(t?.at || "") <= String(r?.at || "") ? t : r), other = best === r ? t : r;
     // CCODE-1155: one fall seen by two games keeps every reach anybody made for them, and a refusal either has heard of
     const same = rd === td && best?.fellAt && best.fellAt === other?.fellAt, tries = same ? [...(best.tries || []), ...(other.tries || []).filter(x => !(best.tries || []).some(y => y.at === x.at && y.by === x.by))].sort((a, b) => a.at - b.at) : null;
-    out[k] = !same ? best : { ...best, tries, ...(best.refusedAt || other.refusedAt ? { refusedAt: Math.min(best.refusedAt || Infinity, other.refusedAt || Infinity) } : {}) };
+    const asked = same ? [best, other].find(x => x.asked) || null : null;   // CCODE-1167: what they decided is written once, a moment after the fall, and never lost to the copy that was sent first
+    out[k] = !same ? best : { ...best, ...(asked ? { comers: asked.comers, foes: asked.foes, guide: asked.guide || best.guide || null, asked: asked.asked } : {}), tries, ...(best.refusedAt || other.refusedAt ? { refusedAt: Math.min(best.refusedAt || Infinity, other.refusedAt || Infinity) } : {}) };
   }
   return out;
 }
@@ -722,8 +724,9 @@ export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, ru
   const open = Object.values(fallen || {}).filter(f => f && f.key !== selfKey && !f.outcome && !over(f) && !fallenSealed(f, currentDay, rules))
     .sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0)).slice(0, 3);
   if (!open.length) return null;
+  const did = (f) => whatTheyDid(f).map(x => x.line).join(" ");   // CCODE-1167
   return [...open.map(f => { const d = deathDepth(fallenAsDead(f), currentDay, rules), who = (f.comers || []).filter(c => c.canAtAll).slice(0, 3).map(c => c.name);
-    return `- ${f.name} (npcId "pc-${f.id}") fell${f.where?.name ? ` at ${f.where.name}` : ""} on day ${f.day ?? "?"}${f.cause ? ` (${f.cause})` : ""}; in ${DEATH_DEPTH_NAMES[d]}${f.body === "lost" ? ", the body lost" : ""}.${who.length ? ` Those who would come: ${who.join(", ")}.` : ""}${(f.foes || []).length ? ` Their foes: ${f.foes.slice(0, 2).map(x => x.name).join(", ")}.` : ""}`; }),
+    return `- ${f.name} (npcId "pc-${f.id}") fell${f.where?.name ? ` at ${f.where.name}` : ""} on day ${f.day ?? "?"}${f.cause ? ` (${f.cause})` : ""}; in ${DEATH_DEPTH_NAMES[d]}${f.body === "lost" ? ", the body lost" : ""}.${did(f) ? ` What they did: ${did(f)}` : who.length ? ` Those who would come: ${who.join(", ")}.` : ""}${(f.foes || []).length ? ` Their foes: ${f.foes.slice(0, 2).map(x => x.name).join(", ")}.` : ""}`; }),
     "Another player's character, in this same world. Bring it in only where the story goes there; a rescue is the engine's, never yours. If this character goes to the body and reaches for them, emit deathOps retrieve with that npcId: it takes one of the crafts that walk into the dark, in their own hands or those of somebody with them, and the engine rolls it."].join("\n");
 }
 /** The news of a fall, once per game, for anyone but this character's own: "Ilse fell at the Gap. Three would come for her." Pure. */

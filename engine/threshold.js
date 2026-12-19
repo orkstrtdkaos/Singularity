@@ -92,25 +92,87 @@ export function hoursToReach(depth, days = 0, rules = {}) {
 /** THE PARTY THAT GOES: up to three of those who would come, pledged first and then the closest, whose best craft and closest tie together reach that deep. Nobody is left out for falling short
  *  alone: they gather. → `{ ids, names, rank, bond, pledged, days, pct, stranger? }`, or the Ashwarden who walks for the ones nobody comes for, or null. Pure. */
 export function partyFor(fall, depth, rules = {}) {
-  const would = arr(fall?.comers).filter(c => c.pledged || c.would).sort((a, b) => (b.pledged ? 1 : 0) - (a.pledged ? 1 : 0) || num(b.bond) - num(a.bond) || num(b.rank) - num(a.rank));
-  const probe = { status: "dead", deathState: { diedDay: 0, bodyStatus: "intact", depthOverride: depth } };
-  const of = (people) => {
-    const rank = Math.max(...people.map(p => num(p.rank, 1))), bond = Math.max(...people.map(p => num(p.bond))), pledged = people.some(p => p.pledged);
-    const o = retrievalOdds(probe, { rank, bond, pledged, rules, currentDay: 0 });
-    return o.pct ? { ids: people.map(p => p.id), names: people.map(p => p.name), rank, bond, pledged, days: Math.max(...people.map(p => num(p.days))), pct: o.pct } : null;
-  };
-  if (would.length) {
-    const first = would.slice(0, 3), able = would.reduce((a, b) => (num(b.rank, 1) > num(a.rank, 1) ? b : a)), team = first.includes(able) ? first : [...first.slice(0, 2), able];
-    const p = of(team); if (p) return p;
+  const would = whoWould(fall); if (would.length) { const p = goersOf(would, depth, rules); if (p) return p; }
+  return strangerFor(depth, rules);
+}
+const PROBE = (depth) => ({ status: "dead", deathState: { diedDay: 0, bodyStatus: "intact", depthOverride: depth } });
+/** Those who would come, pledged first and then the closest. */
+const whoWould = (fall) => arr(fall?.comers).filter(c => c.pledged || c.would).sort((a, b) => (b.pledged ? 1 : 0) - (a.pledged ? 1 : 0) || num(b.bond) - num(a.bond) || num(b.rank) - num(a.rank));
+/** Several, reaching together: the best craft and the closest tie among them. `guide`: somebody they fetched, who knows the way. Null when even together they can't reach that deep. */
+function teamOf(people, depth, rules = {}, guide = null) {
+  const rank = Math.max(...people.map(p => num(p.rank, 1)), num(guide?.rank, 1)), bond = Math.max(...people.map(p => num(p.bond))), pledged = people.some(p => p.pledged);
+  const o = retrievalOdds(PROBE(depth), { rank, bond, pledged, rules, currentDay: 0 });
+  return o.pct ? { ids: people.map(p => p.id), names: people.map(p => p.name), rank, bond, pledged, days: Math.max(...people.map(p => num(p.days))), pct: o.pct } : null;
+}
+function goersOf(would, depth, rules) {
+  const first = would.slice(0, 3), able = would.reduce((a, b) => (num(b.rank, 1) > num(a.rank, 1) ? b : a)); return teamOf(first.includes(able) ? first : [...first.slice(0, 2), able], depth, rules);
+}
+/** The Ashwarden who walks for the ones nobody comes for. */
+function strangerFor(depth, rules) {
+  const w = { rank: 3, hours: 72, ...(rules?.death?.away?.ashwarden || {}) }; if (!(num(w.hours) > 0)) return null;
+  const rank = Math.max(num(w.rank, 3), depth + 1), o = retrievalOdds(PROBE(depth), { rank, bond: 0, rules, currentDay: 0 });
+  return o.pct ? { ids: [], names: ["an Ashwarden"], rank, bond: 0, pledged: false, days: 0, hours: num(w.hours), pct: o.pct, stranger: true } : null;
+}
+/* ⛔ CCODE-1167 (one list §8 (c) and (e); Erik, 12-17: "they have minds now") — WHERE EACH OF THEM HAS SAID WHAT THEY DO (`comers.js`), the course is made of it: those who go, now; those who went for somebody who knows the
+ * way, later and with a better chance; a name held, so that a first failure doesn't sink you; the body kept; and a foe at the body, who closes the way behind you by one step. A fall with no minds on it runs as it did. */
+const FETCH = { near: 6, deep: 24, rank: 3 }, FOE = { base: 30, perRank: 10, gathered: 15, kept: 25, floor: 5, ceiling: 60, least: 8, perDay: 2, most: 36, gathers: 8 };
+const mindful = (fall) => arr(fall?.comers).some(c => c.mind);
+/** What somebody does at this point of it: at the death, and once those who went have failed. */
+const doing = (c, stage) => (!c.mind ? "go" : stage ? c.mind.then || "go" : c.mind.does);
+const guideOf = (fall, rules) => fall?.guide || { id: null, name: "an Ashwarden", rank: num(rules?.death?.away?.fetch?.rank, FETCH.rank), days: 1 };
+/** Who is on the way, the first to arrive first. Pure. */
+function setOut(fall, depth, stage, t, rules) {
+  const would = whoWould(fall), go = would.filter(c => doing(c, stage) === "go"), fetch = would.filter(c => doing(c, stage) === "gather"), out = [], deep = depth >= 2 ? "deep" : "near", span = SPANS[deep];
+  const first = go.length ? goersOf(go, depth, rules) : null; if (first) out.push({ ...first, people: go.filter(c => first.ids.includes(c.id)), sets: t, arrives: t + hoursToReach(depth, first.days, rules) * HOUR });
+  const late = (first ? fetch : [...fetch, ...go]).slice(0, 3);   // somebody who can't reach that deep alone goes for help too
+  if (late.length) { const guide = guideOf(fall, rules), p = teamOf(late, depth, rules, guide), f = { ...FETCH, ...(rules?.death?.away?.fetch || {}) };
+    if (p) out.push({ ...p, names: [...p.names, guide.name], ids: [...p.ids, guide.id || null], guide: guide.name, people: late, with: guide, sets: t, arrives: t + (hoursToReach(depth, p.days, rules) + num(deep === "deep" ? f.deep : f.near) + num(guide.days) * num(rules?.death?.away?.[deep]?.perDay, span.perDay)) * HOUR }); }
+  if (!out.length) { const s = strangerFor(depth, rules); if (s) out.push({ ...s, sets: t, arrives: t + s.hours * HOUR }); }
+  return out.sort((a, b) => a.arrives - b.arrives);
+}
+/** Whoever is on the way while it gets worse: they go on down, at that depth's odds, and it takes them at least half a deep day more. Null when they can't. */
+function goingOn(p, depth, t, rules) {
+  if (p.stranger) { const s = strangerFor(depth, rules); return s ? { ...p, pct: s.pct, rank: s.rank } : null; }
+  const q = teamOf(p.people, depth, rules, p.with || null); return q ? { ...p, pct: q.pct, arrives: Math.max(p.arrives, depth >= 2 ? t + 12 * HOUR : p.arrives) } : null;
+}
+/** The foes who come for the body, each once, the first first: `[{ id, name, gathered, rank, arrives }]`. Nobody can close the way behind somebody whose body is lost. Pure. */
+export function foesComing(fall, rules = {}) {
+  if (!mindful(fall) || (fall.body && fall.body !== "intact")) return []; const c = { ...FOE, ...(rules?.death?.foe || {}) }, t = num(fall.fellAt);
+  return arr(fall.foes).filter(f => ["seal", "gather"].includes(f.mind?.does)).map(f => { const gathered = f.mind.does === "gather"; return { id: f.id, name: f.name, gathered, rank: num(f.rank, 1), arrives: t + (Math.min(num(c.most), num(c.least) + num(f.days) * num(c.perDay)) + (gathered ? num(c.gathers) : 0)) * HOUR }; }).sort((a, b) => a.arrives - b.arrives);
+}
+/** …and the chance one of them has, with or without somebody by the body. Pure. */
+export function foeChance(foe, { kept = false, rules = {} } = {}) { const c = { ...FOE, ...(rules?.death?.foe || {}) }; return Math.max(num(c.floor), Math.min(num(c.ceiling), num(c.base) + (Math.min(3, num(foe.rank, 1)) - 1) * num(c.perRank) + (foe.gathered ? num(c.gathered) : 0) - (kept ? num(c.kept) : 0))); }
+function courseOfMinds(fall, { rules, now }) {
+  let depth = Math.max(1, Math.min(2, num(fall.under, 1))), t = num(fall.fellAt, 0), stage = 0, holds = num(rules?.death?.holds, 1); const legs = [], outside = arr(fall.tries).map(x => ({ ...x, at: num(x.at) })).sort((a, b) => a.at - b.at), seed = `${fall.key || ""}@${t}`, refused = fall.refusedAt ? num(fall.refusedAt) : Infinity;
+  const who = (does) => whoWould(fall).filter(c => doing(c, stage) === does).map(c => c.name), foes = foesComing(fall, rules); let coming = setOut(fall, depth, 0, t, rules); const ever = new Set();   // whoever stayed by the body, at any time of it
+  const worse = (at) => { const holder = holds > 0 ? who("sing")[0] : null; t = at; if (holder) { holds--; return holder; } depth += 1; coming = coming.map(p => goingOn(p, depth, t, rules)).filter(Boolean).sort((a, b) => a.arrives - b.arrives); return null; };
+  for (let n = 0; n < 16; n++) {
+    for (const k of who("keep")) ever.add(k); if (depth < 3 && !coming.length && stage < 6) { stage++; coming = setOut(fall, depth, stage, t, rules); }
+    const kept = who("keep"); for (const k of kept) ever.add(k); const end = { kept: [...ever], beside: kept };
+    if (depth >= 3) return { state: "sealed", depth: 3, at: t, legs, ...end };
+    if (!coming.length) { return refused <= now ? { state: "refused", depth: 3, at: refused, legs, ...end } : { state: "alone", depth, legs, ...end }; }
+    const party = coming[0], foe = foes[0] || null, other = outside.find(x => !x.seen && x.at >= t), first = Math.min(party.arrives, foe ? foe.arrives : Infinity, other ? other.at : Infinity);
+    if (refused <= Math.min(first, now)) return { state: "refused", depth: 3, at: refused, legs, ...end };
+    if (now < first) return { state: "coming", depth, next: { depth, names: party.names, ids: party.ids, pct: party.pct, sets: party.sets, arrives: party.arrives, ...(party.guide ? { guide: party.guide } : {}), ...(party.stranger ? { stranger: true } : {}) }, after: coming.slice(1).map(p => ({ names: p.names, pct: p.pct, arrives: p.arrives, guide: p.guide })), foes: foes.map(f => ({ name: f.name, gathered: f.gathered, arrives: f.arrives, pct: foeChance(f, { kept: !!kept.length, rules }) })), singing: holds > 0 ? who("sing") : [], legs, ...end };
+    if (other && other.at === first) {   // another player's own reach for them
+      other.seen = true; const by = [{ id: other.person || other.by || null, name: other.name || "somebody" }, ...(other.with ? [{ id: null, name: other.with }] : [])], leg = { depth, names: by.map(w => w.name), ids: by.map(w => w.id), pct: other.pct, sets: t, arrives: other.at, rolled: other.rolled, made: !!other.made, quest: true }; legs.push(leg);
+      if (other.made) return { state: "back", depth, at: other.at, by, how: "quest", legs, ...end }; const holder = worse(other.at); if (holder) leg.held = holder; continue;
+    }
+    if (foe && foe.arrives === first) {   // ⛔ THE RACE: the first to the body acts first
+      foes.shift(); const pct = foeChance(foe, { kept: !!kept.length, rules }), rolled = seededRoll(`${seed}|foe|${foe.id}`), made = rolled <= pct; legs.push({ depth, names: [foe.name], ids: [foe.id], pct, sets: num(fall.fellAt), arrives: foe.arrives, rolled, made, foe: true, ...(kept.length ? { kept } : {}) });
+      if (made) { t = foe.arrives; depth += 1; coming = coming.map(p => goingOn(p, depth, t, rules)).filter(Boolean).sort((a, b) => a.arrives - b.arrives); } continue;
+    }
+    coming = coming.slice(1); const leg = { depth, names: party.names, ids: party.ids, pct: party.pct, sets: party.sets, arrives: party.arrives, ...(party.guide ? { guide: party.guide } : {}), ...(party.stranger ? { stranger: true } : {}) };
+    leg.rolled = seededRoll(`${seed}|${n}`); leg.made = leg.rolled <= party.pct; legs.push(leg);
+    if (leg.made) return { state: "back", depth, at: party.arrives, by: party.names.map((name, i) => ({ id: party.ids[i] || null, name })), how: party.stranger ? "stranger" : "came", legs, ...end };
+    const holder = worse(party.arrives); if (holder) leg.held = holder;
   }
-  const w = { rank: 3, hours: 72, ...(rules?.death?.away?.ashwarden || {}) };
-  if (!(num(w.hours) > 0)) return null;
-  const o = retrievalOdds(probe, { rank: Math.max(num(w.rank, 3), depth + 1), bond: 0, rules, currentDay: 0 });
-  return o.pct ? { ids: [], names: ["an Ashwarden"], rank: Math.max(num(w.rank, 3), depth + 1), bond: 0, pledged: false, days: 0, hours: num(w.hours), pct: o.pct, stranger: true } : null;
+  return { state: "sealed", depth: 3, at: t, legs, kept: [...ever], beside: [] };
 }
 /** ⛔ THE COURSE OF A FALL, AS IT STANDS AT `now`: the same in every game, from the fall's own record. `tries` on the record are other people's own reaches for them (a quest, another player), each
  *  at its time. → `{ state: "coming" | "back" | "sealed" | "refused" | "alone", depth, at?, by?, how?, next?, legs: [{ depth, names, pct, sets, arrives, rolled, made, quest? }] }`. Pure. */
 export function courseOf(fall, { rules = {}, now = 0 } = {}) {
+  if (mindful(fall)) return courseOfMinds(fall, { rules, now });   // CCODE-1167
   let depth = Math.max(1, Math.min(2, num(fall?.under, 1))), t = num(fall?.fellAt, 0); const legs = [], outside = arr(fall?.tries).map(x => ({ ...x, at: num(x.at) })).sort((a, b) => a.at - b.at), seed = `${fall?.key || ""}@${t}`;
   const refused = fall?.refusedAt ? num(fall.refusedAt) : Infinity;
   for (let n = 0; n < 8; n++) {
@@ -156,7 +218,8 @@ export function comeBack(character, course, { day = null, rules = {}, key = "" }
   if (!r.ok) return { ok: false, why: r.why };
   character.returnedFromDeath = { ...character.returnedFromDeath, from: DEATH_DEPTH_NAMES[course.depth], by: course.by.map(b => b.name), how: course.how, after: Math.round((course.at - num(ds.fellAt)) / HOUR), heldTo: ds.heldTo || null };
   if (marks.length) character.deathMarks = [...held, ...marks];
-  character.health = Math.max(1, Math.round(num(character.maxHealth, 10) * 0.25)); character.energy = Math.max(1, Math.round(num(character.maxEnergy, 10) * 0.25));
+  const well = arr(course.kept).length ? 0.5 : 0.25;   // CCODE-1167: a body that was kept and washed wakes the stronger for it
+  character.health = Math.max(1, Math.round(num(character.maxHealth, 10) * well)); character.energy = Math.max(1, Math.round(num(character.maxEnergy, 10) * well));
   const points = quest ? num(rules?.death?.questReturn?.skillPoints, 0) : 0; if (points) character.skillPoints = num(character.skillPoints) + points;
   owe(character, course.by, { day, how: quest ? `went looking for you, and brought you back from ${DEATH_DEPTH_NAMES[course.depth]}` : `came for you in ${DEATH_DEPTH_NAMES[course.depth]}` });
   return { ok: true, marks, owes: course.by.map(b => b.name), how: course.how, points };
@@ -166,15 +229,16 @@ export function comeBack(character, course, { day = null, rules = {}, key = "" }
 /** "in 5 hours", "in about 2 days", "in 20 minutes". Pure. */
 export function inWords(ms) { const m = Math.max(0, Math.round(ms / 60000)); return m < 1 ? "now" : m < 60 ? `in ${m} minute${m === 1 ? "" : "s"}` : m < 36 * 60 ? `in ${Math.round(m / 60)} hour${Math.round(m / 60) === 1 ? "" : "s"}` : `in about ${Math.round(m / 1440)} days`; }
 /** One leg that has been walked. */
-export const legSaid = (l, who = "you") => `${l.stranger ? "An Ashwarden" : list(l.names)} reached for ${who} in ${DEATH_DEPTH_NAMES[l.depth]}: ${l.pct}%, rolled ${l.rolled}. ${l.made ? "They had hold." : l.depth >= 2 ? "It failed, and the way closed." : "It failed, and it went deeper."}`;
+export const legSaid = (l, who = "you") => (l.foe ? `${list(l.names)} came to the body to close the way behind ${who}${arr(l.kept).length ? `, and ${list(l.kept)} stood in front of it` : ""}: ${l.pct}%, rolled ${l.rolled}. ${l.made ? l.depth >= 2 ? "The way closed." : `${who === "you" ? "You" : who} went deeper.` : "They were turned away."}` : `${l.stranger ? "An Ashwarden" : list(l.names)} reached for ${who} in ${DEATH_DEPTH_NAMES[l.depth]}: ${l.pct}%, rolled ${l.rolled}. ${l.made ? "They had hold." : l.held ? `It failed, and ${l.held} had hold of the name, so it went no deeper.` : l.depth >= 2 ? "It failed, and the way closed." : "It failed, and it went deeper."}`);
 /** What the page says of where they are: `{ title, now, next, past }`. Pure. */
 export function darkCard(name, course, { now = 0 } = {}) {
   const where = DEATH_DEPTH_NAMES[Math.min(3, course?.depth ?? 1)], past = arr(course?.legs).filter(l => l.rolled != null).map(l => legSaid(l, name));
   if (course?.state === "back") return { title: `${name} can come back`, now: `${list(course.by.map(b => b.name))} reached ${name} in ${where}, and had hold.`, next: "", past: past.slice(0, -1) };
   if (course?.state === "refused") return { title: `${name} stayed`, now: `${name} refused the way back, and it is honoured. Everybody who had set out has been told.`, next: "Only something mythical could change that.", past };
-  if (course?.state === "sealed") return { title: `${name} is sealed`, now: `The last reach failed, and the way closed behind it.`, next: "Nobody's craft reaches the sealed. Only something mythical could.", past };
+  if (course?.state === "sealed") return { title: `${name} is sealed`, now: arr(course?.legs).at(-1)?.foe ? `${list(course.legs.at(-1).names)} closed the way behind ${name}.` : `The last reach failed, and the way closed behind it.`, next: "Nobody's craft reaches the sealed. Only something mythical could.", past };
   if (course?.state === "alone") return { title: `${name} is in ${where}`, now: "Nobody who would come can reach that deep.", next: "Somebody would have to go looking. That can be you, as somebody else.", past };
-  const l = course.next, who = l.stranger ? "Nobody who loves them could come, so an Ashwarden has set out, as they do for the ones nobody comes for." : past.length ? `${list(l.names)} ${l.names.length === 1 ? "is" : "are"} going deeper after ${name}.` : `${list(l.names)} set out at once.`;
+  const l = course.next, who = l.stranger ? "Nobody who loves them could come, so an Ashwarden has set out, as they do for the ones nobody comes for." : l.guide ? `${list(l.names.filter(x => x !== l.guide))} went for ${l.guide} first, and they are coming together.` : past.length ? `${list(l.names)} ${l.names.length === 1 ? "is" : "are"} going ${l.depth >= 2 ? "deeper " : ""}after ${name}.` : `${list(l.names)} set out at once.`;
+  if (course.after && !l.stranger) return { title: `${name} is in ${where}`, now: who, next: `${list(l.names)} ${l.names.length === 1 ? "reaches" : "reach"} ${name} ${inWords(l.arrives - now)}, with a ${l.pct}% chance of bringing ${name} back.`, past };   // CCODE-1167: there are others on the way, so it says who
   return { title: `${name} is in ${where}`, now: who, next: `${l.stranger || l.names.length === 1 ? "They arrive" : "Together they arrive"} ${inWords(l.arrives - now)}, with a ${l.pct}% chance of bringing ${name} back.`, past };
 }
 /** The storyteller's lines for one who came back: from where, who fetched them, the marks they carry, and what they owe. Null for anyone who never died. Pure. */
@@ -194,7 +258,7 @@ export function endNews(fallen = {}, told = {}, { selfKey = null, rules = {}, no
     if (!f?.fellAt || f.key === selfKey) continue;
     const c = courseOf(f, { rules, now }), mark = `${f.key}@${f.day ?? ""}#${c.state}`; if (!["back", "sealed", "refused"].includes(c.state) || told[mark]) continue;
     told[mark] = true;
-    out.push({ text: c.state === "back" ? `${f.name} is back. ${list(c.by.map(b => b.name))} ${c.how === "quest" ? "went looking, and brought them home" : "reached them"} from ${DEATH_DEPTH_NAMES[c.depth]}.` : c.state === "refused" ? `${f.name} would not come back, and those who had set out have turned for home.` : `${f.name} is sealed. The last of those who came could not hold on.`, section: "world" });
+    out.push({ text: c.state === "back" ? `${f.name} is back. ${list(c.by.map(b => b.name))} ${c.how === "quest" ? "went looking, and brought them home" : "reached them"} from ${DEATH_DEPTH_NAMES[c.depth]}.` : c.state === "refused" ? `${f.name} would not come back, and those who had set out have turned for home.` : arr(c.legs).at(-1)?.foe ? `${f.name} is sealed. ${list(c.legs.at(-1).names)} got to the body first.` : `${f.name} is sealed. The last of those who came could not hold on.`, section: "world" });
   }
   return out.slice(0, 3);
 }

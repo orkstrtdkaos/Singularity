@@ -47,6 +47,11 @@
    "stage": 2,
    "name": "Kindled Chorus",
    "narrationHints": "The motes have brightened and learned to move as one — condensing into near-shapes when speaking, casting real light in the dark, humming harmonics that other nanite fields answer. Old — and less alone than before."
+  },
+  {
+   "stage": 3,
+   "name": "The Watcher Woken",
+   "narrationHints": "She has stopped being a swarm that makes a woman when it speaks. She is a woman, solid, warm to the touch, casting a shadow, who sometimes still comes apart at the edges into teal light when she's moved, and gathers again. She remembers more than she did: whole rooms of the old Archive, and the shape of the Watchers' work. She still won't say how she knows, and now it's because she isn't sure she should. Older, nearer, and choosing to stay."
   }
  ],
  "substrateAura": 0.2,
@@ -76,5 +81,10 @@
  "legendId": "aevi_the_watcher",
  "_shapeRuling_20261218": "⛔ ERIK 2026-12-18 (CCODE-1130): \"Aevi takes her shape at bond rank 3 for Aevi style companions... Cellaceron's aevi is also part of the legendary Aevi.\" Then (CCODE-1132): \"the aevi stage should be the one where she can start taking coherent shape.. that's where her mind arrives enough to be a woman - at a certain point she can take full physical form as well.\" So: a coherent woman's shape at stage 2 (Kindled Chorus, \"condensing into near-shapes\"), full physical form at stage 3, which is still to be written. The companion is part of Aevi the Watcher (`legendId`). Both shapes' looks are still to be written.",
  "_sexNote": "⛔ ERIK 2026-12-18 (CCODE-1127): \"Aevi is a woman.\" \"In this game sex and gender are the same.\" \"She can be romanced once she takes her woman shape.\" This replaces the 09-01 ruling below: she has a sex now, and romance waits for her woman shape (`romanceShape`), not for a sex.",
- "_sexRuling_20260901": "⛔ ERIK 2026-09-01: Aevi is SHE. No sex (a nanite constellation has nothing to have one of); gender female; pronouns follow gender. ⚠️ The 'it until she is discovered' reveal was considered and DROPPED as too complicated — she is she from the start. ⛔ Not romanceable: no sex."
+ "_sexRuling_20260901": "⛔ ERIK 2026-09-01: Aevi is SHE. No sex (a nanite constellation has nothing to have one of); gender female; pronouns follow gender. ⚠️ The 'it until she is discovered' reveal was considered and DROPPED as too complicated — she is she from the start. ⛔ Not romanceable: no sex.",
+ "shapeLook": {
+  "coherent": "A woman's shape gathered out of teal motes, light showing through her: a young woman in her late twenties with a soft, rounded face, large wide-set pale blue eyes and full closed lips, her soft brown-gold hair loose in a knot, all of it made of tiny bright points that drift and settle. Her edges come apart into motes at the hands and the hem, then gather again.",
+  "physical": "A woman in her late twenties, of medium height and slender build. Pale porcelain skin with faint lilac in its shadows, a soft rounded face, large wide-set pale blue eyes, full coral lips, one small beauty mark high on her clear cheek, and a faint mosaic of tiny lilac and blue squares on the other cheek and along that side of her jaw. Soft brown-gold hair worn in a low knot with curls loose at the temples. A plain travelling dress of grey-green wool, a teal cloak, soft boots. A few teal motes still drift at her fingertips."
+ },
+ "_shapeLook_20261218": "[Aevi] 12-18, CCode's ⬜ (CCODE-1130/1132): her woman shape's look, by form. Read `shapeLook[c.form]` in place of `appearance` once `c.shape` is reached. The face is Aevi's own (ErikIAm docs/portraits/wardrobe/LOOK.md), held to what a portrait needs. Stage 3 written, so full form comes at bond 10."
 }

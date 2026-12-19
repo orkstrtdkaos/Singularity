@@ -1,232 +1,1532 @@
 {
-  "schemaVersion": 1,
-  "region": "valley",
-  "minds": {
-    "power_undercount": {
-      "stances": {
-        "power_radiant_plateau": "owing",
-        "warden-coll": "wary",
-        "broker_sain": "wary"
-      },
-      "plan": [
-        {
-          "do": "Watch the new arrivals at the Crossing and learn who carries coin.",
-          "verb": "inform"
-        },
-        {
-          "do": "Lift purses and small goods from the crowds around the Hundred Markets.",
-          "verb": "steal"
-        },
-        {
-          "do": "Move the loot through Dusklow and Lowmarket fences.",
-          "verb": "fence"
-        },
-        {
-          "do": "Bring the new holders under its tenth, or threaten their walls.",
-          "verb": "extort"
-        }
-      ],
-      "step": 0,
-      "aim": "Quietly take a tenth of the new wealth settling near the Crossing, through a storeroom and a blind eye.",
-      "jolts": [],
-      "why": "It feeds on the Hundred Markets and any fresh money, so it works to be the count under every count.",
-      "arc": "arc_the_widening",
-      "wantsFromYouNow": "A storeroom at your post and a blind eye, for a tenth of whatever passes through it.",
-      "season": "late-spring",
-      "thought": {
-        "at": "2026-12-18T18:09:44.451Z",
-        "day": 171,
-        "by": "char-msgpisca"
-      }
+ "schemaVersion": 1,
+ "region": "valley",
+ "minds": {
+  "power_undercount": {
+   "stances": {
+    "power_radiant_plateau": "owing",
+    "warden-coll": "wary",
+    "broker_sain": "wary"
+   },
+   "plan": [
+    {
+     "do": "Watch the new arrivals at the Crossing and learn who carries coin.",
+     "verb": "inform"
     },
-    "power_council_of_mavens": {
-      "stances": {},
-      "plan": [
-        {
-          "do": "Open the benches to every tradition's voice and hear claims in full.",
-          "verb": "inform"
-        },
-        {
-          "do": "Weigh each crown, hold and debt against the proof brought before the Mavens.",
-          "verb": "protect"
-        },
-        {
-          "do": "Post the recognised claims along the roads so they are believed beyond the Crossing.",
-          "verb": "inform"
-        },
-        {
-          "do": "Watch the houses for voices listening for the Hollow Court and turn them away.",
-          "verb": "patrol"
-        }
-      ],
-      "step": 0,
-      "aim": "Keep the Crossing the place every claim is weighed, so its recognition stays the currency of trust.",
-      "jolts": [],
-      "why": "Its recognition only means something while every tradition still brings claims to its benches, and refusals keep the weighing honest.",
-      "arc": "arc_the_long_petition",
-      "wantsFromYouNow": "A claim you can weigh: proof of what you hold and how you came by it, said openly, and patience while they decide.",
-      "hosting": "a court day",
-      "season": "late-spring",
-      "thought": {
-        "at": "2026-12-18T18:09:46.851Z",
-        "day": 171,
-        "by": "char-msgpisca"
-      },
-      "gatherings": [
-        {
-          "id": "g-power_council_of_mavens-174",
-          "powerId": "power_council_of_mavens",
-          "what": "a court day",
-          "at": "the_crossing",
-          "day": 174,
-          "season": "late-spring",
-          "guests": [
-            {
-              "id": "the_nine_year_master",
-              "name": "The Nine-Year Master",
-              "kind": "legend",
-              "why": "neither who lives in its reach"
-            },
-            {
-              "id": "the_undefeated",
-              "name": "Saehara the Undefeated",
-              "kind": "legend",
-              "why": "hero who lives in its reach"
-            },
-            {
-              "id": "master_quell",
-              "name": "Master Quell",
-              "kind": "person",
-              "why": "a lovely regular at its table"
-            }
-          ],
-          "leftOff": []
-        }
-      ]
+    {
+     "do": "Lift purses and small goods from the crowds around the Hundred Markets.",
+     "verb": "steal"
     },
-    "power_table_of_kept_terms": {
-      "stances": {},
-      "plan": [
-        {
-          "do": "Post the court-day terms at the Hub Yard house so every petitioner sees the price before swearing.",
-          "verb": "inform"
-        },
-        {
-          "do": "Send brokers to meet petitioners at the Crossing and name each term aloud before the witness.",
-          "verb": "quest"
-        },
-        {
-          "do": "Let the witness split tally-sticks for every settled claim, so each side keeps a record.",
-          "verb": "inform"
-        }
-      ],
-      "step": 0,
-      "aim": "Hold the Council of Mavens' court day at The Crossing to its own terms, and keep its reputation for honest dealing intact.",
-      "jolts": [],
-      "why": "Its trade depends on being the one honest broker, and a court day where Mavens make claims is a chance to be seen keeping terms in public.",
-      "arc": "arc_the_long_petition",
-      "wantsFromYouNow": "Come to the Table, say what you want and what you will give, and put your hand down while the witness writes it.",
-      "season": "late-spring",
-      "thought": {
-        "at": "2026-12-19T07:11:51.416Z",
-        "day": 172,
-        "by": "char-msgpisca"
-      }
+    {
+     "do": "Move the loot through Dusklow and Lowmarket fences.",
+     "verb": "fence"
     },
-    "power_halls_of_wellspring": {
-      "stances": {
-        "the_raw_chord": "wary"
-      },
-      "plan": [
-        {
-          "do": "Open the Weeping Archive to record everything felt this season",
-          "verb": "protect"
-        },
-        {
-          "do": "Levy a feast-tax on the spring-tide trade to fund the hall",
-          "verb": "tax"
-        },
-        {
-          "do": "Send keeners to the steps to receive the Raw Chord's people",
-          "verb": "patrol"
-        },
-        {
-          "do": "Ride out to the Grief House villages and bring the bereaved to the hall",
-          "verb": "quest"
-        }
-      ],
-      "step": 0,
-      "aim": "Hold a public grieving-and-joy hall for the Wellspring folk and draw the Raw Chord's returning spring-tide people into it",
-      "jolts": [],
-      "why": "They govern by feeling things through together in public, and the spring tides bring the Raw Chord up from the Deep, so a shared hall is their way to meet them.",
-      "arc": "arc_the_glare",
-      "wantsFromYouNow": "Something you're carrying that you haven't felt yet, brought to the hall to be grieved in public.",
-      "hosting": "a court day",
-      "season": "late-spring",
-      "thought": {
-        "at": "2026-12-18T04:22:55.297Z",
-        "day": 171,
-        "by": "char-mxlyr5pq"
-      },
-      "missions": [
-        {
-          "id": "m-power_halls_of_wellspring-172",
-          "powerId": "power_halls_of_wellspring",
-          "plan": "2026-12-18T04:22:55.297Z",
-          "step": 0,
-          "verb": "protect",
-          "does": "Open the Weeping Archive to record everything felt this season",
-          "n": 38,
-          "what": "hall-keepers, keeners and the tide-watch",
-          "from": "wellspring",
-          "to": "the_grief_house",
-          "against": null,
-          "path": [
-            "wellspring",
-            "the_grief_house"
-          ],
-          "leave": 172,
-          "arrive": 196
-        }
-      ],
-      "gatherings": [
-        {
-          "id": "g-power_halls_of_wellspring-178",
-          "powerId": "power_halls_of_wellspring",
-          "what": "a court day",
-          "at": "wellspring",
-          "day": 178,
-          "season": "late-spring",
-          "guests": [
-            {
-              "id": "the_weeping_archive",
-              "name": "The Weeping Archive",
-              "kind": "legend",
-              "why": "hero who lives in its reach"
-            },
-            {
-              "id": "the_lost_chord_seeker",
-              "name": "Seeker of the Lost Chord",
-              "kind": "legend",
-              "why": "neither who lives in its reach"
-            },
-            {
-              "id": "the_two_who_are_one",
-              "name": "The Two Who Are One",
-              "kind": "legend",
-              "why": "hero who lives in its reach"
-            },
-            {
-              "id": "the_quiet_mourner",
-              "name": "Ilse",
-              "kind": "person",
-              "why": "a lovely regular at its table"
-            }
-          ],
-          "leftOff": []
-        }
-      ]
+    {
+     "do": "Bring the new holders under its tenth, or threaten their walls.",
+     "verb": "extort"
     }
+   ],
+   "step": 0,
+   "aim": "Quietly take a tenth of the new wealth settling near the Crossing, through a storeroom and a blind eye.",
+   "jolts": [],
+   "why": "It feeds on the Hundred Markets and any fresh money, so it works to be the count under every count.",
+   "arc": "arc_the_widening",
+   "wantsFromYouNow": "A storeroom at your post and a blind eye, for a tenth of whatever passes through it.",
+   "season": "late-spring",
+   "thought": {
+    "at": "2026-12-18T18:09:44.451Z",
+    "day": 171,
+    "by": "char-msgpisca"
+   }
   },
-  "lastTick": "2026-12-19T07:11:51.612Z"
+  "power_council_of_mavens": {
+   "stances": {},
+   "plan": [
+    {
+     "do": "Open the benches to every tradition's voice and hear claims in full.",
+     "verb": "inform"
+    },
+    {
+     "do": "Weigh each crown, hold and debt against the proof brought before the Mavens.",
+     "verb": "protect"
+    },
+    {
+     "do": "Post the recognised claims along the roads so they are believed beyond the Crossing.",
+     "verb": "inform"
+    },
+    {
+     "do": "Watch the houses for voices listening for the Hollow Court and turn them away.",
+     "verb": "patrol"
+    }
+   ],
+   "step": 0,
+   "aim": "Keep the Crossing the place every claim is weighed, so its recognition stays the currency of trust.",
+   "jolts": [],
+   "why": "Its recognition only means something while every tradition still brings claims to its benches, and refusals keep the weighing honest.",
+   "arc": "arc_the_long_petition",
+   "wantsFromYouNow": "A claim you can weigh: proof of what you hold and how you came by it, said openly, and patience while they decide.",
+   "hosting": "a court day",
+   "season": "late-spring",
+   "thought": {
+    "at": "2026-12-18T18:09:46.851Z",
+    "day": 171,
+    "by": "char-msgpisca"
+   },
+   "gatherings": [
+    {
+     "id": "g-power_council_of_mavens-174",
+     "powerId": "power_council_of_mavens",
+     "what": "a court day",
+     "at": "the_crossing",
+     "day": 174,
+     "season": "late-spring",
+     "guests": [
+      {
+       "id": "the_nine_year_master",
+       "name": "The Nine-Year Master",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_undefeated",
+       "name": "Saehara the Undefeated",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "master_quell",
+       "name": "Master Quell",
+       "kind": "person",
+       "why": "a lovely regular at its table"
+      }
+     ],
+     "leftOff": []
+    },
+    {
+     "id": "g-power_council_of_mavens-173",
+     "powerId": "power_council_of_mavens",
+     "what": "a court day",
+     "at": "the_crossing",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_nine_year_master",
+       "name": "The Nine-Year Master",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_undefeated",
+       "name": "Saehara the Undefeated",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "master_quell",
+       "name": "Master Quell",
+       "kind": "person",
+       "why": "a lovely regular at its table"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_table_of_kept_terms": {
+   "stances": {},
+   "plan": [
+    {
+     "do": "Post the court-day terms at the Hub Yard house so every petitioner sees the price before swearing.",
+     "verb": "inform"
+    },
+    {
+     "do": "Send brokers to meet petitioners at the Crossing and name each term aloud before the witness.",
+     "verb": "quest"
+    },
+    {
+     "do": "Let the witness split tally-sticks for every settled claim, so each side keeps a record.",
+     "verb": "inform"
+    }
+   ],
+   "step": 0,
+   "aim": "Hold the Council of Mavens' court day at The Crossing to its own terms, and keep its reputation for honest dealing intact.",
+   "jolts": [],
+   "why": "Its trade depends on being the one honest broker, and a court day where Mavens make claims is a chance to be seen keeping terms in public.",
+   "arc": "arc_the_long_petition",
+   "wantsFromYouNow": "Come to the Table, say what you want and what you will give, and put your hand down while the witness writes it.",
+   "season": "late-spring",
+   "thought": {
+    "at": "2026-12-19T07:11:51.416Z",
+    "day": 172,
+    "by": "char-msgpisca"
+   }
+  },
+  "power_halls_of_wellspring": {
+   "stances": {
+    "the_raw_chord": "wary"
+   },
+   "plan": [
+    {
+     "do": "Open the Weeping Archive to record everything felt this season",
+     "verb": "protect"
+    },
+    {
+     "do": "Levy a feast-tax on the spring-tide trade to fund the hall",
+     "verb": "tax"
+    },
+    {
+     "do": "Send keeners to the steps to receive the Raw Chord's people",
+     "verb": "patrol"
+    },
+    {
+     "do": "Ride out to the Grief House villages and bring the bereaved to the hall",
+     "verb": "quest"
+    }
+   ],
+   "step": 0,
+   "aim": "Hold a public grieving-and-joy hall for the Wellspring folk and draw the Raw Chord's returning spring-tide people into it",
+   "jolts": [],
+   "why": "They govern by feeling things through together in public, and the spring tides bring the Raw Chord up from the Deep, so a shared hall is their way to meet them.",
+   "arc": "arc_the_glare",
+   "wantsFromYouNow": "Something you're carrying that you haven't felt yet, brought to the hall to be grieved in public.",
+   "hosting": "a court day",
+   "season": "late-spring",
+   "thought": {
+    "at": "2026-12-18T04:22:55.297Z",
+    "day": 171,
+    "by": "char-mxlyr5pq"
+   },
+   "missions": [
+    {
+     "id": "m-power_halls_of_wellspring-172",
+     "powerId": "power_halls_of_wellspring",
+     "plan": "2026-12-18T04:22:55.297Z",
+     "step": 0,
+     "verb": "protect",
+     "does": "Open the Weeping Archive to record everything felt this season",
+     "n": 38,
+     "what": "hall-keepers, keeners and the tide-watch",
+     "from": "wellspring",
+     "to": "the_grief_house",
+     "against": null,
+     "path": [
+      "wellspring",
+      "the_grief_house"
+     ],
+     "leave": 172,
+     "arrive": 196
+    }
+   ],
+   "gatherings": [
+    {
+     "id": "g-power_halls_of_wellspring-178",
+     "powerId": "power_halls_of_wellspring",
+     "what": "a court day",
+     "at": "wellspring",
+     "day": 178,
+     "season": "late-spring",
+     "guests": [
+      {
+       "id": "the_weeping_archive",
+       "name": "The Weeping Archive",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_lost_chord_seeker",
+       "name": "Seeker of the Lost Chord",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_two_who_are_one",
+       "name": "The Two Who Are One",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_quiet_mourner",
+       "name": "Ilse",
+       "kind": "person",
+       "why": "a lovely regular at its table"
+      }
+     ],
+     "leftOff": []
+    },
+    {
+     "id": "g-power_halls_of_wellspring-173",
+     "powerId": "power_halls_of_wellspring",
+     "what": "a court day",
+     "at": "wellspring",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_weeping_archive",
+       "name": "The Weeping Archive",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_lost_chord_seeker",
+       "name": "Seeker of the Lost Chord",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_two_who_are_one",
+       "name": "The Two Who Are One",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_quiet_mourner",
+       "name": "Ilse",
+       "kind": "person",
+       "why": "a lovely regular at its table"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_switchback_tollmen": {
+   "stances": {
+    "power_gralloch_crown": "owing",
+    "the_kestrel": "wary",
+    "greta_waystation": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_gralloch_crown": {
+   "stances": {
+    "the_kestrel": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_edge_riders": {
+   "stances": {
+    "power_gralloch_crown": "owing"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_keelmouth_slip": {
+   "stances": {
+    "power_firstsight_barony": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_keelmouth_slip-178",
+     "powerId": "power_keelmouth_slip",
+     "what": "a feast",
+     "at": "keelmouth",
+     "day": 178,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": [
+      "The Barony at Firstsight"
+     ]
+    }
+   ]
+  },
+  "power_firstsight_barony": {
+   "stances": {
+    "power_keelmouth_slip": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_firstsight_barony-177",
+     "powerId": "power_firstsight_barony",
+     "what": "a feast",
+     "at": "firstsight",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": [
+      "The Holding of the Slip"
+     ]
+    }
+   ]
+  },
+  "power_echo_bridge": {
+   "stances": {
+    "power_radiant_plateau": "courting",
+    "power_harmonic_heights": "courting"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_echo_bridge-178",
+     "powerId": "power_echo_bridge",
+     "what": "a feast",
+     "at": "echo_river_crossing",
+     "day": 178,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "power_radiant_plateau",
+       "name": "The Radiant Council",
+       "kind": "power",
+       "why": "they court it",
+       "leader": "Seraphine, the High Luminary"
+      },
+      {
+       "id": "power_harmonic_heights",
+       "name": "The Harmonic Council",
+       "kind": "power",
+       "why": "they court it",
+       "leader": "Elder Resonance"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_ender_host": {
+   "stances": {
+    "mediator_corran": "wary",
+    "the_edge_that_holds": "wary",
+    "marshal_veyn": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_ender_host-175",
+     "powerId": "power_ender_host",
+     "what": "a feast",
+     "at": "the_marchward",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_edge_that_holds",
+       "name": "Kesh Ardent, the Edge That Holds",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_ender_who_forgot",
+       "name": "The Ender Who Forgot Why",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "keeper_the_unsaid",
+       "name": "The Keeper of the Unsaid",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_lidded_calm",
+       "name": "The Lidded Calm",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_war_ender",
+       "name": "The One Who Ended the Long War",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_radiant_plateau": {
+   "stances": {
+    "power_harmonic_heights": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_radiant_plateau-175",
+     "powerId": "power_radiant_plateau",
+     "what": "a feast",
+     "at": "radiant_plateau_edge",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "power_undercount",
+       "name": "The Undercount",
+       "kind": "power",
+       "why": "they answer to it",
+       "leader": "Mother Hesk"
+      },
+      {
+       "id": "overseer_grael",
+       "name": "Overseer Grael of the Edge District",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Harmonic Council"
+     ]
+    }
+   ]
+  },
+  "power_harmonic_heights": {
+   "stances": {
+    "power_radiant_plateau": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_harmonic_heights-175",
+     "powerId": "power_harmonic_heights",
+     "what": "a feast",
+     "at": "harmonic_heights_terrace",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "sister_alder",
+       "name": "Sister Alder, the Ward That Does Not Break",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Radiant Council"
+     ]
+    }
+   ]
+  },
+  "power_millbrook_council": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_millbrook_council-174",
+     "powerId": "power_millbrook_council",
+     "what": "a feast",
+     "at": "millbrook",
+     "day": 174,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_blaze_unshadowed": {
+   "stances": {
+    "power_glass_assembly": "enemy",
+    "ember_who_banks_the_fire": "wary",
+    "the_deep_lantern": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_glass_assembly": {
+   "stances": {
+    "power_blaze_unshadowed": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_glass_assembly-173",
+     "powerId": "power_glass_assembly",
+     "what": "a feast",
+     "at": "glasshome",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "ember_who_banks_the_fire",
+       "name": "Ember, Who Banks the Fire",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "first_flame_ateph",
+       "name": "Ateph of the First Flame",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Unshadowed"
+     ]
+    }
+   ]
+  },
+  "power_flesh_temple": {
+   "stances": {
+    "power_vacated_custody": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_vacated_custody": {
+   "stances": {
+    "power_flesh_temple": "enemy",
+    "the_one_who_stayed_embodied": "wary",
+    "adept_sona": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_grovehome_moot": {
+   "stances": {
+    "power_deepwood_moot": "enemy",
+    "thornmother_sealed": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_grovehome_moot-176",
+     "powerId": "power_grovehome_moot",
+     "what": "a feast",
+     "at": "grovehome",
+     "day": 176,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_last_walker",
+       "name": "The Last Walker of the Sealed Wood",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "thornmother_sealed",
+       "name": "The Thornmother of the Closing Wood",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_first_moot",
+       "name": "The One Who Called the First Moot",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Deepwood Standing Moot"
+     ]
+    }
+   ]
+  },
+  "power_the_ceaseless": {
+   "stances": {
+    "power_scaffold_court": "enemy",
+    "halcyon_the_finished": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_scaffold_court": {
+   "stances": {
+    "power_the_ceaseless": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_scaffold_court-177",
+     "powerId": "power_scaffold_court",
+     "what": "a feast",
+     "at": "the_forge_eternal",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "halcyon_the_finished",
+       "name": "Halcyon, Who Built One Perfect Thing",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Ceaseless"
+     ]
+    }
+   ]
+  },
+  "power_pressureholt_schedule": {
+   "stances": {
+    "prodigal_gearheart": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_pressureholt_schedule-175",
+     "powerId": "power_pressureholt_schedule",
+     "what": "a feast",
+     "at": "pressureholt",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "halvex_coil",
+       "name": "Halvex Coil, the Rewriter",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_cogitant_ninefold",
+       "name": "Rethe, Who Is Becoming the Engine",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "harrow_the_hollowing",
+       "name": "Harrow, Who Makes People Into Mechanisms",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "prodigal_gearheart",
+       "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_long_choir": {
+   "stances": {
+    "the_last_choirmistress": "wary",
+    "the_apostate_choir": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_cairnhold_wardens": {
+   "stances": {
+    "power_harvest_hand": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_cairnhold_wardens-177",
+     "powerId": "power_cairnhold_wardens",
+     "what": "a feast",
+     "at": "cairnhold",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "maren_ossitide",
+       "name": "Maren Ossitide, Who Buried the Drowned Year",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "neth_the_stayed",
+       "name": "Neth, Who Has Buried More Than She Has Known",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Harvest Hand"
+     ]
+    }
+   ]
+  },
+  "power_harvest_hand": {
+   "stances": {
+    "power_cairnhold_wardens": "enemy",
+    "neth_the_stayed": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_the_scour": {
+   "stances": {
+    "power_the_scouring": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_the_scour-174",
+     "powerId": "power_the_scour",
+     "what": "a feast",
+     "at": "the_scour",
+     "day": 174,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_last_mercy",
+       "name": "The Last Mercy",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_scouring_hand",
+       "name": "The Scouring Hand",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Scouring"
+     ]
+    }
+   ]
+  },
+  "power_the_scouring": {
+   "stances": {
+    "power_the_scour": "enemy",
+    "the_last_mercy": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_grand_lattice": {
+   "stances": {
+    "the_doubting_lattice": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_grand_lattice-174",
+     "powerId": "power_grand_lattice",
+     "what": "a feast",
+     "at": "the_grand_lattice",
+     "day": 174,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_still_lattice",
+       "name": "The Still Lattice",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_doubting_lattice",
+       "name": "The One Who Doubts the Proof",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_hollow_court": {
+   "stances": {
+    "power_seraphic_orders": "enemy",
+    "the_penitent_maw": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_hollow_court-173",
+     "powerId": "power_hollow_court",
+     "what": "a feast",
+     "at": "the_bargain_gate",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_hollow_king",
+       "name": "The Hollow King of the Wild Half",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "vessa_truename",
+       "name": "Vessa Who Trades in True Names",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_appetite",
+       "name": "The Appetite",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_penitent_maw",
+       "name": "The Penitent Maw",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Seraphic Orders"
+     ]
+    }
+   ]
+  },
+  "power_seraphic_orders": {
+   "stances": {
+    "power_hollow_court": "enemy",
+    "the_oathbreaker_sel": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_seraphic_orders-175",
+     "powerId": "power_seraphic_orders",
+     "what": "a feast",
+     "at": "choirheight",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_last_seraph",
+       "name": "The Last Seraph of the Pre-Transition Choir",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_burning_certainty",
+       "name": "The Burning Certainty",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_oathbreaker_sel",
+       "name": "Sel Who Broke the Warding",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      }
+     ],
+     "leftOff": [
+      "The Hollow Court"
+     ]
+    }
+   ]
+  },
+  "power_harborward": {
+   "stances": {
+    "the_starless": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_deepwood_moot": {
+   "stances": {
+    "power_grovehome_moot": "enemy"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_deepwood_moot-173",
+     "powerId": "power_deepwood_moot",
+     "what": "a feast",
+     "at": "dw_the_moot",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": [
+      "The Grovehome Moot"
+     ]
+    }
+   ]
+  },
+  "power_keepers_of_the_slow_hour": {
+   "stances": {
+    "the_hour_hoarder": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_keepers_of_the_slow_hour-175",
+     "powerId": "power_keepers_of_the_slow_hour",
+     "what": "a feast",
+     "at": "the_slow_hour",
+     "day": 175,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_clockmother",
+       "name": "The Clockmother, Who Keeps the Deep Hour",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_wayhouse_compact": {
+   "stances": {
+    "the_gate_that_gapes": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_wayhouse_compact-177",
+     "powerId": "power_wayhouse_compact",
+     "what": "a feast",
+     "at": "the_wayhouse",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_farwalker",
+       "name": "The Farwalker",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "iselde_the_wanderer",
+       "name": "Iselde Wend, She Who Reads the Long Roads",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_one_called_zeus",
+       "name": "The One Called Zeus",
+       "kind": "legend",
+       "why": "complicated who lives in its reach"
+      },
+      {
+       "id": "the_one_called_loki",
+       "name": "The One Called Loki",
+       "kind": "legend",
+       "why": "complicated who lives in its reach"
+      },
+      {
+       "id": "the_one_called_athena",
+       "name": "The One Called Athena",
+       "kind": "legend",
+       "why": "complicated who lives in its reach"
+      },
+      {
+       "id": "the_one_called_ares",
+       "name": "The One Called Ares",
+       "kind": "legend",
+       "why": "complicated who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_bedrock_assize": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_bedrock_assize-176",
+     "powerId": "power_bedrock_assize",
+     "what": "a feast",
+     "at": "bedrock",
+     "day": 176,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_cornerstone",
+       "name": "The Cornerstone",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      },
+      {
+       "id": "the_bridgewright",
+       "name": "The One Who Bridged the Unbridgeable",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_hand_of_the_open_figure": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_the_bloodless_hold": {
+   "stances": {
+    "quillon_vey_unending": "wary"
+   },
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_keepers_of_the_told_ground": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_court_of_the_turned_coat": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_court_of_the_turned_coat-177",
+     "powerId": "power_court_of_the_turned_coat",
+     "what": "a feast",
+     "at": "the_hall_of_mirrors",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_kind_liar",
+       "name": "The Kind Liar",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_hundred_faces",
+       "name": "The One With a Hundred Faces",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "corisande_of_the_glass_porch",
+       "name": "Corisande",
+       "kind": "person",
+       "why": "a lovely regular at its table"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_stillhold_calm": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_stillhold_calm-177",
+     "powerId": "power_stillhold_calm",
+     "what": "a feast",
+     "at": "the_stillhold",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "keeper_the_unsaid",
+       "name": "The Keeper of the Unsaid",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_lidded_calm",
+       "name": "The Lidded Calm",
+       "kind": "legend",
+       "why": "villain who lives in its reach"
+      },
+      {
+       "id": "the_war_ender",
+       "name": "The One Who Ended the Long War",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_the_ones_called": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_anvilhall": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_anvilhall-176",
+     "powerId": "power_anvilhall",
+     "what": "a feast",
+     "at": "anvilhall",
+     "day": 176,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_long_delve": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_long_delve-173",
+     "powerId": "power_long_delve",
+     "what": "a feast",
+     "at": "long_delve",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_greyspire": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_greyspire-177",
+     "powerId": "power_greyspire",
+     "what": "a feast",
+     "at": "greyspire",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_deepmark": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_deepmark-176",
+     "powerId": "power_deepmark",
+     "what": "a feast",
+     "at": "deepmark",
+     "day": 176,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_cornerstone",
+       "name": "The Cornerstone",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_undermere": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_undermere-173",
+     "powerId": "power_undermere",
+     "what": "a feast",
+     "at": "undermere",
+     "day": 173,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "vessa_truename",
+       "name": "Vessa Who Trades in True Names",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      },
+      {
+       "id": "the_penitent_maw",
+       "name": "The Penitent Maw",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_evenwood": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_evenwood-178",
+     "powerId": "power_evenwood",
+     "what": "a feast",
+     "at": "evenwood",
+     "day": 178,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_silverbough": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_silverbough-178",
+     "powerId": "power_silverbough",
+     "what": "a feast",
+     "at": "silverbough",
+     "day": 178,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_last_walker",
+       "name": "The Last Walker of the Sealed Wood",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_highmere": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_highmere-177",
+     "powerId": "power_highmere",
+     "what": "a feast",
+     "at": "highmere",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_windspire": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_windspire-174",
+     "powerId": "power_windspire",
+     "what": "a feast",
+     "at": "windspire",
+     "day": 174,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_one_who_stayed_embodied",
+       "name": "The One Who Stayed Embodied",
+       "kind": "legend",
+       "why": "hero who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_coral_court": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_coral_court-177",
+     "powerId": "power_coral_court",
+     "what": "a feast",
+     "at": "coral_court",
+     "day": 177,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_saltmarch": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_greywater_kin": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_tidewrought": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_tidewrought-174",
+     "powerId": "power_tidewrought",
+     "what": "a feast",
+     "at": "tidewrought",
+     "day": 174,
+     "season": "quarter 4",
+     "guests": [
+      {
+       "id": "the_archive_that_walks",
+       "name": "The Archive That Walks",
+       "kind": "legend",
+       "why": "neither who lives in its reach"
+      }
+     ],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_drowned_crown": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": [],
+   "gatherings": [
+    {
+     "id": "g-power_drowned_crown-178",
+     "powerId": "power_drowned_crown",
+     "what": "a feast",
+     "at": "drowned_crown",
+     "day": 178,
+     "season": "quarter 4",
+     "guests": [],
+     "leftOff": []
+    }
+   ]
+  },
+  "power_leviathan_road": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_sunfold": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  },
+  "power_hanging_weather": {
+   "stances": {},
+   "plan": [],
+   "step": 0,
+   "aim": null,
+   "jolts": []
+  }
+ },
+ "lastTick": "2026-12-19T14:15:19.950Z"
 }

@@ -1,2858 +1,2860 @@
 {
-  "schemaVersion": 1,
-  "regionId": "valley",
-  "people": {
-    "person-617fc1f9d32fdabd": {
-      "id": "person-617fc1f9d32fdabd",
-      "name": "Bram the Scarred",
-      "epithet": "the one who outlived Saehara the Undefeated",
-      "provisional": false,
-      "tier": "riffraff",
-      "weight": 3,
-      "wants": "to be worth the one who did not come back",
-      "originKind": "casualty_survivor",
-      "region": "the_great_coliseum",
-      "arcAffinity": {
-        "arcId": "arc_the_poles_pull",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_the_poles_pull",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_the_poles_pull",
-      "personalVerbs": [
-        "avoiding where it happened"
-      ],
-      "mintedWorldDay": 41,
-      "origin": "of the Great Coliseum; survived the fighting that killed Saehara the Undefeated",
-      "legend": {
-        "tier": "riffraff",
-        "weight": 3
-      },
-      "tradition": "marcher",
-      "homeland": "the_great_coliseum"
+ "schemaVersion": 1,
+ "regionId": "valley",
+ "people": {
+  "person-617fc1f9d32fdabd": {
+   "id": "person-617fc1f9d32fdabd",
+   "name": "Bram the Scarred",
+   "epithet": "the one who outlived Saehara the Undefeated",
+   "provisional": false,
+   "tier": "riffraff",
+   "weight": 3,
+   "wants": "to be worth the one who did not come back",
+   "originKind": "casualty_survivor",
+   "region": "the_great_coliseum",
+   "arcAffinity": {
+    "arcId": "arc_the_poles_pull",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_poles_pull",
+     "dir": 1,
+     "weight": 2
     },
-    "person-5e7fbd40733ed12e": {
-      "id": "person-5e7fbd40733ed12e",
-      "name": "Ganna the Edgeholder",
-      "epithet": "the one who took Saehara the Undefeated's place",
-      "provisional": false,
-      "tier": "notable",
-      "weight": 10,
-      "wants": "to be more than the one they settled for",
-      "originKind": "faction_leaderless",
-      "region": "the_great_coliseum",
-      "arcAffinity": {
-        "arcId": "arc_the_poles_pull",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_the_poles_pull",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_the_poles_pull",
-      "personalVerbs": [
-        "learning what the old one knew",
-        "waiting for someone who is not coming"
-      ],
-      "mintedWorldDay": 41,
-      "origin": "sent by the Great Coliseum to take up what Saehara the Undefeated left unfinished",
-      "legend": {
-        "tier": "notable",
-        "weight": 10
-      },
-      "tradition": "marcher",
-      "homeland": "the_great_coliseum"
-    },
-    "person-83693e0ee6487310": {
-      "id": "person-83693e0ee6487310",
-      "name": "Sera Voight the Ashvow",
-      "epithet": "the Ashvow",
-      "provisional": false,
-      "tier": "riffraff",
-      "weight": 3,
-      "wants": "to be worth the one who did not come back",
-      "originKind": "casualty_survivor",
-      "region": "the_ceaseless",
-      "arcAffinity": null,
-      "arcAffinities": [
-        {
-          "arcId": "arc_the_poles_pull",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_the_poles_pull",
-      "personalVerbs": [
-        "asking after the ones who did not"
-      ],
-      "mintedWorldDay": 37,
-      "origin": "of the Ceaseless; stood beside Cinder Vael when the Wright was called out, and outlived it",
-      "legend": {
-        "tier": "riffraff",
-        "weight": 3
-      },
-      "tradition": "wright",
-      "homeland": "the_ceaseless"
-    },
-    "person-daf1562a9d614dae": {
-      "id": "person-daf1562a9d614dae",
-      "name": "Cinder the Unshadowed",
-      "epithet": "the one who outlived Valen Sunwrack, Who Left No Shadow Standing",
-      "provisional": false,
-      "tier": "riffraff",
-      "weight": 3,
-      "wants": "to be worth the one who did not come back",
-      "originKind": "casualty_survivor",
-      "region": "the_blaze",
-      "arcAffinity": {
-        "arcId": "arc_the_poles_pull",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_the_poles_pull",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_the_poles_pull",
-      "personalVerbs": [
-        "avoiding where it happened",
-        "asking after the ones who did not"
-      ],
-      "mintedWorldDay": 44,
-      "origin": "of the Blaze; was standing beside Valen Sunwrack, Who Left No Shadow Standing when they were cut down",
-      "legend": {
-        "tier": "riffraff",
-        "weight": 3
-      },
-      "tradition": "blazeborn",
-      "homeland": "the_blaze"
-    },
-    "person-d9f15497a71b44d7": {
-      "id": "person-d9f15497a71b44d7",
-      "name": "Cinder the Burning Truth",
-      "epithet": "the one who took Valen Sunwrack, Who Left No Shadow Standing's place",
-      "provisional": false,
-      "tier": "notable",
-      "weight": 10,
-      "wants": "to be more than the one they settled for",
-      "originKind": "faction_leaderless",
-      "region": "the_blaze",
-      "arcAffinity": {
-        "arcId": "arc_the_poles_pull",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_the_poles_pull",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_the_poles_pull",
-      "personalVerbs": [
-        "waiting for someone who is not coming"
-      ],
-      "mintedWorldDay": 44,
-      "origin": "sent by the Blaze to take up what Valen Sunwrack, Who Left No Shadow Standing left unfinished",
-      "legend": {
-        "tier": "notable",
-        "weight": 10
-      },
-      "tradition": "blazeborn",
-      "homeland": "the_blaze"
-    },
-    "person-efeb8943b0a0dd2b": {
-      "id": "person-efeb8943b0a0dd2b",
-      "name": "Kirra Bywater the Distance",
-      "epithet": "the one who took The Farwalker's place",
-      "provisional": false,
-      "tier": "notable",
-      "weight": 10,
-      "wants": "to be more than the one they settled for",
-      "originKind": "faction_leaderless",
-      "region": "the_long_span",
-      "arcAffinity": {
-        "arcId": "arc_manifestation_storm",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_what_wakes_beneath",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_manifestation_storm",
-      "personalVerbs": [
-        "holding a thing together that was not theirs to hold",
-        "learning what the old one knew"
-      ],
-      "mintedWorldDay": 99,
-      "origin": "sent by the Long Span to take up what The Farwalker left unfinished",
-      "legend": {
-        "tier": "notable",
-        "weight": 10
-      },
-      "tradition": "horizon",
-      "homeland": "the_long_span"
-    },
-    "person-38142c095a11e40d": {
-      "id": "person-38142c095a11e40d",
-      "name": "Dain Garrick the Scarred",
-      "epithet": "the one who outlived The Nine-Year Master",
-      "provisional": false,
-      "tier": "riffraff",
-      "weight": 3,
-      "wants": "to be worth the one who did not come back",
-      "originKind": "casualty_survivor",
-      "region": "the_great_coliseum",
-      "arcAffinity": {
-        "arcId": "arc_manifestation_storm",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_what_wakes_beneath",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_manifestation_storm",
-      "personalVerbs": [
-        "asking after the ones who did not",
-        "visiting where it happened"
-      ],
-      "mintedWorldDay": 168,
-      "origin": "of the Great Coliseum; survived the fighting that killed The Nine-Year Master",
-      "legend": {
-        "tier": "riffraff",
-        "weight": 3
-      },
-      "tradition": "marcher",
-      "homeland": "the_great_coliseum"
-    },
-    "person-d64cc46f179b367f": {
-      "id": "person-d64cc46f179b367f",
-      "name": "Torv Dray the Unbroken Line",
-      "epithet": "the one who took The Nine-Year Master's place",
-      "provisional": false,
-      "tier": "notable",
-      "weight": 10,
-      "wants": "to be more than the one they settled for",
-      "originKind": "faction_leaderless",
-      "region": "the_great_coliseum",
-      "arcAffinity": {
-        "arcId": "arc_manifestation_storm",
-        "dir": 1
-      },
-      "arcAffinities": [
-        {
-          "arcId": "arc_manifestation_storm",
-          "dir": 1,
-          "weight": 2
-        },
-        {
-          "arcId": "arc_what_wakes_beneath",
-          "dir": -1,
-          "weight": 1
-        }
-      ],
-      "wantArcId": "arc_manifestation_storm",
-      "personalVerbs": [
-        "learning what the old one knew",
-        "waiting for someone who is not coming"
-      ],
-      "mintedWorldDay": 168,
-      "origin": "sent by the Great Coliseum to take up what The Nine-Year Master left unfinished",
-      "legend": {
-        "tier": "notable",
-        "weight": 10
-      },
-      "tradition": "marcher",
-      "homeland": "the_great_coliseum"
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": -1,
+     "weight": 1
     }
+   ],
+   "wantArcId": "arc_the_poles_pull",
+   "personalVerbs": [
+    "avoiding where it happened"
+   ],
+   "mintedWorldDay": 41,
+   "origin": "of the Great Coliseum; survived the fighting that killed Saehara the Undefeated",
+   "legend": {
+    "tier": "riffraff",
+    "weight": 3
+   },
+   "tradition": "marcher",
+   "homeland": "the_great_coliseum"
   },
-  "lives": {
-    "mara-wells": {
-      "id": "mara-wells",
-      "name": "Mara Wells",
-      "canonId": "mara_wells",
-      "intro": {
-        "role": "Millbrook civic manager",
-        "description": "A sharp-eyed woman in a patched green coat; worker's hands, a planner's bearing, dry unhurried speech. Spotted Adelheid's satchel and Harmonic stitching before a word was exchanged.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
-        }
-      }
-    },
-    "piotr": {
-      "id": "piotr",
-      "name": "Piotr",
-      "canonId": "piotr",
-      "intro": {
-        "role": "Terrace farmer, Terrace Three east",
-        "description": "A compact man in his fifties with gray-streaked hair; kneels in his field patching irrigation channels, hands permanently clay-stained. Speaks minimally. Recognized the bundle before he recognized Adelheid.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
-        }
-      }
-    },
-    "edvar-crane": {
-      "id": "edvar-crane",
-      "name": "Edvar Crane",
-      "canonId": "edvar_crane",
-      "intro": {
-        "role": "Mill resident and water-reader",
-        "description": "A tall man with river-pale eyes and the particular stillness of someone who has listened to water for a long time. Gray-threaded dark hair, work-worn hands.",
-        "firstSeenDay": 2,
-        "where": "gen-mara-wells-store",
-        "metBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
-        }
-      }
-    },
-    "sister-vreni": {
-      "id": "sister-vreni",
-      "name": "Sister Vreni",
-      "canonId": "sister_vreni",
-      "intro": {
-        "role": "Wayhouse sister from the pass road wayhouse",
-        "description": "A woman in a pale gray habit, hands folded, unhurried in her manner. She does not step where she has not been invited. Speaks plainly and without performance.",
-        "firstSeenDay": 2,
-        "where": "gen-mara-wells-store",
-        "metBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
-        }
-      }
-    },
-    "tessvel-cairn": {
-      "id": "tessvel-cairn",
-      "name": "Tessvel Cairn",
-      "canonId": "tessvel_cairn",
-      "intro": {
-        "role": "Junior wright on posting-duty at the Eastern Intake notice board",
-        "description": "Young, rust-orange coat with three mismatched patches on the left sleeve, ink-stained at the right fingertip. Efficient, self-critical, sensitive about her junior rank.",
-        "firstSeenDay": 1,
-        "where": "pressureholt",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "standing-unlit": {
-      "id": "standing-unlit",
-      "name": "Standing Unlit",
-      "canonId": "standing_unlit",
-      "intro": {
-        "role": "Cult member, guardian of the outer chamber",
-        "description": "Grey-robed, motionless until now — detached from the wall shadows. Precise, still, gentle-voiced. Hands coming up from the robe with an intent that doesn't need a weapon.",
-        "firstSeenDay": 1,
-        "where": "the_unlit_deep",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "unlit-elder": {
-      "id": "unlit-elder",
-      "name": "Dane",
-      "canonId": "unlit_elder",
-      "intro": {
-        "role": "Seated elder of the Unlit Deep's outer chamber",
-        "description": "Grey-robed, seated by the pale blue flame, face not yet seen. Voice quieter than the Standing Unlit's and worn smooth to its function, like an old tool. Has not moved.",
-        "firstSeenDay": 1,
-        "where": "the_unlit_deep",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "taken-person": {
-      "id": "taken-person",
-      "name": "Sable",
-      "canonId": "taken_person",
-      "intro": {
-        "role": "The person who came willingly from the city to the Unlit Deep",
-        "description": "Seated against the far wall of the inner chamber, knees drawn up. Heat-trace reads clearly against cold stone — they have sat here long enough to warm the wall behind them. Head tilted, then lifted at the sound of a step. Calm. Already…",
-        "firstSeenDay": 1,
-        "where": "the_unlit_deep",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "ossivyn-tallow": {
-      "id": "ossivyn-tallow",
-      "name": "Ossivyn Tallow",
-      "canonId": "ossivyn_tallow",
-      "intro": {
-        "role": "Tender of the Slow Orchard",
-        "description": "A broad-shouldered man in a worn planting coat, standing easy in a knee-deep hole with a spade. Patient in the way of someone who works in forty-year increments.",
-        "firstSeenDay": 1,
-        "where": "the_slow_orchard",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "hourkeeper-confluence": {
-      "id": "hourkeeper-confluence",
-      "name": "Veln Ashpause",
-      "canonId": "hourkeeper_confluence",
-      "intro": {
-        "role": "Hourkeeper who perceives time differently",
-        "description": "Grey-coated, motionless, arrived without sound from the brush. Watching with an expression of terrible sympathy that belongs to someone carrying knowledge they cannot share.",
-        "firstSeenDay": 1,
-        "where": "the_slow_orchard",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "traveler-woman": {
-      "id": "traveler-woman",
-      "name": "Vessin Tallow-bark",
-      "canonId": "traveler_woman",
-      "intro": {
-        "role": "Lone traveler; reader of falsecrafts; partner",
-        "description": "Grey-green practical coat, hair pinned back in a way that has half come undone. Dry, careful voice. Appraising eyes that price things before deciding.",
-        "firstSeenDay": 1,
-        "where": "grovehome",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "kael-road-warden": {
-      "id": "kael-road-warden",
-      "name": "Kael",
-      "canonId": "kael_road_warden",
-      "intro": {
-        "role": "Road-warden; a traveler who moves between the reaches and carries true news",
-        "description": "Weathered by the road, grey-streaked hair, coat faded to brown from colors it once held. Eyes that read roads and people with steady assessment. Hands sure and observant.",
-        "firstSeenDay": 3,
-        "where": "the_crossing",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "halvex_coil": {
-      "id": "halvex_coil",
-      "name": "Halvex Coil",
-      "canonId": "halvex_coil",
-      "intro": {
-        "role": "Master of coordinated chaos, now questioning their mandate",
-        "description": "Hoarse voice, sharp features softening now, eyes that calculate and estimate. He moves like someone used to reading a room for weak points.",
-        "firstSeenDay": 3,
-        "where": "the_crossing",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "younger-visitor": {
-      "id": "younger-visitor",
-      "name": "Estry",
-      "canonId": "younger_visitor",
-      "intro": {
-        "role": "visitor at the Kindly Rest",
-        "description": "Voice younger, slightly uncertain. Descended into the cellars ahead of the woman. Now silent and waiting below.",
-        "firstSeenDay": 5,
-        "where": "the_kindly_rest",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "brin-millbrook-child": {
-      "id": "brin-millbrook-child",
-      "name": "Brin Child",
-      "canonId": "brin_millbrook_child",
-      "intro": {
-        "role": "Millbrook child, dock-edge listener",
-        "description": null,
-        "firstSeenDay": null,
-        "where": null,
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      }
-    },
-    "elder-senna": {
-      "id": "elder-senna",
-      "name": "Elder Senna",
-      "canonId": "elder_senna",
-      "intro": {
-        "role": "Village elder, Millbrook",
-        "description": null,
-        "firstSeenDay": null,
-        "where": null,
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      }
-    },
-    "davan": {
-      "id": "davan",
-      "name": "Davan",
-      "canonId": "davan",
-      "intro": {
-        "role": null,
-        "description": null,
-        "firstSeenDay": null,
-        "where": null,
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      }
-    },
-    "sorel": {
-      "id": "sorel",
-      "name": "Sorel",
-      "canonId": "sorel",
-      "intro": {
-        "role": "Radiant water-accountability archivist—witness and steward of the Council's hidden timeline",
-        "description": "A woman of about sixty in undyed wool with a Plateau optical-fiber collar worn plain and small; carries a weight-distributed satchel; reads the river with a photonic instrument; arrived via the river path, not the lane.",
-        "firstSeenDay": 2,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      },
-      "role": "Radiant water-accountability archivist—now standing in the wreckage of institutional silence",
-      "roleSince": 84,
-      "roleBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "tuning-warden-lower-terrace": {
-      "id": "tuning-warden-lower-terrace",
-      "name": "Maren",
-      "canonId": "tuning_warden_lower_terrace",
-      "intro": {
-        "role": "Tuning-warden, Harmonic Heights Lower Terrace — now standing witness to the secondary purification s",
-        "description": "A woman of about fifty with the Warden sash and deep acoustic calluses on both index fingers; has been standing watch over the bulletin board long enough for her tea to go cold.",
-        "firstSeenDay": 3,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      },
-      "role": "Tuning-warden, Harmonic Heights—now understanding the system's true purpose",
-      "roleSince": 84,
-      "roleBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "waystation-morning-runner": {
-      "id": "waystation-morning-runner",
-      "name": "Sennet",
-      "canonId": "waystation_morning_runner",
-      "intro": {
-        "role": "Waystation desk duty, Harmonic Heights Lower Terrace — morning shift",
-        "description": "A young man with ink-stained fingers and a fresh Harmonic sash; efficient and courteous, volunteers useful context to a waiting party as a matter of Counter's code.",
-        "firstSeenDay": 6,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      }
-    },
-    "farren": {
-      "id": "farren",
-      "name": "Farren",
-      "canonId": "farren",
-      "intro": {
-        "role": "Retired acoustic geometry specialist, Second Terrace, Harmonic Heights",
-        "description": "A lean man past sixty in a heavy work-tunic; resonance-calluses on both forearms, hair damp from the basin — dressed for work, not company. Difficult and thorough, per Maren.",
-        "firstSeenDay": 6,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      }
-    },
-    "teva-anselvar": {
-      "id": "teva-anselvar",
-      "name": "Teva Anselvar",
-      "canonId": "teva_anselvar",
-      "intro": {
-        "role": "Apprentice resonance-reader, Harmonic Heights — traveling under survey compact with Cellaceron",
-        "description": null,
-        "firstSeenDay": 9,
-        "where": "disputed_zone_fringe",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      },
-      "role": "Apprentice resonance-reader, Harmonic Heights—now witness to the precursor waking",
-      "roleSince": 84,
-      "roleBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "aevi_the_watcher": {
-      "id": "aevi_the_watcher",
-      "name": "Aevi",
-      "canonId": "aevi_the_watcher",
-      "intro": {
-        "role": "Companion intelligence—authentication key, integrated into the Waystaff",
-        "description": null,
-        "firstSeenDay": 2,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
-        }
-      },
-      "role": "Companion intelligence—authentication key—now co-waker of the precursor presence",
-      "roleSince": 84,
-      "roleBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "stranger-at-the-gate": {
-      "id": "stranger-at-the-gate",
-      "name": "Orla Merritt",
-      "canonId": "stranger_at_the_gate",
-      "intro": {
-        "role": "Hired enforcer or territorial man from the lower lane",
-        "description": "Broad-shouldered, deliberate in his movement — carries a short club as though it is simply part of him. Comes with the air of someone who expects the other person to flinch first.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-devtest",
-          "name": "Test Hero (dev)"
-        }
-      }
-    },
-    "lira": {
-      "id": "lira",
-      "name": "Lira",
-      "canonId": "lira",
-      "intro": {
-        "role": "Healer and teacher of the valley — consent-centered, deliberate in presence and touch; ties to harmo",
-        "description": null,
-        "firstSeenDay": 2,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-devtest",
-          "name": "Test Hero (dev)"
-        }
-      }
-    },
-    "wardhouse-officer": {
-      "id": "wardhouse-officer",
-      "name": "Halvra Stenn",
-      "canonId": "wardhouse_officer",
-      "intro": {
-        "role": "Wardhouse intake officer, the Marchward",
-        "description": "Compact, unhurried, reads a man the way she reads a ledger — top to bottom, nothing missed. No warmth she hasn't decided to spend.",
-        "firstSeenDay": 1,
-        "where": "the_marchward",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "doss": {
-      "id": "doss",
-      "name": "Doss Halveck",
-      "canonId": "doss",
-      "intro": {
-        "role": "Innkeep, the Crow and Thistle",
-        "description": "Stout, fifties, unhurried behind her bar. Reads a stranger the way she reads a tab — fast and without flattery. Noticed Freki before she noticed you.",
-        "firstSeenDay": 1,
-        "where": "the_marchward",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "ragnar-solmyr": {
-      "id": "ragnar-solmyr",
-      "name": "Ragnar Solmyr",
-      "canonId": "ragnar_solmyr",
-      "intro": {
-        "role": "Redline Warrior, walking south with Brynjar",
-        "description": "Hard-built, jawbone necklace worn smooth with age. Moves without waste and watches a square the way a fisherman watches a river. Reads fighters on sight — yesterday it was your shoulder; today it is your face.",
-        "firstSeenDay": 1,
-        "where": "the_marchward",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "sera": {
-      "id": "sera",
-      "name": "Maret Threnwick",
-      "canonId": "sera",
-      "intro": {
-        "role": "Stillhold woman, the subject of the pursuit",
-        "description": "A woman in her thirties, pale, grey wool cloak, with the stillness of someone who learned early that showing surprise is expensive. Walks with a light outside-edge stride.",
-        "firstSeenDay": 1,
-        "where": "the_marchward",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "mara-wells-keeper": {
-      "id": "mara-wells-keeper",
-      "name": "Mara Wells",
-      "canonId": "mara_wells_keeper",
-      "intro": {
-        "role": "Shopkeeper and traveler's keeper, awake in deep night when the town sleeps",
-        "description": "A woman of measured years, with eyes that read strangers clearly. Sharp-voiced, steady-handed, dressed for the cooler nights in a deep-brown coat. She moves like someone used to assessing people in their worst hours.",
-        "firstSeenDay": 8,
-        "where": "gen-mara-wells-store",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "aldric": {
-      "id": "aldric",
-      "name": "Aldric",
-      "canonId": "aldric",
-      "intro": {
-        "role": "Smokehouse operator, Millbrook",
-        "description": "A blocky man in his late forties — fillet knife, dark apron, the flat practical register of someone who has worked the same fire for twenty years. Runs the village's preserved-fish distribution on fixed accounts; absorbed the catch decline ",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "pell": {
-      "id": "pell",
-      "name": "Pell Ran Marsh",
-      "canonId": "pell",
-      "intro": {
-        "role": "Blacksmith; partner",
-        "description": "A working blacksmith running a tidy, unsentimental shop — file in hand, back to the door until the work is done. Practical organizer; reacts to competence over charm.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "corvin": {
-      "id": "corvin",
-      "name": "Corvin Teth (Runner)",
-      "canonId": "corvin",
-      "intro": {
-        "role": "Farmer, east furlong — hunt companion",
-        "description": "Broad-shouldered, younger than Aldric, compact and weathered — the kind of man who maintains a place without being asked. Currently losing an argument with a fence-section.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "dara-holt": {
-      "id": "dara-holt",
-      "name": "Dara Holt",
-      "canonId": "dara_holt",
-      "intro": {
-        "role": "Senior east-channel irrigator, Millbrook · the Ditch-Mother · Millbrook Council",
-        "description": "A composed woman, mug in both hands at her own door before the frost has melted — does her accounting fast and quiet, and waits.",
-        "firstSeenDay": 2,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "fendt": {
-      "id": "fendt",
-      "name": "Fendt",
-      "canonId": "fendt",
-      "intro": {
-        "role": "Filtration engineer, Edge District",
-        "description": "Mid-forties, hollow-cheeked, coat pressed last week and slept in since — a man who has been calculating odds and waiting to see which column his visitor falls in.",
-        "firstSeenDay": 3,
-        "where": "radiant_plateau_edge",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "leth": {
-      "id": "leth",
-      "name": "Leth",
-      "canonId": "leth",
-      "intro": {
-        "role": "Archivist, Edge District",
-        "description": "A woman in her mid-fifties with the flat professional attention of someone whose job is to notice what things actually are — keeps relentlessly organized records, filed Sorel's letter this morning, and sets her own sequence before she gives",
-        "firstSeenDay": 3,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "calvar": {
-      "id": "calvar",
-      "name": "Calvar",
-      "canonId": "calvar",
-      "intro": {
-        "role": "Pre-Transition filtration engineer, traveling south with the party",
-        "description": "Past sixty, broad-chested, with the stained ruling-pen knuckle of someone who spent decades at a drafting surface and never fully stopped. Opens his door with the measured non-reaction of a man who has learned to receive strange things.",
-        "firstSeenDay": 3,
-        "where": "radiant_plateau_edge",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "maret-doss": {
-      "id": "maret-doss",
-      "name": "Maret Doss",
-      "canonId": "maret_doss",
-      "intro": {
-        "role": "Innkeeper, Low Lamp Inn — Edge District",
-        "description": "A compact woman of sixty-odd years; does not ask your name, your business, or where you're going; reads guests fast and accurately; keeps the ledger and the road-wisdom both, and offers them with equal economy.",
-        "firstSeenDay": 4,
-        "where": "the-low-lamp-inn",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "bren-thalle": {
-      "id": "bren-thalle",
-      "name": "Bren Thalle",
-      "canonId": "bren_thalle",
-      "intro": {
-        "role": "Sheaf and Bowl stall-holder, Crossing market row",
-        "description": "A broad man, thirties, worn hands from mining work — grief-carrying and cornered into bad choices by two dry seasons.",
-        "firstSeenDay": 5,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "curis": {
-      "id": "curis",
-      "name": "Curis",
-      "canonId": "curis",
-      "intro": {
-        "role": "Road opportunist turned toward honest work — miner from lower Wick",
-        "description": "A lean young man of about twenty-two — hollow-eyed from poor eating, grew up in the lower Wick settlement. First time on the road this way, and he volunteered that fact.",
-        "firstSeenDay": 5,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      },
-      "role": "Apprentice smith, Millbrook forge",
-      "roleSince": 101,
-      "roleBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "siol": {
-      "id": "siol",
-      "name": "Siol",
-      "canonId": "siol",
-      "intro": {
-        "role": "Traveler and warden of the Pale March",
-        "description": "A tall Elven woman of perhaps forty apparent years, long pale coat, hair braided with a dark cord — the stillness of attention held very quiet, not indifference.",
-        "firstSeenDay": 6,
-        "where": "gen-waygate",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "orvil": {
-      "id": "orvil",
-      "name": "Orvil",
-      "canonId": "orvil",
-      "intro": {
-        "role": "Coliseum referee, morning rotation",
-        "description": "A compact man with a short baton and the alertness that outlasts boredom — does the gate work so many times that ceremony has been worn away and left something more useful.",
-        "firstSeenDay": 6,
-        "where": "gen-waygate",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "tane-solr": {
-      "id": "tane-solr",
-      "name": "Tane Solr",
-      "canonId": "tane_solr",
-      "intro": {
-        "role": "Bout opponent, threshold-walker",
-        "description": "A lean man in a grey coat, unhurried in his movements — handed off his water flask without looking at it, eyes already on the ring. The quality of someone who has been here before and is comfortable waiting.",
-        "firstSeenDay": 6,
-        "where": "gen-waygate",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "veth-ondra": {
-      "id": "veth-ondra",
-      "name": "Veth (Stillwater) Ondra",
-      "canonId": "veth_ondra",
-      "intro": {
-        "role": "Former Ashwarden warden; teaching companion",
-        "description": "A still, direct woman — held a south-facing warden post on the Ashwarden March for eleven years before the post was dissolved. Chose the Hub over the March's center. The stall is cover; the teaching kit is the door.",
-        "firstSeenDay": 6,
-        "where": "gen-waygate",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "cassiel-ord": {
-      "id": "cassiel-ord",
-      "name": "Cassiel Ord",
-      "canonId": "cassiel_ord",
-      "intro": {
-        "role": "Keeper of the Raven's Home warden post threshold",
-        "description": "A lean man in a grey coat, heel-worn boots, the stillness of someone who has been waiting in one place long enough to stop watching the path.",
-        "firstSeenDay": 6,
-        "where": "gen-stillwater-s-trouble",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "silas-mother": {
-      "id": "silas-mother",
-      "name": "Hesta Vorn",
-      "canonId": "silas_mother",
-      "intro": {
-        "role": "Mother — lives at the cairn-line house on Cairnhold's center lane",
-        "description": "A woman who finishes what she is doing before she turns. Flour on both hands. Face that knows the difference between surprise and recognition — this is the second one.",
-        "firstSeenDay": 12,
-        "where": "cairnhold",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "ossian": {
-      "id": "ossian",
-      "name": "Ossian",
-      "canonId": "ossian",
-      "intro": {
-        "role": "Annex archivist, North Gate Registry",
-        "description": "The person who decides what reaches the committee and what gets filed — corner room, second floor, brick hall behind the north gate registry.",
-        "firstSeenDay": 13,
-        "where": "the_crossing",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "warden-coll": {
-      "id": "warden-coll",
-      "name": "Warden Coll",
-      "canonId": "warden_coll",
-      "intro": {
-        "role": "Edge District Warden",
-        "description": "A council member who keeps a north-facing office, works by lamp in the afternoon, and stays until the registry flag drops — a man whose schedule is a statement.",
-        "firstSeenDay": 13,
-        "where": "gen-north-gate-registry-ossian-office",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "renna": {
-      "id": "renna",
-      "name": "Renna",
-      "canonId": "renna",
-      "intro": {
-        "role": "Jewelry smith, waygate marketplace crescent",
-        "description": "A precise-handed smith who finishes her current stroke before she looks at a customer — reads material before she hears the commission, and writes down the answer without repeating it back.",
-        "firstSeenDay": 13,
-        "where": "gen-waygate",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "old-shepherd-woman": {
-      "id": "old-shepherd-woman",
-      "name": "Gweth Callow",
-      "canonId": "old_shepherd_woman",
-      "intro": {
-        "role": "Shepherd of the South March",
-        "description": "Small, shoulder-bent, even stride — hazel switch in hand and a single copper bell on the lead ewe. Reads travelers in one look and finds most of them satisfactory.",
-        "firstSeenDay": 13,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "keeper_ilma": {
-      "id": "keeper_ilma",
-      "name": "Keeper Ilma",
-      "canonId": "keeper_ilma",
-      "intro": {
-        "role": null,
-        "description": null,
-        "firstSeenDay": null,
-        "where": null,
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "logana": {
-      "id": "logana",
-      "name": "Logana",
-      "canonId": "logana",
-      "intro": {
-        "role": "Guardian of the left-branch gate",
-        "description": "The skeletal remains of the Zone-changed wolverine, bone-dense and deliberate, risen as a guardian through four braided crafts. A Zone-thread from the relay node's lattice sits in her warding alongside Silas's own purpose — she is partly…",
-        "firstSeenDay": 14,
-        "where": "gen-disputed-zone-left-branch-entrance",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "deni-cors": {
-      "id": "deni-cors",
-      "name": "Deni Cors",
-      "canonId": "deni_cors",
-      "intro": {
-        "role": "Waystation builder and relay-network architect",
-        "description": "Young, quick, pack riding high — the economy of someone who does this for a living. Responsible with what she carries; not easily spooked, but not unaware of what Logana is.",
-        "firstSeenDay": 14,
-        "where": "gen-disputed-zone-left-branch-entrance",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "runner-whistling-woman-d16": {
-      "id": "runner-whistling-woman-d16",
-      "name": "Corvin Teth",
-      "canonId": "runner_whistling_woman_d16",
-      "intro": {
-        "role": "Third-circuit relay runner, Hub messenger",
-        "description": "A lean woman in her early thirties, dust-covered and marked by hard riding. Quick-eyed and steady-handed despite the pain.",
-        "firstSeenDay": 16,
-        "where": "gen-whistling-woman-post",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "marrow": {
-      "id": "marrow",
-      "name": "Maren (Marrow) Ossitide",
-      "canonId": "marrow",
-      "intro": {
-        "role": "Legendary Ashwarden warden; co-keeper of the universal shrine; attending the reclamation system's wa",
-        "description": "Ash-grey hair unbound, weathered face lined at eyes and mouth, steady hands scarred at the knuckles. Tall, built like someone who has walked a great distance and hurried for none of it. Age unresolvable—could be forty or four hundred…",
-        "firstSeenDay": 17,
-        "where": "gen-whistling-woman-post",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "bryn-calowell": {
-      "id": "bryn-calowell",
-      "name": "Bryn Calowell",
-      "canonId": "bryn_calowell",
-      "intro": {
-        "role": "Ridge warden's messenger; waystation defender",
-        "description": "A lean, alert man in his mid-twenties, marked by hard riding and the focus that comes from carrying urgent word. Quick-eyed and steady-handed.",
-        "firstSeenDay": 18,
-        "where": "gen-whistling-woman-post",
-        "metBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
-        }
-      }
-    },
-    "orla-yardley": {
-      "id": "orla-yardley",
-      "name": "Orla Yardley",
-      "canonId": "orla_yardley",
-      "intro": {
-        "role": "A Syllogist who came carrying a breaking mandate and chose to question it instead",
-        "description": "Tall and narrow, dressed in quiet grey. Face bearing the calm of someone who has just finished an argument with themselves. Eyes that carry precision and a recent breaking.",
-        "firstSeenDay": 7,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      },
-      "role": "A Syllogist who came carrying a breaking mandate and chose to question it instead",
-      "roleSince": 88,
-      "roleBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "radiant-agent-seraphine-s-hand": {
-      "id": "radiant-agent-seraphine-s-hand",
-      "name": "Vail Langley",
-      "canonId": "radiant_agent_seraphine_s_hand",
-      "intro": {
-        "role": "Agent of the High Luminary",
-        "description": "A woman in grey, utterly still, with the bearing of someone who has never needed to raise her voice to be obeyed. Her certainty is absolute.",
-        "firstSeenDay": 8,
-        "where": "gen-the-made-gate",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      },
-      "role": "Agent of Seraphine; now a living example of authority willing to ask",
-      "roleSince": 90,
-      "roleBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "steady-voice-woman": {
-      "id": "steady-voice-woman",
-      "name": "Ravel",
-      "canonId": "steady_voice_woman",
-      "intro": {
-        "role": "visitor at the Kindly Rest",
-        "description": "Grey-streaked hair pulled back with a single pin. A coat of deep green, worn at the cuffs. Eyes that read the dark the way other people read daylight. Hands steady and capable.",
-        "firstSeenDay": 5,
-        "where": "the_kindly_rest",
-        "metBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
-        }
-      }
-    },
-    "cevaine": {
-      "id": "cevaine",
-      "name": "Cevaine",
-      "canonId": "cevaine",
-      "intro": {
-        "role": "Sentinel of the released veil, lattice-trained order-reader",
-        "description": "Tall, angular, skin nearly translucent. Eyes that track with geometric precision. Moves with the eerie discipline of lattice-trained structure-thinking.",
-        "firstSeenDay": 1,
-        "where": "gen-object-object",
-        "metBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
-        }
-      }
-    },
-    "the-messenger": {
-      "id": "the-messenger",
-      "name": "Sennet Thackeray",
-      "canonId": "the_messenger",
-      "intro": {
-        "role": "A sent thing, tasked with delivery",
-        "description": "Too-many-jointed geometry, half-real on the valley side of the veil. Its form stabilizes in the real world but remains distorted—something that does not quite fit into ordinary space. Its voice is the sound of time moving backward.",
-        "firstSeenDay": 3,
-        "where": "the_thinning",
-        "metBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
-        }
-      }
-    },
-    "waystation-caretaker": {
-      "id": "waystation-caretaker",
-      "name": "Corm Nettles",
-      "canonId": "waystation_caretaker",
-      "intro": {
-        "role": "Tender of the Lower-Pass Waystation",
-        "description": "A figure of indeterminate age with dark hair and the calm of long solitude—tending the fire with unhurried care, welcoming travelers without fanfare.",
-        "firstSeenDay": 4,
-        "where": "the_thinning",
-        "metBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
-        }
-      }
-    },
-    "holloway": {
-      "id": "holloway",
-      "name": "Holloway",
-      "canonId": "holloway",
-      "intro": {
-        "role": "Millbrook farmer, upper terraces",
-        "description": "Tall, sharp-gestured farmer whose upper terraces depend on reliable irrigation flow — short-tempered under pressure but not unreasonable.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "renn": {
-      "id": "renn",
-      "name": "Renn",
-      "canonId": "renn",
-      "intro": {
-        "role": "Millbrook farmer, lower channel",
-        "description": "Stocky, jaw-set farmer managing the lower irrigation channel — cites precedent and compact; stubborn but has the law on his side.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "third-farmer": {
-      "id": "third-farmer",
-      "name": "Hessa Orm",
-      "canonId": "third_farmer",
-      "intro": {
-        "role": "Millbrook farmer, bystander at the well",
-        "description": "A quieter third party to the irrigation argument — has been staring at the gray bowl of water; his silence feels weighted, not empty.",
-        "firstSeenDay": 1,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "dockside-child": {
-      "id": "dockside-child",
-      "name": "Sela",
-      "canonId": "dockside_child",
-      "intro": {
-        "role": "Child witness — docks",
-        "description": "Eight or nine years old, sits alone on the dock's lowest plank listening to the river with the particular patience of someone who has already given up on adults believing her.",
-        "firstSeenDay": 4,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "gateline-warden": {
-      "id": "gateline-warden",
-      "name": "Tuning-warden (gateline)",
-      "canonId": "gateline_warden",
-      "intro": {
-        "role": "Gateline warden, Lower Terrace, Harmonic Heights",
-        "description": "A gray-layered warden with a chord-staff and the practiced neutrality of someone following instructions he doesn't fully agree with.",
-        "firstSeenDay": 4,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "orla": {
-      "id": "orla",
-      "name": "Orla",
-      "canonId": "orla",
-      "intro": {
-        "role": "Optics-weaver, Edge District, Radiant Plateau",
-        "description": "A precise woman in an amber collar who weaves optical records — light-impressions. Assesses materials and people with the same professional calm; noticed Usnea's Radiant-origin light-hold from across the lane.",
-        "firstSeenDay": 6,
-        "where": "radiant_plateau_edge",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "amber-lath-keeper": {
-      "id": "amber-lath-keeper",
-      "name": "Amber Lath Keeper",
-      "canonId": "amber_lath_keeper",
-      "intro": {
-        "role": "Wayhouse keeper, Edge District, Radiant Plateau",
-        "description": "A small, deliberate woman who runs a quiet house on word-of-mouth — reads people fast, asks no names, and offers practical comfort without sentiment.",
-        "firstSeenDay": 7,
-        "where": "radiant_plateau_edge",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "brynjar-andyrsson": {
-      "id": "brynjar-andyrsson",
-      "name": "Brynjar Andyrsson",
-      "canonId": "brynjar_andyrsson",
-      "intro": {
-        "role": "Traveler, arrived from beyond the new pass",
-        "description": "Broad-shouldered, travel-worn at the boots, with the stillness of someone who arrived early and has been watching the room.",
-        "firstSeenDay": 9,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "councilor-dresh": {
-      "id": "councilor-dresh",
-      "name": "Councilor Dresh",
-      "canonId": "councilor_dresh",
-      "intro": {
-        "role": "Millbrook elder, leads the Thursday presentation",
-        "description": "Broad-shouldered woman seated at the table's center — came early, composed herself since dawn, leads with preference not command.",
-        "firstSeenDay": 9,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mr6eq1a5",
-          "name": "Usnea Beard"
-        }
-      }
-    },
-    "dren-marr": {
-      "id": "dren-marr",
-      "name": "Dren Marr",
-      "canonId": "dren_marr",
-      "intro": {
-        "role": "registry clerk",
-        "description": "A registry clerk who reads Vell as she reads, and once finished a column in the margin in a slant close to hers.",
-        "firstSeenDay": 1,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "cantor-ilse-hathe": {
-      "id": "cantor-ilse-hathe",
-      "name": "Ilse Corvane Hathe",
-      "canonId": "cantor_ilse_hathe",
-      "intro": {
-        "role": "Heights cantor who wrote asking Halvard to speak the old stay's ending",
-        "description": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
-        "firstSeenDay": 1,
-        "where": "the_scour",
-        "metBy": {
-          "characterId": "char-mxkoc96u",
-          "name": "Halvard Ness"
-        }
-      }
-    },
-    "second-clerk": {
-      "id": "second-clerk",
-      "name": "Lyle Haskett",
-      "canonId": "second_clerk",
-      "intro": {
-        "role": "second clerk, registry hall",
-        "description": "A narrow-shouldered registry copyist at the far desk, ink on his cuffs, who has stopped writing to listen.",
-        "firstSeenDay": 2,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "tobiah-orrin": {
-      "id": "tobiah-orrin",
-      "name": "Tobiah Orrin",
-      "canonId": "tobiah_orrin",
-      "intro": {
-        "role": "Edda's husband; household head",
-        "description": "A broad, worn man who stood gripping the doorframe while the reading was given.",
-        "firstSeenDay": 1,
-        "where": "the_scour",
-        "metBy": {
-          "characterId": "char-mxkoc96u",
-          "name": "Halvard Ness"
-        }
-      }
-    },
-    "pell-anders": {
-      "id": "pell-anders",
-      "name": "Pell Anders",
-      "canonId": "pell_anders",
-      "intro": {
-        "role": "Old rigger who set the relay mast's original stay-lines",
-        "description": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
-        "firstSeenDay": 1,
-        "where": "the_scour",
-        "metBy": {
-          "characterId": "char-mxkoc96u",
-          "name": "Halvard Ness"
-        }
-      }
-    },
-    "the-unseen-clerk": {
-      "id": "the-unseen-clerk",
-      "name": "Sennet Pennock",
-      "canonId": "the_unseen_clerk",
-      "intro": {
-        "role": "unseen registry clerk whose hand marked the ticks and the pay-book",
-        "description": "A figure in the dark of Vell's room, speaking low and level, a sweet flower-going-over scent laid over them.",
-        "firstSeenDay": 3,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "edda-orrin": {
-      "id": "edda-orrin",
-      "name": "Edda Orrin",
-      "canonId": "edda_orrin",
-      "intro": {
-        "role": "Tobiah's wife; the household member who bore the largest share of the held weight",
-        "description": "A woman sitting upright in a chair by the front-room window, eyes open on the ceiling, mouth working around a word that has not come yet.",
-        "firstSeenDay": 1,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkoc96u",
-          "name": "Halvard Ness"
-        }
-      }
-    },
-    "plainyard-keeper": {
-      "id": "plainyard-keeper",
-      "name": "Ansel Brae Tollen",
-      "canonId": "plainyard_keeper",
-      "intro": {
-        "role": "gate-yard keeper",
-        "description": "A grey-coated Verist keeper sweeping the wet flagstones of Plainyard, unhurried, with the look of someone used to being asked hard questions.",
-        "firstSeenDay": 3,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "orsolo-verist": {
-      "id": "orsolo-verist",
-      "name": "Orsolo Venn Harrow",
-      "canonId": "orsolo_verist",
-      "intro": {
-        "role": "Verist who keeps the lower reading room",
-        "description": "Old, slow, and unwilling to read to comfort anyone; named by Ilse as the one who can read what the seal actually held.",
-        "firstSeenDay": 1,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkoc96u",
-          "name": "Halvard Ness"
-        }
-      }
-    },
-    "the-lawspeaker-of-the-lower-terrace": {
-      "id": "the-lawspeaker-of-the-lower-terrace",
-      "name": "Corvin Aldertide",
-      "canonId": "the_lawspeaker_of_the_lower_terrace",
-      "intro": {
-        "role": "lawspeaker holding a disputed standing seal",
-        "description": "A lawspeaker in dull blue who sits very still with both hands on a cloth-wrapped bundle, and shows his empty hand when he sees a Verist.",
-        "firstSeenDay": 3,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "rope-hauling-woman": {
-      "id": "rope-hauling-woman",
-      "name": "Hessa Dunmarrow",
-      "canonId": "rope_hauling_woman",
-      "intro": {
-        "role": "terrace hand",
-        "description": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat.",
-        "firstSeenDay": 3,
-        "where": "the_unblinking_stone",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "ysolt-brandreth": {
-      "id": "ysolt-brandreth",
-      "name": "Ysolt Brandreth",
-      "canonId": "ysolt_brandreth",
-      "intro": {
-        "role": "Mason flood-warden at Weighgate quay",
-        "description": "A broad, rain-slicked mason in a leather apron, measuring the flood-marks with a brass rule and never quite meeting your eye.",
-        "firstSeenDay": 1,
-        "where": "bedrock",
-        "metBy": {
-          "characterId": "char-mxlhmu68",
-          "name": "Test — describe 2026-12-13"
-        }
-      },
-      "status": "injured",
-      "statusNote": "Kneeling at the slab with her left hand bound in hemp rope, cutting the joint open with her right.",
-      "statusSince": 169,
-      "statusBy": {
-        "characterId": "char-mxlhmu68",
-        "name": "Test — describe 2026-12-13"
-      }
-    },
-    "gate-yard-clerk": {
-      "id": "gate-yard-clerk",
-      "name": "Hale Ostrander",
-      "canonId": "gate_yard_clerk",
-      "intro": {
-        "role": "Weighmaster's clerk at the gate yard",
-        "description": "A narrow, ink-stained clerk with a tolerance gauge at his belt, careful about what he says aloud.",
-        "firstSeenDay": 1,
-        "where": "bedrock",
-        "metBy": {
-          "characterId": "char-mxlhmu68",
-          "name": "Test — describe 2026-12-13"
-        }
-      }
-    },
-    "ilse-threnodist-wellspring": {
-      "id": "ilse-threnodist-wellspring",
-      "name": "Ilse Marenne Tideward",
-      "canonId": "ilse_threnodist_wellspring",
-      "intro": {
-        "role": "Threnodist who meets arrivals at the Tide Steps",
-        "description": "A tide-grey robed Threnodist with a wet face and a steady, open hand, wholly unashamed of what she feels.",
-        "firstSeenDay": 1,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "quill": {
-      "id": "quill",
-      "name": "Quill",
-      "canonId": "quill",
-      "intro": {
-        "role": "companion",
-        "description": null,
-        "firstSeenDay": 5,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "ilse-corvane-hathe": {
-      "id": "ilse-corvane-hathe",
-      "name": "Ilse Corvane Hathe",
-      "canonId": "ilse_corvane_hathe",
-      "intro": {
-        "role": "Cantor of the Lower Terrace",
-        "description": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
-        "firstSeenDay": 5,
-        "where": null,
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      },
-      "role": "Cantor of the Lower Terrace",
-      "roleSince": 166,
-      "roleBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "dray-pell": {
-      "id": "dray-pell",
-      "name": "Dray Pell",
-      "canonId": "dray_pell",
-      "intro": {
-        "role": "hauling-crew leader",
-        "description": "Leads the upper-wall hauling crew that carries grown-stone loads down to the valley floor before first light.",
-        "firstSeenDay": 6,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      },
-      "role": "hauling-crew leader",
-      "roleSince": 166,
-      "roleBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "corv-lead-man": {
-      "id": "corv-lead-man",
-      "name": "Corv Dray",
-      "canonId": "corv_lead_man",
-      "intro": {
-        "role": "Dray Pell's lead man",
-        "description": "A lean hauler with a coil over one shoulder and a hand resting on the line, walking just ahead of you.",
-        "firstSeenDay": 6,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "broad-tuck-brother": {
-      "id": "broad-tuck-brother",
-      "name": "Hobb Tuck",
-      "canonId": "broad_tuck_brother",
-      "intro": {
-        "role": "hauler, one of the Tuck brothers",
-        "description": "A broad hauler in brown wool who talks fast when pressed and looks at the rope before the person.",
-        "firstSeenDay": 6,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "east-bank-stranger": {
-      "id": "east-bank-stranger",
-      "name": "Corrin Vale",
-      "canonId": "east_bank_stranger",
-      "intro": {
-        "role": "Unnamed traveler on the east fork stock trail",
-        "description": "Young and lean, patched wool coat, mud-caked boots — moves like someone at home on uneven ground; dropped onto the gravel bar without hesitation when Brynjar called.",
-        "firstSeenDay": 2,
-        "where": "millbrook",
-        "metBy": {
-          "characterId": "char-mrcdwiw3",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "the-singer": {
-      "id": "the-singer",
-      "name": "Aske Verrel",
-      "canonId": "the_singer",
-      "intro": {
-        "role": "walking singer",
-        "description": "A thin man in a long grey coat and narrow-toed boots, ragged-breathed from the climb, who admits he stood at the bend at grey-dark.",
-        "firstSeenDay": 7,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "carol-lyall-bonesetter": {
-      "id": "carol-lyall-bonesetter",
-      "name": "Carol Lyall",
-      "canonId": "carol_lyall_bonesetter",
-      "intro": {
-        "role": "Bonesetter of the fishers' quarter",
-        "description": "A bonesetter who works the netting sheds below the east stair, where the tide breaks more ribs than knives do. Named by Ilse; not yet met.",
-        "firstSeenDay": 1,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "store-keepers-second": {
-      "id": "store-keepers-second",
-      "name": "Berrin Haskeld Orrow",
-      "canonId": "store_keepers_second",
-      "intro": {
-        "role": "store-keeper's second, upper store-sheds",
-        "description": "A short, tight-shouldered man with a pencil stub behind one ear, who keeps the tally-board squared off in rows.",
-        "firstSeenDay": 7,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "pell-anselm": {
-      "id": "pell-anselm",
-      "name": "Pell Anselm",
-      "canonId": "pell_anselm",
-      "intro": {
-        "role": "Net-mender and tar-boiler of the fishers' quarter",
-        "description": "A weathered net-mender with tar-blackened knuckles, who closes his eyes when a question comes too near the corner his mother never tarred.",
-        "firstSeenDay": 2,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "Net-mender and tar-boiler of the fishers' quarter",
-      "roleSince": 167,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "ansel-orrow": {
-      "id": "ansel-orrow",
-      "name": "Ansel Orrow",
-      "canonId": "ansel_orrow",
-      "intro": {
-        "role": "Ansel's widowed mother, keeper of the small house behind the low yard gate",
-        "description": "A young man with a tired, careful face and a clerk's pinched look, peering through a door opened a hand's width.",
-        "firstSeenDay": 7,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      },
-      "role": "Ansel's widowed mother, keeper of the small house behind the low yard gate",
-      "roleSince": 167,
-      "roleBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "thin-man-grey-coat": {
-      "id": "thin-man-grey-coat",
-      "name": "Hollin Marsk",
-      "canonId": "thin_man_grey_coat",
-      "intro": {
-        "role": "man in a grey coat who came for the parcel",
-        "description": "A thin man in a long grey coat and narrow-toed, square-heeled boots, hood back, who walks the cut like someone who has walked it before and shows an open hand to the grass where he knows he is watched.",
-        "firstSeenDay": 7,
-        "where": "harmonic_heights_terrace",
-        "metBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
-        }
-      }
-    },
-    "corvane-ledgerlow": {
-      "id": "corvane-ledgerlow",
-      "name": "Corvane Ledgerlow",
-      "canonId": "corvane_ledgerlow",
-      "intro": {
-        "role": "Ledger-keeper of the old counts, Public Arcade",
-        "description": "A thin man in a tide-grey sleeve, ink-stained at the fingertips, who asks what you are carrying rather than what you feel.",
-        "firstSeenDay": 3,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "sol-tidewell-old-counts": {
-      "id": "sol-tidewell-old-counts",
-      "name": "Sol Tidewell",
-      "canonId": "sol_tidewell_old_counts",
-      "intro": {
-        "role": "Threnodist keeper of the old counts, last desk on the quiet wall",
-        "description": "Named by Corvane as the woman who keeps the old counts and will want to see the closed ring first. Not yet met.",
-        "firstSeenDay": 3,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "Threnodist keeper of the old counts",
-      "roleSince": 168,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "motet-tidewell-brine-stair": {
-      "id": "motet-tidewell-brine-stair",
-      "name": "Motet Tidewell",
-      "canonId": "motet_tidewell_brine_stair",
-      "intro": {
-        "role": "Keeper of the door at the Brine Stair",
-        "description": "Named by Ilse as a door-keeper at the Brine Stair who notices coats; not yet met.",
-        "firstSeenDay": 3,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "hooded-causeway-stranger": {
-      "id": "hooded-causeway-stranger",
-      "name": "Egan Rubbelow",
-      "canonId": "hooded_causeway_stranger",
-      "intro": {
-        "role": "hooded stranger on the causeway",
-        "description": "A hooded figure with an iron-shod club who stepped out of the dark without a word and squared up against whoever opened the crate.",
-        "firstSeenDay": 2,
-        "where": "bedrock",
-        "metBy": {
-          "characterId": "char-mxlhmu68",
-          "name": "Test — describe 2026-12-13"
-        }
-      },
-      "status": "injured",
-      "statusNote": "Sitting hurt on the causeway after yielding, knee wrenched, silent on his paymaster.",
-      "statusSince": 168,
-      "statusBy": {
-        "characterId": "char-mxlhmu68",
-        "name": "Test — describe 2026-12-13"
-      }
-    },
-    "aubade-rondel-ferryman": {
-      "id": "aubade-rondel-ferryman",
-      "name": "Aubade Rondel",
-      "canonId": "aubade_rondel_ferryman",
-      "intro": {
-        "role": "chain-ferryman at the east landing",
-        "description": "A stooped, wet-sleeved ferryman who has run the chain thirty years and keeps no book.",
-        "firstSeenDay": 4,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "mudrun-mallet-woman": {
-      "id": "mudrun-mallet-woman",
-      "name": "Tamsin Reedwright",
-      "canonId": "mudrun_mallet_woman",
-      "intro": {
-        "role": "boat-wright, Mudrun yard",
-        "description": "A weathered boat-wright with a mallet in her hand and tar to the elbow, who speaks without unkindness.",
-        "firstSeenDay": 7,
-        "where": "gen-the-coast-road-toward-the-mudrun",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "mudrun-stooped-man": {
-      "id": "mudrun-stooped-man",
-      "name": "Aldous Fenwick",
-      "canonId": "mudrun_stooped_man",
-      "intro": {
-        "role": "boat owner, Mudrun yard",
-        "description": "A stooped man who lights his lamp and watches the hound twice.",
-        "firstSeenDay": 7,
-        "where": "gen-the-coast-road-toward-the-mudrun",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "mudrun-prop-girl": {
-      "id": "mudrun-prop-girl",
-      "name": "Wren Fenwick",
-      "canonId": "mudrun_prop_girl",
-      "intro": {
-        "role": "boat hand, Mudrun yard",
-        "description": "A girl who works the hull props with her shoulder and does not look up.",
-        "firstSeenDay": 7,
-        "where": "gen-the-coast-road-toward-the-mudrun",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "grey-keel-elder": {
-      "id": "grey-keel-elder",
-      "name": "Torvald Brannock Heath",
-      "canonId": "grey_keel_elder",
-      "intro": {
-        "role": "elder crewman of the grey keel, Mudrun yard",
-        "description": "A weathered elder crewman who weighs a stranger without hurry and gives nothing away for free.",
-        "firstSeenDay": 8,
-        "where": "gen-the-coast-road-toward-the-mudrun",
-        "metBy": {
-          "characterId": "char-mrrzi63o",
-          "name": "Brynjar Andyrsson"
-        }
-      }
-    },
-    "ysenkar-vael": {
-      "id": "ysenkar-vael",
-      "name": "Ysenkar Vael",
-      "canonId": "ysenkar_vael",
-      "intro": {
-        "role": "Former keeper of the closing, seated at the shingle bend",
-        "description": "A seated figure in a salt-blackened grey coat, back turned, with a cracked, even voice that speaks in the pre-hall script's flat careful vowels.",
-        "firstSeenDay": 9,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "Former keeper of the closing, seated at the shingle bend",
-      "roleSince": 169,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "hall-keeper-wellspring-door": {
-      "id": "hall-keeper-wellspring-door",
-      "name": "Ilsabet Marren Quay",
-      "canonId": "hall_keeper_wellspring_door",
-      "intro": {
-        "role": "Door-keeper of the Halls of Wellspring, keeper of the larder",
-        "description": "A tide-grey-sleeved woman at a plank desk who reads how you arrive as much as your name.",
-        "firstSeenDay": 11,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "Door-keeper of the Halls of Wellspring, keeper of the larder",
-      "roleSince": 170,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "grieving-woman-halls-arcade": {
-      "id": "grieving-woman-halls-arcade",
-      "name": "Verity Anselle Rook",
-      "canonId": "grieving_woman_halls_arcade",
-      "intro": {
-        "role": "a mourner in the Halls of Wellspring",
-        "description": "A woman in a slipped grey shawl who sits against the far wall of the arcade with her hands over her mouth.",
-        "firstSeenDay": 11,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "merrin-tallows-sister": {
-      "id": "merrin-tallows-sister",
-      "name": "Dorrin Tallow Haske",
-      "canonId": "merrin_tallows_sister",
-      "intro": {
-        "role": "net-loft keeper, Merrin's sister",
-        "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
-        "firstSeenDay": 11,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "net-loft keeper, Merrin's sister",
-      "roleSince": 172,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "threshold-keeper-root-hollow": {
-      "id": "threshold-keeper-root-hollow",
-      "name": "Estry Whitlock",
-      "canonId": "threshold_keeper_root_hollow",
-      "intro": {
-        "role": "upright still presence guarding the root-hollow",
-        "description": "An upright stillness half-hidden in the roots, holding its edges and its attention on Boo and on the party.",
-        "firstSeenDay": 6,
-        "where": "the_crossing",
-        "metBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
-        }
-      }
-    },
-    "wellspring-yard-keeper": {
-      "id": "wellspring-yard-keeper",
-      "name": "Hesper Marlowe Dunn",
-      "canonId": "wellspring_yard_keeper",
-      "intro": {
-        "role": "yard-keeper",
-        "description": "A heavy woman in a tide-grey coat who counts hay bales and keeps hire accounts on a slate.",
-        "firstSeenDay": 10,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      }
-    },
-    "merrin-tallow": {
-      "id": "merrin-tallow",
-      "name": "Merrin Tallow",
-      "canonId": "merrin_tallow",
-      "intro": {
-        "role": "former door-keeper of the Halls of Wellspring",
-        "description": "A former door-keeper who sits at the window in the back room of her sister's net-loft. Her hearing has gone; she reads lips, and needs to be faced to follow speech.",
-        "firstSeenDay": 11,
-        "where": "wellspring",
-        "metBy": {
-          "characterId": "char-mxlyr5pq",
-          "name": "Maren Tollaway"
-        }
-      },
-      "role": "former door-keeper of the Halls of Wellspring",
-      "roleSince": 171,
-      "roleBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
+  "person-5e7fbd40733ed12e": {
+   "id": "person-5e7fbd40733ed12e",
+   "name": "Ganna the Edgeholder",
+   "epithet": "the one who took Saehara the Undefeated's place",
+   "provisional": false,
+   "tier": "notable",
+   "weight": 10,
+   "wants": "to be more than the one they settled for",
+   "originKind": "faction_leaderless",
+   "region": "the_great_coliseum",
+   "arcAffinity": {
+    "arcId": "arc_the_poles_pull",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_poles_pull",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": -1,
+     "weight": 1
     }
+   ],
+   "wantArcId": "arc_the_poles_pull",
+   "personalVerbs": [
+    "learning what the old one knew",
+    "waiting for someone who is not coming"
+   ],
+   "mintedWorldDay": 41,
+   "origin": "sent by the Great Coliseum to take up what Saehara the Undefeated left unfinished",
+   "legend": {
+    "tier": "notable",
+    "weight": 10
+   },
+   "tradition": "marcher",
+   "homeland": "the_great_coliseum"
   },
-  "fates": {
-    "sister_alder": {
-      "status": "stopped",
-      "stoppedUntilDay": 80,
-      "stoppedBy": "the_hundred_faces",
-      "atWorldDay": 77,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "halvex_coil": {
-      "status": "wounded",
-      "woundedUntilDay": 177,
-      "woundedBy": "the_hundred_faces",
-      "sinceWorldDay": 169,
-      "stoppedUntilDay": 171,
-      "stoppedBy": "the_long_grudge",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mxlhmu68",
-        "name": "Test — describe 2026-12-13"
-      }
-    },
-    "sunwrack_valen": {
-      "status": "wounded",
-      "woundedUntilDay": 90,
-      "woundedBy": "the_war_ender",
-      "sinceWorldDay": 82,
-      "atWorldDay": 82,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "ember_who_banks_the_fire": {
-      "status": "stopped",
-      "stoppedUntilDay": 79,
-      "stoppedBy": "the_starless",
-      "atWorldDay": 76,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_cogitant_ninefold": {
-      "status": "stopped",
-      "sinceWorldDay": 168,
-      "stoppedUntilDay": 171,
-      "stoppedBy": "sunwrack_valen",
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "harrow_the_hollowing": {
-      "status": "wounded",
-      "woundedUntilDay": 86,
-      "woundedBy": "first_flame_ateph",
-      "atWorldDay": 78,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_scouring_hand": {
-      "status": "wounded",
-      "diedWorldDay": 76,
-      "killedBy": "the_deep_lantern",
-      "returnedFromDeath": {
-        "day": 83,
-        "changed": "came back changed"
-      },
-      "sinceWorldDay": 164,
-      "woundedUntilDay": 172,
-      "woundedBy": "the_unbending_witness",
-      "atWorldDay": 164,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "the_ninefold_ascendant": {
-      "status": "stopped",
-      "sinceWorldDay": 79,
-      "stoppedUntilDay": 82,
-      "stoppedBy": "the_penitent_maw",
-      "atWorldDay": 79,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_final_argument": {
-      "status": "stopped",
-      "stoppedUntilDay": 81,
-      "stoppedBy": "the_unbodied_choir_master",
-      "atWorldDay": 78,
-      "fateBy": {
-        "characterId": "char-mr5ns3hh",
-        "name": "Adelheid"
-      }
-    },
-    "the_first_moot": {
-      "status": "stopped",
-      "woundedUntilDay": 100,
-      "woundedBy": "the_starless",
-      "sinceWorldDay": 168,
-      "stoppedUntilDay": 171,
-      "stoppedBy": "thornmother_sealed",
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_apostate_choir": {
-      "status": "wounded",
-      "sinceWorldDay": 79,
-      "woundedUntilDay": 87,
-      "woundedBy": "the_unbodied_choir_master",
-      "atWorldDay": 79,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_deep_lantern": {
-      "status": "wounded",
-      "sinceWorldDay": 170,
-      "stoppedUntilDay": 83,
-      "stoppedBy": "maren_ossitide",
-      "woundedUntilDay": 178,
-      "woundedBy": "the_raw_chord",
-      "atWorldDay": 170,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_hollow_king": {
-      "status": "wounded",
-      "woundedUntilDay": 52,
-      "woundedBy": "overseer_grael",
-      "atWorldDay": 44,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "cinder_vael": {
-      "status": "stopped",
-      "woundedUntilDay": 177,
-      "woundedBy": "the_one_called_athena",
-      "sinceWorldDay": 170,
-      "stoppedUntilDay": 173,
-      "stoppedBy": "the_kind_liar",
-      "atWorldDay": 170,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "morvane_the_harvest": {
-      "status": "stopped",
-      "stoppedUntilDay": 49,
-      "stoppedBy": "neth_the_stayed",
-      "atWorldDay": 46,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "thornmother_sealed": {
-      "status": "wounded",
-      "stoppedUntilDay": 76,
-      "stoppedBy": "the_first_moot",
-      "sinceWorldDay": 169,
-      "woundedUntilDay": 177,
-      "woundedBy": "the_first_moot",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_unbodied_choir_master": {
-      "status": "wounded",
-      "stoppedUntilDay": 78,
-      "stoppedBy": "the_long_grudge",
-      "sinceWorldDay": 170,
-      "woundedUntilDay": 178,
-      "woundedBy": "the_last_choirmistress",
-      "atWorldDay": 170,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "the_starless": {
-      "status": "stopped",
-      "woundedUntilDay": 43,
-      "woundedBy": "the_last_walker",
-      "sinceWorldDay": 83,
-      "stoppedUntilDay": 86,
-      "stoppedBy": "the_first_moot",
-      "atWorldDay": 83,
-      "fateBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "the_ender_who_forgot": {
-      "status": "stopped",
-      "woundedUntilDay": 52,
-      "woundedBy": "the_unbound_churn",
-      "stoppedUntilDay": 71,
-      "stoppedBy": "the_edge_that_holds",
-      "atWorldDay": 68,
-      "fateBy": {
-        "characterId": "char-devtest",
-        "name": "Test Hero (dev)"
-      }
-    },
-    "the_last_seraph": {
-      "status": "stopped",
-      "stoppedUntilDay": 171,
-      "stoppedBy": "sunwrack_valen",
-      "sinceWorldDay": 168,
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "the_burning_certainty": {
-      "status": "stopped",
-      "stoppedUntilDay": 102,
-      "stoppedBy": "the_last_seraph",
-      "sinceWorldDay": 99,
-      "atWorldDay": 99,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_hundred_hands": {
-      "status": "stopped",
-      "stoppedUntilDay": 167,
-      "stoppedBy": "the_still_lattice",
-      "sinceWorldDay": 164,
-      "atWorldDay": 164,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "the_one_who_stayed_embodied": {
-      "status": "stopped",
-      "stoppedUntilDay": 172,
-      "stoppedBy": "morvane_the_harvest",
-      "sinceWorldDay": 169,
-      "woundedUntilDay": 95,
-      "woundedBy": "morvane_the_harvest",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_cornerstone": {
-      "status": "stopped",
-      "stoppedUntilDay": 81,
-      "stoppedBy": "the_burning_certainty",
-      "atWorldDay": 78,
-      "fateBy": {
-        "characterId": "char-mr5ns3hh",
-        "name": "Adelheid"
-      }
-    },
-    "the_open_figure": {
-      "status": "stopped",
-      "stoppedUntilDay": 171,
-      "stoppedBy": "cinder_vael",
-      "sinceWorldDay": 168,
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_nine_year_master": {
-      "status": "active",
-      "stoppedUntilDay": 78,
-      "stoppedBy": "the_clockmother",
-      "sinceWorldDay": 168,
-      "diedWorldDay": 168,
-      "killedBy": "the_still_lattice",
-      "priorRaisings": 1,
-      "returnedFromDeath": {
-        "day": 168,
-        "changed": "came back changed"
-      },
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_edge_seeker": {
-      "status": "wounded",
-      "stoppedUntilDay": 72,
-      "stoppedBy": "ember_who_banks_the_fire",
-      "sinceWorldDay": 171,
-      "woundedUntilDay": 179,
-      "woundedBy": "the_deep_lantern",
-      "atWorldDay": 171,
-      "fateBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "the_undefeated": {
-      "status": "stopped",
-      "diedWorldDay": 41,
-      "killedBy": "thornmother_sealed",
-      "returnedFromDeath": {
-        "day": 42,
-        "changed": "came back changed"
-      },
-      "woundedUntilDay": 174,
-      "woundedBy": "the_hollow_king",
-      "sinceWorldDay": 168,
-      "stoppedUntilDay": 171,
-      "stoppedBy": "the_lidded_calm",
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_doubting_lattice": {
-      "status": "stopped",
-      "stoppedUntilDay": 85,
-      "stoppedBy": "the_edge_that_holds",
-      "sinceWorldDay": 82,
-      "atWorldDay": 82,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_war_ender": {
-      "status": "stopped",
-      "stoppedUntilDay": 174,
-      "stoppedBy": "morvane_the_harvest",
-      "sinceWorldDay": 171,
-      "woundedUntilDay": 92,
-      "woundedBy": "the_still_lattice",
-      "atWorldDay": 171,
-      "fateBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "the_one_called_zeus": {
-      "status": "stopped",
-      "diedWorldDay": 76,
-      "killedBy": "sunwrack_valen",
-      "returnedFromDeath": {
-        "day": 80,
-        "changed": "came back changed"
-      },
-      "sinceWorldDay": 83,
-      "stoppedUntilDay": 86,
-      "stoppedBy": "the_starless",
-      "atWorldDay": 83,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_one_called_loki": {
-      "status": "wounded",
-      "woundedUntilDay": 108,
-      "woundedBy": "halvex_coil",
-      "sinceWorldDay": 100,
-      "atWorldDay": 100,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_one_called_ares": {
-      "status": "stopped",
-      "stoppedUntilDay": 46,
-      "stoppedBy": "the_final_argument",
-      "atWorldDay": 43,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "the_weeping_archive": {
-      "status": "stopped",
-      "stoppedUntilDay": 171,
-      "stoppedBy": "the_one_called_loki",
-      "sinceWorldDay": 168,
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "overseer_grael": {
-      "status": "stopped",
-      "stoppedUntilDay": 43,
-      "stoppedBy": "the_appetite",
-      "atWorldDay": 40,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "maren_ossitide": {
-      "status": "wounded",
-      "sinceWorldDay": 169,
-      "woundedUntilDay": 177,
-      "woundedBy": "halvex_coil",
-      "stoppedUntilDay": 172,
-      "stoppedBy": "the_raw_chord",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "neth_the_stayed": {
-      "status": "stopped",
-      "stoppedUntilDay": 46,
-      "stoppedBy": "the_starless",
-      "atWorldDay": 43,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_lidded_calm": {
-      "status": "stopped",
-      "stoppedUntilDay": 41,
-      "stoppedBy": "the_ninefold_ascendant",
-      "atWorldDay": 38,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_kind_liar": {
-      "status": "stopped",
-      "stoppedUntilDay": 42,
-      "stoppedBy": "the_ender_who_forgot",
-      "atWorldDay": 39,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_unravelled_mind": {
-      "status": "stopped",
-      "stoppedUntilDay": 41,
-      "stoppedBy": "halvex_coil",
-      "atWorldDay": 38,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_one_called_athena": {
-      "status": "stopped",
-      "stoppedUntilDay": 79,
-      "stoppedBy": "the_unbodied_choir_master",
-      "atWorldDay": 76,
-      "fateBy": {
-        "characterId": "char-devtest",
-        "name": "Test Hero (dev)"
-      }
-    },
-    "the_penitent_maw": {
-      "status": "stopped",
-      "sinceWorldDay": 82,
-      "stoppedUntilDay": 85,
-      "stoppedBy": "the_starless",
-      "atWorldDay": 82,
-      "fateBy": {
-        "characterId": "char-mr5ns3hh",
-        "name": "Adelheid"
-      }
-    },
-    "the_still_lattice": {
-      "status": "stopped",
-      "sinceWorldDay": 171,
-      "stoppedUntilDay": 174,
-      "stoppedBy": "the_glad_dissolution",
-      "atWorldDay": 171,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_last_walker": {
-      "status": "stopped",
-      "stoppedUntilDay": 172,
-      "stoppedBy": "the_starless",
-      "sinceWorldDay": 169,
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "halcyon_the_finished": {
-      "status": "wounded",
-      "stoppedUntilDay": 47,
-      "stoppedBy": "the_unbodied_choir_master",
-      "sinceWorldDay": 169,
-      "woundedUntilDay": 177,
-      "woundedBy": "the_unbodied_choir_master",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "the_farwalker": {
-      "status": "stopped",
-      "sinceWorldDay": 170,
-      "stoppedUntilDay": 173,
-      "stoppedBy": "halcyon_the_finished",
-      "diedWorldDay": 99,
-      "killedBy": "the_kind_liar",
-      "returnedFromDeath": {
-        "day": 99,
-        "changed": "came back changed"
-      },
-      "atWorldDay": 170,
-      "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
-      }
-    },
-    "the_edge_that_holds": {
-      "status": "stopped",
-      "sinceWorldDay": 84,
-      "stoppedUntilDay": 87,
-      "stoppedBy": "the_starless",
-      "atWorldDay": 84,
-      "fateBy": {
-        "characterId": "char-mr5ns3hh",
-        "name": "Adelheid"
-      }
-    },
-    "the_glad_dissolution": {
-      "status": "stopped",
-      "sinceWorldDay": 169,
-      "woundedUntilDay": 95,
-      "woundedBy": "vessa_truename",
-      "stoppedUntilDay": 172,
-      "stoppedBy": "the_still_lattice",
-      "atWorldDay": 169,
-      "fateBy": {
-        "characterId": "char-mxlyr5pq",
-        "name": "Maren Tollaway"
-      }
-    },
-    "the_archive_that_walks": {
-      "status": "stopped",
-      "sinceWorldDay": 87,
-      "stoppedUntilDay": 90,
-      "stoppedBy": "the_raw_chord",
-      "atWorldDay": 87,
-      "fateBy": {
-        "characterId": "char-devtest",
-        "name": "Test Hero (dev)"
-      }
-    },
-    "person-daf1562a9d614dae": {
-      "status": "stopped",
-      "sinceWorldDay": 88,
-      "stoppedUntilDay": 91,
-      "stoppedBy": "the_archive_that_walks",
-      "atWorldDay": 88,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_last_choirmistress": {
-      "status": "wounded",
-      "sinceWorldDay": 89,
-      "stoppedUntilDay": 91,
-      "stoppedBy": "halvex_coil",
-      "woundedUntilDay": 97,
-      "woundedBy": "the_unbodied_choir_master",
-      "atWorldDay": 89,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "first_flame_ateph": {
-      "status": "stopped",
-      "sinceWorldDay": 90,
-      "stoppedUntilDay": 93,
-      "stoppedBy": "the_hundred_faces",
-      "atWorldDay": 90,
-      "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
-      }
-    },
-    "the_lost_chord_seeker": {
-      "status": "wounded",
-      "sinceWorldDay": 100,
-      "stoppedUntilDay": 96,
-      "stoppedBy": "person-5e7fbd40733ed12e",
-      "woundedUntilDay": 108,
-      "woundedBy": "the_clockmother",
-      "atWorldDay": 100,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_last_mercy": {
-      "status": "stopped",
-      "sinceWorldDay": 168,
-      "woundedUntilDay": 103,
-      "woundedBy": "the_long_grudge",
-      "stoppedUntilDay": 171,
-      "stoppedBy": "cinder_vael",
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_appetite": {
-      "status": "stopped",
-      "sinceWorldDay": 98,
-      "stoppedUntilDay": 101,
-      "stoppedBy": "the_scouring_hand",
-      "atWorldDay": 98,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_gate_that_gapes": {
-      "status": "stopped",
-      "sinceWorldDay": 99,
-      "stoppedUntilDay": 102,
-      "stoppedBy": "the_raw_chord",
-      "atWorldDay": 99,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
-    },
-    "the_clockmother": {
-      "status": "wounded",
-      "sinceWorldDay": 100,
-      "woundedUntilDay": 108,
-      "woundedBy": "keeper_the_unsaid",
-      "atWorldDay": 100,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_unbound_churn": {
-      "status": "stopped",
-      "sinceWorldDay": 100,
-      "stoppedUntilDay": 103,
-      "stoppedBy": "halvex_coil",
-      "atWorldDay": 100,
-      "fateBy": {
-        "characterId": "char-mr6eq1a5",
-        "name": "Usnea Beard"
-      }
-    },
-    "the_long_grudge": {
-      "status": "stopped",
-      "sinceWorldDay": 112,
-      "stoppedUntilDay": 115,
-      "stoppedBy": "the_unbending_witness",
-      "atWorldDay": 112,
-      "fateBy": {
-        "characterId": "char-mrrzi63o",
-        "name": "Brynjar Andyrsson"
-      }
-    },
-    "the_two_who_are_one": {
-      "status": "stopped",
-      "sinceWorldDay": 166,
-      "stoppedUntilDay": 169,
-      "stoppedBy": "the_hollow_king",
-      "atWorldDay": 166,
-      "fateBy": {
-        "characterId": "char-mxkh6igz",
-        "name": "Vell Saumblau"
-      }
-    },
-    "keeper_the_unsaid": {
-      "status": "wounded",
-      "sinceWorldDay": 168,
-      "woundedUntilDay": 176,
-      "woundedBy": "the_one_called_loki",
-      "atWorldDay": 168,
-      "fateBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
-      }
-    },
-    "the_raw_chord": {
-      "status": "stopped",
-      "sinceWorldDay": 171,
-      "stoppedUntilDay": 174,
-      "stoppedBy": "the_kind_liar",
-      "atWorldDay": 171,
-      "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
-      }
+  "person-83693e0ee6487310": {
+   "id": "person-83693e0ee6487310",
+   "name": "Sera Voight the Ashvow",
+   "epithet": "the Ashvow",
+   "provisional": false,
+   "tier": "riffraff",
+   "weight": 3,
+   "wants": "to be worth the one who did not come back",
+   "originKind": "casualty_survivor",
+   "region": "the_ceaseless",
+   "arcAffinity": null,
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_poles_pull",
+     "dir": -1,
+     "weight": 1
     }
+   ],
+   "wantArcId": "arc_the_poles_pull",
+   "personalVerbs": [
+    "asking after the ones who did not"
+   ],
+   "mintedWorldDay": 37,
+   "origin": "of the Ceaseless; stood beside Cinder Vael when the Wright was called out, and outlived it",
+   "legend": {
+    "tier": "riffraff",
+    "weight": 3
+   },
+   "tradition": "wright",
+   "homeland": "the_ceaseless"
+  },
+  "person-daf1562a9d614dae": {
+   "id": "person-daf1562a9d614dae",
+   "name": "Cinder the Unshadowed",
+   "epithet": "the one who outlived Valen Sunwrack, Who Left No Shadow Standing",
+   "provisional": false,
+   "tier": "riffraff",
+   "weight": 3,
+   "wants": "to be worth the one who did not come back",
+   "originKind": "casualty_survivor",
+   "region": "the_blaze",
+   "arcAffinity": {
+    "arcId": "arc_the_poles_pull",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_poles_pull",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": -1,
+     "weight": 1
+    }
+   ],
+   "wantArcId": "arc_the_poles_pull",
+   "personalVerbs": [
+    "avoiding where it happened",
+    "asking after the ones who did not"
+   ],
+   "mintedWorldDay": 44,
+   "origin": "of the Blaze; was standing beside Valen Sunwrack, Who Left No Shadow Standing when they were cut down",
+   "legend": {
+    "tier": "riffraff",
+    "weight": 3
+   },
+   "tradition": "blazeborn",
+   "homeland": "the_blaze"
+  },
+  "person-d9f15497a71b44d7": {
+   "id": "person-d9f15497a71b44d7",
+   "name": "Cinder the Burning Truth",
+   "epithet": "the one who took Valen Sunwrack, Who Left No Shadow Standing's place",
+   "provisional": false,
+   "tier": "notable",
+   "weight": 10,
+   "wants": "to be more than the one they settled for",
+   "originKind": "faction_leaderless",
+   "region": "the_blaze",
+   "arcAffinity": {
+    "arcId": "arc_the_poles_pull",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_poles_pull",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": -1,
+     "weight": 1
+    }
+   ],
+   "wantArcId": "arc_the_poles_pull",
+   "personalVerbs": [
+    "waiting for someone who is not coming"
+   ],
+   "mintedWorldDay": 44,
+   "origin": "sent by the Blaze to take up what Valen Sunwrack, Who Left No Shadow Standing left unfinished",
+   "legend": {
+    "tier": "notable",
+    "weight": 10
+   },
+   "tradition": "blazeborn",
+   "homeland": "the_blaze"
+  },
+  "person-efeb8943b0a0dd2b": {
+   "id": "person-efeb8943b0a0dd2b",
+   "name": "Kirra Bywater the Distance",
+   "epithet": "the one who took The Farwalker's place",
+   "provisional": false,
+   "tier": "notable",
+   "weight": 10,
+   "wants": "to be more than the one they settled for",
+   "originKind": "faction_leaderless",
+   "region": "the_long_span",
+   "arcAffinity": {
+    "arcId": "arc_manifestation_storm",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_what_wakes_beneath",
+     "dir": -1,
+     "weight": 1
+    }
+   ],
+   "wantArcId": "arc_manifestation_storm",
+   "personalVerbs": [
+    "holding a thing together that was not theirs to hold",
+    "learning what the old one knew"
+   ],
+   "mintedWorldDay": 99,
+   "origin": "sent by the Long Span to take up what The Farwalker left unfinished",
+   "legend": {
+    "tier": "notable",
+    "weight": 10
+   },
+   "tradition": "horizon",
+   "homeland": "the_long_span"
+  },
+  "person-38142c095a11e40d": {
+   "id": "person-38142c095a11e40d",
+   "name": "Dain Garrick the Scarred",
+   "epithet": "the one who outlived The Nine-Year Master",
+   "provisional": false,
+   "tier": "riffraff",
+   "weight": 3,
+   "wants": "to be worth the one who did not come back",
+   "originKind": "casualty_survivor",
+   "region": "the_great_coliseum",
+   "arcAffinity": {
+    "arcId": "arc_manifestation_storm",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_what_wakes_beneath",
+     "dir": -1,
+     "weight": 1
+    }
+   ],
+   "wantArcId": "arc_manifestation_storm",
+   "personalVerbs": [
+    "asking after the ones who did not",
+    "visiting where it happened"
+   ],
+   "mintedWorldDay": 168,
+   "origin": "of the Great Coliseum; survived the fighting that killed The Nine-Year Master",
+   "legend": {
+    "tier": "riffraff",
+    "weight": 3
+   },
+   "tradition": "marcher",
+   "homeland": "the_great_coliseum"
+  },
+  "person-d64cc46f179b367f": {
+   "id": "person-d64cc46f179b367f",
+   "name": "Torv Dray the Unbroken Line",
+   "epithet": "the one who took The Nine-Year Master's place",
+   "provisional": false,
+   "tier": "notable",
+   "weight": 10,
+   "wants": "to be more than the one they settled for",
+   "originKind": "faction_leaderless",
+   "region": "the_great_coliseum",
+   "arcAffinity": {
+    "arcId": "arc_manifestation_storm",
+    "dir": 1
+   },
+   "arcAffinities": [
+    {
+     "arcId": "arc_manifestation_storm",
+     "dir": 1,
+     "weight": 2
+    },
+    {
+     "arcId": "arc_what_wakes_beneath",
+     "dir": -1,
+     "weight": 1
+    }
+   ],
+   "wantArcId": "arc_manifestation_storm",
+   "personalVerbs": [
+    "learning what the old one knew",
+    "waiting for someone who is not coming"
+   ],
+   "mintedWorldDay": 168,
+   "origin": "sent by the Great Coliseum to take up what The Nine-Year Master left unfinished",
+   "legend": {
+    "tier": "notable",
+    "weight": 10
+   },
+   "tradition": "marcher",
+   "homeland": "the_great_coliseum"
   }
+ },
+ "lives": {
+  "mara-wells": {
+   "id": "mara-wells",
+   "name": "Mara Wells",
+   "canonId": "mara_wells",
+   "intro": {
+    "role": "Millbrook civic manager",
+    "description": "A sharp-eyed woman in a patched green coat; worker's hands, a planner's bearing, dry unhurried speech. Spotted Adelheid's satchel and Harmonic stitching before a word was exchanged.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr5ns3hh",
+     "name": "Adelheid"
+    }
+   }
+  },
+  "piotr": {
+   "id": "piotr",
+   "name": "Piotr",
+   "canonId": "piotr",
+   "intro": {
+    "role": "Terrace farmer, Terrace Three east",
+    "description": "A compact man in his fifties with gray-streaked hair; kneels in his field patching irrigation channels, hands permanently clay-stained. Speaks minimally. Recognized the bundle before he recognized Adelheid.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr5ns3hh",
+     "name": "Adelheid"
+    }
+   }
+  },
+  "edvar-crane": {
+   "id": "edvar-crane",
+   "name": "Edvar Crane",
+   "canonId": "edvar_crane",
+   "intro": {
+    "role": "Mill resident and water-reader",
+    "description": "A tall man with river-pale eyes and the particular stillness of someone who has listened to water for a long time. Gray-threaded dark hair, work-worn hands.",
+    "firstSeenDay": 2,
+    "where": "gen-mara-wells-store",
+    "metBy": {
+     "characterId": "char-mr5ns3hh",
+     "name": "Adelheid"
+    }
+   }
+  },
+  "sister-vreni": {
+   "id": "sister-vreni",
+   "name": "Sister Vreni",
+   "canonId": "sister_vreni",
+   "intro": {
+    "role": "Wayhouse sister from the pass road wayhouse",
+    "description": "A woman in a pale gray habit, hands folded, unhurried in her manner. She does not step where she has not been invited. Speaks plainly and without performance.",
+    "firstSeenDay": 2,
+    "where": "gen-mara-wells-store",
+    "metBy": {
+     "characterId": "char-mr5ns3hh",
+     "name": "Adelheid"
+    }
+   }
+  },
+  "tessvel-cairn": {
+   "id": "tessvel-cairn",
+   "name": "Tessvel Cairn",
+   "canonId": "tessvel_cairn",
+   "intro": {
+    "role": "Junior wright on posting-duty at the Eastern Intake notice board",
+    "description": "Young, rust-orange coat with three mismatched patches on the left sleeve, ink-stained at the right fingertip. Efficient, self-critical, sensitive about her junior rank.",
+    "firstSeenDay": 1,
+    "where": "pressureholt",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "standing-unlit": {
+   "id": "standing-unlit",
+   "name": "Standing Unlit",
+   "canonId": "standing_unlit",
+   "intro": {
+    "role": "Cult member, guardian of the outer chamber",
+    "description": "Grey-robed, motionless until now — detached from the wall shadows. Precise, still, gentle-voiced. Hands coming up from the robe with an intent that doesn't need a weapon.",
+    "firstSeenDay": 1,
+    "where": "the_unlit_deep",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "unlit-elder": {
+   "id": "unlit-elder",
+   "name": "Dane",
+   "canonId": "unlit_elder",
+   "intro": {
+    "role": "Seated elder of the Unlit Deep's outer chamber",
+    "description": "Grey-robed, seated by the pale blue flame, face not yet seen. Voice quieter than the Standing Unlit's and worn smooth to its function, like an old tool. Has not moved.",
+    "firstSeenDay": 1,
+    "where": "the_unlit_deep",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "taken-person": {
+   "id": "taken-person",
+   "name": "Sable",
+   "canonId": "taken_person",
+   "intro": {
+    "role": "The person who came willingly from the city to the Unlit Deep",
+    "description": "Seated against the far wall of the inner chamber, knees drawn up. Heat-trace reads clearly against cold stone — they have sat here long enough to warm the wall behind them. Head tilted, then lifted at the sound of a step. Calm. Already…",
+    "firstSeenDay": 1,
+    "where": "the_unlit_deep",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "ossivyn-tallow": {
+   "id": "ossivyn-tallow",
+   "name": "Ossivyn Tallow",
+   "canonId": "ossivyn_tallow",
+   "intro": {
+    "role": "Tender of the Slow Orchard",
+    "description": "A broad-shouldered man in a worn planting coat, standing easy in a knee-deep hole with a spade. Patient in the way of someone who works in forty-year increments.",
+    "firstSeenDay": 1,
+    "where": "the_slow_orchard",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "hourkeeper-confluence": {
+   "id": "hourkeeper-confluence",
+   "name": "Veln Ashpause",
+   "canonId": "hourkeeper_confluence",
+   "intro": {
+    "role": "Hourkeeper who perceives time differently",
+    "description": "Grey-coated, motionless, arrived without sound from the brush. Watching with an expression of terrible sympathy that belongs to someone carrying knowledge they cannot share.",
+    "firstSeenDay": 1,
+    "where": "the_slow_orchard",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "traveler-woman": {
+   "id": "traveler-woman",
+   "name": "Vessin Tallow-bark",
+   "canonId": "traveler_woman",
+   "intro": {
+    "role": "Lone traveler; reader of falsecrafts; partner",
+    "description": "Grey-green practical coat, hair pinned back in a way that has half come undone. Dry, careful voice. Appraising eyes that price things before deciding.",
+    "firstSeenDay": 1,
+    "where": "grovehome",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "kael-road-warden": {
+   "id": "kael-road-warden",
+   "name": "Kael",
+   "canonId": "kael_road_warden",
+   "intro": {
+    "role": "Road-warden; a traveler who moves between the reaches and carries true news",
+    "description": "Weathered by the road, grey-streaked hair, coat faded to brown from colors it once held. Eyes that read roads and people with steady assessment. Hands sure and observant.",
+    "firstSeenDay": 3,
+    "where": "the_crossing",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "halvex_coil": {
+   "id": "halvex_coil",
+   "name": "Halvex Coil",
+   "canonId": "halvex_coil",
+   "intro": {
+    "role": "Master of coordinated chaos, now questioning their mandate",
+    "description": "Hoarse voice, sharp features softening now, eyes that calculate and estimate. He moves like someone used to reading a room for weak points.",
+    "firstSeenDay": 3,
+    "where": "the_crossing",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "younger-visitor": {
+   "id": "younger-visitor",
+   "name": "Estry",
+   "canonId": "younger_visitor",
+   "intro": {
+    "role": "visitor at the Kindly Rest",
+    "description": "Voice younger, slightly uncertain. Descended into the cellars ahead of the woman. Now silent and waiting below.",
+    "firstSeenDay": 5,
+    "where": "the_kindly_rest",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "brin-millbrook-child": {
+   "id": "brin-millbrook-child",
+   "name": "Brin Child",
+   "canonId": "brin_millbrook_child",
+   "intro": {
+    "role": "Millbrook child, dock-edge listener",
+    "description": null,
+    "firstSeenDay": null,
+    "where": null,
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   }
+  },
+  "elder-senna": {
+   "id": "elder-senna",
+   "name": "Elder Senna",
+   "canonId": "elder_senna",
+   "intro": {
+    "role": "Village elder, Millbrook",
+    "description": null,
+    "firstSeenDay": null,
+    "where": null,
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   }
+  },
+  "davan": {
+   "id": "davan",
+   "name": "Davan",
+   "canonId": "davan",
+   "intro": {
+    "role": null,
+    "description": null,
+    "firstSeenDay": null,
+    "where": null,
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   }
+  },
+  "sorel": {
+   "id": "sorel",
+   "name": "Sorel",
+   "canonId": "sorel",
+   "intro": {
+    "role": "Radiant water-accountability archivist—witness and steward of the Council's hidden timeline",
+    "description": "A woman of about sixty in undyed wool with a Plateau optical-fiber collar worn plain and small; carries a weight-distributed satchel; reads the river with a photonic instrument; arrived via the river path, not the lane.",
+    "firstSeenDay": 2,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   },
+   "role": "Radiant water-accountability archivist—now standing in the wreckage of institutional silence",
+   "roleSince": 84,
+   "roleBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "tuning-warden-lower-terrace": {
+   "id": "tuning-warden-lower-terrace",
+   "name": "Maren",
+   "canonId": "tuning_warden_lower_terrace",
+   "intro": {
+    "role": "Tuning-warden, Harmonic Heights Lower Terrace — now standing witness to the secondary purification s",
+    "description": "A woman of about fifty with the Warden sash and deep acoustic calluses on both index fingers; has been standing watch over the bulletin board long enough for her tea to go cold.",
+    "firstSeenDay": 3,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   },
+   "role": "Tuning-warden, Harmonic Heights—now understanding the system's true purpose",
+   "roleSince": 84,
+   "roleBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "waystation-morning-runner": {
+   "id": "waystation-morning-runner",
+   "name": "Sennet",
+   "canonId": "waystation_morning_runner",
+   "intro": {
+    "role": "Waystation desk duty, Harmonic Heights Lower Terrace — morning shift",
+    "description": "A young man with ink-stained fingers and a fresh Harmonic sash; efficient and courteous, volunteers useful context to a waiting party as a matter of Counter's code.",
+    "firstSeenDay": 6,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   }
+  },
+  "farren": {
+   "id": "farren",
+   "name": "Farren",
+   "canonId": "farren",
+   "intro": {
+    "role": "Retired acoustic geometry specialist, Second Terrace, Harmonic Heights",
+    "description": "A lean man past sixty in a heavy work-tunic; resonance-calluses on both forearms, hair damp from the basin — dressed for work, not company. Difficult and thorough, per Maren.",
+    "firstSeenDay": 6,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   }
+  },
+  "teva-anselvar": {
+   "id": "teva-anselvar",
+   "name": "Teva Anselvar",
+   "canonId": "teva_anselvar",
+   "intro": {
+    "role": "Apprentice resonance-reader, Harmonic Heights — traveling under survey compact with Cellaceron",
+    "description": null,
+    "firstSeenDay": 9,
+    "where": "disputed_zone_fringe",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   },
+   "role": "Apprentice resonance-reader, Harmonic Heights—now witness to the precursor waking",
+   "roleSince": 84,
+   "roleBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "aevi_the_watcher": {
+   "id": "aevi_the_watcher",
+   "name": "Aevi",
+   "canonId": "aevi_the_watcher",
+   "intro": {
+    "role": "Companion intelligence—authentication key, integrated into the Waystaff",
+    "description": null,
+    "firstSeenDay": 2,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr4ejo8c",
+     "name": "Cellaceron"
+    }
+   },
+   "role": "Companion intelligence—authentication key—now co-waker of the precursor presence",
+   "roleSince": 84,
+   "roleBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "stranger-at-the-gate": {
+   "id": "stranger-at-the-gate",
+   "name": "Orla Merritt",
+   "canonId": "stranger_at_the_gate",
+   "intro": {
+    "role": "Hired enforcer or territorial man from the lower lane",
+    "description": "Broad-shouldered, deliberate in his movement — carries a short club as though it is simply part of him. Comes with the air of someone who expects the other person to flinch first.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-devtest",
+     "name": "Test Hero (dev)"
+    }
+   }
+  },
+  "lira": {
+   "id": "lira",
+   "name": "Lira",
+   "canonId": "lira",
+   "intro": {
+    "role": "Healer and teacher of the valley — consent-centered, deliberate in presence and touch; ties to harmo",
+    "description": null,
+    "firstSeenDay": 2,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-devtest",
+     "name": "Test Hero (dev)"
+    }
+   }
+  },
+  "wardhouse-officer": {
+   "id": "wardhouse-officer",
+   "name": "Halvra Stenn",
+   "canonId": "wardhouse_officer",
+   "intro": {
+    "role": "Wardhouse intake officer, the Marchward",
+    "description": "Compact, unhurried, reads a man the way she reads a ledger — top to bottom, nothing missed. No warmth she hasn't decided to spend.",
+    "firstSeenDay": 1,
+    "where": "the_marchward",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "doss": {
+   "id": "doss",
+   "name": "Doss Halveck",
+   "canonId": "doss",
+   "intro": {
+    "role": "Innkeep, the Crow and Thistle",
+    "description": "Stout, fifties, unhurried behind her bar. Reads a stranger the way she reads a tab — fast and without flattery. Noticed Freki before she noticed you.",
+    "firstSeenDay": 1,
+    "where": "the_marchward",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "ragnar-solmyr": {
+   "id": "ragnar-solmyr",
+   "name": "Ragnar Solmyr",
+   "canonId": "ragnar_solmyr",
+   "intro": {
+    "role": "Redline Warrior, walking south with Brynjar",
+    "description": "Hard-built, jawbone necklace worn smooth with age. Moves without waste and watches a square the way a fisherman watches a river. Reads fighters on sight — yesterday it was your shoulder; today it is your face.",
+    "firstSeenDay": 1,
+    "where": "the_marchward",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "sera": {
+   "id": "sera",
+   "name": "Maret Threnwick",
+   "canonId": "sera",
+   "intro": {
+    "role": "Stillhold woman, the subject of the pursuit",
+    "description": "A woman in her thirties, pale, grey wool cloak, with the stillness of someone who learned early that showing surprise is expensive. Walks with a light outside-edge stride.",
+    "firstSeenDay": 1,
+    "where": "the_marchward",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "mara-wells-keeper": {
+   "id": "mara-wells-keeper",
+   "name": "Mara Wells",
+   "canonId": "mara_wells_keeper",
+   "intro": {
+    "role": "Shopkeeper and traveler's keeper, awake in deep night when the town sleeps",
+    "description": "A woman of measured years, with eyes that read strangers clearly. Sharp-voiced, steady-handed, dressed for the cooler nights in a deep-brown coat. She moves like someone used to assessing people in their worst hours.",
+    "firstSeenDay": 8,
+    "where": "gen-mara-wells-store",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "aldric": {
+   "id": "aldric",
+   "name": "Aldric",
+   "canonId": "aldric",
+   "intro": {
+    "role": "Smokehouse operator, Millbrook",
+    "description": "A blocky man in his late forties — fillet knife, dark apron, the flat practical register of someone who has worked the same fire for twenty years. Runs the village's preserved-fish distribution on fixed accounts; absorbed the catch decline ",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "pell": {
+   "id": "pell",
+   "name": "Pell Ran Marsh",
+   "canonId": "pell",
+   "intro": {
+    "role": "Blacksmith; partner",
+    "description": "A working blacksmith running a tidy, unsentimental shop — file in hand, back to the door until the work is done. Practical organizer; reacts to competence over charm.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "corvin": {
+   "id": "corvin",
+   "name": "Corvin Teth (Runner)",
+   "canonId": "corvin",
+   "intro": {
+    "role": "Farmer, east furlong — hunt companion",
+    "description": "Broad-shouldered, younger than Aldric, compact and weathered — the kind of man who maintains a place without being asked. Currently losing an argument with a fence-section.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "dara-holt": {
+   "id": "dara-holt",
+   "name": "Dara Holt",
+   "canonId": "dara_holt",
+   "intro": {
+    "role": "Senior east-channel irrigator, Millbrook · the Ditch-Mother · Millbrook Council",
+    "description": "A composed woman, mug in both hands at her own door before the frost has melted — does her accounting fast and quiet, and waits.",
+    "firstSeenDay": 2,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "fendt": {
+   "id": "fendt",
+   "name": "Fendt",
+   "canonId": "fendt",
+   "intro": {
+    "role": "Filtration engineer, Edge District",
+    "description": "Mid-forties, hollow-cheeked, coat pressed last week and slept in since — a man who has been calculating odds and waiting to see which column his visitor falls in.",
+    "firstSeenDay": 3,
+    "where": "radiant_plateau_edge",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "leth": {
+   "id": "leth",
+   "name": "Leth",
+   "canonId": "leth",
+   "intro": {
+    "role": "Archivist, Edge District",
+    "description": "A woman in her mid-fifties with the flat professional attention of someone whose job is to notice what things actually are — keeps relentlessly organized records, filed Sorel's letter this morning, and sets her own sequence before she gives",
+    "firstSeenDay": 3,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "calvar": {
+   "id": "calvar",
+   "name": "Calvar",
+   "canonId": "calvar",
+   "intro": {
+    "role": "Pre-Transition filtration engineer, traveling south with the party",
+    "description": "Past sixty, broad-chested, with the stained ruling-pen knuckle of someone who spent decades at a drafting surface and never fully stopped. Opens his door with the measured non-reaction of a man who has learned to receive strange things.",
+    "firstSeenDay": 3,
+    "where": "radiant_plateau_edge",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "maret-doss": {
+   "id": "maret-doss",
+   "name": "Maret Doss",
+   "canonId": "maret_doss",
+   "intro": {
+    "role": "Innkeeper, Low Lamp Inn — Edge District",
+    "description": "A compact woman of sixty-odd years; does not ask your name, your business, or where you're going; reads guests fast and accurately; keeps the ledger and the road-wisdom both, and offers them with equal economy.",
+    "firstSeenDay": 4,
+    "where": "the-low-lamp-inn",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "bren-thalle": {
+   "id": "bren-thalle",
+   "name": "Bren Thalle",
+   "canonId": "bren_thalle",
+   "intro": {
+    "role": "Sheaf and Bowl stall-holder, Crossing market row",
+    "description": "A broad man, thirties, worn hands from mining work — grief-carrying and cornered into bad choices by two dry seasons.",
+    "firstSeenDay": 5,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "curis": {
+   "id": "curis",
+   "name": "Curis",
+   "canonId": "curis",
+   "intro": {
+    "role": "Road opportunist turned toward honest work — miner from lower Wick",
+    "description": "A lean young man of about twenty-two — hollow-eyed from poor eating, grew up in the lower Wick settlement. First time on the road this way, and he volunteered that fact.",
+    "firstSeenDay": 5,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   },
+   "role": "Apprentice smith, Millbrook forge",
+   "roleSince": 101,
+   "roleBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "siol": {
+   "id": "siol",
+   "name": "Siol",
+   "canonId": "siol",
+   "intro": {
+    "role": "Traveler and warden of the Pale March",
+    "description": "A tall Elven woman of perhaps forty apparent years, long pale coat, hair braided with a dark cord — the stillness of attention held very quiet, not indifference.",
+    "firstSeenDay": 6,
+    "where": "gen-waygate",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "orvil": {
+   "id": "orvil",
+   "name": "Orvil",
+   "canonId": "orvil",
+   "intro": {
+    "role": "Coliseum referee, morning rotation",
+    "description": "A compact man with a short baton and the alertness that outlasts boredom — does the gate work so many times that ceremony has been worn away and left something more useful.",
+    "firstSeenDay": 6,
+    "where": "gen-waygate",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "tane-solr": {
+   "id": "tane-solr",
+   "name": "Tane Solr",
+   "canonId": "tane_solr",
+   "intro": {
+    "role": "Bout opponent, threshold-walker",
+    "description": "A lean man in a grey coat, unhurried in his movements — handed off his water flask without looking at it, eyes already on the ring. The quality of someone who has been here before and is comfortable waiting.",
+    "firstSeenDay": 6,
+    "where": "gen-waygate",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "veth-ondra": {
+   "id": "veth-ondra",
+   "name": "Veth (Stillwater) Ondra",
+   "canonId": "veth_ondra",
+   "intro": {
+    "role": "Former Ashwarden warden; teaching companion",
+    "description": "A still, direct woman — held a south-facing warden post on the Ashwarden March for eleven years before the post was dissolved. Chose the Hub over the March's center. The stall is cover; the teaching kit is the door.",
+    "firstSeenDay": 6,
+    "where": "gen-waygate",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "cassiel-ord": {
+   "id": "cassiel-ord",
+   "name": "Cassiel Ord",
+   "canonId": "cassiel_ord",
+   "intro": {
+    "role": "Keeper of the Raven's Home warden post threshold",
+    "description": "A lean man in a grey coat, heel-worn boots, the stillness of someone who has been waiting in one place long enough to stop watching the path.",
+    "firstSeenDay": 6,
+    "where": "gen-stillwater-s-trouble",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "silas-mother": {
+   "id": "silas-mother",
+   "name": "Hesta Vorn",
+   "canonId": "silas_mother",
+   "intro": {
+    "role": "Mother — lives at the cairn-line house on Cairnhold's center lane",
+    "description": "A woman who finishes what she is doing before she turns. Flour on both hands. Face that knows the difference between surprise and recognition — this is the second one.",
+    "firstSeenDay": 12,
+    "where": "cairnhold",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "ossian": {
+   "id": "ossian",
+   "name": "Ossian",
+   "canonId": "ossian",
+   "intro": {
+    "role": "Annex archivist, North Gate Registry",
+    "description": "The person who decides what reaches the committee and what gets filed — corner room, second floor, brick hall behind the north gate registry.",
+    "firstSeenDay": 13,
+    "where": "the_crossing",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "warden-coll": {
+   "id": "warden-coll",
+   "name": "Warden Coll",
+   "canonId": "warden_coll",
+   "intro": {
+    "role": "Edge District Warden",
+    "description": "A council member who keeps a north-facing office, works by lamp in the afternoon, and stays until the registry flag drops — a man whose schedule is a statement.",
+    "firstSeenDay": 13,
+    "where": "gen-north-gate-registry-ossian-office",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "renna": {
+   "id": "renna",
+   "name": "Renna",
+   "canonId": "renna",
+   "intro": {
+    "role": "Jewelry smith, waygate marketplace crescent",
+    "description": "A precise-handed smith who finishes her current stroke before she looks at a customer — reads material before she hears the commission, and writes down the answer without repeating it back.",
+    "firstSeenDay": 13,
+    "where": "gen-waygate",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "old-shepherd-woman": {
+   "id": "old-shepherd-woman",
+   "name": "Gweth Callow",
+   "canonId": "old_shepherd_woman",
+   "intro": {
+    "role": "Shepherd of the South March",
+    "description": "Small, shoulder-bent, even stride — hazel switch in hand and a single copper bell on the lead ewe. Reads travelers in one look and finds most of them satisfactory.",
+    "firstSeenDay": 13,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "keeper_ilma": {
+   "id": "keeper_ilma",
+   "name": "Keeper Ilma",
+   "canonId": "keeper_ilma",
+   "intro": {
+    "role": null,
+    "description": null,
+    "firstSeenDay": null,
+    "where": null,
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "logana": {
+   "id": "logana",
+   "name": "Logana",
+   "canonId": "logana",
+   "intro": {
+    "role": "Guardian of the left-branch gate",
+    "description": "The skeletal remains of the Zone-changed wolverine, bone-dense and deliberate, risen as a guardian through four braided crafts. A Zone-thread from the relay node's lattice sits in her warding alongside Silas's own purpose — she is partly…",
+    "firstSeenDay": 14,
+    "where": "gen-disputed-zone-left-branch-entrance",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "deni-cors": {
+   "id": "deni-cors",
+   "name": "Deni Cors",
+   "canonId": "deni_cors",
+   "intro": {
+    "role": "Waystation builder and relay-network architect",
+    "description": "Young, quick, pack riding high — the economy of someone who does this for a living. Responsible with what she carries; not easily spooked, but not unaware of what Logana is.",
+    "firstSeenDay": 14,
+    "where": "gen-disputed-zone-left-branch-entrance",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "runner-whistling-woman-d16": {
+   "id": "runner-whistling-woman-d16",
+   "name": "Corvin Teth",
+   "canonId": "runner_whistling_woman_d16",
+   "intro": {
+    "role": "Third-circuit relay runner, Hub messenger",
+    "description": "A lean woman in her early thirties, dust-covered and marked by hard riding. Quick-eyed and steady-handed despite the pain.",
+    "firstSeenDay": 16,
+    "where": "gen-whistling-woman-post",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "marrow": {
+   "id": "marrow",
+   "name": "Maren (Marrow) Ossitide",
+   "canonId": "marrow",
+   "intro": {
+    "role": "Legendary Ashwarden warden; co-keeper of the universal shrine; attending the reclamation system's wa",
+    "description": "Ash-grey hair unbound, weathered face lined at eyes and mouth, steady hands scarred at the knuckles. Tall, built like someone who has walked a great distance and hurried for none of it. Age unresolvable—could be forty or four hundred…",
+    "firstSeenDay": 17,
+    "where": "gen-whistling-woman-post",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "bryn-calowell": {
+   "id": "bryn-calowell",
+   "name": "Bryn Calowell",
+   "canonId": "bryn_calowell",
+   "intro": {
+    "role": "Ridge warden's messenger; waystation defender",
+    "description": "A lean, alert man in his mid-twenties, marked by hard riding and the focus that comes from carrying urgent word. Quick-eyed and steady-handed.",
+    "firstSeenDay": 18,
+    "where": "gen-whistling-woman-post",
+    "metBy": {
+     "characterId": "char-mrhs8286",
+     "name": "Silas Weir"
+    }
+   }
+  },
+  "orla-yardley": {
+   "id": "orla-yardley",
+   "name": "Orla Yardley",
+   "canonId": "orla_yardley",
+   "intro": {
+    "role": "A Syllogist who came carrying a breaking mandate and chose to question it instead",
+    "description": "Tall and narrow, dressed in quiet grey. Face bearing the calm of someone who has just finished an argument with themselves. Eyes that carry precision and a recent breaking.",
+    "firstSeenDay": 7,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   },
+   "role": "A Syllogist who came carrying a breaking mandate and chose to question it instead",
+   "roleSince": 88,
+   "roleBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "radiant-agent-seraphine-s-hand": {
+   "id": "radiant-agent-seraphine-s-hand",
+   "name": "Vail Langley",
+   "canonId": "radiant_agent_seraphine_s_hand",
+   "intro": {
+    "role": "Agent of the High Luminary",
+    "description": "A woman in grey, utterly still, with the bearing of someone who has never needed to raise her voice to be obeyed. Her certainty is absolute.",
+    "firstSeenDay": 8,
+    "where": "gen-the-made-gate",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   },
+   "role": "Agent of Seraphine; now a living example of authority willing to ask",
+   "roleSince": 90,
+   "roleBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "steady-voice-woman": {
+   "id": "steady-voice-woman",
+   "name": "Ravel",
+   "canonId": "steady_voice_woman",
+   "intro": {
+    "role": "visitor at the Kindly Rest",
+    "description": "Grey-streaked hair pulled back with a single pin. A coat of deep green, worn at the cuffs. Eyes that read the dark the way other people read daylight. Hands steady and capable.",
+    "firstSeenDay": 5,
+    "where": "the_kindly_rest",
+    "metBy": {
+     "characterId": "char-mrum8y4d",
+     "name": "Loki"
+    }
+   }
+  },
+  "cevaine": {
+   "id": "cevaine",
+   "name": "Cevaine",
+   "canonId": "cevaine",
+   "intro": {
+    "role": "Sentinel of the released veil, lattice-trained order-reader",
+    "description": "Tall, angular, skin nearly translucent. Eyes that track with geometric precision. Moves with the eerie discipline of lattice-trained structure-thinking.",
+    "firstSeenDay": 1,
+    "where": "gen-object-object",
+    "metBy": {
+     "characterId": "char-msgpisca",
+     "name": "Splarf"
+    }
+   }
+  },
+  "the-messenger": {
+   "id": "the-messenger",
+   "name": "Sennet Thackeray",
+   "canonId": "the_messenger",
+   "intro": {
+    "role": "A sent thing, tasked with delivery",
+    "description": "Too-many-jointed geometry, half-real on the valley side of the veil. Its form stabilizes in the real world but remains distorted—something that does not quite fit into ordinary space. Its voice is the sound of time moving backward.",
+    "firstSeenDay": 3,
+    "where": "the_thinning",
+    "metBy": {
+     "characterId": "char-msgpisca",
+     "name": "Splarf"
+    }
+   }
+  },
+  "waystation-caretaker": {
+   "id": "waystation-caretaker",
+   "name": "Corm Nettles",
+   "canonId": "waystation_caretaker",
+   "intro": {
+    "role": "Tender of the Lower-Pass Waystation",
+    "description": "A figure of indeterminate age with dark hair and the calm of long solitude—tending the fire with unhurried care, welcoming travelers without fanfare.",
+    "firstSeenDay": 4,
+    "where": "the_thinning",
+    "metBy": {
+     "characterId": "char-msgpisca",
+     "name": "Splarf"
+    }
+   }
+  },
+  "holloway": {
+   "id": "holloway",
+   "name": "Holloway",
+   "canonId": "holloway",
+   "intro": {
+    "role": "Millbrook farmer, upper terraces",
+    "description": "Tall, sharp-gestured farmer whose upper terraces depend on reliable irrigation flow — short-tempered under pressure but not unreasonable.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "renn": {
+   "id": "renn",
+   "name": "Renn",
+   "canonId": "renn",
+   "intro": {
+    "role": "Millbrook farmer, lower channel",
+    "description": "Stocky, jaw-set farmer managing the lower irrigation channel — cites precedent and compact; stubborn but has the law on his side.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "third-farmer": {
+   "id": "third-farmer",
+   "name": "Hessa Orm",
+   "canonId": "third_farmer",
+   "intro": {
+    "role": "Millbrook farmer, bystander at the well",
+    "description": "A quieter third party to the irrigation argument — has been staring at the gray bowl of water; his silence feels weighted, not empty.",
+    "firstSeenDay": 1,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "dockside-child": {
+   "id": "dockside-child",
+   "name": "Sela",
+   "canonId": "dockside_child",
+   "intro": {
+    "role": "Child witness — docks",
+    "description": "Eight or nine years old, sits alone on the dock's lowest plank listening to the river with the particular patience of someone who has already given up on adults believing her.",
+    "firstSeenDay": 4,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "gateline-warden": {
+   "id": "gateline-warden",
+   "name": "Tuning-warden (gateline)",
+   "canonId": "gateline_warden",
+   "intro": {
+    "role": "Gateline warden, Lower Terrace, Harmonic Heights",
+    "description": "A gray-layered warden with a chord-staff and the practiced neutrality of someone following instructions he doesn't fully agree with.",
+    "firstSeenDay": 4,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "orla": {
+   "id": "orla",
+   "name": "Orla",
+   "canonId": "orla",
+   "intro": {
+    "role": "Optics-weaver, Edge District, Radiant Plateau",
+    "description": "A precise woman in an amber collar who weaves optical records — light-impressions. Assesses materials and people with the same professional calm; noticed Usnea's Radiant-origin light-hold from across the lane.",
+    "firstSeenDay": 6,
+    "where": "radiant_plateau_edge",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "amber-lath-keeper": {
+   "id": "amber-lath-keeper",
+   "name": "Amber Lath Keeper",
+   "canonId": "amber_lath_keeper",
+   "intro": {
+    "role": "Wayhouse keeper, Edge District, Radiant Plateau",
+    "description": "A small, deliberate woman who runs a quiet house on word-of-mouth — reads people fast, asks no names, and offers practical comfort without sentiment.",
+    "firstSeenDay": 7,
+    "where": "radiant_plateau_edge",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "brynjar-andyrsson": {
+   "id": "brynjar-andyrsson",
+   "name": "Brynjar Andyrsson",
+   "canonId": "brynjar_andyrsson",
+   "intro": {
+    "role": "Traveler, arrived from beyond the new pass",
+    "description": "Broad-shouldered, travel-worn at the boots, with the stillness of someone who arrived early and has been watching the room.",
+    "firstSeenDay": 9,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "councilor-dresh": {
+   "id": "councilor-dresh",
+   "name": "Councilor Dresh",
+   "canonId": "councilor_dresh",
+   "intro": {
+    "role": "Millbrook elder, leads the Thursday presentation",
+    "description": "Broad-shouldered woman seated at the table's center — came early, composed herself since dawn, leads with preference not command.",
+    "firstSeenDay": 9,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mr6eq1a5",
+     "name": "Usnea Beard"
+    }
+   }
+  },
+  "dren-marr": {
+   "id": "dren-marr",
+   "name": "Dren Marr",
+   "canonId": "dren_marr",
+   "intro": {
+    "role": "registry clerk",
+    "description": "A registry clerk who reads Vell as she reads, and once finished a column in the margin in a slant close to hers.",
+    "firstSeenDay": 1,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "cantor-ilse-hathe": {
+   "id": "cantor-ilse-hathe",
+   "name": "Ilse Corvane Hathe",
+   "canonId": "cantor_ilse_hathe",
+   "intro": {
+    "role": "Heights cantor who wrote asking Halvard to speak the old stay's ending",
+    "description": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
+    "firstSeenDay": 1,
+    "where": "the_scour",
+    "metBy": {
+     "characterId": "char-mxkoc96u",
+     "name": "Halvard Ness"
+    }
+   }
+  },
+  "second-clerk": {
+   "id": "second-clerk",
+   "name": "Lyle Haskett",
+   "canonId": "second_clerk",
+   "intro": {
+    "role": "second clerk, registry hall",
+    "description": "A narrow-shouldered registry copyist at the far desk, ink on his cuffs, who has stopped writing to listen.",
+    "firstSeenDay": 2,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "tobiah-orrin": {
+   "id": "tobiah-orrin",
+   "name": "Tobiah Orrin",
+   "canonId": "tobiah_orrin",
+   "intro": {
+    "role": "Edda's husband; household head",
+    "description": "A broad, worn man who stood gripping the doorframe while the reading was given.",
+    "firstSeenDay": 1,
+    "where": "the_scour",
+    "metBy": {
+     "characterId": "char-mxkoc96u",
+     "name": "Halvard Ness"
+    }
+   }
+  },
+  "pell-anders": {
+   "id": "pell-anders",
+   "name": "Pell Anders",
+   "canonId": "pell_anders",
+   "intro": {
+    "role": "Old rigger who set the relay mast's original stay-lines",
+    "description": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
+    "firstSeenDay": 1,
+    "where": "the_scour",
+    "metBy": {
+     "characterId": "char-mxkoc96u",
+     "name": "Halvard Ness"
+    }
+   }
+  },
+  "the-unseen-clerk": {
+   "id": "the-unseen-clerk",
+   "name": "Sennet Pennock",
+   "canonId": "the_unseen_clerk",
+   "intro": {
+    "role": "unseen registry clerk whose hand marked the ticks and the pay-book",
+    "description": "A figure in the dark of Vell's room, speaking low and level, a sweet flower-going-over scent laid over them.",
+    "firstSeenDay": 3,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "edda-orrin": {
+   "id": "edda-orrin",
+   "name": "Edda Orrin",
+   "canonId": "edda_orrin",
+   "intro": {
+    "role": "Tobiah's wife; the household member who bore the largest share of the held weight",
+    "description": "A woman sitting upright in a chair by the front-room window, eyes open on the ceiling, mouth working around a word that has not come yet.",
+    "firstSeenDay": 1,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkoc96u",
+     "name": "Halvard Ness"
+    }
+   }
+  },
+  "plainyard-keeper": {
+   "id": "plainyard-keeper",
+   "name": "Ansel Brae Tollen",
+   "canonId": "plainyard_keeper",
+   "intro": {
+    "role": "gate-yard keeper",
+    "description": "A grey-coated Verist keeper sweeping the wet flagstones of Plainyard, unhurried, with the look of someone used to being asked hard questions.",
+    "firstSeenDay": 3,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "orsolo-verist": {
+   "id": "orsolo-verist",
+   "name": "Orsolo Venn Harrow",
+   "canonId": "orsolo_verist",
+   "intro": {
+    "role": "Verist who keeps the lower reading room",
+    "description": "Old, slow, and unwilling to read to comfort anyone; named by Ilse as the one who can read what the seal actually held.",
+    "firstSeenDay": 1,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkoc96u",
+     "name": "Halvard Ness"
+    }
+   }
+  },
+  "the-lawspeaker-of-the-lower-terrace": {
+   "id": "the-lawspeaker-of-the-lower-terrace",
+   "name": "Corvin Aldertide",
+   "canonId": "the_lawspeaker_of_the_lower_terrace",
+   "intro": {
+    "role": "lawspeaker holding a disputed standing seal",
+    "description": "A lawspeaker in dull blue who sits very still with both hands on a cloth-wrapped bundle, and shows his empty hand when he sees a Verist.",
+    "firstSeenDay": 3,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "rope-hauling-woman": {
+   "id": "rope-hauling-woman",
+   "name": "Hessa Dunmarrow",
+   "canonId": "rope_hauling_woman",
+   "intro": {
+    "role": "terrace hand",
+    "description": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat.",
+    "firstSeenDay": 3,
+    "where": "the_unblinking_stone",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "ysolt-brandreth": {
+   "id": "ysolt-brandreth",
+   "name": "Ysolt Brandreth",
+   "canonId": "ysolt_brandreth",
+   "intro": {
+    "role": "Mason flood-warden at Weighgate quay",
+    "description": "A broad, rain-slicked mason in a leather apron, measuring the flood-marks with a brass rule and never quite meeting your eye.",
+    "firstSeenDay": 1,
+    "where": "bedrock",
+    "metBy": {
+     "characterId": "char-mxlhmu68",
+     "name": "Test — describe 2026-12-13"
+    }
+   },
+   "status": "injured",
+   "statusNote": "Kneeling at the slab with her left hand bound in hemp rope, cutting the joint open with her right.",
+   "statusSince": 169,
+   "statusBy": {
+    "characterId": "char-mxlhmu68",
+    "name": "Test — describe 2026-12-13"
+   }
+  },
+  "gate-yard-clerk": {
+   "id": "gate-yard-clerk",
+   "name": "Hale Ostrander",
+   "canonId": "gate_yard_clerk",
+   "intro": {
+    "role": "Weighmaster's clerk at the gate yard",
+    "description": "A narrow, ink-stained clerk with a tolerance gauge at his belt, careful about what he says aloud.",
+    "firstSeenDay": 1,
+    "where": "bedrock",
+    "metBy": {
+     "characterId": "char-mxlhmu68",
+     "name": "Test — describe 2026-12-13"
+    }
+   }
+  },
+  "ilse-threnodist-wellspring": {
+   "id": "ilse-threnodist-wellspring",
+   "name": "Ilse Marenne Tideward",
+   "canonId": "ilse_threnodist_wellspring",
+   "intro": {
+    "role": "Threnodist who meets arrivals at the Tide Steps",
+    "description": "A tide-grey robed Threnodist with a wet face and a steady, open hand, wholly unashamed of what she feels.",
+    "firstSeenDay": 1,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "quill": {
+   "id": "quill",
+   "name": "Quill",
+   "canonId": "quill",
+   "intro": {
+    "role": "companion",
+    "description": null,
+    "firstSeenDay": 5,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "ilse-corvane-hathe": {
+   "id": "ilse-corvane-hathe",
+   "name": "Ilse Corvane Hathe",
+   "canonId": "ilse_corvane_hathe",
+   "intro": {
+    "role": "Cantor of the Lower Terrace",
+    "description": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
+    "firstSeenDay": 5,
+    "where": null,
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   },
+   "role": "Cantor of the Lower Terrace",
+   "roleSince": 166,
+   "roleBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "dray-pell": {
+   "id": "dray-pell",
+   "name": "Dray Pell",
+   "canonId": "dray_pell",
+   "intro": {
+    "role": "hauling-crew leader",
+    "description": "Leads the upper-wall hauling crew that carries grown-stone loads down to the valley floor before first light.",
+    "firstSeenDay": 6,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   },
+   "role": "hauling-crew leader",
+   "roleSince": 166,
+   "roleBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "corv-lead-man": {
+   "id": "corv-lead-man",
+   "name": "Corv Dray",
+   "canonId": "corv_lead_man",
+   "intro": {
+    "role": "Dray Pell's lead man",
+    "description": "A lean hauler with a coil over one shoulder and a hand resting on the line, walking just ahead of you.",
+    "firstSeenDay": 6,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "broad-tuck-brother": {
+   "id": "broad-tuck-brother",
+   "name": "Hobb Tuck",
+   "canonId": "broad_tuck_brother",
+   "intro": {
+    "role": "hauler, one of the Tuck brothers",
+    "description": "A broad hauler in brown wool who talks fast when pressed and looks at the rope before the person.",
+    "firstSeenDay": 6,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "east-bank-stranger": {
+   "id": "east-bank-stranger",
+   "name": "Corrin Vale",
+   "canonId": "east_bank_stranger",
+   "intro": {
+    "role": "Unnamed traveler on the east fork stock trail",
+    "description": "Young and lean, patched wool coat, mud-caked boots — moves like someone at home on uneven ground; dropped onto the gravel bar without hesitation when Brynjar called.",
+    "firstSeenDay": 2,
+    "where": "millbrook",
+    "metBy": {
+     "characterId": "char-mrcdwiw3",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "the-singer": {
+   "id": "the-singer",
+   "name": "Aske Verrel",
+   "canonId": "the_singer",
+   "intro": {
+    "role": "walking singer",
+    "description": "A thin man in a long grey coat and narrow-toed boots, ragged-breathed from the climb, who admits he stood at the bend at grey-dark.",
+    "firstSeenDay": 7,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "carol-lyall-bonesetter": {
+   "id": "carol-lyall-bonesetter",
+   "name": "Carol Lyall",
+   "canonId": "carol_lyall_bonesetter",
+   "intro": {
+    "role": "Bonesetter of the fishers' quarter",
+    "description": "A bonesetter who works the netting sheds below the east stair, where the tide breaks more ribs than knives do. Named by Ilse; not yet met.",
+    "firstSeenDay": 1,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "store-keepers-second": {
+   "id": "store-keepers-second",
+   "name": "Berrin Haskeld Orrow",
+   "canonId": "store_keepers_second",
+   "intro": {
+    "role": "store-keeper's second, upper store-sheds",
+    "description": "A short, tight-shouldered man with a pencil stub behind one ear, who keeps the tally-board squared off in rows.",
+    "firstSeenDay": 7,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "pell-anselm": {
+   "id": "pell-anselm",
+   "name": "Pell Anselm",
+   "canonId": "pell_anselm",
+   "intro": {
+    "role": "Net-mender and tar-boiler of the fishers' quarter",
+    "description": "A weathered net-mender with tar-blackened knuckles, who closes his eyes when a question comes too near the corner his mother never tarred.",
+    "firstSeenDay": 2,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "Net-mender and tar-boiler of the fishers' quarter",
+   "roleSince": 167,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "ansel-orrow": {
+   "id": "ansel-orrow",
+   "name": "Ansel Orrow",
+   "canonId": "ansel_orrow",
+   "intro": {
+    "role": "Ansel's widowed mother, keeper of the small house behind the low yard gate",
+    "description": "A young man with a tired, careful face and a clerk's pinched look, peering through a door opened a hand's width.",
+    "firstSeenDay": 7,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   },
+   "role": "Ansel's widowed mother, keeper of the small house behind the low yard gate",
+   "roleSince": 167,
+   "roleBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "thin-man-grey-coat": {
+   "id": "thin-man-grey-coat",
+   "name": "Hollin Marsk",
+   "canonId": "thin_man_grey_coat",
+   "intro": {
+    "role": "man in a grey coat who came for the parcel",
+    "description": "A thin man in a long grey coat and narrow-toed, square-heeled boots, hood back, who walks the cut like someone who has walked it before and shows an open hand to the grass where he knows he is watched.",
+    "firstSeenDay": 7,
+    "where": "harmonic_heights_terrace",
+    "metBy": {
+     "characterId": "char-mxkh6igz",
+     "name": "Vell Saumblau"
+    }
+   }
+  },
+  "corvane-ledgerlow": {
+   "id": "corvane-ledgerlow",
+   "name": "Corvane Ledgerlow",
+   "canonId": "corvane_ledgerlow",
+   "intro": {
+    "role": "Ledger-keeper of the old counts, Public Arcade",
+    "description": "A thin man in a tide-grey sleeve, ink-stained at the fingertips, who asks what you are carrying rather than what you feel.",
+    "firstSeenDay": 3,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "sol-tidewell-old-counts": {
+   "id": "sol-tidewell-old-counts",
+   "name": "Sol Tidewell",
+   "canonId": "sol_tidewell_old_counts",
+   "intro": {
+    "role": "Threnodist keeper of the old counts, last desk on the quiet wall",
+    "description": "Named by Corvane as the woman who keeps the old counts and will want to see the closed ring first. Not yet met.",
+    "firstSeenDay": 3,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "Threnodist keeper of the old counts",
+   "roleSince": 168,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "motet-tidewell-brine-stair": {
+   "id": "motet-tidewell-brine-stair",
+   "name": "Motet Tidewell",
+   "canonId": "motet_tidewell_brine_stair",
+   "intro": {
+    "role": "Keeper of the door at the Brine Stair",
+    "description": "Named by Ilse as a door-keeper at the Brine Stair who notices coats; not yet met.",
+    "firstSeenDay": 3,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "hooded-causeway-stranger": {
+   "id": "hooded-causeway-stranger",
+   "name": "Egan Rubbelow",
+   "canonId": "hooded_causeway_stranger",
+   "intro": {
+    "role": "hooded stranger on the causeway",
+    "description": "A hooded figure with an iron-shod club who stepped out of the dark without a word and squared up against whoever opened the crate.",
+    "firstSeenDay": 2,
+    "where": "bedrock",
+    "metBy": {
+     "characterId": "char-mxlhmu68",
+     "name": "Test — describe 2026-12-13"
+    }
+   },
+   "status": "injured",
+   "statusNote": "Sitting hurt on the causeway after yielding, knee wrenched, silent on his paymaster.",
+   "statusSince": 168,
+   "statusBy": {
+    "characterId": "char-mxlhmu68",
+    "name": "Test — describe 2026-12-13"
+   }
+  },
+  "aubade-rondel-ferryman": {
+   "id": "aubade-rondel-ferryman",
+   "name": "Aubade Rondel",
+   "canonId": "aubade_rondel_ferryman",
+   "intro": {
+    "role": "chain-ferryman at the east landing",
+    "description": "A stooped, wet-sleeved ferryman who has run the chain thirty years and keeps no book.",
+    "firstSeenDay": 4,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "mudrun-mallet-woman": {
+   "id": "mudrun-mallet-woman",
+   "name": "Tamsin Reedwright",
+   "canonId": "mudrun_mallet_woman",
+   "intro": {
+    "role": "boat-wright, Mudrun yard",
+    "description": "A weathered boat-wright with a mallet in her hand and tar to the elbow, who speaks without unkindness.",
+    "firstSeenDay": 7,
+    "where": "gen-the-coast-road-toward-the-mudrun",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "mudrun-stooped-man": {
+   "id": "mudrun-stooped-man",
+   "name": "Aldous Fenwick",
+   "canonId": "mudrun_stooped_man",
+   "intro": {
+    "role": "boat owner, Mudrun yard",
+    "description": "A stooped man who lights his lamp and watches the hound twice.",
+    "firstSeenDay": 7,
+    "where": "gen-the-coast-road-toward-the-mudrun",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "mudrun-prop-girl": {
+   "id": "mudrun-prop-girl",
+   "name": "Wren Fenwick",
+   "canonId": "mudrun_prop_girl",
+   "intro": {
+    "role": "boat hand, Mudrun yard",
+    "description": "A girl who works the hull props with her shoulder and does not look up.",
+    "firstSeenDay": 7,
+    "where": "gen-the-coast-road-toward-the-mudrun",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "grey-keel-elder": {
+   "id": "grey-keel-elder",
+   "name": "Torvald Brannock Heath",
+   "canonId": "grey_keel_elder",
+   "intro": {
+    "role": "elder crewman of the grey keel, Mudrun yard",
+    "description": "A weathered elder crewman who weighs a stranger without hurry and gives nothing away for free.",
+    "firstSeenDay": 8,
+    "where": "gen-the-coast-road-toward-the-mudrun",
+    "metBy": {
+     "characterId": "char-mrrzi63o",
+     "name": "Brynjar Andyrsson"
+    }
+   }
+  },
+  "ysenkar-vael": {
+   "id": "ysenkar-vael",
+   "name": "Ysenkar Vael",
+   "canonId": "ysenkar_vael",
+   "intro": {
+    "role": "Former keeper of the closing, seated at the shingle bend",
+    "description": "A seated figure in a salt-blackened grey coat, back turned, with a cracked, even voice that speaks in the pre-hall script's flat careful vowels.",
+    "firstSeenDay": 9,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "Former keeper of the closing, seated at the shingle bend",
+   "roleSince": 169,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "hall-keeper-wellspring-door": {
+   "id": "hall-keeper-wellspring-door",
+   "name": "Ilsabet Marren Quay",
+   "canonId": "hall_keeper_wellspring_door",
+   "intro": {
+    "role": "Door-keeper of the Halls of Wellspring, keeper of the larder",
+    "description": "A tide-grey-sleeved woman at a plank desk who reads how you arrive as much as your name.",
+    "firstSeenDay": 11,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "Door-keeper of the Halls of Wellspring, keeper of the larder",
+   "roleSince": 170,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "grieving-woman-halls-arcade": {
+   "id": "grieving-woman-halls-arcade",
+   "name": "Verity Anselle Rook",
+   "canonId": "grieving_woman_halls_arcade",
+   "intro": {
+    "role": "a mourner in the Halls of Wellspring",
+    "description": "A woman in a slipped grey shawl who sits against the far wall of the arcade with her hands over her mouth.",
+    "firstSeenDay": 11,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "merrin-tallows-sister": {
+   "id": "merrin-tallows-sister",
+   "name": "Dorrin Tallow Haske",
+   "canonId": "merrin_tallows_sister",
+   "intro": {
+    "role": "net-loft keeper, Merrin's sister",
+    "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
+    "firstSeenDay": 11,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "net-loft keeper, Merrin's sister",
+   "roleSince": 172,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "threshold-keeper-root-hollow": {
+   "id": "threshold-keeper-root-hollow",
+   "name": "Estry Whitlock",
+   "canonId": "threshold_keeper_root_hollow",
+   "intro": {
+    "role": "upright still presence guarding the root-hollow",
+    "description": "An upright stillness half-hidden in the roots, holding its edges and its attention on Boo and on the party.",
+    "firstSeenDay": 6,
+    "where": "the_crossing",
+    "metBy": {
+     "characterId": "char-msgpisca",
+     "name": "Splarf"
+    }
+   }
+  },
+  "wellspring-yard-keeper": {
+   "id": "wellspring-yard-keeper",
+   "name": "Hesper Marlowe Dunn",
+   "canonId": "wellspring_yard_keeper",
+   "intro": {
+    "role": "yard-keeper",
+    "description": "A heavy woman in a tide-grey coat who counts hay bales and keeps hire accounts on a slate.",
+    "firstSeenDay": 10,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   }
+  },
+  "merrin-tallow": {
+   "id": "merrin-tallow",
+   "name": "Merrin Tallow",
+   "canonId": "merrin_tallow",
+   "intro": {
+    "role": "former door-keeper of the Halls of Wellspring",
+    "description": "A former door-keeper who sits at the window in the back room of her sister's net-loft. Her hearing has gone; she reads lips, and needs to be faced to follow speech.",
+    "firstSeenDay": 11,
+    "where": "wellspring",
+    "metBy": {
+     "characterId": "char-mxlyr5pq",
+     "name": "Maren Tollaway"
+    }
+   },
+   "role": "former door-keeper of the Halls of Wellspring",
+   "roleSince": 171,
+   "roleBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  }
+ },
+ "fates": {
+  "sister_alder": {
+   "status": "stopped",
+   "stoppedUntilDay": 80,
+   "stoppedBy": "the_hundred_faces",
+   "atWorldDay": 77,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "halvex_coil": {
+   "status": "wounded",
+   "woundedUntilDay": 177,
+   "woundedBy": "the_hundred_faces",
+   "sinceWorldDay": 169,
+   "stoppedUntilDay": 171,
+   "stoppedBy": "the_long_grudge",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mxlhmu68",
+    "name": "Test — describe 2026-12-13"
+   }
+  },
+  "sunwrack_valen": {
+   "status": "wounded",
+   "woundedUntilDay": 90,
+   "woundedBy": "the_war_ender",
+   "sinceWorldDay": 82,
+   "atWorldDay": 82,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "ember_who_banks_the_fire": {
+   "status": "stopped",
+   "stoppedUntilDay": 79,
+   "stoppedBy": "the_starless",
+   "atWorldDay": 76,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_cogitant_ninefold": {
+   "status": "stopped",
+   "sinceWorldDay": 168,
+   "stoppedUntilDay": 171,
+   "stoppedBy": "sunwrack_valen",
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "harrow_the_hollowing": {
+   "status": "wounded",
+   "woundedUntilDay": 86,
+   "woundedBy": "first_flame_ateph",
+   "atWorldDay": 78,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_scouring_hand": {
+   "status": "wounded",
+   "diedWorldDay": 76,
+   "killedBy": "the_deep_lantern",
+   "returnedFromDeath": {
+    "day": 83,
+    "changed": "came back changed"
+   },
+   "sinceWorldDay": 164,
+   "woundedUntilDay": 172,
+   "woundedBy": "the_unbending_witness",
+   "atWorldDay": 164,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "the_ninefold_ascendant": {
+   "status": "stopped",
+   "sinceWorldDay": 79,
+   "stoppedUntilDay": 82,
+   "stoppedBy": "the_penitent_maw",
+   "atWorldDay": 79,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_final_argument": {
+   "status": "stopped",
+   "stoppedUntilDay": 81,
+   "stoppedBy": "the_unbodied_choir_master",
+   "atWorldDay": 78,
+   "fateBy": {
+    "characterId": "char-mr5ns3hh",
+    "name": "Adelheid"
+   }
+  },
+  "the_first_moot": {
+   "status": "stopped",
+   "woundedUntilDay": 100,
+   "woundedBy": "the_starless",
+   "sinceWorldDay": 168,
+   "stoppedUntilDay": 171,
+   "stoppedBy": "thornmother_sealed",
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_apostate_choir": {
+   "status": "wounded",
+   "sinceWorldDay": 79,
+   "woundedUntilDay": 87,
+   "woundedBy": "the_unbodied_choir_master",
+   "atWorldDay": 79,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_deep_lantern": {
+   "status": "wounded",
+   "sinceWorldDay": 170,
+   "stoppedUntilDay": 83,
+   "stoppedBy": "maren_ossitide",
+   "woundedUntilDay": 178,
+   "woundedBy": "the_raw_chord",
+   "atWorldDay": 170,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_hollow_king": {
+   "status": "wounded",
+   "woundedUntilDay": 52,
+   "woundedBy": "overseer_grael",
+   "atWorldDay": 44,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "cinder_vael": {
+   "status": "stopped",
+   "woundedUntilDay": 177,
+   "woundedBy": "the_one_called_athena",
+   "sinceWorldDay": 170,
+   "stoppedUntilDay": 173,
+   "stoppedBy": "the_kind_liar",
+   "atWorldDay": 170,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "morvane_the_harvest": {
+   "status": "stopped",
+   "stoppedUntilDay": 49,
+   "stoppedBy": "neth_the_stayed",
+   "atWorldDay": 46,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "thornmother_sealed": {
+   "status": "wounded",
+   "stoppedUntilDay": 76,
+   "stoppedBy": "the_first_moot",
+   "sinceWorldDay": 169,
+   "woundedUntilDay": 177,
+   "woundedBy": "the_first_moot",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_unbodied_choir_master": {
+   "status": "wounded",
+   "stoppedUntilDay": 78,
+   "stoppedBy": "the_long_grudge",
+   "sinceWorldDay": 170,
+   "woundedUntilDay": 178,
+   "woundedBy": "the_last_choirmistress",
+   "atWorldDay": 170,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "the_starless": {
+   "status": "stopped",
+   "woundedUntilDay": 43,
+   "woundedBy": "the_last_walker",
+   "sinceWorldDay": 83,
+   "stoppedUntilDay": 86,
+   "stoppedBy": "the_first_moot",
+   "atWorldDay": 83,
+   "fateBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "the_ender_who_forgot": {
+   "status": "stopped",
+   "woundedUntilDay": 52,
+   "woundedBy": "the_unbound_churn",
+   "stoppedUntilDay": 71,
+   "stoppedBy": "the_edge_that_holds",
+   "atWorldDay": 68,
+   "fateBy": {
+    "characterId": "char-devtest",
+    "name": "Test Hero (dev)"
+   }
+  },
+  "the_last_seraph": {
+   "status": "stopped",
+   "stoppedUntilDay": 171,
+   "stoppedBy": "sunwrack_valen",
+   "sinceWorldDay": 168,
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "the_burning_certainty": {
+   "status": "stopped",
+   "stoppedUntilDay": 102,
+   "stoppedBy": "the_last_seraph",
+   "sinceWorldDay": 99,
+   "atWorldDay": 99,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_hundred_hands": {
+   "status": "stopped",
+   "stoppedUntilDay": 167,
+   "stoppedBy": "the_still_lattice",
+   "sinceWorldDay": 164,
+   "atWorldDay": 164,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "the_one_who_stayed_embodied": {
+   "status": "stopped",
+   "stoppedUntilDay": 172,
+   "stoppedBy": "morvane_the_harvest",
+   "sinceWorldDay": 169,
+   "woundedUntilDay": 95,
+   "woundedBy": "morvane_the_harvest",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_cornerstone": {
+   "status": "stopped",
+   "stoppedUntilDay": 81,
+   "stoppedBy": "the_burning_certainty",
+   "atWorldDay": 78,
+   "fateBy": {
+    "characterId": "char-mr5ns3hh",
+    "name": "Adelheid"
+   }
+  },
+  "the_open_figure": {
+   "status": "stopped",
+   "stoppedUntilDay": 171,
+   "stoppedBy": "cinder_vael",
+   "sinceWorldDay": 168,
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_nine_year_master": {
+   "status": "active",
+   "stoppedUntilDay": 78,
+   "stoppedBy": "the_clockmother",
+   "sinceWorldDay": 168,
+   "diedWorldDay": 168,
+   "killedBy": "the_still_lattice",
+   "priorRaisings": 1,
+   "returnedFromDeath": {
+    "day": 168,
+    "changed": "came back changed"
+   },
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_edge_seeker": {
+   "status": "wounded",
+   "stoppedUntilDay": 72,
+   "stoppedBy": "ember_who_banks_the_fire",
+   "sinceWorldDay": 171,
+   "woundedUntilDay": 179,
+   "woundedBy": "the_deep_lantern",
+   "atWorldDay": 171,
+   "fateBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "the_undefeated": {
+   "status": "stopped",
+   "diedWorldDay": 41,
+   "killedBy": "thornmother_sealed",
+   "returnedFromDeath": {
+    "day": 42,
+    "changed": "came back changed"
+   },
+   "woundedUntilDay": 174,
+   "woundedBy": "the_hollow_king",
+   "sinceWorldDay": 168,
+   "stoppedUntilDay": 171,
+   "stoppedBy": "the_lidded_calm",
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_doubting_lattice": {
+   "status": "stopped",
+   "stoppedUntilDay": 85,
+   "stoppedBy": "the_edge_that_holds",
+   "sinceWorldDay": 82,
+   "atWorldDay": 82,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_war_ender": {
+   "status": "stopped",
+   "stoppedUntilDay": 175,
+   "stoppedBy": "morvane_the_harvest",
+   "sinceWorldDay": 172,
+   "woundedUntilDay": 92,
+   "woundedBy": "the_still_lattice",
+   "atWorldDay": 172,
+   "fateBy": {
+    "characterId": "world",
+    "name": "the world"
+   }
+  },
+  "the_one_called_zeus": {
+   "status": "stopped",
+   "diedWorldDay": 76,
+   "killedBy": "sunwrack_valen",
+   "returnedFromDeath": {
+    "day": 80,
+    "changed": "came back changed"
+   },
+   "sinceWorldDay": 83,
+   "stoppedUntilDay": 86,
+   "stoppedBy": "the_starless",
+   "atWorldDay": 83,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_one_called_loki": {
+   "status": "wounded",
+   "woundedUntilDay": 108,
+   "woundedBy": "halvex_coil",
+   "sinceWorldDay": 100,
+   "atWorldDay": 100,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_one_called_ares": {
+   "status": "stopped",
+   "stoppedUntilDay": 46,
+   "stoppedBy": "the_final_argument",
+   "atWorldDay": 43,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "the_weeping_archive": {
+   "status": "stopped",
+   "stoppedUntilDay": 171,
+   "stoppedBy": "the_one_called_loki",
+   "sinceWorldDay": 168,
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "overseer_grael": {
+   "status": "stopped",
+   "stoppedUntilDay": 43,
+   "stoppedBy": "the_appetite",
+   "atWorldDay": 40,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "maren_ossitide": {
+   "status": "wounded",
+   "sinceWorldDay": 169,
+   "woundedUntilDay": 177,
+   "woundedBy": "halvex_coil",
+   "stoppedUntilDay": 172,
+   "stoppedBy": "the_raw_chord",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "neth_the_stayed": {
+   "status": "stopped",
+   "stoppedUntilDay": 46,
+   "stoppedBy": "the_starless",
+   "atWorldDay": 43,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_lidded_calm": {
+   "status": "stopped",
+   "stoppedUntilDay": 41,
+   "stoppedBy": "the_ninefold_ascendant",
+   "atWorldDay": 38,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_kind_liar": {
+   "status": "stopped",
+   "stoppedUntilDay": 42,
+   "stoppedBy": "the_ender_who_forgot",
+   "atWorldDay": 39,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_unravelled_mind": {
+   "status": "stopped",
+   "stoppedUntilDay": 41,
+   "stoppedBy": "halvex_coil",
+   "atWorldDay": 38,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_one_called_athena": {
+   "status": "stopped",
+   "stoppedUntilDay": 79,
+   "stoppedBy": "the_unbodied_choir_master",
+   "atWorldDay": 76,
+   "fateBy": {
+    "characterId": "char-devtest",
+    "name": "Test Hero (dev)"
+   }
+  },
+  "the_penitent_maw": {
+   "status": "wounded",
+   "sinceWorldDay": 171,
+   "stoppedUntilDay": 85,
+   "stoppedBy": "the_starless",
+   "woundedUntilDay": 179,
+   "woundedBy": "the_burning_certainty",
+   "atWorldDay": 171,
+   "fateBy": {
+    "characterId": "world",
+    "name": "the world"
+   }
+  },
+  "the_still_lattice": {
+   "status": "stopped",
+   "sinceWorldDay": 171,
+   "stoppedUntilDay": 174,
+   "stoppedBy": "the_glad_dissolution",
+   "atWorldDay": 171,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_last_walker": {
+   "status": "stopped",
+   "stoppedUntilDay": 172,
+   "stoppedBy": "the_starless",
+   "sinceWorldDay": 169,
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "halcyon_the_finished": {
+   "status": "wounded",
+   "stoppedUntilDay": 47,
+   "stoppedBy": "the_unbodied_choir_master",
+   "sinceWorldDay": 169,
+   "woundedUntilDay": 177,
+   "woundedBy": "the_unbodied_choir_master",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "the_farwalker": {
+   "status": "stopped",
+   "sinceWorldDay": 170,
+   "stoppedUntilDay": 173,
+   "stoppedBy": "halcyon_the_finished",
+   "diedWorldDay": 99,
+   "killedBy": "the_kind_liar",
+   "returnedFromDeath": {
+    "day": 99,
+    "changed": "came back changed"
+   },
+   "atWorldDay": 170,
+   "fateBy": {
+    "characterId": "char-mrhs8286",
+    "name": "Silas Weir"
+   }
+  },
+  "the_edge_that_holds": {
+   "status": "stopped",
+   "sinceWorldDay": 84,
+   "stoppedUntilDay": 87,
+   "stoppedBy": "the_starless",
+   "atWorldDay": 84,
+   "fateBy": {
+    "characterId": "char-mr5ns3hh",
+    "name": "Adelheid"
+   }
+  },
+  "the_glad_dissolution": {
+   "status": "stopped",
+   "sinceWorldDay": 169,
+   "woundedUntilDay": 95,
+   "woundedBy": "vessa_truename",
+   "stoppedUntilDay": 172,
+   "stoppedBy": "the_still_lattice",
+   "atWorldDay": 169,
+   "fateBy": {
+    "characterId": "char-mxlyr5pq",
+    "name": "Maren Tollaway"
+   }
+  },
+  "the_archive_that_walks": {
+   "status": "stopped",
+   "sinceWorldDay": 87,
+   "stoppedUntilDay": 90,
+   "stoppedBy": "the_raw_chord",
+   "atWorldDay": 87,
+   "fateBy": {
+    "characterId": "char-devtest",
+    "name": "Test Hero (dev)"
+   }
+  },
+  "person-daf1562a9d614dae": {
+   "status": "stopped",
+   "sinceWorldDay": 88,
+   "stoppedUntilDay": 91,
+   "stoppedBy": "the_archive_that_walks",
+   "atWorldDay": 88,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_last_choirmistress": {
+   "status": "wounded",
+   "sinceWorldDay": 172,
+   "stoppedUntilDay": 91,
+   "stoppedBy": "halvex_coil",
+   "woundedUntilDay": 180,
+   "woundedBy": "the_burning_certainty",
+   "atWorldDay": 172,
+   "fateBy": {
+    "characterId": "world",
+    "name": "the world"
+   }
+  },
+  "first_flame_ateph": {
+   "status": "stopped",
+   "sinceWorldDay": 90,
+   "stoppedUntilDay": 93,
+   "stoppedBy": "the_hundred_faces",
+   "atWorldDay": 90,
+   "fateBy": {
+    "characterId": "char-mrum8y4d",
+    "name": "Loki"
+   }
+  },
+  "the_lost_chord_seeker": {
+   "status": "wounded",
+   "sinceWorldDay": 100,
+   "stoppedUntilDay": 96,
+   "stoppedBy": "person-5e7fbd40733ed12e",
+   "woundedUntilDay": 108,
+   "woundedBy": "the_clockmother",
+   "atWorldDay": 100,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_last_mercy": {
+   "status": "stopped",
+   "sinceWorldDay": 168,
+   "woundedUntilDay": 103,
+   "woundedBy": "the_long_grudge",
+   "stoppedUntilDay": 171,
+   "stoppedBy": "cinder_vael",
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_appetite": {
+   "status": "stopped",
+   "sinceWorldDay": 98,
+   "stoppedUntilDay": 101,
+   "stoppedBy": "the_scouring_hand",
+   "atWorldDay": 98,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_gate_that_gapes": {
+   "status": "stopped",
+   "sinceWorldDay": 99,
+   "stoppedUntilDay": 102,
+   "stoppedBy": "the_raw_chord",
+   "atWorldDay": 99,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  },
+  "the_clockmother": {
+   "status": "wounded",
+   "sinceWorldDay": 100,
+   "woundedUntilDay": 108,
+   "woundedBy": "keeper_the_unsaid",
+   "atWorldDay": 100,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_unbound_churn": {
+   "status": "stopped",
+   "sinceWorldDay": 100,
+   "stoppedUntilDay": 103,
+   "stoppedBy": "halvex_coil",
+   "atWorldDay": 100,
+   "fateBy": {
+    "characterId": "char-mr6eq1a5",
+    "name": "Usnea Beard"
+   }
+  },
+  "the_long_grudge": {
+   "status": "stopped",
+   "sinceWorldDay": 112,
+   "stoppedUntilDay": 115,
+   "stoppedBy": "the_unbending_witness",
+   "atWorldDay": 112,
+   "fateBy": {
+    "characterId": "char-mrrzi63o",
+    "name": "Brynjar Andyrsson"
+   }
+  },
+  "the_two_who_are_one": {
+   "status": "stopped",
+   "sinceWorldDay": 166,
+   "stoppedUntilDay": 169,
+   "stoppedBy": "the_hollow_king",
+   "atWorldDay": 166,
+   "fateBy": {
+    "characterId": "char-mxkh6igz",
+    "name": "Vell Saumblau"
+   }
+  },
+  "keeper_the_unsaid": {
+   "status": "wounded",
+   "sinceWorldDay": 168,
+   "woundedUntilDay": 176,
+   "woundedBy": "the_one_called_loki",
+   "atWorldDay": 168,
+   "fateBy": {
+    "characterId": "char-mr4ejo8c",
+    "name": "Cellaceron"
+   }
+  },
+  "the_raw_chord": {
+   "status": "stopped",
+   "sinceWorldDay": 171,
+   "stoppedUntilDay": 174,
+   "stoppedBy": "the_kind_liar",
+   "atWorldDay": 171,
+   "fateBy": {
+    "characterId": "char-msgpisca",
+    "name": "Splarf"
+   }
+  }
+ }
 }

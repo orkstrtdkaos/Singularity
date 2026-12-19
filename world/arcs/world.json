@@ -2,14 +2,14 @@
  "_note": "CCODE-1139: where every world arc stands, for everybody. Kept by the daily job (scripts/world_engine.mjs); a game only adds its character's pushes. See engine/worldengine.js.",
  "schemaVersion": 1,
  "region": "valley",
- "lastDay": 171,
+ "lastDay": 172,
  "turn": 180,
  "arcs": {
   "arc_the_poles_pull": {
    "stage": 1,
    "since": 73,
    "carry": 0,
-   "off": 0,
+   "off": 0.012,
    "pushes": [],
    "history": []
   },
@@ -17,7 +17,7 @@
    "stage": 4,
    "since": 84,
    "carry": 0,
-   "off": 0,
+   "off": 0.0075,
    "pushes": [],
    "history": []
   },
@@ -25,7 +25,7 @@
    "stage": 2,
    "since": 28,
    "carry": 0,
-   "off": 0,
+   "off": -0.0014,
    "pushes": [],
    "history": []
   },
@@ -33,7 +33,7 @@
    "stage": 1,
    "since": null,
    "carry": 0,
-   "off": 0,
+   "off": -0.026,
    "pushes": [],
    "history": []
   },
@@ -41,7 +41,7 @@
    "stage": 1,
    "since": null,
    "carry": 0,
-   "off": 0,
+   "off": 0.0002,
    "pushes": [],
    "history": []
   },
@@ -86,5 +86,5 @@
    "history": []
   }
  },
- "lastTick": "2026-12-18T18:42:39.606Z"
+ "lastTick": "2026-12-19T14:15:19.951Z"
 }

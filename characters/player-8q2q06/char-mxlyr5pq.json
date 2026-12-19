@@ -2863,7 +2863,7 @@
         "the grey mare came back sound"
       ],
       "skillsObserved": [
-        "reads a traveller's means and word at a glance"
+        "Read the Room"
       ],
       "status": "active",
       "sex": "female",
@@ -2899,7 +2899,20 @@
         ]
       },
       "metLevels": 0,
-      "metToward": 3
+      "metToward": 3,
+      "craftsAsked": {
+        "reads a traveller's means and word at a glance": 172
+      },
+      "abilities": [
+        {
+          "abilityId": "read_the_room",
+          "level": 1,
+          "gainedDay": 172
+        }
+      ],
+      "seenAs": {
+        "reads a traveller's means and word at a glance": "read_the_room"
+      }
     },
     "hall-keeper-wellspring-door": {
       "id": "hall-keeper-wellspring-door",
@@ -14185,8 +14198,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654393181,
-  "rev": 1208,
+  "updatedAt": 1797654394489,
+  "rev": 1210,
   "corrections": [
     {
       "kind": "purse",
@@ -26469,12 +26482,12 @@
     },
     "n": 204,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 205,
-    "asked": 199,
+    "beats": 206,
+    "asked": 200,
     "failed": 0,
-    "ms": 316947,
-    "read": 301244,
-    "wrote": 24097,
+    "ms": 318309,
+    "read": 303220,
+    "wrote": 24159,
     "up": 43,
     "down": 34,
     "held": 34,

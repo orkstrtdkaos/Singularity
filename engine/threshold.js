@@ -66,7 +66,7 @@ export function playThreshold(tries = [], { rng = Math.random } = {}) {
 export function settleThreshold(character, play, { now, day = null, rules = {} } = {}) {
   const drunk = arr(play?.tries).find(t => t.how === "draught");
   if (drunk) { const i = arr(character.inventory).findIndex(it => (it.customName || it.name) === drunk.item); if (i >= 0) { const it = character.inventory[i]; if (num(it.qty, 1) > 1) it.qty = num(it.qty, 1) - 1; else character.inventory.splice(i, 1); } }
-  const kept = arr(play?.tries).map(({ name, how, item, pct, rolled, made }) => ({ name, how, ...(item ? { item } : {}), pct, rolled, made }));
+  const kept = arr(play?.tries).map(({ id, name, how, item, pct, rolled, made }) => ({ ...(id ? { id } : {}), name, how, ...(item ? { item } : {}), pct, rolled, made }));
   if (play?.held) {
     character.status = "active"; character.health = Math.max(1, Math.round(num(character.maxHealth, 10) * 0.1));
     character.deathAverted = { day, by: play.by, act: play.how, item: play.item || null, cause: character.deathState?.cause || null, tries: kept };
@@ -119,8 +119,9 @@ export function courseOf(fall, { rules = {}, now = 0 } = {}) {
     const other = outside.find(x => !x.seen && x.at >= t && x.at <= Math.min(arrives, now));
     if (refused <= Math.min(arrives, now, other ? other.at : Infinity)) return { state: "refused", depth: 3, at: refused, legs };
     if (other) {
-      other.seen = true; legs.push({ depth, names: [other.name || "somebody"], ids: [other.by || null], pct: other.pct, sets: t, arrives: other.at, rolled: other.rolled, made: !!other.made, quest: true });
-      if (other.made) return { state: "back", depth, at: other.at, by: [{ id: other.by || null, name: other.name || "somebody" }], how: "quest", legs };
+      other.seen = true; const who = [{ id: other.person || other.by || null, name: other.name || "somebody" }, ...(other.with ? [{ id: null, name: other.with }] : [])];   // CCODE-1156: `person` is who they are in the story of the one who fell; `with`, whoever knew the way
+      legs.push({ depth, names: who.map(w => w.name), ids: who.map(w => w.id), pct: other.pct, sets: t, arrives: other.at, rolled: other.rolled, made: !!other.made, quest: true });
+      if (other.made) return { state: "back", depth, at: other.at, by: who, how: "quest", legs };
       depth += 1; t = other.at; continue;
     }
     if (!party) return { state: "alone", depth, legs };

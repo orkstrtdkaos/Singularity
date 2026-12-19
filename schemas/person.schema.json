@@ -133,6 +133,14 @@
       "type": "number",
       "description": "78% — how many times the character has met them."
     },
+    "playedLevel": {
+      "type": "number",
+      "description": "CCODE-1156: the level they were played to, by whoever carried on as them. Their level here is never less (`derivedLevel`)."
+    },
+    "playerCharacter": {
+      "type": "object",
+      "description": "CCODE-1156: this person is a player's own character, seen from somebody else's story: { id, fallKey }. A reach for them is a reach for that character."
+    },
     "metLevels": {
       "type": "number",
       "description": "CCODE-1154: the levels they have earned by being met, counted as they come (`countMeeting`). Absent on a record from before: then it is `met` over `levelPerMeetings`."

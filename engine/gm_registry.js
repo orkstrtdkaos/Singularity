@@ -256,6 +256,10 @@ export const GM_CONTEXT = [
   { key: "returnedDetail", slot: "people", changes: "scene", builder: "threshold.returnedForGM", carries: ["that the character died and came back, and who fetched them", "the marks the dark left on them", "whom they owe their life"],
     reachedBy: "a character who came back from the dark, or was held at the threshold", spec: "the death design, Part 3 (CCODE-1155)", views: ALL,
     build: (env) => returnedForGM(env.character) },
+  { key: "carryOnDetail", slot: "people", changes: "turn", builder: "carryon.carryOnForGM (app.js carryOnNow1156)", carries: ["that this character carries on after another who fell: where they lie, how deep, who else is on the way", "whether anybody here knows the way in, and how the reach is asked for", "that the one who fell is back, or past reaching"],
+    reachedBy: "a character picked up from somebody's own people when that somebody fell", spec: "the death design, Part 3 (CCODE-1156)", views: ["turn", "ask"],
+    say: v => `## WHAT THEY CARRY ON FOR (HARD)\n${v}`,
+    build: (env) => env.app?.carryOnNow1156?.() ?? null },
   { key: "takenDetail", slot: "people", changes: "turn", builder: "hungers.takenForGM", carries: ["memories taken from the character", "the way back"],
     reachedBy: "a memory taken at a Fair Hunger's lure, not yet found", spec: "Q53 / SPEC_fair_hungers §3", views: ALL,
     build: (env) => takenForGM(env.character, { names: Object.fromEntries([...Object.values(env.CONTENT?.npcs || {}), ...Object.values(env.character?.npcRegistry || {})].filter(n => n?.id).map(n => [n.id, n.name])) }) },
@@ -1282,7 +1286,9 @@ export function restateForGM(character) {
   const lt = character?.activeScene?.lastTurn, undone = (Array.isArray(lt?._notDone) ? lt._notDone : []).slice(0, 4);
   // ⛔ CCODE-1147 (Aevi's Q68, P, Q and R): a telling said a thing had happened and the record doesn't have it. Nobody was told, so the story went on from something that isn't so.
   const unsaid = undone.length ? `TOLD LAST BEAT, AND NOT SO IN THE RECORD: ${undone.join(" ")} Put it right in the telling, plainly and in passing, or send the op again correctly. Do not go on as if it had happened.` : null;
-  if (unsaid && !lt._applyFailed) return { failedSteps: [], error: null, touched: [], instruction: unsaid };
+  // CCODE-1156: a reach into the dark is rolled after the telling that made it; what it came to is the next telling's to say
+  const out = (Array.isArray(lt?._cameOut) ? lt._cameOut : []).slice(0, 4), came = out.length ? `SETTLED SINCE THE LAST TELLING, AND NOT YET TOLD: ${out.join(" ")} It is so. Begin with it, in the scene and in full, with no numbers.` : null;
+  if ((unsaid || came) && !lt._applyFailed) return { failedSteps: [], error: null, touched: [], instruction: [came, unsaid].filter(Boolean).join("\n") };
   if (!lt || !lt._applyFailed) return null;
   const steps = String(lt._applyFailedOp || "unknown").split(",").map(s => s.trim()).filter(Boolean);
   const err = character?._turnApplyError?.message ? String(character._turnApplyError.message).slice(0, 120) : null;
@@ -1295,7 +1301,7 @@ export function restateForGM(character) {
     failedSteps: steps, error: err, touched,
     instruction: `LAST BEAT'S BOOKKEEPING DID NOT LAND: the ${steps.join(", ")} step failed${err ? ` (${err})` : ""}. The prose stood; the state change did not. ` +
       `RESTATE that step's changes THIS beat, in full and as facts already true in the fiction — not as new events${touched.length ? `: ${touched.join(", ")}` : ""}. ` +
-      `Emit the same op group again with everything it should carry (names, aliases, facts learned, bonds, status).${unsaid ? ` ${unsaid}` : ""}`,
+      `Emit the same op group again with everything it should carry (names, aliases, facts learned, bonds, status).${came || unsaid ? ` ${[came, unsaid].filter(Boolean).join(" ")}` : ""}`,
   };
 }
 

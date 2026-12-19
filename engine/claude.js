@@ -28,6 +28,7 @@ const MODEL_MAP = {
   "how-it-ended": "claude-haiku-5-5",   // CCODE-823 (§19): the hour of a promise has gone by, or what it waited on has been told. Does the record show how it came out? Once or twice a day of the story, and nobody waits for it
   "regard": "claude-haiku-5-5",   // CCODE-838 (§26): did what the character just did serve what each person there wants, cut against it, or neither? One call for all of them, only when something was done, and nobody waits for it
   "gm-retell": "claude-sonnet-5-5",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls
+  "death-scene": "claude-sonnet-5-5",   // CCODE-1156 (Erik, 12-18: "that death page needs a nice rich death scene"): the dying, told once for a death, and a reach that failed, told once. Prose, and the player is reading the page meanwhile
   "gm-meta": "claude-sonnet-5-5",
   "bio-gen": "claude-sonnet-5-5",
   "world-tick": "claude-sonnet-5-5",
@@ -64,7 +65,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-5-5"
 };
 
-const BUDGETS = { "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "death-scene": 2400, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

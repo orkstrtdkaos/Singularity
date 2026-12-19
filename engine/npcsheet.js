@@ -160,7 +160,8 @@ export function derivedLevel(entry, { day = null, cfg = {}, authored = null } = 
 
   // ⚠️ AND TIER IS A THING THAT MOVES. Erik: "they grow in tier." A floor is where a rung STARTS, not
   // where its people stay — growth carries them up and eventually across into the next rung.
-  return clamp(base + growth, 1, bound);
+  // CCODE-1156: somebody who has been played as a character has never fallen back from where that brought them
+  return clamp(Math.max(base + growth, num(entry?.playedLevel, 0)), 1, bound);
 }
 
 /** ⛔ CCODE-310 — THE RUNG A LEVEL LANDS IN, which is what makes tier something that MOVES rather than a

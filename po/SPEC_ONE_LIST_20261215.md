@@ -304,7 +304,7 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 
 **⛔ The shape changed on 2026-12-18 (Erik: "on the death shape.. yes"; `DESIGN_encounters_orchestrator_death_20261218.md` Part 3).** CCode builds it in three:
 1. **✅ CCODE-1155, v2.49.10 · ⬜ not yet seen live.** The threshold is played at once, by whoever is beside you. Then real time away: hours in the near dark, days in the deep. Those who would come set out together and roll at the panel's odds. This is sessions (b) and (d) in the new shape, with Refuse. The spoken promise reaching one rung deeper is in it. What is left for Aevi: `po/REPLY_ccode_death_20261218.md`.
-2. Carrying on as one of your own people, the quest to bring yourself back (session (f)), and choosing who you play afterwards.
+2. **✅ CCODE-1156, v2.49.11 · ⬜ not yet seen live.** Carry on as one of your own people, with their own sheet and one quest: to bring you back. A reach needs a way in: one of the crafts that walk into the dark, in their hands or a companion's. Afterwards you choose who you play, and the other is a person in that story, grown as much as they were played. And the dying is told as a scene, with a picture (Erik 12-18: "that death page needs a nice rich death scene"); so is each reach that fails, which is Witness.
 3. Releasing a character into the world.
 
 After those: the comers' minds (c), and sealing a foe and the race (e).

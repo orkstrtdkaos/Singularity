@@ -326,6 +326,24 @@
   },
   {
    "stage": "telling",
+   "name": "Telling the end",
+   "kind": "model",
+   "task": "death-scene",
+   "model": "Sonnet 5.5",
+   "cap": 2400,
+   "waits": "no",
+   "when": "Once for a death, when its page is first opened; and once for each reach that came for them and failed",
+   "takes": "What is settled: the hands that tried, where and how, who has set out; a few facts of the character's own record; the end of the last telling.",
+   "gives": "A scene in second person, and one line saying what to paint of it. Nothing it says changes the save.",
+   "where": "engine/deathscene.js, app.js tellTheDying",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "telling",
    "name": "An answer",
    "kind": "model",
    "task": "gm-meta",

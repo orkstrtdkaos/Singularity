@@ -130,6 +130,8 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
+import { deathSceneAsk, reachSceneAsk, readDeathScene } from "./engine/deathscene.js";   // CCODE-1156: the dying, told
+import { whoCarriesOn, theOneWhoFell, whoTheyKnow, characterFrom, questToBringBack, wayIn, carryOnForGM, playedBack, otherSide, pointsUnspent } from "./engine/carryon.js";   // CCODE-1156: carrying on as one of your own people
 import { choseSettings, takeLaterSettings } from "./engine/settings.js";   // CCODE-1152: the later choice of how the story is told wins, on every device
 import { STACKS_FILE, inForm, formOf, formsOf, formNow, formsShown, meetForm, drawnAs, shareFavourite, takeBack, likesIt, stackOf, mayShare } from "./engine/picturestack.js";   // CCODE-1153: a stack of pictures for everybody, and one for each form
 import { storedAt, WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
@@ -192,7 +194,7 @@ import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367:
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
 import { workWeight } from "./engine/workcredit.js";   // ⛔ CCODE-877: a champion's fight, weighed
-import { derivedLevel, deathRankFor, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts, craftsInReach, isWholeCraft } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
+import { derivedLevel, sheetFor, deathRankFor, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts, craftsInReach, isWholeCraft } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
 import { STANCE_NAMES, FIGHT_FAMILIES, FAMILY_WORDS, FAMILY_LANDS, stanceTable, stanceOf, allocateTurn, allyChoice, partyRound } from "./engine/orderofbattle.js";   // CCODE-448: the order of battle
@@ -275,7 +277,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.10";
+const APP_VERSION = "2.49.11";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5851,6 +5853,7 @@ function renderRoster() {
         ${rosterFace(c)}
         <div class="roster-who">
         <div class="roster-name"><strong>${esc(c.name)}</strong> <span class="hint">${esc(c.origin)} · level ${c.level}</span></div>
+        ${(() => { const cf = loadCharacter(c.id)?.carriedFrom; return cf?.name ? `<div class="hint">carrying on after ${esc(cf.name)}</div>` : ""; })()}
         ${(() => { const dead = loadCharacter(c.id); return inTheDark(dead) ? (() => { const k = darkCard(dead.name, courseNow(dead), { now: Date.now() }); return `<div class="hint">☠ ${esc(k.title)}. ${esc(k.next || k.now)}</div>`; })() : dead?.status === "dead" ? `<div class="hint">☠ ${esc(deathLine(dead, absoluteWorldDay(), CONTENT.rules || {}))}</div>` : ""; })()}
         ${(() => {
           // ⛔ WHERE ERIK WOULD HAVE SEEN IT ON HIS PHONE. A device that is carrying this character nowhere, or
@@ -6030,6 +6033,7 @@ async function renderDiscoverCharacters(entry) {
     if (c.dead) { alert(c.name + " fell in the valley. Their story is over."); renderRoster(); return; }
     character = c;
     saveCharacter(character);
+    if (inTheDark(c)) { renderTheDark({ fresh: true }); return; }   // CCODE-1155
     enterPlay();
   };
 }
@@ -6783,11 +6787,12 @@ function ensureLocationImage(locId) {
  *  the "moment" path (assembleImagePrompt reads subject.prompt), cache per-character (`character.questImages`)
  *  keyed by a stable cacheKey, and drop it in the gallery. Lazy — NEVER batch a quest's future stages; the
  *  caller only calls this for the reached beats. No-op when art is off / no prompt. Rating-clamped by ensureImage. */
+const pictureOfWords = (id, prompt, { person = true, young = false } = {}) => ensureImage({ id, prompt }, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young, field: "image", promptOpts: { person } });   // CCODE-1156: a quest's picture, and a death's
 function ensureQuestArt(promptStr, cacheKey) {
   if (!imagesEnabled() || !promptStr || !cacheKey) return null;
   character.questImages = character.questImages || {};
   if (character.questImages[cacheKey]) return character.questImages[cacheKey]; // cached — never regen
-  const url = ensureImage({ id: cacheKey, prompt: String(promptStr) }, "moment", { ratingLevel: viewerRatingLevel(), field: "image", promptOpts: { person: whoIsInIt(String(promptStr), character).length > 0 } });   // CCODE-1102
+  const url = pictureOfWords(cacheKey, String(promptStr), { person: whoIsInIt(String(promptStr), character).length > 0 });   // CCODE-1102
   if (url) {
     character.questImages[cacheKey] = url;
     try { addGalleryImage(character, { kind: "quest", prompt: String(promptStr), url, worldDay: absoluteWorldDay() }); } catch { /* gallery is a convenience — addGalleryImage clamps the prompt */ }
@@ -9709,7 +9714,40 @@ const inTheDark = (c) => c?.status === "dead" && !!c.deathState?.under && realDe
 /** Their fall, with whatever reach other games have made for them since. */
 function fallNow(c = character) { const key = DeathModel.fallenKey(c), mine = c?.fall, theirs = c?.worldState?.fallen?.[key]; return !mine ? theirs || null : theirs && theirs.fellAt === mine.fellAt ? DeathModel.mergeFallen({ [key]: mine }, { [key]: theirs })[key] : mine; }
 const courseNow = (c = character) => courseOf(fallNow(c), { rules: CONTENT.rules || {}, now: Date.now() });
-let _darkTimer = null, _waking1155 = null;   // the words the storyteller is given for somebody who has just woken, for the next page of play
+/* ⛔ CCODE-1156 (Erik, 12-18: "that death page needs a nice rich death scene"): the dying is told once, when the page is first opened, and kept with the death (`deathState.scene`); and each reach that has failed
+ *  since, once (`deathState.witnessed`). The page stands without them and is drawn again when they come. */
+const _darkAsked = new Set();
+/** Somebody at the side of it, in a line: what they are, how they look, how they talk. The authored words first: a record made in play often says only "companion". */
+function whoWas1156(id, c = character) {
+  const n = c.npcRegistry?.[id] || {}, base = companionAs(CONTENT.companions?.[id], c) || authoredFor(n, { npcs: CONTENT.npcs || {} }) || {}, line = (v, most) => smartClamp(String(v || "").replace(/\s+/g, " ").trim(), most), talk = line(base.voiceHints || n.voiceHints, 160);
+  return [line(base.role || n.role, 90), n.pronouns || n.sex || base.sex, line(n.appearance || base.appearance, 180), talk && `how they talk: ${talk}`].filter(Boolean).join("; ");
+}
+async function tellTheDying(who) {
+  const ds = who.deathState, mark = `${who.id}@${ds?.fellAt}`; if (!ds || ds.scene?.text || _darkAsked.has(mark) || !getApiKey()) return false;
+  _darkAsked.add(mark);
+  try {
+    const loc = CONTENT.locations?.[who.currentLocationId] || null, course = courseNow(who), first = course.legs[0] || course.next || {}, trad = CONTENT.traditionIndex?.byId?.[who.domains?.primary]?.name || null;
+    const { system, user } = deathSceneAsk(who, { place: loc?.name, placeLook: loc?.appearance || loc?.descriptionSeed, cause: ds.cause, killer: who.worldState?.fallenBy?.name || null, tries: ds.tries, about: Object.fromEntries((ds.tries || []).filter(t => t.id).map(t => [t.id, whoWas1156(t.id, who)])), depth: ds.bodyStatus === "lost" ? 2 : 1, lostBody: ds.bodyStatus === "lost", coming: first.stranger ? [] : first.names || [], stranger: !!first.stranger, last: who.activeScene?.lastTurn?.narration || who.closedOn?.lastTurn?.narration || "", people: trad, ratingLine: ratingLineForGM(tellingCeiling()) });
+    const got = readDeathScene(await callClaude([{ role: "user", content: user }], { task: "death-scene", system })); if (!got) throw new Error("no scene came back");
+    ds.scene = { text: got.text, picture: got.picture, at: new Date().toISOString() };
+    if (got.picture && imagesEnabled()) try {
+      const words = momentPicturePrompt(got.picture, who), id = `death-${who.id}-${Number(ds.fellAt || 0).toString(36)}`, young = someoneYoung(words, who), mine = hasFeature(profile, "likeness") ? likenessRef(who) : null, drawn = mine ? momentFromRefs(got.picture, who, { mine, seedKey: id, ratingLevel: viewerRatingLevel(), isMinor: young }) : null;
+      const url = drawn?.url || pictureOfWords(id, words, { young });
+      if (url) { ds.scene.image = url; notePromptFor(url, drawn?.prompt || words); addGalleryImage(who, { kind: "moment", prompt: words, url, caption: `${who.name} falls${loc?.name ? ` at ${loc.name}` : ""}`, worldDay: absoluteWorldDay() }); }
+    } catch (err) { console.warn("[death] no picture of it:", err?.message || err); }
+    saveCharacter(who); return true;
+  } catch (err) { _darkAsked.delete(mark); ds.sceneFailed = true; console.warn("[death] the scene was not told:", err?.message || err); return true; }   // prose-cap-ok: a console diagnostic
+}
+async function tellTheReaches(who, course) {
+  const ds = who.deathState; if (!ds || !getApiKey()) return false; let told = false;
+  for (const leg of course.legs) {
+    const key = String(leg.arrives), mark = `${who.id}|${key}`; if (leg.made || leg.quest || ds.witnessed?.[key] || _darkAsked.has(mark)) continue; _darkAsked.add(mark);
+    try { const { system, user } = reachSceneAsk(who, leg, { heldTo: ds.heldTo, ratingLine: ratingLineForGM(tellingCeiling()) }), got = readDeathScene(await callClaude([{ role: "user", content: user }], { task: "death-scene", system })); if (got) { ds.witnessed = { ...(ds.witnessed || {}), [key]: got.text }; saveCharacter(who); told = true; } } catch (err) { _darkAsked.delete(mark); console.warn("[death] a reach was not told:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  }
+  return told;
+}
+const proseOf1156 = (t) => String(t || "").split(/\n\n+/).map(renderProseHtml).join("");
+let _darkRead = {}, _darkTimer = null, _waking1155 = null;   // the words the storyteller is given for somebody who has just woken, for the next page of play
 /** THE PAGE IN THE DARK: where they are, who is on the way and when, what was tried, and what there is to do from here. */
 async function renderTheDark({ fresh = false } = {}) {
   if (_darkTimer) { clearTimeout(_darkTimer); _darkTimer = null; }
@@ -9718,24 +9756,37 @@ async function renderTheDark({ fresh = false } = {}) {
   if (course.state === "sealed" || course.state === "refused") { if (!ds.sealed) { ds.sealed = true; saveCharacter(who); } }
   else if (ds.under !== course.depth && course.state !== "back") { ds.under = course.depth; saveCharacter(who); }
   const out = course.state === "coming" || course.state === "alone", at = CONTENT.locations?.[who.currentLocationId]?.name || "";
+  // the scene is read through the first time; on a later visit where they are and who is coming is first, and the scene is folded under it. Words half typed are kept when the page is drawn again
+  if (fresh || _darkRead.id !== who.id) _darkRead = { id: who.id, folded: !!ds.scene?.read }; if (ds.scene?.text && !ds.scene.read) { ds.scene.read = true; saveCharacter(who); }
+  const box = document.getElementById("dark-held"), typed = !fresh && box ? { v: box.value, at: box.selectionStart, on: document.activeElement === box } : null, scene = ds.scene?.text ? `<div class="dark-scene beat">${proseOf1156(ds.scene.text)}</div>` : "";
   chrome(`<div class="screen dark-page">
-    ${who.portrait && !artOff() ? `<img class="dark-face" src="${esc(who.portrait)}" alt="${esc(who.name)}" data-lightbox="portrait" data-lookonly>` : ""}
+    ${ds.scene?.image && !artOff() ? `<figure class="dark-scene-art"><img src="${esc(ds.scene.image)}" alt="${esc(`${who.name} falls${at ? ` at ${at}` : ""}`)}" data-lightbox="moment" data-regen-kind="moment" onerror="this.parentElement.style.display='none'"></figure>` : who.portrait && !artOff() ? `<img class="dark-face" src="${esc(who.portrait)}" alt="${esc(who.name)}" data-lightbox="portrait" data-lookonly>` : ""}
     <h2>${esc(card.title)}</h2>
-    <p>${esc(`${who.name} fell${at ? ` at ${at}` : ""}${ds.cause ? `: ${ds.cause}` : ""}.`)}</p>
+    <p class="hint">${esc(`${who.name} fell${at ? ` at ${at}` : ""}${ds.cause ? `: ${ds.cause}` : ""}.`)}</p>
+    ${course.state === "back" ? `<p><strong>${esc(card.now)}</strong></p><div class="dark-acts"><button class="btn" id="dark-wake">Open your eyes</button></div>` : ""}
+    ${scene ? (_darkRead.folded ? "" : scene) : ds.sceneFailed ? `<p class="hint">The storyteller did not answer. <button class="link-btn" id="dark-tell">Tell it</button></p>` : getApiKey() ? `<p class="dark-waits" role="status">Telling the end…</p>` : ""}
     ${tries.length ? `<details class="dark-tries"><summary>What was tried at the threshold</summary>${tries.map(t => `<p class="hint">${esc(trySaid(t))}</p>`).join("")}</details>` : `<p class="hint">Nobody was beside them.</p>`}
-    ${card.past.map(x => `<p>${esc(x)}</p>`).join("")}
-    <p><strong>${esc(card.now)}</strong></p>
+    ${course.legs.filter(l => l.rolled != null && !(l.made && course.state === "back")).map(l => { const t = ds.witnessed?.[l.arrives]; return `${t ? `<div class="dark-scene beat">${proseOf1156(t)}</div>` : ""}<p class="hint">${esc(legSaid(l, who.name))}</p>`; }).join("")}
+    ${course.state === "back" ? "" : `<p><strong>${esc(card.now)}</strong></p>`}
     ${card.next ? `<p>${esc(card.next)}</p>` : ""}
-    ${course.state === "back" ? `<div class="dark-acts"><button class="btn" id="dark-wake">Open your eyes</button></div>` : ""}
+    ${scene && _darkRead.folded ? `<details class="dark-tries"><summary>How it ended</summary>${scene}</details>` : ""}
     ${out ? `<div class="dark-acts">
       <label class="hint" for="dark-held">What does ${esc(who.name)} hold on to, down there?</label>
-      <textarea id="dark-held" rows="2" maxlength="240" placeholder="A face, a promise, a smell of bread. It will be in the telling when they wake.">${esc(ds.heldTo || "")}</textarea>
+      <textarea id="dark-held" rows="2" maxlength="240" placeholder="A face, a promise, a smell of bread. It will be in the telling when they wake.">${esc(typed ? typed.v : ds.heldTo || "")}</textarea>
       <button class="btn secondary" id="dark-hold">Keep it</button> <span class="hint" id="dark-kept" role="status"></span></div>` : ""}
-    <div class="dark-acts">${course.state === "back" ? "" : `<button class="btn" id="dark-else">Play somebody else</button>`}
+    ${course.state === "back" ? "" : (() => { let rows = []; try { rows = carriersNow(who); } catch (err) { console.warn("[carry on]", err?.message); } return rows.length ? `<h3>Carry on as one of their own</h3><p class="hint">They were there. They have one quest: to bring ${esc(who.name)} back. Brought home that way, ${esc(who.name)} comes back with no mark, and the better for it.</p>
+      <div class="carry-list">${rows.map(r => `<button class="dec-road carry-on" data-carry="${esc(r.id)}"><span class="dec-road-name">${esc(r.name)}</span><span class="dec-road-hint">${esc(`${carriedAlready(who, r.id) ? "already carrying on · " : ""}level ${r.level}${r.rec.role ? ` · ${smartClamp(String(r.rec.role), 90)}` : ""}`)}</span></button>`).join("")}</div>` : ""; })()}
+    <div class="dark-acts">${course.state === "back" ? "" : `<button class="btn secondary" id="dark-else">Play another character</button>`}
       ${out ? `<button class="btn secondary" id="dark-refuse">Refuse to come back</button>` : ""}</div>
     ${out ? `<p class="hint">${esc(who.name)} is out of play until then. The time is real: hours in the near dark, days in the deep.</p>` : ""}
   </div>`);
   const by = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  for (const b of app.querySelectorAll("[data-carry]")) b.onclick = async () => { for (const x of app.querySelectorAll("[data-carry]")) x.disabled = true; const row = carriersNow(who).find(r => r.id === b.dataset.carry); if (!row) return;
+    try { await carryOnAs(row); } catch (err) { console.warn("[carry on]", err); character = who; alert(`${row.name} couldn't be picked up: ${err?.message || err}`); renderTheDark(); } };
+  if (typed?.on) { const b = document.getElementById("dark-held"); if (b) { b.focus(); try { b.setSelectionRange(typed.at, typed.at); } catch { /* at the end, then */ } } }
+  by("dark-tell", () => { delete ds.sceneFailed; renderTheDark(); });
+  if (!ds.scene?.text && !ds.sceneFailed) tellTheDying(who).then(ok => { if (ok && character === who && document.querySelector(".dark-page")) renderTheDark(); });
+  tellTheReaches(who, course).then(ok => { if (ok && character === who && document.querySelector(".dark-page")) renderTheDark(); });
   by("dark-wake", () => wakeNow1155(course));
   by("dark-else", () => renderRoster());
   by("dark-hold", () => { ds.heldTo = smartClamp(String(document.getElementById("dark-held").value || "").trim(), 240) || null; saveCharacter(who); document.getElementById("dark-kept").textContent = ds.heldTo ? "Kept." : "Let go."; });
@@ -9745,10 +9796,114 @@ async function renderTheDark({ fresh = false } = {}) {
   });
   if (out && course.next) _darkTimer = setTimeout(() => { if (character === who && document.querySelector(".dark-page") && document.activeElement?.id !== "dark-held") renderTheDark(); }, Math.max(15000, Math.min(60000, course.next.arrives - now + 500)));
 }
+/* ═════ ⛔ CCODE-1156 (Erik, 12-18: "letting them pick up and play a companion. If they are able to resurrect the main player they get to choose which character they play that session, otherwise the other
+ *  becomes an npc") — CARRYING ON AS ONE OF YOUR OWN PEOPLE. `engine/carryon.js` has the rules. ═════ */
+/** The people who walked with the one who fell, as anybody could be picked up and played. */
+function carriersNow(dead = character) {
+  const reg = dead.npcRegistry || {}, day = absoluteWorldDay(), rows = [], seen = new Set();
+  const add = (id, def) => { if (!id || seen.has(id)) return; seen.add(id); const n = reg[id] || null, base = def || authoredFor(n, { npcs: CONTENT.npcs || {} }) || {};
+    const rec = { ...base, ...Object.fromEntries(Object.entries(n || {}).filter(([, v]) => v != null)), id, role: base.role || n?.role, abilities: n?.abilities?.length ? n.abilities : base.abilities || [], tier: n?.tier || base.tier || null }; rec.name = dead.companionNames?.[id] || rec.name; if (!rec.name) return;
+    rows.push({ id, name: rec.name, rec, bond: Math.max(Number(n?.relationship) || 0, Number(dead.companionBonds?.[id]) || 0), person: def && CONTENT.companions?.[id] ? def.person === true || !!def.shape : true, level: levelOfPerson(dead, id, { content: CONTENT, worldDay: day, cfg: CONTENT.rules?.npcStanding || null }) }); };
+  for (const c of dead.companions || []) { const id = String(c?.id || c); add(id, companionAs(CONTENT.companions?.[id], dead)); }
+  for (const e of activeCompany(dead)) add(String(e.npcId), null);
+  return whoCarriesOn(rows);
+}
+/** Somebody already picked up for this one, if there is one on this device. */
+const carriedAlready = (dead, personId) => listCharacters().map(x => loadCharacter(x.id)).find(c => c?.carriedFrom?.characterId === dead.id && c.carriedFrom.personId === personId) || null;
+/** Picks somebody up: the sheet the game has for them becomes a character's, they stand where it happened, and their one quest is begun. */
+async function carryOnAs(row) {
+  const dead = character, had = carriedAlready(dead, row.id); if (had) { character = migrate(had); saveCharacter(character); await enterPlay(); return; }
+  const day = absoluteWorldDay(), rules = CONTENT.rules || {}, cfg = { ...(rules.npcStanding || {}), leveling: rules.leveling || null, tierUnlockBands: rules.leveling?.tierUnlockBands || null }, catalog = { ...(fullCatalog() || {}), ...(row.rec.ownCrafts || {}) };
+  const sheet = sheetFor(row.rec, { cfg, day, levelOverride: row.level }), { skills } = battleSkillsFor({ ...row.rec, level: row.level }, { catalog, day, cfg, domainAccess, traditionIndex: CONTENT.traditionIndex }), knife = CONTENT.items?.[rules.death?.carryWeapon] || null,
+    gear = npcGear(row.rec, { items: CONTENT.items || {}, cfg }).map(g => (g.id || g.fromGear || !knife ? g : { ...knife, qty: 1 }));   // "a weapon of their trade" is a fight's shorthand: in a pack it is a real thing
+  if (!row.rec.image) row.rec.image = figurePortrait({ id: row.id, label: row.name, role: row.rec.role, gender: row.rec.gender || row.rec.sex, appearance: row.rec.appearance })?.url || null;   // the face they have had all along
+  const c = characterFrom({ ...row.rec, name: row.name }, { dead, id: "char-" + Date.now().toString(36), playerKey: profile.playerKey, sheet, skills, gear, catalog, look: row.rec.appearance, voice: row.rec.voiceHints }), know = whoTheyKnow(dead, row.id);
+  c.npcRegistry = know.registry; c.company = know.company; c.companions = know.companions.filter(id => CONTENT.companions?.[id]); c.companionBonds = Object.fromEntries(c.companions.map(id => [id, Math.round((Number(dead.companionBonds?.[id]) || 0) / 2)]));
+  c.companionNames = Object.fromEntries(c.companions.filter(id => dead.companionNames?.[id]).map(id => [id, dead.companionNames[id]]));
+  const fell = theOneWhoFell(dead, { bond: row.bond || 6, fallKey: DeathModel.fallenKey(dead), worldDay: day }); c.npcRegistry[fell.id] = fell;
+  c.establishedFacts = (dead.establishedFacts || []).filter(f => (f?.saw || []).some(w => String(w?.id || w) === String(row.id))).slice(-60).map(f => JSON.parse(JSON.stringify(f)));   // what they were there for
+  const place = CONTENT.locations?.[dead.currentLocationId]?.name || null; c.quests = [questToBringBack(dead, place, { at: new Date().toISOString() })];
+  c.worldState = { ...initWorldState(1), updatesToldTo: APP_VERSION, fallen: dead.worldState?.fallen || {} }; c.schools = defaultSchoolsForDomains(c.domains, CONTENT.schools); c.warnedOfDeath = true;
+  // what any character is born with, short of what their own sheet already says
+  const hp = c.maxHealth, en = c.maxEnergy; ensureSubAttributes(c); applyLadderGrants(c, rules.subAttributeLadder); applyLadderBonuses(c, rules.subAttributeLadder); c.maxHealth = c.health = hp; c.maxEnergy = c.energy = en;
+  ensureCodex(c); try { for (const spec of seedPowerKnowledge(c, { content: CONTENT, day: 0 }).updates) seedReferenceTopic(c, spec); } catch (err) { console.warn("[carry on] no powers heard of:", err?.message); }
+  ensureCharacterStyle(c); c.grantsVersion = 1; applyNativeGrants(c, rules, CONTENT.traditionIndex); grantMartialKit(c, rules.martialPaths);
+  { const g = startingSkills({ backgroundId: null, traditionId: c.domains?.primary }, rules); if (Object.keys(g).length) c.skills = { ...g }; }
+  c.skillPoints = pointsUnspent(c, { perLevel: rules.leveling?.skillPointPerLevel ?? 1 });   // what their level has earned them, less what they already know: yours to spend
+  c.nativeGrantsVersion = 1; c.reconcileVersion = topReconcileVersion("character"); bornCaughtUp(c); ensureGallery(c); c.personalArc = fallbackPersonalArc(c);
+  saveCharacter(dead); profile.charactersPlayed = [...new Set([...(profile.charactersPlayed || []), c.id])]; saveProfile(profile);
+  character = c; saveCharacter(c);
+  const others = [...know.company.map(e => e.name), ...c.companions.map(id => c.companionNames[id] || CONTENT.companions[id].name)], course = courseNow(dead), k = darkCard(dead.name, course, { now: Date.now() });
+  _waking1155 = `(The player now plays ${c.name}, who walked with ${dead.name}. ${dead.name} has died${place ? ` at ${place}` : ""}${dead.deathState?.cause ? `: ${dead.deathState.cause}` : ""}. Nobody could hold them at the threshold. This is the first moment after, from ${c.name}'s own eyes: the body, ${others.length ? `${others.join(", ")}, ` : ""}and what ${c.name} feels and knows. ${k.now} ${k.next} Nobody in this telling speaks as or for ${dead.name}. ${c.name} wants one thing now: to bring them back. Open the scene there, and give choices that begin it.)`;
+  await enterPlay();
+}
+/** The one this character carries on for, as their save on this device stands. */
+const carriedFor = (c = character) => (c?.carriedFrom?.characterId ? loadCharacter(c.carriedFrom.characterId) : null);
+/** The fall of the one they carry on for: from that save, or from the one world. */
+function fallCarried(c = character) { const d = carriedFor(c); if (d?.fall) return fallNow(d); const key = `${c.playerKey}:${c.carriedFrom?.characterId}`; return c.worldState?.fallen?.[key] || null; }
+/** Where that stands now: its course; or that they are alive, when the save says so. */
+function courseCarried(c = character) { const d = carriedFor(c), f = fallCarried(c); if (d && d.status !== "dead") return { state: "back", depth: 1, by: [], legs: [], awake: true }; return f ? courseOf(f, { rules: CONTENT.rules || {}, now: Date.now() }) : null; }
+/** Who is here, and what they could do at the edge of the dark. */
+function hereForTheWay() {
+  const day = absoluteWorldDay(), cfg = CONTENT.rules?.npcStanding || {}, ids = new Set([...activeCompany(character).map(e => String(e.npcId)), ...peopleHere().map(p => String(p.id))]); ids.delete("undefined");
+  return [...ids].map(id => { const n = character.npcRegistry?.[id] || CONTENT.npcs?.[id]; if (!n || /^dead/i.test(n.status || "")) return null; const a = authoredFor(n, { npcs: CONTENT.npcs || {} }) || {}; const crafts = {}; for (const x of [...(a.abilities || []), ...(n.abilities || [])]) crafts[x.abilityId || x] = Math.max(crafts[x.abilityId || x] || 0, Number(x.level) || 1);
+    return { id, name: n.name || a.name || id, crafts, primary: n.domains?.primary || a.domains?.primary || null, level: levelOfPerson(character, id, { content: CONTENT, worldDay: day, cfg }) }; }).filter(Boolean);
+}
+/** The storyteller's lines for it. */
+function carryOnNow1156() {
+  if (!character?.carriedFrom) return null; const course = courseCarried(); if (!course) return null;
+  if (mendCarried1156()) saveCharacter(character);
+  const f = fallCarried(), k = course.awake ? null : darkCard(character.carriedFrom.name, course, { now: Date.now() });
+  return carryOnForGM(character, { course, way: wayIn(character, hereForTheWay(), { catalog: fullCatalog(), rules: CONTENT.rules || {} }), place: f?.where?.name || null, nextSaid: k ? `${k.now} ${k.next}` : "" });
+}
+/** ⛔ A REACH FOR A PLAYER'S OWN CHARACTER, made in somebody else's story: it needs a way in, it is rolled at the depth their own fall says, and it goes on the fall for every game. → the line the player reads. */
+function reachForFallen(ent, op) {
+  const rules = CONTENT.rules || {}, pc = ent.playerCharacter, d = loadCharacter(pc.id), key = pc.fallKey || `${character.playerKey}:${pc.id}`, f = d?.fall ? fallNow(d) : character.worldState?.fallen?.[key] || null;
+  if (!f?.fellAt) return `${ent.name} is past finding from here`;
+  const course = courseOf(f, { rules, now: Date.now() }); if (!["coming", "alone"].includes(course.state)) { mendCarried1156(); return course.state === "back" ? `${ent.name} is already on the way back` : `${ent.name} is sealed: no reach finds them`; }
+  const way = wayIn(character, hereForTheWay(), { catalog: fullCatalog(), rules }); if (!way.ok) return way.why;
+  ent.deathState = { ...(ent.deathState || {}), under: course.depth, depthOverride: course.depth, sealed: false }; const day = absoluteWorldDay();
+  const roll = rollRetrieval(ent, { rank: way.rank, intensity: String(op.intensity || "standard"), currentDay: day, rules, bond: Number(ent.relationship) || 0, pledged: !!(f.comers || []).find(c => c.id === character.carriedFrom?.personId)?.pledged, rng: Math.random });
+  if (!roll.pct) return roll.why || "that reach finds nothing";
+  const tried = { at: Date.now(), by: character.id, ...(character.carriedFrom?.characterId === pc.id ? { person: character.carriedFrom.personId } : {}), name: character.name, ...(way.by ? { with: way.name } : {}), pct: roll.pct, rolled: roll.rolled, made: !!roll.made }, put = (x) => ({ ...x, tries: [...(x.tries || []), tried] });
+  if (d?.fall) { d.fall = put(d.fall); saveCharacter(d); }
+  const ws = character.worldState = character.worldState || {}; ws.fallen = { ...(ws.fallen || {}), [key]: put(f) };
+  if (syncEnabled()) pushMergedFile(DeathModel.FALLEN_FILE, (fresh) => ({ schemaVersion: 1, region: "valley", fallen: DeathModel.mergeFallen({ [key]: put(f) }, fresh?.fallen || {}), lastTick: new Date().toISOString() }), `fallen: a reach for ${ent.name}`).catch(err => console.warn("[fallen]", err?.message || err));   // prose-cap-ok: a console diagnostic
+  mendCarried1156();
+  return `${tried.name}${way.by ? ` and ${way.name}` : ""} reached for ${ent.name} in ${["the threshold", "the near dark", "the deep dark"][course.depth]}: ${roll.rolled} against ${roll.pct}%. ${roll.made ? `${ent.name} is coming back` : course.depth >= 2 ? `It failed, and ${ent.name} is sealed` : `It failed, and ${ent.name} went deeper`}`;
+}
+/** ⛔ CCODE-1156: WHAT A REACH CAME TO IS SAID. Eight places wrote it down (`_deathNotes`) and nothing read it: no player was shown the roll, and the storyteller went on without it. Now it is under the telling,
+ *  and in the next beat's facts (`restateForGM`). */
+function cameOut1156(turn, line) { if (!line) return; const s = `${line[0].toUpperCase()}${line.slice(1)}${/[.!?]$/.test(line) ? "" : "."}`; character._stepAsides = [...(character._stepAsides || []), s].slice(-4); (turn._cameOut ||= []).push(s); delete character._deathNotes; }
+/** What has become of them since, on the record of whoever carries on: alive again, or past reaching; and the quest with it. */
+function mendCarried1156(c = character) {
+  const cf = c?.carriedFrom; if (!cf) return false; const ent = c.npcRegistry?.[`pc-${cf.characterId}`], q = (c.quests || []).find(x => x?.forCharacter === cf.characterId), course = courseCarried(c); if (!ent || !course) return false;
+  if (course.state === "back" && ent.status === "dead") { ent.status = "active"; delete ent.deathState; ent.lastSeen = { locationId: c.currentLocationId, day: c.clock?.day ?? null }; ent.history = [...(ent.history || []), `[d${c.clock?.day ?? "?"}] Came back from the dark.`].slice(-40);
+    if (q && q.status === "active") { q.status = "completed"; q.progress = [...(q.progress || []), `${cf.name} is back.`].slice(-12); q.resolvedAt = new Date().toISOString(); } return true; }
+  if ((course.state === "coming" || course.state === "alone") && ent.status !== "dead") {   // they have fallen again
+    const d = carriedFor(c), f = fallCarried(c); ent.status = "dead"; ent.deathState = { diedDay: f?.day ?? null, bodyStatus: f?.body || "intact", cause: f?.cause || null, fellAt: f?.fellAt || null, under: course.depth, depthOverride: course.depth, sealed: false }; c.metAgain = null;
+    if (!q || q.status !== "active") c.quests = [...(c.quests || []).filter(x => x !== q), { ...questToBringBack(d || { id: cf.characterId, name: cf.name, currentLocationId: f?.where?.id || null }, f?.where?.name || null, { at: new Date().toISOString() }) }];
+    return true; }
+  if ((course.state === "sealed" || course.state === "refused") && ent.status === "dead" && !ent.deathState?.sealed) { ent.deathState = { ...(ent.deathState || {}), sealed: true }; if (q && q.status === "active") q.progress = [...(q.progress || []), course.state === "refused" ? `${cf.name} would not come back.` : `${cf.name} is sealed. Only something mythical could reach them now.`].slice(-12); return true; }
+  if (ent.status === "dead" && course.depth && ent.deathState?.under !== course.depth) { ent.deathState = { ...(ent.deathState || {}), under: course.depth, depthOverride: course.depth }; return true; }
+  return false;
+}
+/** Each has been played: the person in the other's story has grown as much. */
+function growFromPlayed1156(c = character) {
+  let moved = false; for (const x of listCharacters()) { if (x.id === c.id) continue; const o = loadCharacter(x.id), id = o ? otherSide(c, o) : null, n = id ? c.npcRegistry?.[id] : null; if (n && playedBack(n, o, { day: c.clock?.day ?? null })) moved = true; } return moved;
+}
+/** They are back: who do you play now? The other is a person in that one's story. */
+function backStripHtml1156() {
+  const d = carriedFor(); if (!d || activeEnc()) return ""; const course = courseCarried(); if (course?.state !== "back" || character.metAgain === d.id) return "";
+  return `<div class="enc-frame enc-strip enc-frame-decision" id="back-strip"><div class="enc-frame-top"><span class="enc-frame-title">${esc(d.name)} is back</span></div><div class="enc-frame-win">Who do you play now? Whoever you don't is a person in the other's story, and you can change over any time from the list of characters.</div>
+    <div class="dec-roads"><button class="dec-road" data-play-back="${esc(d.id)}"><span class="dec-road-name">${esc(d.name)}</span><span class="dec-road-hint">Open their eyes.</span></button><button class="dec-road" data-play-on><span class="dec-road-name">Go on as ${esc(character.name)}</span></button></div></div>`;
+}
+
 /** What this game knows of its own fall, into the one world: a refusal, or that they woke. */
 async function sendFall1155() {
   const key = DeathModel.fallenKey(character), mine = character.fall; if (!mine || !syncEnabled() || DeathModel.comeForMode(CONTENT.rules || {}) === "off") return;
   try { await pushMergedFile(DeathModel.FALLEN_FILE, (fresh) => ({ schemaVersion: 1, region: "valley", fallen: DeathModel.mergeFallen({ [key]: mine }, fresh?.fallen || {}), lastTick: new Date().toISOString() }), `fallen: ${character.name || "someone"}`); } catch (err) { console.warn("[fallen]", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  syncTravelers({ character, profile, locations: CONTENT.locations || {} }).catch(() => {});   // CCODE-1156: nobody is offered a meeting with somebody in the dark
 }
 /** THEY OPEN THEIR EYES. The engine has settled who reached them and from where; the storyteller tells the waking. */
 async function wakeNow1155(course) {
@@ -13425,6 +13580,7 @@ async function enterPlay() {
   sceneState = null;
   flushFeedbackQueue(); // SNG-066: send any feedback captured while sync was off
   hydrateGeneratedIntoContent(character); // SNG-BATCH-9: make this character's grown world live + revisitable
+  try { if ([mendCarried1156(), growFromPlayed1156()].some(Boolean)) saveCharacter(character); } catch (err) { console.warn("[carry on]", err?.message || err); }   // CCODE-1156
   // ⛔ AEVI (REPLY_admission_landing §3): twenty topics over the summary threshold and none written — the summariser
   // fired on CODEX OPEN only, and a player who never opens the codex never gets a reading. Once play starts, off the
   // load path, same guard, same once-per-shape key; the codex-open call stays.
@@ -13609,7 +13765,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays, casesNow, namesRead,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, choiceWays, casesNow, namesRead,
       daysTo,   // CCODE-837
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
@@ -16184,8 +16340,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     let hoursGiven = 0;   // CCODE-945: Last Gift gives one hour a beat, and every dying person in the scene from Gathered Hour
     for (const op of (Array.isArray(turn.deathOps) ? turn.deathOps : []).slice(0, 3)) {
       const who = String(op?.npcId || "");
+      // CCODE-1156: another player's fallen, reached for in this story, is somebody on record from then on
+      if (String(op?.op || "") === "retrieve" && /^pc-/.test(who) && !(character.npcRegistry || {})[who]) { const f = Object.values(character.worldState?.fallen || {}).find(x => x?.fellAt && `pc-${x.id}` === who); if (f) (character.npcRegistry = character.npcRegistry || {})[who] = { id: who, name: f.name, role: "somebody who fell", status: "dead", relationship: 0, met: 0, knownFacts: [], history: [], playerCharacter: { id: f.id, fallKey: f.key }, deathState: { diedDay: f.day, bodyStatus: f.body || "intact", cause: f.cause || null, under: f.under || 1 } }; }
       const ent = (character.npcRegistry || {})[who];
       if (!ent || ent.status !== "dead") continue;
+      if (ent.playerCharacter && String(op?.op || "") === "retrieve") { cameOut1156(turn, reachForFallen(ent, op)); continue; }
       let day = 0; try { day = absoluteWorldDay(); } catch { day = character.clock?.day ?? 0; }
       const kind = String(op?.op || "");
       if (kind === "hold") {
@@ -16198,7 +16357,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // preserving. A rung of loss here would make holding someone worse than never having tried.
         if (ent.deathState?.heldOpenBy) {
           releaseHold(ent);
-          character._deathNotes = [...(character._deathNotes || []).slice(-2), `${ent.name || who} is let go — they sink again from here`];
+          cameOut1156(turn, `${ent.name || who} is let go — they sink again from here`);
         }
       } else if (kind === "slow") {
         slowSink(ent, Number(op.factor) || 2);
@@ -16215,8 +16374,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
           depth: deathDepth(ent, day, CONTENT.rules) });
         const rolled = Math.floor(Math.random() * 100) + 1;
         if (!ro.open || rolled > ro.pct) {
-          character._deathNotes = [...(character._deathNotes || []).slice(-2),
-            `${ent.name || who} does not answer the raising (${rolled} against ${ro.pct}%)`];
+          cameOut1156(turn, `${ent.name || who} does not answer the raising (${rolled} against ${ro.pct}%)`);
           continue;
         }
         // ⛑ THE KIND IS THE GM's TO NAME AND THE ENGINE DOES NOT DERIVE IT — §48.3's deciding rule is
@@ -16231,8 +16389,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
           purposeGiven: op.purpose ? smartClamp(String(op.purpose), 120) : null,
           attended: op.attended == null ? null : !!op.attended });
         if (ent.undeath) ent.undeath.depthRaisedFrom = deathDepth(ent, day, CONTENT.rules);
-        character._deathNotes = [...(character._deathNotes || []).slice(-2),
-          `${ent.name || who} stands up — ${ent.undeath?.kind || "mindless"}, raised from ${DEATH_DEPTH_NAMES[ent.undeath?.depthRaisedFrom ?? 0] || "the threshold"} (${rolled} against ${ro.pct}%)`];
+        cameOut1156(turn, `${ent.name || who} stands up — ${ent.undeath?.kind || "mindless"}, raised from ${DEATH_DEPTH_NAMES[ent.undeath?.depthRaisedFrom ?? 0] || "the threshold"} (${rolled} against ${ro.pct}%)`);
       } else if (kind === "last_gift") {
         // ✅ CCODE-945 (ERIK, 12-16: "last gift should let a recently dead person do something too... such as drink a healing potion and
         // avoid death"). The craft must be the character's, and one that grants the dying an action (`mechanic.grantsAction`). Rank 1 gives
@@ -16242,7 +16399,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // character's or one written as theirs, or a healing craft of their own, rolled as it is always rolled (`craftOdds`) against a death that opposes as somebody
         // of their own level does (`jobOpposition`). A failed roll is their hour spent. ⛔ Erik's second ruling (20:39): the dead have no energy, so the craft is paid for
         // by what was put into their hand, an item that restores at least its cost (`paysForCraft`), taken in the same action; and nobody else's healing saves them.
-        const say = s => { character._deathNotes = [...(character._deathNotes || []).slice(-2), s]; };
+        const say = s => { cameOut1156(turn, s); };
         const gab = fullCatalog()[String(op.abilityId || "last_gift")];
         const gown = gab?.mechanic?.grantsAction ? (character.abilities || []).find(x => x.abilityId === gab.id) : null;
         if (!gown) { say(`${ent.name || who} is not given an hour: that takes a craft like Last Gift, and the character has none`); continue; }
@@ -16286,7 +16443,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // the threshold, and someone you travelled with goes deeper than their rank alone would carry them.
         const gate = canReach(ent, { rank: owned?.level || 1, intensity: String(op.intensity || "standard"),
           currentDay: day, rules: CONTENT.rules, bond: Number(ent?.relationship) || 0 });
-        if (!gate.ok) { character._deathNotes = [...(character._deathNotes || []).slice(-2), gate.why]; continue; }
+        if (!gate.ok) { cameOut1156(turn, gate.why); continue; }
         // ⛔ SNG-655 · AEVI'S DEFECT 1 — THE ENGINE ROLLS IT. This read `won = String(op.outcome) === "return"`,
         // so the GM decided whether someone came back out of the dark while `rollRetrieval` — built the same
         // day, with Erik's ruling behind it — had no caller anywhere, and `retrievalOdds` was shown on the
@@ -16299,14 +16456,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // ⚠️ AUTHOR MODE KEEPS ITS EXPLICIT OUTCOME — that is what author mode is for, and Aevi asked for it
         // by name. Everywhere else `op.outcome` is gone from the schema and the GM narrates what it is handed.
         const forced = character._authorMode && (op.outcome === "return" || op.outcome === "fail") ? String(op.outcome) : null;
-        if (!forced && roll.pct === 0) { character._deathNotes = [...(character._deathNotes || []).slice(-2), roll.why || "that reach finds nothing"]; continue; }
+        if (!forced && roll.pct === 0) { cameOut1156(turn, roll.why || "that reach finds nothing"); continue; }
         const won = forced ? forced === "return" : roll.outcome === "return";
         const res = resolveRetrieval(ent, won ? "return" : "fail", { currentDay: day, changed: op.changed || null });
         // ⛑ THE ROLL IS IN THE NOTE, because a death is the one event a player will want to see the maths of.
         const said = forced ? "" : ` (${roll.rolled} against ${roll.pct}%)`;
-        character._deathNotes = [...(character._deathNotes || []).slice(-2),
-          res.sealed ? `${ent.name || who} is sealed — that reach cost them everything${said}`
-            : won ? `${ent.name || who} comes back${said}` : `${ent.name || who} sinks further${said}`];
+        cameOut1156(turn, res.sealed ? `${ent.name || who} is sealed — that reach cost them everything${said}`
+            : won ? `${ent.name || who} comes back${said}` : `${ent.name || who} sinks further${said}`);
       }
     }
   });
@@ -22859,7 +23015,7 @@ async function answerWhereToMeet(id) {
 }
 
 function otherTravelersNear(opts = {}) {
-  try { return travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name,
+  try { return travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name, selfCarries: character.carriedFrom || null,
     fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, ...opts }); } catch { return []; }
 }
 const nearWords = (days) => days < 0.5 ? "a short walk away" : `about ${daysWords(days)} away`;
@@ -34610,7 +34766,7 @@ function renderPlay(turn, opts = {}) {
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
         <div class="dec-roads">${roads}${av993.closed.map(o => `<span class="dec-road dec-road-shut" aria-disabled="true" style="opacity:.45;cursor:default"><span class="dec-road-name">${esc(o.name)}</span><span class="dec-road-hint">${esc(o.why || "")}</span></span>`).join("")}</div>${more}</div>`;
-    })()}${deathWarningHtml()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
+    })()}${backStripHtml1156()}${deathWarningHtml()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
     // so "your steward finished the forge" sat between a distant arc and a stranger's deed reading exactly
@@ -34629,7 +34785,7 @@ function renderPlay(turn, opts = {}) {
     // BODY scrolls, because a heading that scrolls away takes the only label the list has with it. ⚑ Fixing the flood (§1)
     // does not make this unnecessary: a genuine week away should produce more news than fits on a screen.
     // CCODE-758 (Aevi's P5): somebody whose story opens on this screen has not been away. The news is true either way; the heading was not
-    const newborn = (character.level || 1) === 1 && !character.xp && sceneTurns.length <= 1;
+    const newborn = (character.carriedFrom ? !(character.chronicle || []).length : (character.level || 1) === 1 && !character.xp) && sceneTurns.length <= 1;   // CCODE-1156: nor has somebody picked up where they stood
     if (body) main += `<div class="news-flash"><button class="btn secondary news-x" data-news-dismiss title="Close this. It stays in your news log.">Dismiss</button><div class="news-title">${newborn ? "What people are talking about" : "While you were away…"}</div><div class="news-body">${body}</div></div>`;
   }
   if (opts.playerBeat) {
@@ -35086,7 +35242,9 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${compName(c)} drifts on — for now.` });
   };
-  { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); const w = document.getElementById("death-warned"); if (w) w.onclick = () => { character.warnedOfDeath = true; saveCharacter(character); document.getElementById("death-warning")?.remove(); }; }   // CCODE-1155
+  { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); for (const b of app.querySelectorAll("[data-play-back]")) b.onclick = async () => { character.metAgain = b.dataset.playBack; saveCharacter(character); const d = loadCharacter(b.dataset.playBack); if (!d) return; character = migrate(d); if (inTheDark(character)) await renderTheDark({ fresh: true }); else await enterPlay(); };
+    { const on = app.querySelector("[data-play-on]"); if (on) on.onclick = () => { character.metAgain = character.carriedFrom?.characterId || null; saveCharacter(character); document.getElementById("back-strip")?.remove(); }; }   // CCODE-1156
+    const w = document.getElementById("death-warned"); if (w) w.onclick = () => { character.warnedOfDeath = true; saveCharacter(character); document.getElementById("death-warning")?.remove(); }; }   // CCODE-1155
   // SNG-126: recruit a strong-bonded present NPC into your company (roles from their authored record),
   // and part ways with a recruited ally. partner is bond-derived (SNG-108), never set here.
   // ⛔ CCODE-797 (Aevi's F172): this put them in the company behind a yes or no of the PLAYER'S. Now it only says that they are to be asked, and they answer in the telling of whatever the player does next.

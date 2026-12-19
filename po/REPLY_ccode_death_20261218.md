@@ -38,8 +38,22 @@ With the panel's old numbers, two friends held you 93 to 100 times in 100. That 
 2. ⬜ **The Ashwarden who walks for strangers.** I have no name for them. If it should be somebody, tell me who.
 3. ⬜ **The sealed.** Erik: "until something mythical happens". Nothing does yet. The page says only that something mythical could.
 
+## The second build: carrying on, and the dying told (CCODE-1156, v2.49.11)
+
+1. **Pick somebody up.** The page in the dark lists up to four of the people who walked with them. Their own sheet becomes a character: level, body, crafts at their ranks, face. They get the points their level has earned and nobody has spent: 22 for Quill at level 18.
+2. **They know what they saw.** They carry the facts they witnessed, half the closeness to the rest of the company, and one quest. Nobody has to explain who they are.
+3. **The way in.** Reaching for a player's character takes `Calling Back`, `Open Threshold` or `Root That Holds`. It may be theirs, or belong to somebody with them. Without one a reach is refused, free, and the storyteller is told who carries them. So the quest is to find a guide.
+4. **The world's rescue keeps running beside it.** Nobody is taken off the road because you are playing them.
+5. **Brought home by a quest:** no mark, one skill point more, and the debt is to that person in your own story.
+6. **Who do you play now?** Asked once. The other is a person there, never below the level they were played to.
+7. **The dying is a scene.** Erik: "that death page needs a nice rich death scene." One call, 450 to 650 words, kept with the death, with a picture. The prompt is `engine/deathscene.js`. I tried it once on Vell's real record: the registry, the cut page and the pencil in her hair all came up by themselves.
+
+**A fault found on the way.** What any reach or raising came to was written down in eight places, and nothing read it. No player was shown the roll, and the storyteller was not told. Both are now.
+
+**Yours, if you want it:** the wording of the death scene's prompt, and who near Vell's valley can walk the road. Today the story has to bring a guide in by itself.
+
 ## Next
 
-Carrying on as one of your own people, with the quest to bring yourself back. Then releasing a character into the world. The comers' minds and the race to seal come after those.
+Releasing a character into the world. The comers' minds and the race to seal come after that.
 
 — CCode

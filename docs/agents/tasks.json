@@ -125,6 +125,18 @@
     "engine/continuity.js"
    ]
   },
+  "death-scene": {
+   "model": "claude-sonnet-5-5",
+   "budget": 2400,
+   "name": "Telling the end",
+   "icon": "🕯️",
+   "stage": "telling",
+   "takes": "What is settled: the hands that tried, where and how, who has set out; a few facts of the character's own record; the end of the last telling.",
+   "gives": "A scene in second person, and one line saying what to paint of it. Nothing it says changes the save.",
+   "calledFrom": [
+    "app.js"
+   ]
+  },
   "describe-build": {
    "model": "claude-sonnet-5-5",
    "budget": null,

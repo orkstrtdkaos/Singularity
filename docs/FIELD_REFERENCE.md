@@ -677,7 +677,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
 | `energyCost` | 414 | `root`×414 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
-| `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
+| `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `carryon.js` |
 | `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `battlescene.js`, `capabilities.js` |
 | `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
 | `duration` | 330 | `mechanic`×330 | ✅ READ | `activecrafts.js`, `capabilities.js`, `claims.js` |
@@ -694,7 +694,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `range` | 81 | `mechanic`×81 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `localground.js` |
 | `backlashRung` | 80 | `root`×20 `tree`×60 | ✅ READ | `progression.js` |
 | `plus` | 73 | `mechanic`×73 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
-| `schemaVersion` | 66 | `root`×66 | ✅ READ | `canon.js`, `codex.js`, `devreport.js` |
+| `schemaVersion` | 66 | `root`×66 | ✅ READ | `canon.js`, `carryon.js`, `codex.js` |
 | `wardTypes` | 55 | `mechanic`×55 | ✅ READ | `activecrafts.js`, `damagetypes.js`, `gm.js` |
 | `folkAccessible` | 47 | `root`×47 | ✅ READ | `state.js` |
 | `marginFloorPer` | 45 | `mechanic`×45 | ✅ READ | `craftmechanics.js` |

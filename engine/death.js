@@ -723,8 +723,8 @@ export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, ru
     .sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0)).slice(0, 3);
   if (!open.length) return null;
   return [...open.map(f => { const d = deathDepth(fallenAsDead(f), currentDay, rules), who = (f.comers || []).filter(c => c.canAtAll).slice(0, 3).map(c => c.name);
-    return `- ${f.name} fell${f.where?.name ? ` at ${f.where.name}` : ""} on day ${f.day ?? "?"}${f.cause ? ` (${f.cause})` : ""}; in ${DEATH_DEPTH_NAMES[d]}${f.body === "lost" ? ", the body lost" : ""}.${who.length ? ` Those who would come: ${who.join(", ")}.` : ""}${(f.foes || []).length ? ` Their foes: ${f.foes.slice(0, 2).map(x => x.name).join(", ")}.` : ""}`; }),
-    "Another player's character, in this same world. Bring it in only where the story goes there; a rescue is the engine's, never yours."].join("\n");
+    return `- ${f.name} (npcId "pc-${f.id}") fell${f.where?.name ? ` at ${f.where.name}` : ""} on day ${f.day ?? "?"}${f.cause ? ` (${f.cause})` : ""}; in ${DEATH_DEPTH_NAMES[d]}${f.body === "lost" ? ", the body lost" : ""}.${who.length ? ` Those who would come: ${who.join(", ")}.` : ""}${(f.foes || []).length ? ` Their foes: ${f.foes.slice(0, 2).map(x => x.name).join(", ")}.` : ""}`; }),
+    "Another player's character, in this same world. Bring it in only where the story goes there; a rescue is the engine's, never yours. If this character goes to the body and reaches for them, emit deathOps retrieve with that npcId: it takes one of the crafts that walk into the dark, in their own hands or those of somebody with them, and the engine rolls it."].join("\n");
 }
 /** The news of a fall, once per game, for anyone but this character's own: "Ilse fell at the Gap. Three would come for her." Pure. */
 export function fallenNews(fallen = {}, told = {}, { selfKey = null, rules = {} } = {}) {

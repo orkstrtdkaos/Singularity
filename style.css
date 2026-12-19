@@ -2940,5 +2940,13 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .dark-page { max-width: 620px; }
 .dark-face { width: 120px; height: 150px; object-fit: cover; object-position: center 18%; border-radius: 8px; filter: grayscale(1) brightness(.75); margin-bottom: 10px; }
 .dark-tries { margin: 6px 0 12px; }
+.dark-scene-art { margin: 0 0 16px; }
+.dark-scene-art img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; display: block; filter: saturate(.75); }
+.dark-scene { margin: 14px 0 18px; font-size: 17px; line-height: 1.7; }
+.dark-waits { font-style: italic; opacity: .75; margin: 18px 0; animation: darkbreath 4s ease-in-out infinite; }
+@keyframes darkbreath { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .dark-waits { animation: none; } }
 .dark-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
 .dark-acts textarea { width: 100%; }
+.carry-list { display: grid; gap: 8px; margin: 8px 0 16px; }
+.carry-list .carry-on { text-align: left; width: 100%; }

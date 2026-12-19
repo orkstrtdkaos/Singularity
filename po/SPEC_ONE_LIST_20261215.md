@@ -273,11 +273,11 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 | | Goal | Done when |
 |---|---|---|
 | (a) | The bond fix, the fallen record, the GM told, the news | The driver lists Huginn at bond 10. A killed test character writes `theFallen` with comers. Both GM prompts carry their block. **✅ CCODE-1128, v2.47.4 · ⬜ not yet seen live** (the driver's raven is Marrow; the record is `world/fallen/valley.json`) |
-| (b) | Rescue missions without minds: pledged go, others sing; travel, attempt, retry, settled once | Over 2,000 seeded runs the share brought back matches the panel's projection within 2 points. No seal before day 120 without a failed deep-dark reach or a refusal. |
+| (b) | Rescue missions without minds: pledged go, others sing; travel, attempt, retry, settled once | Over 2,000 seeded runs the share brought back matches the panel's projection within 2 points. No seal before day 120 without a failed deep-dark reach or a refusal. **✅ CCODE-1155, v2.49.10, in the new shape below · ⬜ not yet seen live** |
 | (c) | The minds: go, gather, sing, keep, can't; allies; jolts. Shadow for three days, then live | A logged death shows a *gather* that raised the party's odds above the leader's alone. **✅ CCODE-1167, v2.50.10 · ⬜ not yet seen live** (live from the start; the dial is `rules.death.minds`) |
-| (d) | The dead player's screen: who's coming, Answer, Witness, Refuse | A refusal seals and stands every mission down. An attempt is told once as a scene. |
+| (d) | The dead player's screen: who's coming, Answer, Witness, Refuse | A refusal seals and stands every mission down. An attempt is told once as a scene. **✅ CCODE-1155 and 1156, v2.49.11 · ⬜ not yet seen live** |
 | (e) | Sealing a foe, and the race | A rescue and a seal heading for one body: the first to arrive acts first. **✅ CCODE-1167, v2.50.10 · ⬜ not yet seen live** |
-| (f) | Other players join: `retrieve` can target `theFallen` | A second player at the body rolls at the odds the panel shows for them. |
+| (f) | Other players join: `retrieve` can target `theFallen` | A second player at the body rolls at the odds the panel shows for them. **✅ CCODE-1156, v2.49.11 · ⬜ not yet seen live** |
 
 **⛔ The simulator test covers what keeps a death reachable longer** (Erik, 06:48: *"a person has somebody… watch over your body and mourn or sing for you… that prolongs how long you can be saved"*). The driver `po/drive_player_death.mjs` and the sim's party test run these cases on every session from (b):
 - nobody;
@@ -332,6 +332,8 @@ After those: the comers' minds (c), and sealing a foe and the race (e).
 | **FLUX.2 Klein 4B** (`with=flux-2-klein-4b`), first portraits and everything drawn from pictures | words, a seed, up to **four reference pictures** | **With no reference:** everything, since the words are the only source. **With references:** what *changes* (pose, place, action, what's worn now). The face and body come from the reference, and re-describing them fights it. | (1) pose and frame; (2) **who**: grown, sex, people, age; (3) the look; (4) **wearing** (worn gear); (5) **dressed like their people**; (6) **holding**; (7) ground and light; (8) style plus "everything worn is hand-made". With references: name each ("the person in image 1… the power in image 2"), then only what changes. |
 | **FLUX.1 Schnell** (Workers AI), places, objects and anything without a face | words only, **no seed** | Short and front-loaded. Its text encoder reads a limited number of tokens, so whatever sits at the end can be lost. | The same order, cut from the end: style last, and drop the people's dress before the clothes. Keep it within the measured limit (below). |
 | **Pollinations** (old host) | nothing new | Pictures players already have, kept, never drawn again from new words | n/a |
+
+**✅ Measured 2026-12-19** (`po/RESULTS_ccode_picture_words_20261219.md`): neither painter cuts off at 158 words, and the game never sends more than 137. So there is nothing for a formatter by length to do, and CCode would strike it. What slips is small details in the middle, on Schnell most.
 
 **What to measure before writing the formatters** (that's how we'll *know* which parts matter, rather than guess):
 1. For each painter, the prompt length past which words stop showing. Put a test detail at the end of prompts of rising length (a red scarf) on fixed seeds.

@@ -5,6 +5,7 @@ name: world engine
 on:
   schedule:
     - cron: "20 8 * * *"   # 2:20 am Central in winter: after the day has turned, when few are playing
+    - cron: "50 12 * * *"   # and 6:50 am: GitHub drops a scheduled run when it is busy, and a day already counted is not counted twice
   workflow_dispatch:
 
 permissions:

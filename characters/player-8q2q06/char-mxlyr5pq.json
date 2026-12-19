@@ -3104,46 +3104,44 @@
       "regard": {},
       "_sexFrom": "read"
     },
-    "merrin-tallows-sister": {
-      "id": "merrin-tallows-sister",
-      "name": "Dorrin Tallow Haske",
+    "merrin-tallow": {
+      "id": "merrin-tallow",
+      "name": "Merrin Tallow",
       "role": "former door-keeper of the Halls of Wellspring",
-      "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
+      "description": "A former door-keeper who sits at the window in the back room of her sister's net-loft. Her hearing has gone; she reads lips, and needs to be faced to follow speech.",
       "firstMet": {
         "locationId": "wellspring",
-        "day": 12,
+        "day": 11,
         "worldDay": 171
       },
       "mintedWorldDay": 171,
-      "relationship": 2,
+      "relationship": 1,
       "history": [
-        "[d12] Watched Maren ask her sister the question nobody had; the shuttle went slack in her hand.",
+        "[d11] named in a telling",
+        "[d12] Drew the curtain back and looked at Maren and the folded net without speaking.",
+        "[d12] Stood silent while Maren ate, then came to the stove, found the mended net and asked aloud who tied the cord the old way.",
+        "[d12] Maren faced her, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear the name again.",
+        "[d12] Answered Maren's question about the quiet after the thin place, face-on; holds the page with her name.",
         "[d12] Told by Maren about Sol and Motet's count that stops at the fourth band; answered that she counted on past where it was safe because somebody had to.",
         "[d12] Chose to walk to the Brine Stair with Maren, bringing her own word to Sol and Motet, and took her shawl and the page with Maren's name.",
-        "[d12] Tore the second loaf and put half in Merrin's pocket; watched her sister take her shawl and go.",
         "[d12] Walked to the Brine Stair with Maren and Dorrin, was introduced to Sol and Motet by name, and laid one finger on the cord at the end of the fourth band.",
-        "[d12] Walked her sister down to the Brine Stair and sat on the step below the sill with the loaf.",
         "[d12] Asked Sol why the count stops at four and said somebody had to count past it; withdrew her hand into her shawl.",
-        "[d12] Sat with the bread unbroken in her lap, watching her sister speak.",
-        "[d12] Left with Sol, Motet and Dorrin on the sill, finger on the cord.",
-        "[d12] Left on the step below the sill with the unbroken bread."
+        "[d12] Left with Sol, Motet and Dorrin on the sill, finger on the cord."
       ],
       "knownFacts": [
-        "Judges a visitor by what they ask for",
         "Merrin knows the net by the stove was mended by someone who asked her for nothing",
         "Maren's net is tied left over right in the old way and she did it on purpose",
         "Maren came about the thin place but asked nothing of her",
         "Maren is the first to ask her about the quiet and not about what the drowned said",
         "Knows two women on the Brine Stair sill keep a count that stops at the fourth band",
-        "Will walk to the Brine Stair with Maren at a slow pace to speak to the two who keep the count",
-        "Merrin chose to leave the loft for the Brine Stair after the offer was left open to her"
+        "Will walk to the Brine Stair with Maren at a slow pace to speak to the two who keep the count"
       ],
       "skillsObserved": [],
       "status": "active",
       "sex": "female",
       "gender": "woman",
       "pronouns": "she/her",
-      "age": 55,
+      "age": 58,
       "domains": {
         "primary": "threnodist"
       },
@@ -3152,24 +3150,12 @@
         "locationId": "wellspring",
         "day": 12
       },
-      "met": 15,
+      "met": 8,
       "regard": {
         "days": [
-          11,
           12
         ],
         "log": [
-          {
-            "day": 11,
-            "scene": "24:11",
-            "turn": 182,
-            "did": "served",
-            "by": 1,
-            "how": "you asked for nothing and mended her net until the light went",
-            "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
-            "from": "mind",
-            "took": "you came up my stair to sit with my sister and work my net"
-          },
           {
             "day": 12,
             "scene": "25:12",
@@ -3190,11 +3176,76 @@
       },
       "heardOf": false,
       "_sexFrom": "read",
-      "formerIds": [
-        "merrin-tallow"
+      "distinctFrom": [
+        "merrin-tallows-sister"
       ],
       "roleSince": 171,
       "title": "former door-keeper of the Halls of Wellspring"
+    },
+    "merrin-tallows-sister": {
+      "id": "merrin-tallows-sister",
+      "name": "Dorrin Tallow Haske",
+      "role": "net-loft keeper, Merrin's sister",
+      "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
+      "firstMet": {
+        "locationId": "wellspring",
+        "day": 11,
+        "worldDay": 171
+      },
+      "mintedWorldDay": 171,
+      "relationship": 1,
+      "history": [
+        "[d11] Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee.",
+        "[d12] Went still by the door as Maren answered her sister face-on and Merrin sat to listen.",
+        "[d12] Watched Maren ask her sister the question nobody had; the shuttle went slack in her hand.",
+        "[d12] Tore the second loaf and put half in Merrin's pocket; watched her sister take her shawl and go.",
+        "[d12] Walked her sister down to the Brine Stair and sat on the step below the sill with the loaf.",
+        "[d12] Sat with the bread unbroken in her lap, watching her sister speak.",
+        "[d12] Left on the step below the sill with the unbroken bread."
+      ],
+      "knownFacts": [
+        "Guards Merrin from anyone coming for a voice",
+        "Judges a visitor by what they ask for",
+        "Merrin chose to leave the loft for the Brine Stair after the offer was left open to her"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 55,
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "wellspring",
+        "day": 12
+      },
+      "met": 7,
+      "heardOf": false,
+      "roleSince": 172,
+      "regard": {
+        "days": [
+          11
+        ],
+        "log": [
+          {
+            "day": 11,
+            "scene": "24:11",
+            "turn": 182,
+            "did": "served",
+            "by": 1,
+            "how": "you asked for nothing and mended her net until the light went",
+            "want": "Merrin's sister, Dorrin, is not named a want here, so going by plain need: a quiet, unpressured presence for Merrin…",
+            "from": "mind",
+            "took": "you came up my stair to sit with my sister and work my net"
+          }
+        ]
+      },
+      "distinctFrom": [
+        "merrin-tallow"
+      ]
     }
   },
   "placeMemory": {
@@ -14145,8 +14196,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797656244120,
-  "rev": 1214,
+  "updatedAt": 1797664360964,
+  "rev": 1215,
   "corrections": [
     {
       "kind": "purse",
@@ -17903,8 +17954,8 @@
       "day": 12,
       "subjectId": null,
       "basis": "said",
-      "saidBy": "merrin-tallows-sister",
-      "saidByName": "Dorrin Tallow Haske",
+      "saidBy": "merrin-tallow",
+      "saidByName": "Merrin Tallow",
       "status": "open",
       "at": "The Net-Lofts, The Far Landing Of The Chain Ferry",
       "heard": [

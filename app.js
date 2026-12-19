@@ -179,7 +179,7 @@ import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading wit
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
 import { applyPassageOps, ridersOf, rideTold, passageHere } from "./engine/pace.js";   // CCODE-772: what carries you
 import { asksOffRoad, standIn, walkedPast } from "./engine/overland.js";   // CCODE-833: off the roads
-import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, eatADayFrom, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { planJourney, isProvision, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, eatADayFrom, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
@@ -213,7 +213,7 @@ import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading,
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
 import { needsBackfill, runBackfill, summaryLines, bornCaughtUp } from "./engine/backfill.js";
-import { ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
+import { keepPaid, ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
 import { readingFor, readingForGM, makingFor, makingForGM, wordOf, loneWords, heldWords, partyWords, claimsBehind, learnedAndSaid } from "./engine/claims.js";   // CCODE-764
 import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-769
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
@@ -278,7 +278,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.1";
+const APP_VERSION = "2.50.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5874,7 +5874,7 @@ function renderRoster() {
             })();
         })()}
         </div>
-        <div class="roster-actions">${loadCharacter(c.id)?.released ? `<button class="btn secondary" data-take-up="${esc(c.id)}">Take them up again</button>` : `<button class="btn" data-play="${esc(c.id)}">Play</button><button class="roster-del-icon" data-release="${esc(c.id)}" title="Let ${esc(c.name)} go into the world, to live there as a person anybody can meet" aria-label="Let ${esc(c.name)} go into the world">🌍</button>`}<button class="roster-del-icon" data-del="${esc(c.id)}" title="Delete ${esc(c.name)} from this device" aria-label="Delete ${esc(c.name)}">🗑</button></div>
+        <div class="roster-actions">${loadCharacter(c.id)?.released ? `<button class="btn secondary" data-take-up="${esc(c.id)}">Take them up again</button>` : `<button class="btn" data-play="${esc(c.id)}">Play</button><button class="roster-del-icon" data-release="${esc(c.id)}" title="Let ${esc(c.name)} go into the world, to live there as a person anybody can meet" aria-label="Let ${esc(c.name)} go into the world">🌍 <span class="roster-go">let go</span></button>`}<button class="roster-del-icon" data-del="${esc(c.id)}" title="Delete ${esc(c.name)} from this device" aria-label="Delete ${esc(c.name)}">🗑</button></div>
       </div>`).join("")}</div>
     <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
       <button class="btn" id="new-char">New Character</button>
@@ -9807,14 +9807,15 @@ async function renderTheDark({ fresh = false } = {}) {
 const RELEASE_FIELDS = [["role", "What do they do?", "e.g. reads old ledgers for people who suspect they were cheated", 1], ["wants", "What do they want?", "One thing, concrete.", 2], ["fears", "What do they fear?", "One thing, concrete.", 2], ["voice", "How do they talk?", "A sentence or two.", 2], ["days", "What would somebody find them doing?", "On an ordinary day.", 2], ["knows", "What could they tell a stranger?", "One thing on each line.", 3]];
 function renderRelease(c, { told = null, home = null, say = "" } = {}) {
   const can = canRelease(c, { shared: syncEnabled() }); if (!can.ok) { alert(`${c.name || "They"} can't be let go yet: ${can.why}.`); renderRoster(); return; }
+  const W = /^(?:she|her)/i.test(c.pronouns || "") || (!c.pronouns && c.sex === "female") ? { they: "she", them: "her", their: "her", Their: "Her", does: "does" } : /^(?:he|him)/i.test(c.pronouns || "") || (!c.pronouns && c.sex === "male") ? { they: "he", them: "him", their: "his", Their: "His", does: "does" } : { they: "they", them: "them", their: "their", Their: "Their", does: "do" };
   const homes = homesFor(c, CONTENT.locations || {}, { days: walkingDays }), t = told || releaseDraft(c, { backgroundName: backgroundById(c.background)?.name || "" }), at = home || homes[0]?.id || "";
   chrome(`<div class="screen release-page">
     ${c.portrait && !artOff() ? `<img class="dark-face" src="${esc(c.portrait)}" alt="${esc(c.name)}" data-lightbox="portrait" data-lookonly>` : ""}
     <h2>Let ${esc(c.name)} go into the world</h2>
-    <p>${esc(c.name)} becomes a person of the world, in every player's game: at level ${esc(c.level || 1)}, with their own crafts, growing from here. Anybody can meet them, take them along, follow them or cross them.</p>
-    <p class="hint">You stop playing them. Their story is kept, and you can take them up again from your list of characters.</p>
-    <div class="field"><label for="rel-home">Where do they settle?</label><select id="rel-home">${homes.map(h => `<option value="${esc(h.id)}"${h.id === at ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></div>
-    ${RELEASE_FIELDS.map(([k, label, ph, rows]) => `<div class="field"><label for="rel-${k}">${label}</label>${rows === 1 ? `<input id="rel-${k}" style="width:100%" value="${esc(t[k] || "")}" placeholder="${esc(ph)}">` : `<textarea id="rel-${k}" rows="${rows}" style="width:100%" placeholder="${esc(ph)}">${esc(t[k] || "")}</textarea>`}</div>`).join("")}
+    <p>${esc(c.name)} becomes a person of the world, in every player's game: at level ${esc(c.level || 1)}, with ${W.their} own crafts, growing from here. Anybody can meet ${W.them}, take ${W.them} along, follow ${W.them} or cross ${W.them}.</p>
+    <p class="hint">You stop playing ${W.them}. ${W.Their} story is kept, and you can take ${W.them} up again from your list of characters.</p>
+    <div class="field"><label for="rel-home">Where ${W.does} ${W.they} settle?</label><select id="rel-home">${homes.map(h => `<option value="${esc(h.id)}"${h.id === at ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></div>
+    ${RELEASE_FIELDS.map(([k, label, ph, rows]) => `<div class="field"><label for="rel-${k}">${label.replace(/\bdo they\b/, `${W.does} ${W.they}`).replace(/\bthey\b/, W.they).replace(/\bthem\b/, W.them)}</label>${rows === 1 ? `<input id="rel-${k}" style="width:100%" value="${esc(t[k] || "")}" placeholder="${esc(ph)}">` : `<textarea id="rel-${k}" rows="${rows}" style="width:100%" placeholder="${esc(ph)}">${esc(t[k] || "")}</textarea>`}</div>`).join("")}
     <div class="dark-acts">${getApiKey() ? `<button class="btn secondary" id="rel-fill">✦ Fill in the blanks from their story</button>` : ""}
       <button class="btn" id="rel-go">Let ${esc(c.name)} go</button> <button class="btn secondary" id="rel-no">Not yet</button></div>
     <p class="hint" id="rel-said" role="status">${esc(say)}</p></div>`);
@@ -15609,6 +15610,8 @@ function applyStep(label, fn) {
     return undefined;
   }
 }
+/** Is this act a night slept through on their own wait, "sleep until first light"? One question, asked where the sheet is settled and where the rest is given. */
+const sleepsUntil = (act, hour) => !iFollow() && /\b(?:sleep|sleeps|slept|sleeping|doze|dozes|dozing|bed down|beds down|turn in|turns in|lie down|lies down)\b[^.!?]*\b(?:until|till|til)\b/i.test(act) && waitsUntil(act, hour, stillToCome(character)) != null;
 function applyTurn(turn, resolution, playerWords = null, { ask = false, settled = false } = {}) {
   _applyPhase = "start";
   character._applyFailures = null; // SNG-231 §2: fresh per-turn; applyStep appends isolated op-group failures here
@@ -15639,6 +15642,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   _applyPhase = "characterDeltas";
   const d = turn.characterDeltas || {};
   if (settled) for (const k of ["health", "energy"]) if (d[k] && (settled === "all" || d[k] < 0)) { console.info(`[turn] the GM moved ${k} by ${d[k]} in a fight the engine had already settled — not taken`); delete d[k]; }   // CCODE-799
+  // ⛔ CCODE-1159 (Aevi's P183, F433): A NIGHT WAS PAID TWICE. The storyteller gave it through the sheet and the engine gave it again at the end of the beat, saying only its own half. Where the engine will, the night is the engine's
+  if (!ask) { const act = playerWords || resolution?.action?.label || ""; if (hoursOfTurn(turn, act) >= 5 && sleepsUntil(act, storyHour() + (Number(character.clock?.part) || 0))) for (const k of ["health", "energy"]) if (d[k] > 0) { console.info(`[turn] the night's rest is the engine's: the storyteller's ${d[k]} ${k} not taken`); delete d[k]; } }
   if (d.health && !(d.health > 0 && character.status === "dead")) character.health = Math.max(0, Math.min(character.maxHealth, character.health + clampInt(d.health, -20, 15)));
   // ⛔ CCODE-746 (Aevi's F20): A CRAFT THAT SAID "2 ENERGY" TOOK SIX. The engine took its two and the GM, never told, took four more for the same act —
   // on most turns, on two models. It is told now; and a charge on an action already paid for, with no cause of its own named, is not taken.
@@ -16208,6 +16213,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
     const done838 = payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
     turn._paidTo = [...(turn._paidTo || []), ...done838.map(d => d?.heldBy).filter(Boolean)];   // CCODE-838
+    // ⛔ CCODE-1159 (P191): and what it was for is kept on whoever was paid, or a hire paid for is asked for again three days on
+    for (const [i, o] of sent.slice(0, 6).entries()) if (o?.op === "pay" && o.to && rec[i]?.settled) { const id = holder836(o.to), p = character.npcRegistry?.[id]; if (p?.name) keepPaid(character, { id, name: p.name, day: readClock(character.clock).day,
+      paid: String(rec[i].said || "").replace(/^Paid /, "").replace(new RegExp(` to ${String(o.to).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), ""), what: o.for || (ask ? "" : [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || ""), owing: Number(character.worldState?.debts?.[id]?.amount) > 0 }); }
     for (const c of once836.cleared) if (rec[sent.indexOf(c.pay)]?.settled) settleDebt(character, c.key, { how: "paid", day: absoluteWorldDay() });
     rec.unshift(...settled836);
     if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[settled836.length]?.ok }].slice(-10);
@@ -16861,7 +16869,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever
   if (!ask) markSeen(character, character.currentLocationId, turn.moveTo ? dayBefore : storyDay());   // CCODE-828: so that coming back knows how long it has been. Days on the road are days away
   // ⛔ AEVI P148 (F365): a night the character sleeps through on their own wait ("sleep until first light") is a night's rest, as the rest button's is
-  if (!ask && !iFollow() && hours >= 5 && /\b(?:sleep|sleeps|slept|sleeping|doze|dozes|dozing|bed down|beds down|turn in|turns in|lie down|lies down)\b[^.!?]*\b(?:until|till|til)\b/i.test(act148) && waitsUntil(act148, hourBefore, stillToCome(character)) != null) { const { gained } = restBody("sleep"); countRest(character, "sleep"); if (gained) character._stepAsides = [...(character._stepAsides || []), `You slept the night through (${gained})`].slice(-4); }
+  if (!ask && hours >= 5 && sleepsUntil(act148, hourBefore)) { const { gained } = restBody("sleep"); countRest(character, "sleep"); if (gained) character._stepAsides = [...(character._stepAsides || []), `You slept the night through (${gained})`].slice(-4); }
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
   if (declared && hours >= 2) autoVerifyLeg("b8-time", `narrative time moved ${hours}h via timeOps`); // SNG-051 auto-verify
   // BATCH-12 §3c: the company you keep earns standing with their people, on the IN-GAME DAY. Erik's
@@ -18803,7 +18811,7 @@ function boardTick991(turn = null) {
     const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
       held: !!activeEnc() || !!character.plotBoard?.emergency, pushedLast: pushedThisBeat991, waited: onlyWaits(sceneTurns.at(-1)?.player) });   // CCODE-1151: a beat of waiting that brought nothing is two · CCODE-996: an open emergency has its own clock
     // ⛔ CCODE-995 (§33.3, §33.7): what this beat cost goes on the ledger; what closed by the character's own hand is landed, sized from the record; the beat has its weight
-    noteCost(character, turn, { beat: character.plotBoard.beat });
+    noteCost(character, turn, { beat: character.plotBoard.beat, food: (name) => isProvision({ name }, CONTENT.rules || {}, CONTENT.items || {}) });
     // ⛔ CCODE-996 (§33.3): an emergency's clock, one turn a telling; a live fight holds it; at nought it is lost
     { const c = emergencyTick(character, { fightLive: !!activeEnc(), day: readClock(character.clock).day }); if (c) emergencyClosed996(c, turn); }
     const fin = finishesNow995(turn, since), top = fin.includes(character.plotBoard.finish) ? character.plotBoard.finish : fin.at(-1) || null, wait = character.plotBoard.finish;

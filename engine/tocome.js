@@ -255,11 +255,20 @@ export function onTheDay(text, d, today) {
   const out = t.replace(/(^|[\s,;(])tomorrow(?:'s)?\b,?/gi, "$1").replace(/\s+([,.;:!?)])/g, "$1").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/^[\s,;]+/, "").trim();
   return out ? out.charAt(0).toUpperCase() === t.trim().charAt(0) ? out : out.charAt(0).toUpperCase() + out.slice(1) : t;
 }
+/** ⛔ CCODE-1159 (Aevi's P184, F434): WHOM IT IS OWED TO IS SOMEBODY. "She will saddle at first light", to the grey mare, stood as a promise over two tellings: a plan made to nobody goes quietly once its hour is past,
+ *  and a horse made it a debt. Somebody on record counts, and somebody with a name; a thing or a beast called by what it is doesn't. Pure. */
+const towards = (p) => (p && (p.id || /^\p{Lu}/u.test(String(p.name).replace(/^(?:the|a|an|my|your|his|her|their|our)\s+/i, ""))) ? p : null);
+const AHEAD = /\b(?:will|shall|won't|'ll|going to|means? to|plans? to|intends? to|must|has to|have to|is to|are to|due)\b/i, DONE = /\b(?:was|were|had|did|\w{3,}ed|fed|went|came|took|gave|told|said|sat|slept|ate|left|made|set|put|brought|kept)\b/i;
+/** An account of what has been done with something still to come at the end of it: only what is still to come. Pure. */
+export function comingHalf(text) {
+  const parts = String(text || "").split(/(?<=[.;])\s+|\s+[—–]\s+/).filter(Boolean), at = parts.findIndex(p => AHEAD.test(p));
+  return at > 0 && parts.slice(0, at).every(p => DONE.test(p) && !AHEAD.test(p)) ? parts.slice(at).join(" ").replace(/^(?:and|then|so|now)\s+/i, "").replace(/^\p{Ll}/u, c => c.toUpperCase()) : String(text || "");
+}
 export function addComing(character, u, ctx = {}) {
-  const list = character.toCome || (character.toCome = []), text = say(u.text, 300), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
+  const list = character.toCome || (character.toCome = []), text = comingHalf(say(u.text, 300)), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
   const who = n => { const t = typeof n === "string" ? say(n, 80) : ""; return !t ? null : isYou(character, t) ? { id: "you", name: character.name } : (p => (p ? { id: p.id, name: p.name } : { id: null, name: t }))(reg.find(p => p.id === t) || seatOf(t, reg)); };
   if (had) return { note: `already to come: ${had.text}` };
-  const named = who(u.by), maybe = MAYBE.test(`${text} ${due}`), by = maybe ? null : named, said = who(u.saidBy) || (maybe ? named : null), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));   // CCODE-1105: what may happen is owed by nobody
+  const named = who(u.by), maybe = MAYBE.test(`${text} ${due}`), by = maybe ? null : named, said = who(u.saidBy) || (maybe ? named : null), to = towards(who(u.to)), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));   // CCODE-1105: what may happen is owed by nobody
   const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
   const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && !(by && (said.id ? said.id === by.id : plain(said.name) === plain(by.name))) ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
     saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}), ...(isThreat(u, text) ? { threat: true } : {}) };

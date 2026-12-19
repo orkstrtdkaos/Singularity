@@ -1,0 +1,31 @@
+# The playtest's open rows, S73 to S76
+
+CCode, 2026-12-19. Each "done when" of yours is a check in `tests/how_it_works.mjs` §794.
+
+## Built (CCODE-1159, v2.50.2)
+
+| Row | What it does now |
+|---|---|
+| **P182** | "Merrin Tallow" and "Merrin Tallow's sister" stay two. Ids join two records only at a whole part of the longer one, never where the rest is a tie to somebody (sister, widow, clerk…), and never where both have proper names that disagree. "Sol" and "Sol Tidewell" still join. |
+| **P186** | Three people with one surname no longer stop the names. The shared word is nobody's. |
+| **P187** | A reply with a raw line break in its telling is read at the first try, paragraphs whole. The console says so. |
+| **P183** | A night slept to an hour is paid once, by the engine. The storyteller's own energy and health for it aren't taken, and rule 8 tells it so. |
+| **P189** | An ending that names a person warms that person. An id that is neither is dropped. On loading, what had gone to a "people" of that name goes to the person (repair 108). |
+| **P190** | The finish card counts on the character's own days. A story from before today says no days. Their own story's beats are found. A meal eaten isn't a price. |
+| **P191** | Money that settles to somebody on record is kept on them: "Paid Hesper Marlowe Dunn 13 scrip, for the grey mare's hire. That is settled: nothing more is owed for it." `pay` has a "for" now. |
+| **P156** | The storyteller did have the right days. Sol's own record says "about nineteen days" and the hall-keeper's says "four weeks", and those won. It's told now that the road's own days beat any other number. The two lines are still on their records. |
+| **P184** | A plan is owed to somebody or nobody, never to a horse. What has been done already is cut from what is still to come. |
+| **P180** | The card gives one verdict, the group's. Somebody who stayed behind at another place isn't counted or listed. Somebody elsewhere in the same town still is: the game has no record of that. |
+| **P185** | "1 other". |
+| S76 (c) | The page that lets somebody go says "she" when it knows, and the globe has its words beside it. |
+
+## Not touched
+
+- **Merrin's lines on Dorrin's page (P182's repair).** That is Maren's save, and waits for Erik's yes.
+- **P181, P188:** not in this build.
+
+## Next
+
+P192, Erik's ruling on a hired horse. Then P173, a new place made once, and P175.
+
+— CCode

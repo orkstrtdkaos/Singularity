@@ -22,7 +22,7 @@ export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", ta
   // those are the same thing — it is the difference between "go find her" and "someone is out there".
   const person = m => `<span class="wt-who${m.known ? " wt-known" : ""}"${m.known ? ' title="you have met them"' : ''}>${esc(m.name)}</span>${m.withYou ? ` <span class="hint">(travelling with you, as ${esc(m.withYou)})</span>` : ""}`;
   const side = (list, label) => list.length
-    ? `<div class="wt-side"><span class="wt-side-label">${label}</span> ${list.slice(0, 3).map(m => `${person(m)} <span class="hint">· ${esc(m.lean)}</span>`).join(", ")}${list.length > 3 ? ` <span class="hint">and ${list.length - 3} others</span>` : ""}</div>`
+    ? `<div class="wt-side"><span class="wt-side-label">${label}</span> ${list.slice(0, 3).map(m => `${person(m)} <span class="hint">· ${esc(m.lean)}</span>`).join(", ")}${list.length > 3 ? ` <span class="hint">and ${list.length - 3} other${list.length === 4 ? "" : "s"}</span>` : ""}</div>`
     : "";
 
   // ⛔ CCODE-1139 (Erik, 12-18: "they should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back")

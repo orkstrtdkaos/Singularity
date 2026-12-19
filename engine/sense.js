@@ -223,7 +223,8 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   // win", and "serious" beside "An even contest": a level-1 holds rank 1, so any foe of tier 2 or more reads as out-crafting them, while the
   // band, which weighs the whole of both, says otherwise. The band speaks for itself everywhere but "even", where the fight really is in
   // doubt and the craft-and-body compare is the reading. The compare's own two lines stay on the card either way.
-  const finalCounsel = rung.key !== "even" ? (rung.counsel || counsel) : counsel;
+  // ⛔ CCODE-1159 (Aevi's P180, F427): …and with people beside you, "even" is the group's word, so a compare of you alone can't be its advice: "an even match against you and the 3 with you", then "they have an edge on you"
+  const finalCounsel = rung.key !== "even" ? (rung.counsel || counsel) : !group ? counsel : against === 2 ? "Alone you would likely lose this. Together it is even." : against === 1 ? "Alone, they'd have the edge. Together it is even." : rung.counsel || counsel;
   return { skill, prowess, disposition: dispositionOf(def, content), threat: band, threatScore: threat,
     power, band: rung, counsel: finalCounsel,
     solo, group: group ? { size: group.size, power } : null, byForecast: !!byForecast, byPower: byPower.key,

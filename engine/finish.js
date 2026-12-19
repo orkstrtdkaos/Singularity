@@ -35,16 +35,16 @@ export function finishSize({ kind = "quest", quest = null, applied = [], great =
 export const pictured = (size) => size === "medium" || size === "large";
 
 /** What one beat paid, from its own records: coin by currency (shards when none is named), and goods gone. Pure. */
-export function beatPaid(turn) {
+export function beatPaid(turn, { food = null } = {}) {
   const coin = {}, add = (n, cur) => { if (n > 0) coin[cur || "shards"] = (coin[cur || "shards"] || 0) + n; };
   for (const o of arr(turn?.exchangeOps)) { if (o?.op === "pay") add(num(o.amount) || 0, o.currency); else if (o?.op === "buy") add(num(o.price) || 0, o.currency); }
   for (const o of arr(turn?.debtOps)) if (o?.op === "settle") add(num(o.amount) || 0, o.currency);
-  const goods = arr(turn?.characterDeltas?.inventoryRemove).map((x) => plain(typeof x === "string" ? x : x?.name)).filter(Boolean);
+  const goods = arr(turn?.characterDeltas?.inventoryRemove).map((x) => plain(typeof x === "string" ? x : x?.name)).filter((x) => x && !food?.(x));   // a meal eaten is no price paid
   return { coin, goods };
 }
 /** ⛔ Keep this beat's cost on the board: what was paid, and the health that fell since the beat before. Changes `character.plotBoard`. */
-export function noteCost(character, turn, { beat = null, now = Date.now() } = {}) {
-  const pb = character.plotBoard = character.plotBoard || {}, { coin, goods } = beatPaid(turn);
+export function noteCost(character, turn, { beat = null, now = Date.now(), food = null } = {}) {
+  const pb = character.plotBoard = character.plotBoard || {}, { coin, goods } = beatPaid(turn, { food });
   const hp = num(character.health); let hurt = 0;
   if (hp != null) { if (num(pb.hp) != null && pb.hp > hp) hurt = pb.hp - hp; pb.hp = hp; }
   if (!Object.keys(coin).length && !goods.length && !hurt) return null;
@@ -55,8 +55,10 @@ export function noteCost(character, turn, { beat = null, now = Date.now() } = {}
 
 /** When this quest was taken up: a time, and a board beat when the board saw it come. Pure. */
 function startOf(character, quest) {
-  const t = Date.parse(quest?.startedAt || "") || null, seen = character?.plotBoard?.seen?.[`quest:${quest?.id}`];
-  return { t, beat: num(seen?.from), day: num(quest?.startedWorldDay) };
+  // ⛔ CCODE-1159 (Aevi's P190, F444): THE DAYS WERE ALWAYS 0. The day it ended is the character's own clock's and the day it began was the world's, 160 days ahead. Both are the character's now (`startedDay`), and a story from before that says
+  //  no days at all. Their own story is on the board under its arc
+  const t = Date.parse(quest?.startedAt || "") || null, seen = character?.plotBoard?.seen || {}, on = seen[`quest:${quest?.id}`] || (quest?.arcId ? seen[`arc:${quest.arcId}`] : null) || seen[`arc:${quest?.id}`];
+  return { t, beat: num(on?.from), day: num(quest?.startedDay) };
 }
 /** ⛔ The finish card: what it took and what it paid, read from records. Pure.
  *  → { took: { days, beats, coin, goods, hurt, crossed, gaveUp }, paid: [line…] } */

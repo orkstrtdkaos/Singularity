@@ -126,7 +126,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
         status: "active",
         progress: u.note ? [clampNote(u.note)] : [],
         aliases: [],
-        startedBeat: Number(character.actionCount) || 0,
+        startedBeat: Number(character.actionCount) || 0, ...(Number.isFinite(Number(character.clock?.day)) ? { startedDay: Number(character.clock.day) } : {}),
         startedAt: new Date().toISOString()
       });
       notes.push(`New quest: ${u.title}`);
@@ -727,7 +727,7 @@ export function startStructuredQuest(character, def, ctx = {}) {
   if (existing) return { ok: false, why: "already in your log", quest: existing };
   if (!isRealQuest(def)) return { ok: false, why: "not a structured quest" };
   const rec = structuredQuestRecord(def);
-  rec.status = "active"; rec.startedAt = ctx.nowISO || null; rec.startedWorldDay = ctx.worldDay ?? null;
+  rec.status = "active"; rec.startedAt = ctx.nowISO || null; rec.startedWorldDay = ctx.worldDay ?? null; { const d = Number(character.clock?.day); if (Number.isFinite(d)) rec.startedDay = d; }   // CCODE-1159: and on the character's own clock, which is what "how long it took" is counted in
   // ⛔ CCODE-753: stage one's clock starts HERE. It was stamped only when a stage CLOSED, so a quest taken up on beat 40 counted forty
   // beats on its first stage — the same "debt it never incurred" the note in `completeQuestStage` guards the later stages against.
   rec.stageStartedAt = Number(character.actionCount) || 0;

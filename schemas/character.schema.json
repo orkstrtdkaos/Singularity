@@ -126,6 +126,7 @@
           "speakerBelieves": { "type": "boolean", "description": "⛔ GM-private. False is a lie; true with `truth: false` is an honest mistake." },
           "settledDay": { "type": ["number", "null"] }, "how": { "type": "string", "description": "What showed it, or what changed it." },
           "ended": { "type": "object", "description": "It was so, until this: `{day, how, now}`. `now` is true when another fact took its place.", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" }, "now": { "type": "boolean" }, "saw": { "type": "array", "items": { "type": "string" }, "description": "Who saw it end. Somebody who saw the fact and isn't here goes on knowing it as it was." } } },
+          "paid": { "type": "boolean", "description": "CCODE-1159: money that settled, kept on whoever was paid (facts.js `keepPaid`)." },
           "over": { "type": "object", "description": "CCODE-823 (engine/ends.js): what somebody meant or promised to do, and that is behind them now: `{day, came, how}`, with `came` kept, broken or gone by. It stays here, and the GM isn't told it again." },
           "was": { "type": "object", "description": "What this fact took the place of: `{text, day}`, or `{lie}` for a claim or held lie that became so." },
           "changed": { "type": "object", "description": "On a claim or held lie: the world moved after it was said. `so` is whether it is so since `day`.", "properties": { "day": { "type": ["number", "null"] }, "so": { "type": "boolean" }, "how": { "type": "string" }, "now": { "type": "string" } } },

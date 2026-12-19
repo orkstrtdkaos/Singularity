@@ -133,7 +133,7 @@ export function namesTold(text, names, { lists = {}, folk = [], not = [] } = {})
   const told = String(text || ""), out = [...arr(names)], has = n => out.some(x => plain(x.name) === plain(n)), own = new Set(arr(not).flatMap(n => [plain(n), ...plain(n).split(" ")]).filter(Boolean));
   for (const k of ["p", "l"]) for (const e of arr(lists[k])) if (e?.id && properName(e.name) && !own.has(plain(e.name)) && !has(e.name) && told.includes(e.name) && wordAt(told, e.name) && !inAnotherName(told, e.name, e.name)) out.push({ k, id: e.id, name: e.name, said: e.name });
   const by = new Map(), taken = w => out.some(x => x.said !== x.name && x.said === w);
-  for (const p of arr(folk)) for (const w of new Set(String(p?.name || "").replace(/\([^)]*\)/g, " ").split(/[\s,]+/))) if (w.length > 2 && /^\p{Lu}/u.test(w) && !NOT_A_NAME.test(w) && !own.has(plain(w))) by.set(w, by.has(w) && by.get(w).name !== p.name ? null : p);
+  for (const p of arr(folk)) for (const w of new Set(String(p?.name || "").replace(/\([^)]*\)/g, " ").split(/[\s,]+/))) if (w.length > 2 && /^\p{Lu}/u.test(w) && !NOT_A_NAME.test(w) && !own.has(plain(w))) by.set(w, by.has(w) && by.get(w)?.name !== p.name ? null : p);
   let rest = out.reduce((t, n) => t.split(n.name).join(" "), told);
   for (const [w, p] of by) if (p && p.name !== w && !has(p.name) && !taken(w) && wordAt(rest, w) && !inAnotherName(rest, w, p.name)) out.push({ k: "p", id: p.id, name: p.name, said: w });
   return out.slice(0, 24);

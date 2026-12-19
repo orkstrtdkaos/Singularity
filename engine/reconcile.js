@@ -21,6 +21,7 @@ import { carriageOf } from "./carriage.js";   // ⛔ step 61: a carriage the one
 import { canRaiseBand, raiseBand } from "./melee.js";   // R49: the fellowship the fiction already named
 import { worldPosForGenerated } from "./worldmap.js";
 import { personName, looksLikeRole } from "./names.js";
+import { movedBecause } from "./npcgrown.js";   // CCODE-1159
 import { sexFromGender, sexUnsaid, normalizeSex, mergePeople, correctKnownNames, knownNameWords } from "./npcs.js";
 import { clockWorldPairs, clockNowPair, worldDayOfClockDay } from "./worldtime.js";   // CCODE-878: step 103
 import { tidyJourneys } from "./journeyplan.js";   // CCODE-794: step 100
@@ -3551,6 +3552,18 @@ export const CHARACTER_STEPS = [
         }
         notes.push(`${def.name || def.id} travels with you again, part of the ${c.npcRegistry?.[L]?.name || def.name || "legend"} the world knows, and your bond is kept.`);
       }
+      return notes.length ? { applied: notes } : {};
+    }
+  },
+  {
+    version: 108, id: "a-person-warmed-as-a-people", playerFacing: false,
+    // ⛔ CCODE-1159 (Aevi's P189, F443): endings had warmed a PEOPLE called by a person's id, so nothing reached the person, and the false people stood in the standings and was offered to the next story. The number goes to
+    // the person it was meant for, and the endings not yet reached name them as a person.
+    apply: (c) => {
+      const reg = c?.npcRegistry || {}, pd = c?.peopleDisposition || {}, notes = [];
+      for (const [id, v] of Object.entries(pd)) { const p = reg[id]; if (!p?.name) continue; const d = Number(v) || 0; if (d) movedBecause(p, d, "how a story of yours ended"); delete pd[id]; notes.push(`${p.name}'s regard of you (${d > 0 ? "+" : ""}${d}) is theirs again`); }
+      const fix = (o) => { for (const e of Array.isArray(o?.effects) ? o.effects : []) if (e?.type === "disposition" && reg[e.people]?.name) { e.type = "person"; e.npc = e.people; delete e.people; delete e._unknownPeople; } };
+      for (const q of [...(Array.isArray(c?.quests) ? c.quests : []), c?.personalArc]) for (const o of Array.isArray(q?.outcomes) ? q.outcomes : []) fix(o);
       return notes.length ? { applied: notes } : {};
     }
   },

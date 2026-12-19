@@ -288,10 +288,28 @@ export function parseLooseJSON(raw, { list = false } = {}) {
   if (list) {
     const a = cleaned.indexOf("["), z = cleaned.lastIndexOf("]");
     // a list with no closing bracket was cut off: it throws here, or its first entry would pass for the whole answer
-    if (a !== -1 && (start === -1 || a < start)) return JSON.parse(cleaned.slice(a, z > a ? z + 1 : undefined));
+    if (a !== -1 && (start === -1 || a < start)) return readJSON(cleaned.slice(a, z > a ? z + 1 : undefined));
   }
   if (start === -1 || end === -1) throw new Error("NO_JSON_FOUND");
-  return JSON.parse(cleaned.slice(start, end + 1));
+  return readJSON(cleaned.slice(start, end + 1));
+}
+/** ⛔ CCODE-1159 (Aevi's P187, F440): A WHOLE TELLING WAS THROWN AWAY OVER ONE RAW LINE BREAK, and asked for again: ten to thirty seconds of the player's, twice in eleven turns. When that is what is wrong, and only then, the
+ *  control characters that stand inside strings are written the way JSON wants them, and it is read once more. Anything else that can't be read is still an error. */
+function readJSON(text) {
+  try { return JSON.parse(text); } catch (err) {
+    if (!/control character/i.test(err?.message || "")) throw err;
+    const read = JSON.parse(escapeInside(text)); console.info("[reply] a raw line break stood inside a string; read it all the same"); return read;
+  }
+}
+/** The control characters inside a JSON text's strings, escaped; everything outside them as it was. Pure. */
+export function escapeInside(text) {
+  let out = "", inside = false, esc = false;
+  for (const ch of String(text)) {
+    if (inside && !esc && ch < " ") { out += ch === "\n" ? "\\n" : ch === "\t" ? "\\t" : ch === "\r" ? "" : " "; continue; }
+    if (esc) esc = false; else if (ch === "\\") esc = inside; else if (ch === '"') inside = !inside;
+    out += ch;
+  }
+  return out;
 }
 
 /** PURE. How much room ONE more ask should get after a reply that was cut off; 0 when asking again would buy nothing.

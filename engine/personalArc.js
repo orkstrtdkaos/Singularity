@@ -75,8 +75,10 @@ export function arcAnchorCandidates(character, { locations = {}, limit = 8 } = {
   for (const it of (character?.inventory || [])) {
     if (it?.name) out.item.push({ id: it.name, name: it.customName || it.name });
   }
-  for (const t of Object.keys(character?.peopleDisposition || {})) out.people.push({ id: t, name: t });
+  const everybody = out.npc.map(({ id, name }) => ({ id, name }));
+  for (const t of Object.keys(character?.peopleDisposition || {})) if (!everybody.some(p => p.id === t)) out.people.push({ id: t, name: t });   // CCODE-1159: a person's id among the peoples is never offered as one
   for (const k of Object.keys(out)) out[k] = out[k].slice(0, limit);
+  Object.defineProperty(out, "everybody", { value: everybody, enumerable: false });   // for telling a person from a people, past the few that are offered
   return out;
 }
 
@@ -109,7 +111,11 @@ export function sanitizeArcEffects(raw, candidates) {
       const people = String(e.people || "").trim();
       const known = (candidates?.people || []).some(p => p.id === people);
       const delta = Math.max(-3, Math.min(3, Math.round(Number(e.delta) || 0)));
-      if (people && delta) out.push({ type, people, delta, _unknownPeople: !known || undefined });
+      // ⛔ CCODE-1159 (Aevi's P189, F443): A PERSON IS NOT A PEOPLE. The writer is given both and puts Sol's id where a people goes: "the Sol Tidewell Old Counts think better of you", and nothing ever reached Sol. Somebody
+      //  on record is warmed as that person; an id that is neither is dropped
+      const who = (candidates?.everybody || candidates?.npc || []).find(p => p.id === people || String(p.name).toLowerCase() === people.toLowerCase());
+      if (people && delta && who && !known) out.push({ type: "person", npc: who.id, delta });
+      else if (people && delta && known) out.push({ type, people, delta });
     } else if (type === "xp") {
       const amount = Math.max(0, Math.min(200, Math.round(Number(e.amount) || 0)));
       if (amount) out.push({ type, amount });

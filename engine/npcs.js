@@ -1536,6 +1536,16 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
 /** Cleanup migration: merge duplicate registry entries (same person under
  *  different ids), and prettify names that are really ids. Community-id tokens
  *  (e.g. "millbrook") are dropped from prettified names. */
+/** ⛔ CCODE-1159 (Aevi's P182, F432): TWO PEOPLE WERE MADE ONE BECAUSE ONE IS CALLED "SOMEBODY'S SISTER". `merrin-tallow` and `merrin-tallows-sister` share a first word and one begins with the other, and nothing else was
+ *  asked: Merrin was deleted and Dorrin got her name's id. Ids say two records are one person only when the shorter ends at a whole part of the longer ("sol", "sol-tidewell"), what is left is no tie to somebody, and their
+ *  proper names, when both have one, agree. Pure. */
+const TIED = /(?:^|-)(?:sister|brother|wife|husband|spouse|son|daughter|child|mother|father|mum|mam|dad|parent|aunt|uncle|niece|nephew|cousin|widow|widower|twin|friend|partner|apprentice|master|mistress|man|men|woman|boy|girl|clerk|guard|crew|people|folk|horse|mare|dog)s?(?:-|$)/;
+export function sameByIds(idA, idB, nameA = "", nameB = "") {
+  const [s, l] = [String(idA), String(idB)].sort((x, y) => x.length - y.length), rest = l.slice(s.length);
+  if (!s || !l.startsWith(s) || !/^[-._]/.test(rest) || TIED.test(rest.replace(/[._]/g, "-").slice(1))) return false;
+  const words = (n) => String(n || "").replace(/\([^)]*\)/g, " ").split(/[^\p{L}'’]+/u).filter(w => /^\p{Lu}/u.test(w) && !/^(?:The|A|An|Of|Mr|Mrs|Ms|Old|Young)$/.test(w)).map(w => w.toLowerCase()), a = words(nameA), b = words(nameB);
+  return !a.length || !b.length || a.every(w => b.includes(w)) || b.every(w => a.includes(w));
+}
 export function mergeDuplicateNpcs(character, dropTokens = []) {
   const reg = character.npcRegistry || {};
   // ⛔ CCODE-804 — A MARK A QUEST LEFT (`sister_vreni`: { id, name, questState }) HAS NO LISTS, and everything below reads them. Adelheid's save held one beside the real Sister Vreni, so this threw on
@@ -1549,9 +1559,7 @@ export function mergeDuplicateNpcs(character, dropTokens = []) {
       if (otherId === id || !reg[otherId]) continue;
       const other = reg[otherId];
       const sameName = slugify(n.name) === slugify(other.name);
-      const a = id.split(/[.-]/)[0], b = otherId.split(/[.-]/)[0];
-      const tokenKin = a === b && (id.startsWith(otherId) || otherId.startsWith(id) || a === id || b === otherId);
-      if (!sameName && !tokenKin) continue;
+      if (!sameName && !sameByIds(id, otherId, n.name, other.name)) continue;
       // merge the shorter-history entry into the richer one
       const [keep, drop] = (n.history.length + n.knownFacts.length) >= (other.history.length + other.knownFacts.length) ? [n, other] : [other, n];
       keep.history = [...new Set([...drop.history, ...keep.history])].slice(-10);

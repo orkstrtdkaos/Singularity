@@ -477,7 +477,8 @@ export function alliesOf(character, { companions = {}, npcs = {}, tagFamilies = 
       // them, and the one that got missed would be the one that swung at someone in the air.
       // ⛔ CCODE-420: and so does being OUT ON A JOB
       // ⛔ CCODE-555: …and so does the player's own order to keep out of it (`allyOrders[id].holdBack`)
-      present: !(withdrawalOf(rec)?.auto === true) && rec.withdrawn !== true && !awayOnJob(character, e.npcId) && !heldBack(character, e.npcId),
+      // CCODE-1159 (P180): and somebody who stayed behind when the character went on isn't in this fight
+      present: !(withdrawalOf(rec)?.auto === true) && rec.withdrawn !== true && !awayOnJob(character, e.npcId) && !heldBack(character, e.npcId) && !(e.staysAt?.locationId && e.staysAt.locationId !== character.currentLocationId),
       ...(heldBack(character, e.npcId) ? { heldBack: true } : {}),
       ...(awayOnJob(character, e.npcId) ? { awayOn: awayOnJob(character, e.npcId).job?.label || "a job" } : {}),
       ...(withdrawalOf(rec) ? { withdrawal: withdrawalOf(rec) } : {}),

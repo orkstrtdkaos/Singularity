@@ -57,5 +57,3 @@ export function keepArcPast(character, left, { day = null } = {}) {
 }
 /** The next arc's round: 2 for the second story, and on. Pure. */
 export const arcRound = (character) => arr(character?.personalArcsPast).length + 2;
-/** The prompt's lines about the story before this one. Pure. */
-export const beforeLines = (left) => (!left ? "" : `THE STORY BEFORE THIS ONE (it is over; the next rises from what it left, not beside it): "${left.name}", which ended: ${left.ending}. ${left.said}\nThe new arc grows out of that ending: a person it touched, a door it opened or closed, a debt or a question it left. It is not the same story again, and it doesn't undo how that one ended.`);

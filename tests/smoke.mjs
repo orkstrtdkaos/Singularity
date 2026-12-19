@@ -6253,7 +6253,7 @@ await (async () => {
 
   // §1b — effects: [] was empty BY CONSTRUCTION. Routes must differ in consequence, not tone.
   const byId = Object.fromEntries(arc.outcomes.map(o => [o.id, o]));
-  check("171a: a route outcome now carries real effects", byId.author.effects.length === 1);
+  check("171a: a route outcome now carries real effects", byId.author.effects.filter(e => e.type !== "xp").length === 1);   // CCODE-1164: and every ending of one's own story pays
   check("171a: and reuses the quests.js vocabulary so the SAME applier runs it",
     byId.author.effects[0].type === "disposition" && byId.author.effects[0].delta === 2);
   check("171a: routes differ in CONSEQUENCE, not only in tone",

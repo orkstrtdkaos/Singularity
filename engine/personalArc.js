@@ -9,6 +9,7 @@ const titleize = s => String(s || "").replace(/[-_]+/g, " ").replace(/\b\w/g, c 
 
 /** The bio fields that seed an arc (SNG-133 mapping). Returns a compact context object. Pure. */
 import { namesMatch, smartClamp } from "./namematch.js";
+import { roomMeant } from "./places.js";   // CCODE-1164
 
 export function arcSeed(character) {
   const b = character?.bio || {};
@@ -61,9 +62,10 @@ export const ARC_EFFECT_KINDS = ["disposition", "npc_state", "codex_fact", "worl
  *  failure". Known places, met people, carried items, peoples they have standing with. Pure. */
 export function arcAnchorCandidates(character, { locations = {}, limit = 8 } = {}) {
   const out = { location: [], npc: [], item: [], people: [] };
+  const roomOfATown = (id, l) => !!l?._gen && Object.entries(character?.placeMemory || {}).some(([at, p]) => at !== id && !locations[at]?._gen && roomMeant(p?.subPlaces, l.name));   // ⛔ CCODE-1164 (P175 (d)): the made-up copy of a room in a real town is no place for a story
   for (const id of Object.keys(character?.placeMemory || {})) {
     const l = locations[id];
-    if (l?.name) out.location.push({ id, name: l.name });
+    if (l?.name && !l.supersededBy && !roomOfATown(id, l)) out.location.push({ id, name: l.name });
   }
   if (character?.currentLocationId && locations[character.currentLocationId] && !out.location.some(x => x.id === character.currentLocationId)) {
     out.location.unshift({ id: character.currentLocationId, name: locations[character.currentLocationId].name });
@@ -131,6 +133,10 @@ export function sanitizeArcEffects(raw, candidates) {
   return out;
 }
 
+/** ⛔ ERIK, 12-12: an ending of one's own story pays 40 to 120. "Release" paid 30, because the writer could put any number from 0 to 200. An ending that names none pays the middle of it. Pure. */
+export const OWN_STORY_PAY = Object.freeze({ least: 40, usual: 80, most: 120 });
+export function ownStoryPay(effects) { const l = (effects || []).map(e => (e?.type === "xp" ? { ...e, amount: Math.max(OWN_STORY_PAY.least, Math.min(OWN_STORY_PAY.most, e.amount)) } : e)); return l.some(e => e?.type === "xp") ? l : [...l, { type: "xp", amount: OWN_STORY_PAY.usual }]; }
+
 export function sanitizePersonalArc(raw, character, ctx = {}) {
   const s = arcSeed(character);
   if (!raw || typeof raw !== "object" || !raw.premise || !Array.isArray(raw.stages) || raw.stages.length < 1) return fallbackPersonalArc(character);
@@ -178,7 +184,7 @@ export function sanitizePersonalArc(raw, character, ctx = {}) {
     // flavours of the same nothing because mechanically they were. Effects now come from the model,
     // clamped to the shared quests.js vocabulary so the SAME applier runs them.
     outcomes: Object.keys(routes).length
-      ? Object.keys(routes).map(k => ({ id: k, name: titleize(k), effects: sanitizeArcEffects(raw.outcomes?.[k] ?? raw.effects?.[k], candidates) }))
+      ? Object.keys(routes).map(k => ({ id: k, name: titleize(k), effects: ownStoryPay(sanitizeArcEffects(raw.outcomes?.[k] ?? raw.effects?.[k], candidates)) }))
       : [{ id: "resolve", name: "Resolve it", effects: [] }],
     structured: true, source: "personal", notes_for_gm: "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   };

@@ -188,7 +188,8 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
 import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, flipAura, givenOff, othersOn, othersSum, onFoe, whoseOn, seatSheet, othersMoved, othersSaid, hereSaidWith } from "./engine/aura.js";   // ⛔ CCODE-998, 999, 1100 (Q52)
-import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
+import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound } from "./engine/slowhalf.js";
+import { nextStoryAsk, retold, waitingRetold, firstPartOf, livedAlready } from "./engine/nextstory.js";   // CCODE-1164: the story after this one   // ⛔ CCODE-997 (§33.4)
 import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
 import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
@@ -281,7 +282,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.6";
+const APP_VERSION = "2.50.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -18990,17 +18991,23 @@ function wireAuraTaps998(root = document) {
  * with the author's key. A fallback is never taken for an answer; the old one stays until a real one comes. At most SLOW.tries asks for one ending. */
 async function nextArc997() {
   const c = character, pb = c?.plotBoard; if (!c || !pb || _fireTestDry || !getApiKey()) return;   // a fire test's copy never asks
-  const pa = c.personalArc, left = arcEnded(c, ownStoryQuest(c), pa ? arcFateOf(c, pa.arcId) : null); if (!left) return;
-  const ask = pb.nextArc?.for === left.id ? pb.nextArc : (pb.nextArc = { for: left.id, tries: 0 });
+  const pa = c.personalArc, over = arcEnded(c, ownStoryQuest(c), pa ? arcFateOf(c, pa.arcId) : null), anew = over ? null : waitingRetold(c), left = over || (anew ? c.personalArcsPast.at(-1) : null); if (!left) return;   // CCODE-1164: a story waiting that is an old one told again is written anew
+  const key = anew ? `${pa.arcId}:again` : left.id, ask = pb.nextArc?.for === key ? pb.nextArc : (pb.nextArc = { for: key, tries: 0 });
   if (ask.tries >= SLOW.tries || (ask.at && Date.now() - ask.at < 180000)) return;   // one ask in flight: its time is on the board, not in a module variable (§306)
   ask.tries++; ask.at = Date.now();
   try {
-    const round = arcRound(c), { system, user } = buildPersonalArcPrompt(c, { ratingLine: ratingLineForGM(), locations: CONTENT.locations, before: beforeLines(left) });
-    const raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system });
-    const arc = sanitizePersonalArc(raw, c, { locations: CONTENT.locations, round });
-    if (arc?.premise && !isFallbackArc(arc) && c === character && c.personalArc === pa) {
+    const round = arcRound(c) - (anew ? 1 : 0); let arc = null, again = anew;
+    for (let n = 0; n < 2 && !arc; n++) {   // ⛔ CCODE-1164 (P175): what comes back is read before it is kept, and sent back once with the reason
+      const { system, user } = nextStoryAsk(c, { ratingLine: ratingLineForGM(), locations: CONTENT.locations, left, open: stillToCome(c).filter(e => !e.hidden).map(e => e.text), again });
+      const raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system }), got = sanitizePersonalArc(raw, c, { locations: CONTENT.locations, round });
+      if (!got?.premise || isFallbackArc(got)) break;
+      again = retold(got, { ...c, personalArcsPast: anew ? c.personalArcsPast : [...(c.personalArcsPast || []), left] }); if (again) { console.warn("[next story] sent back:", again); continue; }
+      again = livedAlready(got, await callClaudeJSON([{ role: "user", content: buildLivedStagesPrompt(c, firstPartOf(got)) }], { task: "story-lived", maxTokens: 1000 }).catch(() => null)); if (!again) arc = got;
+    }
+    if (arc && c === character && c.personalArc === pa) {
       if (arc.id === pa.id) arc.id = `${arc.id}-${round}`;
-      keepArcPast(c, left, { day: storyDay() }); c.personalArc = arc; delete pb.nextArc;
+      if (anew) { if (!waitingRetold(c)) return; c.quests = (c.quests || []).filter(q => q.arcId !== pa.arcId); } else keepArcPast(c, left, { day: storyDay() });
+      c.personalArc = arc; delete pb.nextArc;
       saveCharacter(c);
     }
   } catch (err) { console.warn("[next story]", err?.message || err); }

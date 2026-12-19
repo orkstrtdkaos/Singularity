@@ -1198,7 +1198,7 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
       case "xp": {
         // CCODE-760: what is reported is what is paid. A personal story may have been written with 80 to 120; the ceiling on an ending is 60.
         // ✅ ERIK, 2026-12-12 (Aevi's status list): "an ending pays its written value, uncapped by the 60", for a personal story only. CCODE-794. They are written up to 120.
-        const paid = Math.max(0, Math.min(quest?.tier === "personal" ? 120 : 60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
+        const paid = quest?.tier === "personal" && (e.amount | 0) > 0 ? Math.max(40, Math.min(120, e.amount | 0)) : Math.max(0, Math.min(60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
         break;
       }
       // ⛔ CCODE-980 (§33.6 issue 6): ONE PERSON'S REGARD, MOVED BY AN ENDING. `standing` moves a whole people and `ally` lifts one person to a rung; this is the

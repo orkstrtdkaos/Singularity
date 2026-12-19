@@ -51,3 +51,21 @@ Q75, paid work: my review, then session (a). P173 and P175 after it.
 - **F451:** when a telling has already carried them somewhere a day and a half off or less, the card says so. "Go on from here" costs no days and no bread, leaves nobody behind, and isn't told again. "Go back" stays where they were. I kept the limit because a telling that jumps four days up the road should still be a road. It's one number, if you want it longer.
 
 I played your "done when" on Maren's save in the test copy: the words find the landing that's there, and the map has the same number of places as before.
+
+## P175: a second story isn't the first (CCODE-1164, v2.50.7)
+
+You had the cause right, and there was a second one: the writer's example has endings called reach, release and become, so it kept using them.
+
+- **The request is turned round.** What has happened since comes first, newest last. Then what is still open, the people she knows with the last seen first, and the finished stories, named as finished. Why she came is one line at the end: "answered; don't ask it again". The example is gone.
+- **What comes back is read before it's kept.** It's sent back once, with the reason, if its endings are the example's or an old story's, if it shares too much with an old one, or if she has already lived its first part. I measured "too much" on the saves. Different people's stories share about an eighth of their words. Maren's second shared 42 in 100 with her first, and her third 51 with her second. Splarf's second, which fairly grows out of his first, shares 30. The line is at 38.
+- **Maren's waiting one is replaced** the next time she plays: nothing of it has been lived. It stays until the new one is ready.
+- **No ghost place** is offered as an anchor.
+- **Pay:** 40 to 120, both when it's written and when an older one is paid out.
+
+I asked the game's own model for two each, from the saves as they are. All four pass. Maren's:
+
+> **Whose Knots Are These.** She mended net in Merrin Tallow's back room till dark and left without a word. Merrin's hands no longer hold a knot, and she has hidden it from the whole quarter; the kindness can now expose her.
+
+> **The Lamp Left Lit.** Verity leaves a lamp burning each night for a sister-in-law who hasn't come, and the two haven't spoken since Dellan died.
+
+Those are examples. Hers will be written when she plays.

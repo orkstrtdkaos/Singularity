@@ -2,100 +2,6 @@
   "schemaVersion": 1,
   "region": "valley",
   "minds": {
-    "power_halls_of_wellspring": {
-      "stances": {
-        "the_raw_chord": "wary"
-      },
-      "plan": [
-        {
-          "do": "Open the Weeping Archive to record everything felt this season",
-          "verb": "protect"
-        },
-        {
-          "do": "Levy a feast-tax on the spring-tide trade to fund the hall",
-          "verb": "tax"
-        },
-        {
-          "do": "Send keeners to the steps to receive the Raw Chord's people",
-          "verb": "patrol"
-        },
-        {
-          "do": "Ride out to the Grief House villages and bring the bereaved to the hall",
-          "verb": "quest"
-        }
-      ],
-      "step": 0,
-      "aim": "Hold a public grieving-and-joy hall for the Wellspring folk and draw the Raw Chord's returning spring-tide people into it",
-      "jolts": [],
-      "why": "They govern by feeling things through together in public, and the spring tides bring the Raw Chord up from the Deep, so a shared hall is their way to meet them.",
-      "arc": "arc_the_glare",
-      "wantsFromYouNow": "Something you're carrying that you haven't felt yet, brought to the hall to be grieved in public.",
-      "hosting": "a court day",
-      "season": "late-spring",
-      "thought": {
-        "at": "2026-12-18T04:22:55.297Z",
-        "day": 171,
-        "by": "char-mxlyr5pq"
-      },
-      "missions": [
-        {
-          "id": "m-power_halls_of_wellspring-172",
-          "powerId": "power_halls_of_wellspring",
-          "plan": "2026-12-18T04:22:55.297Z",
-          "step": 0,
-          "verb": "protect",
-          "does": "Open the Weeping Archive to record everything felt this season",
-          "n": 38,
-          "what": "hall-keepers, keeners and the tide-watch",
-          "from": "wellspring",
-          "to": "the_grief_house",
-          "against": null,
-          "path": [
-            "wellspring",
-            "the_grief_house"
-          ],
-          "leave": 172,
-          "arrive": 196
-        }
-      ],
-      "gatherings": [
-        {
-          "id": "g-power_halls_of_wellspring-178",
-          "powerId": "power_halls_of_wellspring",
-          "what": "a court day",
-          "at": "wellspring",
-          "day": 178,
-          "season": "late-spring",
-          "guests": [
-            {
-              "id": "the_weeping_archive",
-              "name": "The Weeping Archive",
-              "kind": "legend",
-              "why": "hero who lives in its reach"
-            },
-            {
-              "id": "the_lost_chord_seeker",
-              "name": "Seeker of the Lost Chord",
-              "kind": "legend",
-              "why": "neither who lives in its reach"
-            },
-            {
-              "id": "the_two_who_are_one",
-              "name": "The Two Who Are One",
-              "kind": "legend",
-              "why": "hero who lives in its reach"
-            },
-            {
-              "id": "the_quiet_mourner",
-              "name": "Ilse",
-              "kind": "person",
-              "why": "a lovely regular at its table"
-            }
-          ],
-          "leftOff": []
-        }
-      ]
-    },
     "power_undercount": {
       "stances": {
         "power_radiant_plateau": "owing",
@@ -203,8 +109,106 @@
       "plan": [],
       "step": 0,
       "aim": null,
-      "jolts": []
+      "jolts": [],
+      "claim": {
+        "by": "char-msgpisca",
+        "at": "2026-12-19T07:11:48.065Z"
+      }
+    },
+    "power_halls_of_wellspring": {
+      "stances": {
+        "the_raw_chord": "wary"
+      },
+      "plan": [
+        {
+          "do": "Open the Weeping Archive to record everything felt this season",
+          "verb": "protect"
+        },
+        {
+          "do": "Levy a feast-tax on the spring-tide trade to fund the hall",
+          "verb": "tax"
+        },
+        {
+          "do": "Send keeners to the steps to receive the Raw Chord's people",
+          "verb": "patrol"
+        },
+        {
+          "do": "Ride out to the Grief House villages and bring the bereaved to the hall",
+          "verb": "quest"
+        }
+      ],
+      "step": 0,
+      "aim": "Hold a public grieving-and-joy hall for the Wellspring folk and draw the Raw Chord's returning spring-tide people into it",
+      "jolts": [],
+      "why": "They govern by feeling things through together in public, and the spring tides bring the Raw Chord up from the Deep, so a shared hall is their way to meet them.",
+      "arc": "arc_the_glare",
+      "wantsFromYouNow": "Something you're carrying that you haven't felt yet, brought to the hall to be grieved in public.",
+      "hosting": "a court day",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-18T04:22:55.297Z",
+        "day": 171,
+        "by": "char-mxlyr5pq"
+      },
+      "missions": [
+        {
+          "id": "m-power_halls_of_wellspring-172",
+          "powerId": "power_halls_of_wellspring",
+          "plan": "2026-12-18T04:22:55.297Z",
+          "step": 0,
+          "verb": "protect",
+          "does": "Open the Weeping Archive to record everything felt this season",
+          "n": 38,
+          "what": "hall-keepers, keeners and the tide-watch",
+          "from": "wellspring",
+          "to": "the_grief_house",
+          "against": null,
+          "path": [
+            "wellspring",
+            "the_grief_house"
+          ],
+          "leave": 172,
+          "arrive": 196
+        }
+      ],
+      "gatherings": [
+        {
+          "id": "g-power_halls_of_wellspring-178",
+          "powerId": "power_halls_of_wellspring",
+          "what": "a court day",
+          "at": "wellspring",
+          "day": 178,
+          "season": "late-spring",
+          "guests": [
+            {
+              "id": "the_weeping_archive",
+              "name": "The Weeping Archive",
+              "kind": "legend",
+              "why": "hero who lives in its reach"
+            },
+            {
+              "id": "the_lost_chord_seeker",
+              "name": "Seeker of the Lost Chord",
+              "kind": "legend",
+              "why": "neither who lives in its reach"
+            },
+            {
+              "id": "the_two_who_are_one",
+              "name": "The Two Who Are One",
+              "kind": "legend",
+              "why": "hero who lives in its reach"
+            },
+            {
+              "id": "the_quiet_mourner",
+              "name": "Ilse",
+              "kind": "person",
+              "why": "a lovely regular at its table"
+            }
+          ],
+          "leftOff": []
+        }
+      ]
     }
   },
-  "lastTick": "2026-12-19T04:20:22.438Z"
+  "lastTick": "2026-12-19T07:11:48.065Z"
 }

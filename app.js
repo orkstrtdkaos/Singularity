@@ -9458,7 +9458,7 @@ function whatsNewBannerHtml() {
   const all = un.flatMap(shownEntries);
   const n = (k) => all.filter(e => e.kind === k).length;
   const bits = [n("feature") ? `${n("feature")} new` : "", n("fix") ? `${n("fix")} fixed` : "", n("change") ? `${n("change")} changed` : ""].filter(Boolean).join(" · ");
-  return `<div class="arrive-banner whats-new-banner">✦ Updated to <strong>v${esc(APP_VERSION)}</strong>${bits ? ` — ${bits} since you last played` : ""}.
+  return `<div class="arrive-banner whats-new-banner"><span>✦ Updated to <strong>v${esc(APP_VERSION)}</strong>${bits ? ` — ${bits} since you last played` : ""}.</span>
     <button class="btn arrive-btn" data-whats-new="unseen">What's new</button> <button class="btn secondary" data-whats-new-dismiss>Dismiss</button></div>`;
 }
 /** The notes came after the first screen was drawn: put the banner on the screen that is up, without redrawing it. */

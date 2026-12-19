@@ -343,6 +343,22 @@
    ]
   },
   {
+   "stage": "people",
+   "name": "What they do for a living",
+   "kind": "model",
+   "task": "trade-read",
+   "model": "Haiku 5.5",
+   "cap": 500,
+   "waits": "no",
+   "when": "Once for a character, after play opens; and again when the player changes it on their sheet",
+   "takes": "How they said they make a living, their background, their story, and the crafts they hold.",
+   "gives": "What they do for pay, which of their crafts it uses, who needs it, a small, a usual and a big piece of it, and what they take instead of money if they take none.",
+   "where": "engine/trade.js, app.js maybeReadTrade",
+   "status": "built",
+   "note": "Who comes, when, how big the work and what it pays are decided by rules, not by a model.",
+   "covers": []
+  },
+  {
    "stage": "telling",
    "name": "An answer",
    "kind": "model",

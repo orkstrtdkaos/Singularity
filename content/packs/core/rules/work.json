@@ -1,0 +1,33 @@
+{
+ "schemaVersion": 1,
+ "id": "work",
+ "kind": "rules",
+ "note": "CCODE-1162 (the one list §15): people bring a character paid work that fits what they do for a living. These are the dials; engine/trade.js reads them.",
+ "approach": "live",
+ "perDay": 2,
+ "perLevel": 0.05,
+ "perRank": 0.25,
+ "days": { "small": 0.5, "usual": 1, "big": 3 },
+ "everyDays": 1,
+ "everyBeats": 12,
+ "poorUnder": 3,
+ "poorBeats": 7,
+ "openingBeats": 3,
+ "mostOpen": 2,
+ "noAfter": 3,
+ "restDays": 4,
+ "reads": {
+  "approach": "live: people come. off: nobody is sent by the engine (pay for work agreed still goes on record and is still paid).",
+  "perDay": "crystal for an ordinary day at level 1. A hand's wage is 1 crystal a day, and a horse for ten days is 4.5.",
+  "perLevel": "the share added for each level above the first.",
+  "perRank": "the share added for each rank above the first of the best craft the trade uses.",
+  "days": "how long each size of piece is, in days.",
+  "everyDays": "days of the character's own between one visitor and the next...",
+  "everyBeats": "...and as many turns as this, whichever comes later.",
+  "poorUnder": "a purse worth less than this many crystal is low: then only poorBeats turns are needed.",
+  "openingBeats": "nobody comes in the first turns of a scene.",
+  "mostOpen": "nobody comes while this many pieces are agreed and not done.",
+  "noAfter": "after this many refusals running, they leave it...",
+  "restDays": "...for this many days, or until the purse is low."
+ }
+}

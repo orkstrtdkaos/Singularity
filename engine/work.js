@@ -76,9 +76,14 @@ export function applyWorkOps(character, ops = [], { day = null, beat = null, reg
       w.left = Math.round((left - n) * 100) / 100; if (w.left > 0.004) out.said.push(`${w.by} still owes you ${sum(w)}`); else { w.status = "paid"; w.paidDay = day; delete w.left; }
       continue;
     }
+    if (["gift", "kindness", "free"].includes(kind)) {   // CCODE-1162: a service thanked and not paid for: a kindness, and remembered as one
+      const what = say(op.what); if (!what || !who) { out.refused.push(`"gift" needs "by", who it was done for, and "what"`); continue; }
+      list.push({ id: `work-${list.reduce((m, x) => Math.max(m, num(/^work-(\d+)$/.exec(x.id || "")?.[1], 0)), 0) + 1}`, by: who.name, ...(who.id ? { byId: who.id } : {}), what, day, status: "given" }); out.said.push(`Done for ${who.name}, as a kindness: ${what}`); continue;
+    }
+    if (kind === "declined") continue;   // CCODE-1162: a no to somebody who came is the approach's to count
     if (["forgive", "waive", "let_go"].includes(kind)) { const w = pieceNamed(owedToYou(character), op, who); if (w) letGo(w, day) && out.said.push(`You let ${w.by} off what was owed for ${w.what}`); continue; }
     if (["refuse", "refuses", "wont"].includes(kind)) { const w = pieceNamed(owedToYou(character), op, who); if (w) { w.refused = { day, ...(op.why ? { why: say(op.why) } : {}) }; out.said.push(`${w.by} won't pay what is owed for ${w.what}`); } continue; }
-    out.refused.push(`"${op.op}" is no word for work: agree, done, pays, forgive, refuse`);
+    out.refused.push(`"${op.op}" is no word for work: agree, done, pays, forgive, refuse, gift, declined`);
   }
   character.paidWork = trimmed(list); return out;
 }

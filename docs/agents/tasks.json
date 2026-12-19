@@ -471,6 +471,18 @@
     "engine/gm.js"
    ]
   },
+  "trade-read": {
+   "model": "claude-haiku-5-5",
+   "budget": 500,
+   "name": "What you do",
+   "icon": "🧰",
+   "stage": "people",
+   "takes": "How they said they make a living, their background, their story, and the crafts they hold.",
+   "gives": "What they do for pay, which of their crafts it uses, who needs it, a small, a usual and a big piece of it, and what they take instead of money if they take none.",
+   "calledFrom": [
+    "app.js"
+   ]
+  },
   "world-tick": {
    "model": "claude-sonnet-5-5",
    "budget": 1024,

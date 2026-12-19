@@ -130,6 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
+import { tradeAsk, readTrade, plainTrade, tradeSaid, approachDue, bringWork, approachTold, approachAnswered, servedUnpaid } from "./engine/trade.js";   // CCODE-1162: what they do for a living, and who comes
 import { applyWorkOps, withoutTheSamePay, paidByHand, workTold, workOpen, owedToYou, paySaid, letGo } from "./engine/work.js";   // CCODE-1161: paid work, and what they are owed
 import { hiresOut, hireOwed, atItsWorth, takenBackAt, handBack, makeTheirs, loseHire, leftOfIt, hirePaid, takeHire, termsSaid } from "./engine/hires.js";   // CCODE-1160: a hired horse is a horse you have
 import { canRelease, releaseDraft, homesFor, personFrom, settledNews, fillAsk, readFill } from "./engine/release.js";   // CCODE-1157: a character let go into the world
@@ -280,7 +281,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.4";
+const APP_VERSION = "2.50.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1074,6 +1075,9 @@ document.addEventListener("click", (ev) => {
   if (open) { ev.preventDefault(); showWhatsNew({ all: open.dataset.whatsNew === "all" }); return; }
   if (ev.target?.closest?.("[data-whats-new-dismiss]")) { ev.preventDefault(); markVersionSeen(); return; }
   if (ev.target?.closest?.("[data-news-dismiss]")) { ev.preventDefault(); ev.target.closest(".news-flash")?.remove(); _newsShown = null; return; }   // CCODE-805 (Erik): every line of it is in the news log already, so closing it loses nothing
+  if (ev.target?.closest?.("[data-trade-edit]")) { ev.preventDefault(); const line = document.getElementById("trade-line"), was = character.bio?.livelihood || character.trade?.does || ""; if (!line) return;   // CCODE-1162: what they do for a living, in the player's own words
+    line.innerHTML = `<label for="trade-words"><strong>How do they make a living?</strong></label><textarea id="trade-words" rows="2" maxlength="400" style="width:100%">${esc(was)}</textarea><button class="btn secondary" data-trade-save>Save</button>`; document.getElementById("trade-words").focus(); return; }
+  if (ev.target?.closest?.("[data-trade-save]")) { ev.preventDefault(); const t = String(document.getElementById("trade-words")?.value || "").trim(); if (t) { maybeReadTrade(t).then(() => { if (document.getElementById("trade-line")) renderCharacterScreen(); }); } renderCharacterScreen(); return; }
   { const go = ev.target?.closest?.("[data-let-go]"); if (go) { ev.preventDefault(); const w = owedToYou(character).find(x => x.id === go.dataset.letGo); if (w && letGo(w, storyDay())) { saveCharacter(character); renderCharacterScreen(); } return; } }   // CCODE-1161: waved away
   if (ev.target?.closest?.("[data-change-money]")) { ev.preventDefault(); showChangeMoney(() => { try { renderCharacterScreen(); } catch { /* the purse is redrawn next time */ } }); }   // CCODE-440
 });
@@ -13573,6 +13577,39 @@ async function maybeAllocateSexes() {
     console.warn("[people] no sex read for those met:", err?.message || err);
   } finally { _sexing = false; }
 }
+/** A price somebody would say aloud: a whole number of the place's money, or a half when it is small. */
+const askingPrice1162 = (value) => { try { const p = priceHere(value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null }), n = p.amount >= 10 ? Math.round(p.amount) : Math.max(0.5, Math.round(p.amount * 2) / 2); return moneyLabel(n, p.currency, p.regionId); } catch { return `${value} crystal`; } };
+/* ═════ ⛔ CCODE-1162 (Erik, 12-18: "everyone put how they do that in there character... so they should get approached with jobs") — WHAT THEY DO FOR A LIVING, AND WHO COMES WITH WORK. `engine/trade.js` has the rules. ═════ */
+const _tradeTries = new Set();
+/** Read once from what they wrote, or from their background when they wrote nothing; asked again only when the player says it themself (`living`). Nobody waits for it. */
+async function maybeReadTrade(living = null) {
+  const who = character; if (!who || (who.trade && living == null) || (living == null && _tradeTries.has(who.id))) return; _tradeTries.add(who.id);
+  const background = backgroundById(who.background) || null, cat = fullCatalog() || {}, held = (who.abilities || []).map(a => ({ id: a.abilityId, name: cat[a.abilityId]?.name || a.abilityId })), plain = plainTrade(who, { background, living });
+  if (living != null && plain) { who.bio = { ...(who.bio || {}), livelihood: living }; who.trade = { ...plain, by: "you" }; saveCharacter(who); }
+  if (!getApiKey()) { if (!who.trade && plain) { who.trade = plain; saveCharacter(who); } return; }
+  try { const { system, user } = tradeAsk(who, { held, background, living }), got = readTrade(await callClaudeJSON([{ role: "user", content: user }], { task: "trade-read", system }), { held, by: living != null ? "you" : "read" }); if (got) { who.trade = got; saveCharacter(who); } else if (!who.trade && plain) { who.trade = plain; saveCharacter(who); } }
+  catch (err) { console.warn("[trade] not read:", err?.message || err); }   // asked again the next time the game is opened
+}
+/** At the end of a beat: was last beat's visitor answered, did the character serve somebody with nothing said of pay, and is it time for somebody to come? */
+function workComes1162(turn, resolution) {
+  const day = storyDay(), beat = Number(character.actionCount) || 0, rules = CONTENT.rules || {}, withThem = [...activeCompany(character).map(m => m.npcId), ...(character.companions || []).map(c => String(c?.id || c))], A = character.approach;
+  const agreed = (turn.workOps || []).some(o => /^agree$/i.test(o?.op || "")), no = (turn.workOps || []).some(o => /^declined$/i.test(o?.op || ""));
+  if (A?.told && !A.answered) { if (agreed) approachAnswered(character, true); else if (no || beat - (A.toldBeat ?? beat) >= 4) approachAnswered(character, false); }
+  if (A?.pending && turn.narration) { approachTold(character); A.toldBeat = beat; A.beat = beat; A.day = day; }
+  const a = resolution?.action || {}, reg = character.npcRegistry || {}, target = a.targetNpcId && reg[a.targetNpcId] ? { ...reg[a.targetNpcId], id: a.targetNpcId } : Object.entries(reg).map(([id, n]) => ({ ...n, id })).find(n => n.name && a.targetName && namesMatch(a.targetName, n.name)) || null;
+  const served = activeEnc() ? null : servedUnpaid(character, { resolution, craft: a.abilityId ? fullCatalog()?.[a.abilityId] : null, target, withThem, workOps: turn.workOps, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, day });
+  if (served) { character._served = served; character.askedOfPay = { ...Object.fromEntries(Object.entries(character.askedOfPay || {}).filter(([, d]) => day - d < 3)), [served.id]: day }; } else delete character._served;
+  const busy = !!(activeEnc() || sharedScene || character.plotBoard?.emergency || pendingPlotPush || pendingPressure || pushedThisBeat991 || gambitDraft || sceneState?.intense || sceneState?.intimate || turn.newEncounter || turn.sceneEnded || served || iFollow());
+  const due = approachDue(character, { day, beat, sceneBeats: sceneTurns.length, location: CONTENT.locations?.[character.currentLocationId] || null, purse: worthOf(ensurePurse(character), CONTENT.rules?.economy, { regionId: hereRegionId(), worldState: character.worldState }).totalInCrystal, busy }, rules);
+  if (due.due) bringWork(character, { day, beat, placeId: character.currentLocationId, withThem, rules });
+}
+/** (d): an offer somebody made that pays money can be done in person: it leaves the board and goes on record as work agreed, at the same price, and is played in the story. The board's own jobs (a mend, a hunt, a raise) are sent out as before. */
+const doable1162 = (j) => !!(j?.from && j.from !== "you" && Number(j.stakes?.crystal) > 0 && !["raise", "mend", "hunt", "remake", "resettle", "hold"].some(k => j.stakes?.[k]));
+function doItMyself1162(jobId) {
+  const j = (character.jobs?.board || []).find(x => x?.id === jobId); if (!doable1162(j)) return null; const at = j.where && j.where !== character.currentLocationId ? CONTENT.locations?.[j.where]?.name : null, who = Object.entries(character.npcRegistry || {}).find(([, n]) => n?.name && namesMatch(j.from, n.name)) || null;
+  const r = applyWorkOps(character, [{ op: "agree", by: who?.[1].name || j.from, what: `${j.label}${at ? `, at ${at}` : ""}`, amount: Number(j.stakes.crystal), when: "done" }], { day: storyDay(), beat: Number(character.actionCount) || 0, whoIs: () => ({ name: who?.[1].name || j.from, id: who?.[0] || null }), price: priceSaid1160 });
+  if (r.refused.length) return null; dropJob(character, jobId); return r.said[0] || null;
+}
 async function maybeAskLivedStages() {
   const who = character, q = livedStagesOwed(who);
   if (!q || _livedAsking || !getApiKey() || (_livedTries.get(who.id) || 0) >= 2) return;
@@ -13646,7 +13683,7 @@ async function enterPlay() {
   // model call and the play loop must not wait on it. Reconcile staked the shortlist; this judges it once.
   setTimeout(() => maybeChooseNemesis(), 2500);
   setTimeout(() => maybeAskLivedStages(), 3500);   // CCODE-760: asks only when it is owed
-  setTimeout(() => { maybeAskSex(); maybeAllocateSexes(); }, 3000);   // CCODE-943: a character made before it was asked is asked, and everybody met is given one
+  setTimeout(() => { maybeAskSex(); maybeAllocateSexes(); maybeReadTrade(); }, 3000);   // CCODE-943: a character made before it was asked is asked, and everybody met is given one
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
   try { metBefore(character, myQuests(), { here: character.currentLocationId, locations: CONTENT.locations || {} }); } catch (err) { console.warn("[places]", err?.message || err); }   // CCODE-839
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
@@ -13822,7 +13859,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, priceSaid1160, choiceWays, casesNow, namesRead,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, priceSaid1160, askingPrice1162, choiceWays, casesNow, namesRead,
       daysTo,   // CCODE-837
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
@@ -17212,7 +17249,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
   if (road776) maybeWorldPressure(turn, resolution);
-  if (!ask) boardTick991(turn);   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved. CCODE-992: and the swirl
+  if (!ask) boardTick991(turn, resolution);   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved. CCODE-992: and the swirl
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
   // sometimes returns an OBJECT that still parses — pushed raw into the chronicle (below) it rendered
@@ -18818,7 +18855,7 @@ function linesHtml994(q, o) {
     + `${r.more ? `<li class="hint" style="text-transform:none;font-style:italic">${esc(ENDING_LINES.more)}</li>` : ""}</ul>`;
 }
 const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id), worldDay: absoluteWorldDay() });   // worldDay: CCODE-1118, a power's mission passing here
-function boardTick991(turn = null) {
+function boardTick991(turn = null, resolution = null) {
   if (!character) return;
   try {
     const pb = character.plotBoard || {}, before = Object.entries(pb.seen || {}).map(([key, v]) => ({ key, sig: v.sig })), since = pb.at || null;
@@ -18847,6 +18884,7 @@ function boardTick991(turn = null) {
       const b = character.plotBoard.beat, p = longStill(after, { own: ownKey(character), nudged: character.plotBoard.nudged || {}, beat: b });
       if (p) { pendingPlotPush = slowLine(p); character.plotBoard.push = { ...p, beat: b, slow: true }; noteNudge(character, p, b); }
     }
+    if (turn) workComes1162(turn, resolution);   // CCODE-1162: last, and only on a beat with nothing else pushing
     nextArc997();   // …and when their own story is over, the next rises from what it left
   } catch (err) { console.warn("[board] skipped:", err?.message); }
 }
@@ -28433,8 +28471,9 @@ function renderCharacterScreen() {
           it to the party tab I think."* ⛑ IT IS ON THE PARTY TAB NOW — `deathWishesHtml()`, below `renderPartyTab`.
           It is about your people and who would come for you, which is what that tab is for, and it was saying the
           depths twice: once as a ladder and again as a chip row under every name. ⚠️ Moved, not copied. */""}
-    ${Object.values(b).some(v => v) ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Story</h3>
+    ${character.trade?.does || Object.values(b).some(v => v) ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Story</h3>
       ${["hometown", "residence", "livelihood", "hobbies", "motivation"].filter(k => b[k]).map(k => `<div class="codex-fact"><strong style="text-transform:capitalize">${k}:</strong> ${esc(b[k])}</div>`).join("")}
+      ${character.trade?.does ? `<div class="codex-fact" id="trade-line"><strong>For a living:</strong> ${esc(tradeSaid(character.trade))}.${character.trade.usual ? ` <span class="hint">A usual piece: ${esc(character.trade.usual)}.</span>` : ""} <button class="link-btn" data-trade-edit>change</button></div>` : ""}
       ${(() => { // SNG-215 §C-2 dedup: the lived "story so far" paragraph is the Chronicle tab's job now; the
         // Traits tab keeps only the bio facts + the creation seed (no longer duplicating the chronicle prose).
         return (!character.chronicleCache?.text && b.story) ? `<p class="map-details-desc" style="margin-top:8px">${esc(b.story)}</p>` : ""; })()}
@@ -30555,6 +30594,7 @@ function renderJobsTab(selId = null) {
       <div class="job-team">${pool.map(rowFor).join("") || `<p class="hint">Nobody you lead can act on this yet.</p>`}</div>
       <div class="opt-row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="opt" data-job-suggest="1">Suggest one</button><button class="opt" data-job-suggest="2">Suggest two</button><button class="opt" data-job-suggest="3">Suggest three</button>
+        ${doable1162(job) ? `<button class="opt" data-job-mine="${esc(job.id)}" title="Take it on and do it in the story, with your own crafts. It pays ${esc(priceSaid1160(job.stakes.crystal))} when it's done.">I'll do it myself</button>` : ""}
         <button class="opt" data-job-clear>Clear</button><button class="opt" data-job-drop="${esc(job.id)}" title="Take it off the board">Turn it down</button>
         ${/* ✅ SNG-679 Part R · R4: the gift — before the team goes, the work can be given; the card then says so in Aevi's words */""}
         ${job.stakes?.mend && !job.stakes.mend.culprit ? `<button class="opt" data-job-gift="${esc(job.id)}" data-on="${job.stakes.mend.gift ? "0" : "1"}" title="${job.stakes.mend.gift ? "Ask for the pay after all" : "Do the work for nothing"}">${job.stakes.mend.gift ? "Ask for the pay" : "Do it as a gift"}</button>` : ""}</div>
@@ -30619,6 +30659,7 @@ function renderJobsTab(selId = null) {
           given here also reads on the person's card and on the place it names. */""}
     <div class="page-title"><h2>Work</h2>
       <span class="aside">${J.out.length ? esc(`${J.out.length} out`) : ""}</span></div>
+    ${_jobsUi.said ? `<p class="hint" role="status" data-job-said>${esc(_jobsUi.said)}. It waits for you in the story.</p>` : ""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">The board</h3>
       ${J.board.length ? `<div class="job-shelf">${J.board.map(tile).join("")}</div>` : `<p class="hint">Nothing offered. Work comes to the board when someone in the story asks for a thing done — or post one yourself, below.</p>`}${(J.gone || []).length ? `<p class="hint job-gone">${J.gone.slice(-3).reverse().map(g => esc(goneLine(g))).join("<br>")}</p>` : ""}</div>
     ${panel}
@@ -30628,7 +30669,7 @@ function renderJobsTab(selId = null) {
     ${postForm}
     <button class="btn secondary" id="jobs-back" style="margin-top:12px">Back</button>
   </div>`);
-  wireCharacterTabs();
+  wireCharacterTabs(); _jobsUi.said = null;
 
   for (const b of document.querySelectorAll("[data-job-sel]")) b.onclick = () => renderJobsTab(b.dataset.jobSel);
   for (const el of document.querySelectorAll("[data-job-pick]")) el.onchange = () => {
@@ -30657,6 +30698,8 @@ function renderJobsTab(selId = null) {
     if (!r.ok) { alert(r.why); return; }
     saveCharacter(character); renderJobsTab();
   };
+  const mine = document.querySelector("[data-job-mine]");
+  if (mine) mine.onclick = () => { const said = doItMyself1162(mine.dataset.jobMine); _jobsUi.sel = null; _jobsUi.said = said; saveCharacter(character); renderJobsTab(); };
   const drop = document.querySelector("[data-job-drop]");
   if (drop) drop.onclick = () => {
     // ⛔ CCODE-452: a raise taken off the board puts its materials back

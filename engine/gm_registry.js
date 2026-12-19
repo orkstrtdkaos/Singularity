@@ -117,6 +117,7 @@ import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agree
 import { passageForGM, rideToldForGM } from "./pace.js";
 import { hiresForGM } from "./hires.js";   // CCODE-1160
 import { workForGM, workToldForGM } from "./work.js";   // CCODE-1161
+import { approachForGM, servedForGM } from "./trade.js";   // CCODE-1162
 import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
@@ -742,6 +743,10 @@ export const GM_CONTEXT = [
     reachedBy: "a workOps agree, or the beat after a yes to paid work nobody recorded", spec: "CCODE-1161 (Q75, the one list §15 (a))", views: ["turn"],
     say: v => `## PAID WORK (HARD)\n${v}`,
     build: (env) => [workForGM(env.character, { beat: Number(env.character?.actionCount) || 0, price: env.app?.priceSaid1160 || undefined }), workToldForGM(env.character?._workTold)].filter(Boolean).join("\n\n") || null },
+  { key: "approachDetail", slot: "rolled", changes: "turn", builder: "trade.approachForGM + trade.servedForGM", carries: ["somebody coming to them with paid work that fits their trade: who, how big, what it pays", "a service done last beat with nothing said of pay"],
+    reachedBy: "a settled place, a day and a dozen beats after the last, with nothing else going on", spec: "CCODE-1162 (Q75, the one list §15 (c), (e))", views: ["turn"],
+    say: v => `## SOMEBODY HAS WORK FOR THEM (HARD)\n${v}`,
+    build: (env) => [approachForGM(env.character, { price: env.app?.askingPrice1162 || undefined, placeName: (typeof env.location === "string" ? env.CONTENT?.locations?.[env.location] : env.location)?.name || null }), servedForGM(env.character?._served, env.character?.name)].filter(Boolean).join("\n\n") || null },
   { key: "framesUsedDetail", slot: "telling", changes: "turn", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
     reachedBy: "the same frame of comparison in two of the last four tellings (or every one of them, for the plain ones)", spec: "CCODE-809 (Aevi's F203)", views: ["turn"],
     say: v => `## ALREADY SAID THAT WAY\n${v}`,

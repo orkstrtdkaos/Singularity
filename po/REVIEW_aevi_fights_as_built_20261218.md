@@ -198,3 +198,27 @@ Silas holds two obscure crafts, Afterimage and Soul Stare. Vell holds none. Trie
 **On the bench now:** the sense hand deals reads, one concealment if you hold one, and one early guard. After a read, a box says what they are set to do next, and each card shows its edge against that move and which one answers it best.
 
 **This is the piece that makes the matchup weight matter** (§8). You are told their next move and which card answers it, and the answer is worth 1 to 3 points in 100.
+
+## 11 · Erik's idea for the sense step: a shared pool (21:41)
+
+[E] "idea. there is a bonus pool available that give you bonus (or penalty) to your action roll. If you both read and succeed you both get some of the bonus (apportioned by percent compared - same success margin is 50/50 split) - plus you get certain information depending on how much margin you have. If you both conceal it's the same but reversed (penalty). The interesting part is when you do opposite things. if you succeed a reveal/sense and their conceal fails, you don't get any of the penalty half and you get all the benefits if you both success the margins determine the net benefit/penalty, and any information. if you conceal and they do nothing it gives them penalty and removes basic information they need (nullifying certain actions). you get it? i didnt' go into every case."
+
+**As I understand it [A].** Each side spends the step reading, concealing, or on neither. Each rolls. There is one pool of fixed size. Reading claims it as a bonus for yourself; concealing turns it into a penalty on the other side. Shares go by success margin. What you learn goes by your own margin.
+
+| You | They | Result | Whose |
+|---|---|---|---|
+| read, succeed | read, succeed | each takes a share of the bonus by margin; equal margins, half each. Each learns by their own margin | [E] |
+| read, succeed | read, fail | you take all of it | [A] |
+| conceal, succeed | conceal, succeed | the same, as a penalty: each lays a share on the other by margin. Nobody learns anything | [E] shape, [A] reading |
+| read, succeed | conceal, fail | you take the whole bonus, none of the penalty, and everything there is to learn | [E] |
+| read, succeed | conceal, succeed | the margins settle it: ahead, you keep a net bonus and learn a little; behind, you carry a net penalty and learn nothing | [E] |
+| read, fail | conceal, succeed | you take the whole penalty and learn nothing | [A] |
+| conceal, succeed | neither | they take the penalty and lose the basics they need, which shuts off some of what they could do | [E] |
+| read, succeed | neither | you take all the bonus and learn by your margin | [A] |
+| either fails | either fails | nothing moves | [A] |
+
+**What it changes from today.** Passive guardedness goes: nothing comes off a read unless the other side is actively concealing. Their failure becomes your gain. Concealing stops being a rare specialist move and becomes the direct answer to a read. And the foe doing nothing in the step is punishable.
+
+**Not settled:** the pool's size (today's cap on a read is 12); the margins at which information comes (today: tier 1 on a partial, 2 on a success, 3 at 25 or more); whether a bonus action still exists and what earns it; which actions "the basics they need" shuts off.
+
+**Can the bench try it?** Yes. The game hands the action step one signed number from the sense step, and the bench can replace that number with the pool's. One limit: with one signed number, "we each got 5" arrives as 0, which is the same for who wins the exchange but not for how well each roll lands.

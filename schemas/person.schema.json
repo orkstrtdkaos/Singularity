@@ -98,6 +98,10 @@
       "type": "string",
       "description": "97% — active · injured · missing · dead · departed. ⛔ `dead` and `departed` are the two that mean GONE (CCODE-514): a keeper loses their post on these and on nothing else."
     },
+    "homeLocation": {
+      "type": ["string", "null"],
+      "description": "The place they live, by id, as an authored person's record says it. Read by `engine/npcsheet.js` and `engine/reconcile.js`. First carried by a person met in play in playtest Session 76 (Carol Lyall, Wellspring)."
+    },
     "lastSeen": {
       "type": "object",
       "description": "88% — `{locationId, day}` of the most recent meeting."

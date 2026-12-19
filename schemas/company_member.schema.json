@@ -51,6 +51,12 @@
       "minimum": 0,
       "description": "The world day they came BACK, set by `recruit` when someone who had left rejoins — it clears `leftDay` and `departedWhy` in the same breath, so a member carries either a leaving or a return and never both."
     },
+    "staysAt": {
+      "type": "object",
+      "required": ["locationId"],
+      "properties": { "locationId": { "type": "string" }, "day": { "type": ["number", "null"] }, "placeName": { "type": "string" } },
+      "description": "CCODE-932: where they stayed when the character went on without them (`engine/company.js`): still of the company, not on the road. It goes when the character is there again. First carried by a save in playtest Session 76."
+    },
     "departedWhy": {
       "type": "string",
       "description": "33% — one line on why they went."

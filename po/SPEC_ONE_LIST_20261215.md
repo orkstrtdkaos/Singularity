@@ -669,7 +669,7 @@ The answer is asked for and shown to the storyteller. Rule 12 even says the live
 
 | | Goal | Done when |
 |---|---|---|
-| (a) | **Pay is kept, both ways.** Terms on record, "owed to you", the engine pays on done; what was paid is a fact on the person (P191). | Maren draws Hesper the road for 6 scrip: the purse rises by 6, once, on the turn it's finished, and three days later Hesper is told as having paid. Left unpaid, it shows as owed and the storyteller is told. |
+| (a) | **Pay is kept, both ways.** Terms on record, "owed to you", the engine pays on done; what was paid is a fact on the person (P191). | Maren draws Hesper the road for 6 scrip: the purse rises by 6, once, on the turn it's finished, and three days later Hesper is told as having paid. Left unpaid, it shows as owed and the storyteller is told. **✅ CCODE-1161, v2.50.4 · ⬜ not yet seen live** |
 | (b) | **A trade for everybody,** shown on the sheet and changeable. | All 18 have one that fits what they wrote. Chernak's and Aelyn's say what they take instead of coin. |
 | (c) | **Somebody comes.** The approach, its timing, one at a time, fitted to the trade. | Splarf, three days in a valley town in the simulator: at least two people bring mending, each a different person with a different need, none in the middle of a fight. |
 | (d) | **Do it yourself,** beside sending somebody. | Splarf takes one, mends it in two turns on his own craft, is paid what was said, and a later visitor names the job. |

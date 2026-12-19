@@ -171,13 +171,13 @@ export function factsForGM(character, budget = CAP) {
 }
 
 /** ⛔ CCODE-1159 (Aevi's P191, F447): WHAT WAS PAID IS ON THE RECORD. The deal was kept ("hired Maren a grey mare… for thirteen scrip") and the payment wasn't: its receipt lived one beat, so three days later "the thirteen you
- *  already owe" was asked for again. When money settles to somebody the character knows, the engine writes it, on that person, where the Canon keeper finds it beside the deal. `paid`: the money in words. `owing`: something is
+ *  already owe" was asked for again. When money settles to somebody the character knows, the engine writes it, on that person, where the Canon keeper finds it beside the deal. `got`: it was paid TO them, for work (CCODE-1161). `paid`: the money in words. `owing`: something is
  *  still owed them. The newest twelve are told; older ones stay on the save. Changes the character; returns the fact, or null. */
 export const PAID_KEPT = 12;
-export function keepPaid(character, { id = null, name = "", paid = "", what = "", owing = false, day = null } = {}) {
+export function keepPaid(character, { id = null, name = "", paid = "", what = "", owing = false, day = null, got = false, me = "" } = {}) {
   const who = String(name || "").trim(), money = String(paid || "").trim(); if (!who || !money) return null;
   ensureFacts(character); const list = character.establishedFacts, of = smartClamp(String(what || "").replace(/\s+/g, " ").trim().replace(/[.]+$/, ""), 120);
-  const f = { id: `paid-${list.reduce((m, x) => Math.max(m, Number(/^paid-(\d+)$/.exec(x.id || "")?.[1]) || 0), 0) + 1}`, text: `Paid ${who} ${money}${of ? `, for ${of.replace(/^for\s+/i, "")}` : ""}.${owing ? "" : " That is settled: nothing more is owed for it."}`, day, subjectId: id ? String(id).slice(0, 40) : null, to: who, paid: true };
+  const f = { id: `paid-${list.reduce((m, x) => Math.max(m, Number(/^paid-(\d+)$/.exec(x.id || "")?.[1]) || 0), 0) + 1}`, text: `${got ? `${who} paid ${me || "the character"} ${money}` : `Paid ${who} ${money}`}${of ? `, for ${of.replace(/^for\s+/i, "")}` : ""}.${owing ? "" : " That is settled: nothing more is owed for it."}`, day, subjectId: id ? String(id).slice(0, 40) : null, to: who, paid: true };
   list.push(f); const mine = list.filter(x => x.paid && !x.over); for (const old of mine.slice(0, Math.max(0, mine.length - PAID_KEPT))) old.over = { day, came: "kept", how: "paid, and long settled" };
   return f;
 }

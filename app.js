@@ -130,6 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
+import { applyWorkOps, withoutTheSamePay, paidByHand, workTold, workOpen, owedToYou, paySaid, letGo } from "./engine/work.js";   // CCODE-1161: paid work, and what they are owed
 import { hiresOut, hireOwed, atItsWorth, takenBackAt, handBack, makeTheirs, loseHire, leftOfIt, hirePaid, takeHire, termsSaid } from "./engine/hires.js";   // CCODE-1160: a hired horse is a horse you have
 import { canRelease, releaseDraft, homesFor, personFrom, settledNews, fillAsk, readFill } from "./engine/release.js";   // CCODE-1157: a character let go into the world
 import { deathSceneAsk, reachSceneAsk, readDeathScene } from "./engine/deathscene.js";   // CCODE-1156: the dying, told
@@ -247,7 +248,7 @@ import { clearOnRest, applyCondition, activeConditions } from "./engine/conditio
 // "show the purse as a PERMANENT ROW, show a price as a number when a trade is on the table… The trader
 // SAYS 'ten for those, and I'm being generous'; the interface SAYS 10. Both." A purse the player cannot
 // see is the same failure as one that does not exist.
-import { baseValueOf, currencyDefs, ensurePurse, purseLine, worthOf, purseBand, held } from "./engine/purse.js";   // CCODE-441: exchangeOps go through market.applyMoneyOps now
+import { credit, baseValueOf, currencyDefs, ensurePurse, purseLine, worthOf, purseBand, held } from "./engine/purse.js";   // CCODE-441: exchangeOps go through market.applyMoneyOps now
 import { payAt, earnAt, priceHere, incomeHere, saidPaid, saidEarned, moneyLine, moneyLabel, moneyClassOf, placeName, startingPurseFloor } from "./engine/money.js";
 import { sellQuote, sellFromPack, exchangeRatesHere, exchangeAt, applyMoneyOps } from "./engine/market.js";   // ⛔ CCODE-440: a hold is a local market   // ⛔ CCODE-437: money by place   // CCODE-405: calling a unit together is paid for
 import { bargainOutcome } from "./engine/economy.js";
@@ -279,7 +280,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.3";
+const APP_VERSION = "2.50.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1073,6 +1074,7 @@ document.addEventListener("click", (ev) => {
   if (open) { ev.preventDefault(); showWhatsNew({ all: open.dataset.whatsNew === "all" }); return; }
   if (ev.target?.closest?.("[data-whats-new-dismiss]")) { ev.preventDefault(); markVersionSeen(); return; }
   if (ev.target?.closest?.("[data-news-dismiss]")) { ev.preventDefault(); ev.target.closest(".news-flash")?.remove(); _newsShown = null; return; }   // CCODE-805 (Erik): every line of it is in the news log already, so closing it loses nothing
+  { const go = ev.target?.closest?.("[data-let-go]"); if (go) { ev.preventDefault(); const w = owedToYou(character).find(x => x.id === go.dataset.letGo); if (w && letGo(w, storyDay())) { saveCharacter(character); renderCharacterScreen(); } return; } }   // CCODE-1161: waved away
   if (ev.target?.closest?.("[data-change-money]")) { ev.preventDefault(); showChangeMoney(() => { try { renderCharacterScreen(); } catch { /* the purse is redrawn next time */ } }); }   // CCODE-440
 });
 // ⛑ CCODE-457: the field's own numbers — bands, arcs and the nanite table — EXTRACTED from the prototype before it
@@ -16196,6 +16198,17 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // each was added, so in ordinary play every one of them was dropped without a word: three crystals counted into a hand, and an empty purse. §475 keeps them out.
   // ⛔ CCODE-235 — THE EXCHANGE IS AN OP GROUP, not a screen. `economy.json`: "There is no shop screen and
   // there should not be one. A trader is an NPC with wants, and buying is a conversation."
+  // ⛔ CCODE-1161 (Erik, 12-18: "the game should remember to pay them for services rendered"): work agreed is on record, and done, it is paid by the engine. Before the turn's own money, so that the same coin isn't paid twice
+  applyStep("workOps", () => {
+    if (ask) return;
+    const day = storyDay(), payer = (n) => { const id = holder836(n), p = character.npcRegistry?.[id] || CONTENT.npcs?.[id]; return p?.name ? { id, name: p.name } : null; };
+    const r = applyWorkOps(character, turn.workOps || [], { day, beat: Number(character.actionCount) || 0, regionId: hereRegionId(), whoIs: payer, price: priceSaid1160, pay: (w, amount) => payForWork1161(w, amount) });
+    if (r.said.length) character._correctionAside = [character._correctionAside, `${r.said.join(". ")}.`].filter(Boolean).join(" ");
+    if (r.refused.length) { (turn._notDone ||= []).push(...r.refused); console.info("[work] refused:", r.refused.join("; ")); }
+    if (r.paid.length) { const was = turn.exchangeOps || [], kept = withoutTheSamePay(was, r.paid); if (kept.length !== was.length) { turn.exchangeOps = kept; once836.exchangeOps = once836.exchangeOps.filter(o => kept.includes(o)); } }
+    const before = sceneTurns.filter(t => t?.narration && t.narration !== turn.narration).at(-1)?.narration || "";
+    const waits = turn._round ? null : workTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", before, narration: turn.narration, workOps: turn.workOps, character }); if (waits) character._workTold = waits; else delete character._workTold;
+  });
   let paidHires1160 = () => {};
   applyStep("exchangeOps", () => {
     // ⛔ CCODE-441: settled BY PLACE — a value with no money named is paid here, local first — and a refusal is said under the beat, so a
@@ -16214,6 +16227,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
     const done838 = payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
     turn._paidTo = [...(turn._paidTo || []), ...done838.map(d => d?.heldBy).filter(Boolean)];   // CCODE-838
+    if (!ask) for (const [i, o] of sent.slice(0, 6).entries()) if (o?.op === "receive" && rec[i]?.settled) paidByHand(character, { amount: Number(o.amount) || 0, currency: o.currency || null, byId: character.npcRegistry?.[holder836(o.with || "")] ? holder836(o.with) : null, day: storyDay() });   // CCODE-1161: handed over with nobody saying it was for the work
     paidHires1160 = () => { for (const [i, o] of sent.slice(0, 6).entries()) if (/^(?:pay|buy)$/.test(o?.op || "") && (o.to || o.with) && rec[i]?.settled) { const id = holder836(o.to || o.with), by = character.npcRegistry?.[id]?.name || o.to || o.with;
       hirePaid(character, { byId: character.npcRegistry?.[id] ? id : null, by, paid: String(rec[i].said || "").replace(/^Paid /, "").replace(/ (?:to|for) .*$/, ""), value: valueOfPaid1160(rec[i], o), day: storyDay(), days: (turn.passageOps || []).find(p => Number(p?.days) > 0)?.days || null, rules: CONTENT.rules || {} }); } }; paidHires1160();   // CCODE-1160: the hire's money
     // ⛔ CCODE-1159 (P191): and what it was for is kept on whoever was paid, or a hire paid for is asked for again three days on
@@ -19627,6 +19641,21 @@ const priceSaid1160 = (value) => { try { return priceHere(value, hereRegionId(),
 /** What a settled payment came to, in crystal: money named is valued as the place values it, and a price with no money named is a value already, in shards. */
 const valueOfPaid1160 = (r, o) => { const defs = currencyDefs(CONTENT.rules?.economy || null), at = (c) => Number(baseValueOf(c, defs, character?.worldState || null)) || 0, one = at("crystal") || 10; const list = Array.isArray(r?.paid) ? r.paid : o?.currency ? [{ currency: o.currency, amount: Number(o.amount ?? o.price) }] : [];
   const v = list.reduce((n, p) => n + (Number(p.amount) || 0) * at(p.currency), 0) || (!o?.currency ? Number(o?.amount ?? o?.price) || 0 : 0); return v > 0 ? Math.round(v / one * 100) / 100 : null; };
+/** What somebody pays for a piece of work, into the purse: in the money named, or in the money of the place. → `{ ok, said, why }` */
+function payForWork1161(w, amount) {
+  const eco = CONTENT.rules?.economy || null, r = w.currency ? credit(character, w.currency, amount, { origin: "reward", regionId: w.regionId || hereRegionId() }) : earnAt(character, amount, hereRegionId(), eco, { origin: "reward", worldState: character.worldState || null });
+  return r?.ok ? { ok: true, said: w.currency ? moneyLabel(amount, w.currency, w.regionId || hereRegionId()) : saidEarned(r) } : { ok: false, why: r?.why || "that money can't be paid here" };
+}
+/** What they are owed, what they have agreed to do, and what they owe, under the purse: one place for money that hasn't moved yet. */
+function moneyDue1161() {
+  const owed = owedToYou(character), open = workOpen(character), say = (w) => paySaid(w, { price: priceSaid1160 }), nameOf = (id) => character.npcRegistry?.[id]?.name || CONTENT.npcs?.[id]?.name || null;
+  const debts = Object.entries(character.worldState?.debts || {}).filter(([, d]) => Number(d?.amount) > 0 && d.status !== "settled"), on = (d) => (d == null ? "" : `, since day ${d}`); if (!owed.length && !open.length && !debts.length) return "";
+  const block = (title, rows) => (rows.length ? `<div class="money-due"><strong>${title}</strong>${rows.join("")}</div>` : "");
+  return block("Owed to you", owed.map(w => `<div class="due-row">${esc(w.by)}: ${esc(say(w))}, for ${esc(w.what)}${esc(on(w.since))}${w.refused ? ". They've said they won't pay" : ""} <button class="link-btn" data-let-go="${esc(w.id)}">let it go</button></div>`))
+    + block("Work you've taken on", open.map(w => `<div class="due-row">${esc(cap1161(w.what))}, for ${esc(w.by)}: ${esc(say(w))}${w.when === "now" ? ", paid" : w.when === "week" ? " a week" : " when it's done"}</div>`))
+    + block("You owe", debts.map(([k, d]) => `<div class="due-row">${esc(nameOf(d.heldBy || k) || d.owedTo?.name || "somebody")}: ${esc(moneyLabel(d.amount, d.currency || "crystal", d.regionId || null))}${d.reason ? `, for ${esc(d.reason)}` : ""}</div>`));
+}
+const cap1161 = (t) => `${String(t).charAt(0).toUpperCase()}${String(t).slice(1)}`;
 const Cap1160 = (t) => `${t.charAt(0).toUpperCase()}${t.slice(1)}`, hereRec1160 = () => CONTENT.locations?.[character.currentLocationId] || null;
 /** What applying a passage op needs of the game, in one place: both the storyteller's own ops and a hire the telling forgot go through it. */
 const passageOpts1160 = (stay) => ({ placeId: character.currentLocationId, placeName: hereRec1160()?.name || null, day: absoluteWorldDay(), clockDay: storyDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(), terms: (h) => termsSaid(h, storyDay(), { price: priceSaid1160 }),
@@ -28350,7 +28379,7 @@ function renderCharacterScreen() {
               are on the board now, which is what makes his sentence true rather than nearly true. */""}
         ${w.lines.some(l => l.usableHere === false) ? `<p class="hint" style="margin-top:4px;color:var(--warn,#e0b25a)">Some of your scrip is another Reach's — it buys nothing here.</p>` : ""}
         ${(character._exchangeReceipts || []).filter(r => r.ok === false).map(r => `<p class="hint" style="margin-top:4px;color:var(--danger)">A trade did not go through — ${esc(r.why || "refused")}</p>`).join("")}
-        ${(character._exchangeReceipts || []).filter(r => r.settled).map(r => `<p class="hint" style="margin-top:4px">${esc(r.said || `Paid ${r.paid} ${r.currency}`)}${r.bargain?.ok ? ` — bargained down from ${r.bargain.price}` : ""}.</p>`).join("")}</div>`;
+        ${(character._exchangeReceipts || []).filter(r => r.settled).map(r => `<p class="hint" style="margin-top:4px">${esc(r.said || `Paid ${r.paid} ${r.currency}`)}${r.bargain?.ok ? ` — bargained down from ${r.bargain.price}` : ""}.</p>`).join("")}${moneyDue1161()}</div>`;
     })()}
     ${(() => {
       const needMending = activeConditions(character).needMending.filter(c => c.kind !== "mind"), all = activeConditions(character).all.filter(c => c.kind !== "mind" || c.told !== false).map(c => c.kind !== "mind" ? c : { ...c, name: c.depth === "commanded" ? `Under ${c.by}’s word` : c.depth === "swayed" ? `Full of ${c.feeling} that isn’t yours` : "Your head is full of fog", mind: true });   // CCODE-808: what they don't know of isn't on their sheet

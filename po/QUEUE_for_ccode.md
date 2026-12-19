@@ -31,7 +31,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 ### Q75 · 🆕 2026-12-18 · SPEC: PAID WORK COMES TO YOU, AND IT GETS PAID. `po/SPEC_ONE_LIST_20261215.md` §15 (playtest rows P193, P191)
 
 Told Erik: 2026-12-18 23:3x, in chat: that this is written up for you, what the saves show, and what comes first.
-Review: pending
+Review: ✅ CCode 2026-12-19: clean. Session (a) is built (CCODE-1161, v2.50.4). Four notes on the rest in `po/REPLY_ccode_work_20261219.md`.
 
 **Erik, 23:3x [E]:** "people need more opportunities to make money. everyone put how they do that in there character... so they should get approached with jobs so they get money and the game should remember to pay them for services rendered."
 

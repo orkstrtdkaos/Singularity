@@ -116,6 +116,7 @@ import { holderOfGate, isLatticeGate, latticeGates } from "./gatehold.js";   // 
 import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agreed and not yet walked
 import { passageForGM, rideToldForGM } from "./pace.js";
 import { hiresForGM } from "./hires.js";   // CCODE-1160
+import { workForGM, workToldForGM } from "./work.js";   // CCODE-1161
 import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
@@ -737,6 +738,10 @@ export const GM_CONTEXT = [
     reachedBy: "an act that names a sum of money, or the beat after one that was told and not written", spec: "CCODE-809 (Aevi's F202)", views: ["turn"],
     say: v => `## MONEY CHANGES HANDS ONLY IN THE OPS (HARD)\n${v}`,
     build: (env) => moneyToldForGM({ act: env.exactWords || env.resolution?.action?.label || env.playerInput || "", last: env.character?._moneyTold || null, people: [...(env.sceneState?.npcsPresent || []), ...Object.values(env.character?.npcRegistry || {})] }) },
+  { key: "workDetail", slot: "rolled", changes: "turn", builder: "work.workForGM + work.workToldForGM", carries: ["work agreed and not done: who pays, for what, how much, when", "work done and not paid: who owes it, since when", "a yes to paid work that is on no record"],
+    reachedBy: "a workOps agree, or the beat after a yes to paid work nobody recorded", spec: "CCODE-1161 (Q75, the one list §15 (a))", views: ["turn"],
+    say: v => `## PAID WORK (HARD)\n${v}`,
+    build: (env) => [workForGM(env.character, { beat: Number(env.character?.actionCount) || 0, price: env.app?.priceSaid1160 || undefined }), workToldForGM(env.character?._workTold)].filter(Boolean).join("\n\n") || null },
   { key: "framesUsedDetail", slot: "telling", changes: "turn", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
     reachedBy: "the same frame of comparison in two of the last four tellings (or every one of them, for the plain ones)", spec: "CCODE-809 (Aevi's F203)", views: ["turn"],
     say: v => `## ALREADY SAID THAT WAY\n${v}`,

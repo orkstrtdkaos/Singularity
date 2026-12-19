@@ -98,10 +98,6 @@
       "type": "string",
       "description": "97% — active · injured · missing · dead · departed. ⛔ `dead` and `departed` are the two that mean GONE (CCODE-514): a keeper loses their post on these and on nothing else."
     },
-    "homeLocation": {
-      "type": ["string", "null"],
-      "description": "The place they live, by id, as an authored person's record says it. Read by `engine/npcsheet.js` and `engine/reconcile.js`. First carried by a person met in play in playtest Session 76 (Carol Lyall, Wellspring)."
-    },
     "lastSeen": {
       "type": "object",
       "description": "88% — `{locationId, day}` of the most recent meeting."
@@ -136,6 +132,38 @@
     "met": {
       "type": "number",
       "description": "78% — how many times the character has met them."
+    },
+    "with": {
+      "type": "string",
+      "description": "Who they are with, in the story's own words, as the telling last said (npcs.js `with`). Empty when they are with nobody."
+    },
+    "fell": {
+      "type": "object",
+      "description": "How they died in play: { day, placeId, killerId?, byCharacter? } (npcs.js `fellInPlay`)."
+    },
+    "vouchedDay": {
+      "type": ["number", "null"],
+      "description": "The day of the character's clock somebody vouched for them (`vouchedBy`)."
+    },
+    "dutyStrain": {
+      "type": "array",
+      "description": "Times the character asked them away from somebody they owe: { day, to, stage }. The last six."
+    },
+    "inventory": {
+      "type": "array",
+      "description": "What they are holding, once anything has been given or taken (`ensureBearer`)."
+    },
+    "practice": {
+      "type": "object",
+      "description": "What they have practised with what they carry: { schemaVersion, uses, coActivations, coUse } (`ensureBearer`)."
+    },
+    "shapeLook": {
+      "type": ["object", "null"],
+      "description": "How they look in each shape they take, by the shape's name. Copied from the companion they are, so one being has one look in each."
+    },
+    "homeLocation": {
+      "type": ["string", "null"],
+      "description": "Where they live, by the place's id. Copied from the record they were made with when they are met (npcs.js), so somebody grown in play keeps their home."
     },
     "playedLevel": {
       "type": "number",

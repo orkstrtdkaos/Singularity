@@ -290,3 +290,24 @@ At 12 an even exchange goes to two in three: a help, short of what he asked. At 
 So doing neither caps the loss at half the bounding case, never hands over a bonus action, and is free. It is the right choice when your chance at the read is poor or your energy is short, which is what Silas's 33 against 26 and 7 in §9 was already saying. Whether it is attractive enough against a foe who reads every turn is for play to show.
 
 **On the bench:** a switch, "The shared pool", at 20. It replaces what the sense step hands the action step with the pool's result, and the bonus actions with rule 6 and the crit. "Do not look" becomes the third choice and rolls nothing. Not in it: skills shutting off, and information lost when both conceal. One limit stated on the page: the game carries one number between the steps, so "+20 to you, nothing to them" reaches the rolls as +10 and −10, the same gap.
+
+## 14 · A third choice in the sense step: press (Erik, 22:37)
+
+[E] "maybe we should make the third option something that gives a guaranteed small bonus (+5?) and a larger potential to seize the initiative (+10? on a success) and a bonus surprise action on a crit? thoughts? this could nicely complicate our matrix but also allow for the more headstrong aggressive style, and feinting."
+
+**My view [A]: yes, with two conditions.**
+
+For it:
+- It gives the step to characters who have no reading or concealing craft. A Marcher should not have to choose between a weak read and standing still.
+- It keeps his 21:56 principle: pressing cannot "fail" in rule 6's sense, so it never hands over a bonus action.
+- The sizes are right against a pool of 20. From §13's table one point of gap is worth about one exchange in a hundred, so +5 is a nudge and +10 is real without rivalling a won read.
+
+Conditions:
+1. **It must not defend.** A presser has committed, so their successful read takes the whole pool and learns everything, and their successful concealment lands its whole penalty. Otherwise a free guaranteed bonus is simply better than doing nothing and nobody stands still again.
+2. **It should cost what the game already charges for showing your hand.** It is rolled with the craft you mean to use, costs that craft's energy, and the foe has then seen what you do, which its choice of answer already reads (`seenTendency`).
+
+Rough worth against a foe who reads and succeeds three times in four: pressing comes out about 7 behind, doing nothing about 15 behind, reading back about level. So press sits where he wants it: better than standing still, worse than a good read, and the natural choice for someone with no read to make.
+
+**Feinting [A], as a second step if he wants it:** a press made with a deceiving craft that succeeds makes their successful read learn the wrong thing: it shows them a next move you are not going to make. That gives a real triangle (a read beats a concealment that fails; a concealment beats a press; a feint spoils a read) and uses the foe's own preview against it.
+
+Not on the bench yet.

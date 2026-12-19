@@ -53,9 +53,7 @@
     },
     "staysAt": {
       "type": "object",
-      "required": ["locationId"],
-      "properties": { "locationId": { "type": "string" }, "day": { "type": ["number", "null"] }, "placeName": { "type": "string" } },
-      "description": "CCODE-932: where they stayed when the character went on without them (`engine/company.js`): still of the company, not on the road. It goes when the character is there again. First carried by a save in playtest Session 76."
+      "description": "CCODE-932: where they stayed behind when the character went on: { locationId, day, placeName? }. Still of the company, and not walking with them until the character is there again."
     },
     "departedWhy": {
       "type": "string",

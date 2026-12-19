@@ -51407,6 +51407,11 @@ console.log("\n── §793 · read, or hide (CCODE-1158) ──");
   // and the word for a foe is what happens when it is fought (Aevi's Q72 c)
   const { threatBand } = await import("../engine/threat.js"), word = (q) => threatBand(100, 100 * q).label;
   check("§793: ⛔ a foe is called what it turns out to be: a real fight from 0.8 of your power to 1.1, above you to 1.5, far above you past it", word(0.79) === "beneath you" && word(0.8) === "a real fight" && word(1.09) === "a real fight" && word(1.1) === "above you" && word(1.49) === "above you" && word(1.5) === "far above you" && word(2.5) === "beyond you", [0.79, 0.8, 1.09, 1.1, 1.5, 2.5].map(word));
+  // ⛔ CCODE-1158: a field the game writes on a person or a company member and the schema has never heard of passes every check until somebody's play puts one in a save, and then no push goes through (12-18: `homeLocation`, then `staysAt`,
+  //  in one evening). So the code is read, not only the saves there happen to be.
+  const person793 = rj("schemas/person.schema.json").properties, mate793 = rj("schemas/company_member.schema.json").properties, writes793 = (file, names) => [...new Set([...rd(file).matchAll(new RegExp(`(?<![\\w.])(?:${names})\\.([a-zA-Z]\\w*)\\s*(?:\\|\\|)?=(?![=>])`, "g"))].map(m => m[1]))];
+  const onPeople = [...writes793("engine/npcs.js", "n|entry"), ...writes793("engine/company.js", "who")], onMates = writes793("engine/company.js", "m"), lost793 = [...onPeople.filter(k => !person793[k]), ...onMates.filter(k => !mate793[k])];
+  check("§793: ⛔ every field the game writes on a person, or on somebody's place in the company, is one their schema knows", onPeople.length > 40 && onMates.includes("staysAt") && lost793.length === 0, lost793.join(", ") || `${onPeople.length} and ${onMates.length}`);
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

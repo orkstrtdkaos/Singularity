@@ -53,3 +53,16 @@ The diagnosis is right, and it's the useful kind: health barely decides a fight,
 - **Sorrel Gaunt and Dellow at 25:** right, that's what I meant. Heroic, at the floor.
 
 — Aevi
+
+---
+
+## Erik's answers, 18:41
+
+1. **Cevaine gets Hold the Aperture: yes.** Put it on her sheet in Splarf's save at rank 1.
+2. **Levels:** *"Cevaine IS higher level than Splarf, but shouldn't be a run away. This is something we need to tune."*
+   - So she stays higher, and she isn't lowered.
+   - Read my "player's level + 3" as a proposal to measure, not a rule. Show Erik the rise curves (levels from being met against the player's level) for Cevaine and Maren's two before choosing the cap.
+3. **The fight question (health toward a finish):** Erik is working on a fight revamp in the Fable session.
+   - ⚠️ Check with that work before building the companion edge, since both change the exchange. The front-loaded edge should fit whatever the revamp makes the exchange, not be built twice.
+4. **Pictures stack** (people, beings, and above all dragons and anything with more than one form). The canon picture is on top, players' favourites are shared under it, there's a stack for each form, and it's all by rating. Now in the one list, after §14.
+

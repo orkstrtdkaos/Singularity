@@ -604,3 +604,13 @@ The whole plan is in `po/PLAN_ccode_picture_list.md`. Session (a) is built and d
 2. The 53 redraws, ranked, with the four kept `show` looks off the list.
 3. Then whatever play adds.
 
+**Picture stacks** (Erik 2026-12-18 18:41: *"individuals and their images... these will stack and that's good. The game will have a canon photo but those people favorite can be shared as well... and their pics can form stacks so you can see them in more than one photo. This is especially important for the dragons and things with multiple forms."*)
+- **Every person, being and creature has a stack, not one picture.**
+  - **The canon picture** sits on top: the approved one, filed as today.
+  - **Players' favourites** are shared, from any game, so others can see them too.
+  - **Each form has its own stack:** a dragon as a dragon and as a person; Aevi as motes, coherent and in full form (`shapeLook`); a Needling's mask and its truth. A form a viewer hasn't met yet stays hidden.
+- **The stack lives in the shared picture index** (§10's extension to people, crafts and seats), **by rating**: a viewer sees only pictures filed at their rating or below.
+- **In the game:** a portrait can be flipped through (canon first, then favourites), and the form shown is the one the person is in now. Popups show the top of the right form's stack.
+- **Kept and shared:** a favourite marked in one game is offered to every game, under the canon and never replacing it. Erik approves what becomes canon, as he does now.
+- **Done when:** a dragon met in two forms shows both stacks in the People list. A favourite marked in Maren's game appears, second in the stack, in Silas's. A viewer at a milder rating never sees a picture above it.
+

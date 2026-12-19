@@ -11,5 +11,5 @@ Rule 4 (Erik, 09-05): a harness drives the production path, never a simpler figh
 
 The four generated files are not committed.
 
-**Tried here, not in the game:** a hand dealt each round; a craft just used sits out a round; what a matchup is worth (x1, x3, x5); a shield or ward having an edge on a strike; a read judged on your own roll (guardedness weight 0); the shared pool of 20 in the sense step (Erik, 12-18; note 12 and 13).
+**Tried here, not in the game:** a hand dealt each round; a craft just used sits out a round; what a matchup is worth (x1, x3, x5); a shield or ward having an edge on a strike; a read judged on your own roll (guardedness weight 0); the shared pool of 20 in the sense step with press as a third choice (notes 12 to 15); the ring of stances with strike outside it (notes 16 and 17).
 **Not in it yet:** your people (the party is not passed to `playTurn`), weaving a second craft, fogged odds on each card, who they are going for.

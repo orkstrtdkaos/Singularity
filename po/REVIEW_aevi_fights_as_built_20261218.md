@@ -350,3 +350,17 @@ That is a ring of four, already written, each link pointing one way: Guard → C
 - The rest are the slow verbs: reveal, foresee, track, heal, mend, restore, sustain, empower, make, summon, and conceal and deceive, which have their own small web with the reading verbs.
 
 So the proposal that falls out: a ring of four stances for the big swing, with strike outside it as the thing that wounds, answered by guard (new) and by move, and punishing the slow. The verb table stays as the small extra. Sizes not set.
+
+## 17 · Strike stays outside the ring; an edge cuts both ways; stances on the bench (Erik, 23:04)
+
+[E] "agreed, and the edge needs to give an equal penalty to the opponent. someone trying to do something slow has a harder time when someone is swinging or shooting something at them."
+
+**Ruled:** strike sits outside the ring of four. A stance edge is worth the same against the other side as it is for you.
+
+**A correction to §16.** I wrote that command has −2 on resist. The table says so, but `matchupBonus` clamps any attacker's edge against a guarding verb to between 0 and 3, so a minus against a guard never lands. Guard beats control by resist's own +2, no more. The same clamp means "an equal penalty to the opponent" cannot be written into the table where the winner is a guard; the game would need the rule changed, not a number.
+
+**On the bench now:** a switch, "Stances", with the edge at 5, 10 or 15 (10 to start). It lays the ring and the strike rules over the page's copy of the verb table, plus and minus alike; the game's small numbers stay on top. Where the winner is a guard, the bench gives the guard double instead of taking it from the other, which leaves the same gap (stated here, not on the page). Each card shows its stance and its edge against the move your read says is coming. Verbs outside the 24 (persuade, bargain and the like) show as "other" and take no part.
+
+With an edge of 10 each way, a known counter is a gap of 20: about what a won press and a lost read are together. Not measured.
+
+**Not on the bench:** the three ways to play a many-verb craft (aimed, adapted, split). Each card is still one verb of one craft, which is "aimed".

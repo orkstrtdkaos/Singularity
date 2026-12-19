@@ -133,7 +133,7 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 7970 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 7971 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3913 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |

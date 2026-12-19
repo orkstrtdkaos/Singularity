@@ -4,9 +4,9 @@ CCode, 2026-12-18. Everything below is played through the real turn (`tests/lib/
 
 ## The short of it
 
-1. **Erik's eight rules (§12) work.** At a pool of 20, reading beats doing nothing by 14, 23, 32 and 21 wins in 100. At 12, doing nothing is nearly as good for two of the four.
-2. **So the pool's size is the dial for "how wrong is it not to look".** 20 if looking should nearly always be right. 12 if standing still should be a fair choice.
-3. **The bonus action (rule 6) helps the foe more than you,** because a foe your size hits harder than you do. It doesn't break anything. It does take back about half of what the pool gives.
+1. **Erik's eight rules (§12) work.** In a pool of 12 as I apply it, close to your 20, doing nothing is level with reading for two of the four and worse for the other two. At 20 as I apply it, reading beats doing nothing by 14, 23, 32 and 21 wins in 100.
+2. **So the pool's size is the dial for "how wrong is it not to look".** Erik wants doing nothing to be attractive (22:16), so the smaller one.
+3. **The bonus action (rule 6) is upside down.** It is a whole extra exchange, and the foe acts in it too. You lose about twice as much health in a bonus you earned as in one the foe earned. It takes back about half of what the pool gives.
 4. **Energy decides these fights.** A read that costs energy loses more than it wins, under every rule I tried.
 5. **Erik's first sum on its own** (29 x 0.3 = 9) doesn't help him: the foe reads him by it too. The pool is the better answer.
 
@@ -30,14 +30,27 @@ Each cell is doing neither, then reading with a plain look.
 | Pool | Vell | Silas | Loki | Splarf |
 |---|---|---|---|---|
 | 6 | 56, 56 | 74, 54 | 41, 46 | 88, 76 |
-| 12 | 53, 58 | 62, 59 | 29, 50 | 76, 83 |
-| **20** | 40, 54 | 36, 59 | 18, 50 | 61, 82 |
+| **12** | 53, 58 | 62, 59 | 29, 50 | 76, 83 |
+| 20 | 40, 54 | 36, 59 | 18, 50 | 61, 82 |
 | 12, without the bonus action | 53, 65 | 62, 82 | 29, 68 | 76, 94 |
 
 **What I couldn't measure:** the foe only ever reads, since this raider has nothing to hide with. And nothing here knows about information lost or crafts shut off, so hiding is worth more than my numbers for it (Silas hiding: 45 at a pool of 12).
 
+**Against Erik's 22:16 (§13), where you sized it at 20.** Your bench halves a one-sided result: "20 to you, nothing to them" reaches the rolls as 10 and -10, a gap of 20. Mine hands the whole pool to one number. So your 20 sits between my rows for 6 and 12, not at my 20. That fits what he asked: there, doing neither comes out level with reading for Vell and Silas, and clearly worse for Loki. It's attractive, and not always right. His crit rule isn't in my numbers.
+
+**The bonus action, looked at** (pool of 12, a hand that presses with its best blow; health for each bonus action, dealt and then taken):
+
+| | In one you earned | In one the foe earned |
+|---|---|---|
+| Vell | 5.6, 4.3 | 4.4, 2.4 |
+| Silas | 5.4, 9.7 | 5.1, 4.6 |
+| Loki | 9.9, 5.1 | 8.9, 2.3 |
+| Splarf | 1.8, 2.0 | 1.6, 1.3 |
+
+Why yours goes worse for you than theirs, I haven't run down. My guess is how the foe picks its answer when it is behind. If a bonus action is meant to be the payoff, the plain fix is that **only the one who earned it acts**, on both sides. I haven't measured that.
+
 **For the points left open in §12:**
-- **(b) The size:** 20, or 16 as a middle. Today's cap is 12.
+- **(b) The size:** yours of 20, as your bench applies it. See above.
 - **(d) A decisive margin earning a bonus action as well:** leave it out. At a pool of 12 with 25 or more as the test, everybody won less, read or not.
 - **A craft read has to buy something a plain look can't.** It loses to the look for Loki (23 against 50) and Splarf (46 against 82), because it costs energy. Either it's free, or it takes a bigger share, or it tells more.
 - **The penalty has to land on their roll.** The action step is handed one signed number today, so "I gain 8" and "they lose 8" are the same thing there. Rules 3 to 6 need two numbers. It's a small change and belongs in the build.

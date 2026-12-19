@@ -476,8 +476,8 @@ need ("a quest: seal a villain at the Last Cairn")
 | | Goal | Done when |
 |---|---|---|
 | (a) | **The plan and the Registrar,** for the three kinds `generate` already has (person, place, object). Shadow first: plans logged, nothing filed. | Given the need "seal a villain at the Last Cairn", the Creator plans the parts this morning's quest used: villain, follower, retriever, place by id, craft by id. It reuses the place. |
-| (b) | **Filed into the one world, and told.** | A person made in Maren's world shows in a second test player's registry and on the People list, with `madeFor`. |
-| (c) | **Quest and ripple makers.** | A made quest passes content CI's quest checks unchanged; a made ripple lands in `changes` and moves on the world tick. |
+| (b) | **Filed into the one world, and told.** | A person made in Maren's world shows in a second test player's registry and on the People list, with `madeFor`. **✅ CCODE-1171, v2.51.3, for a quest and the people it needs · ⬜ not yet seen live** |
+| (c) | **Quest and ripple makers.** | A made quest passes content CI's quest checks unchanged; a made ripple lands in `changes` and moves on the world tick. **✅ quests: CCODE-1171, v2.51.3 · ⬜ not yet seen live · ⬜ ripples** |
 | (d) | **The skill maker,** waiting on Erik's approval. | A made craft sits inside its tradition's lanes, is marked `madeInPlay`, and can't be learned in another world until approved. |
 | (e) | **`generateRequest` goes through the Creator;** §8's rescues and seals ask it for allies and sealers. | A storyteller asking for "a tollhand at the lower gate" gets one person, by the same door, told to everyone. |
 
@@ -547,8 +547,8 @@ Neither is a door.
 | (b) | **Heard of.** A person-door that knows of a quest adds it to the log as a rumour with its start and distance, not as an offer. | Talking to someone who knows of `the_salt_for_the_tithe_lord` puts it in the log as heard; it becomes takeable at Cairnhold. **✅ CCODE-1169, v2.51.1 · ⬜ not yet seen live** |
 | (c) | **Thing doors and reasons.** Items carry `opensQuest`; reasons filter. | Picking up the tithe-book opens the seal quest's door. A player with no Ashwarden standing hears of it but isn't asked by Redgate until they have a reason. **✅ CCODE-1169, v2.51.1 · ⬜ not yet seen live** |
 | (d) | **The storyteller sees only open doors.** The registry row `structuredQuestsDetail` is fed by the keeper. | The GM prompt names only quests whose door is open in this scene. **✅ CCODE-1169, v2.51.1 · ⬜ not yet seen live** |
-| (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. |
-| (g) | **The library and making quests:** the types drawn from the written quests, each with its exemplar; the Creator asks, the keeper reuses or adapts, and hands back the quest and its missing parts. | Asked for "a quest that brings the river poisoner into the open near the Echo Bridge", the keeper picks the missing-record type, reuses Castellan Brannoch as a door, and hands back a quest that passes content CI plus one new part to make (the poisoner). |
+| (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. **✅ CCODE-1171, v2.51.3 · ⬜ not yet seen live** |
+| (g) | **The library and making quests:** the types drawn from the written quests, each with its exemplar; the Creator asks, the keeper reuses or adapts, and hands back the quest and its missing parts. | Asked for "a quest that brings the river poisoner into the open near the Echo Bridge", the keeper picks the missing-record type, reuses Castellan Brannoch as a door, and hands back a quest that passes content CI plus one new part to make (the poisoner). **✅ CCODE-1171, v2.51.3 · ⬜ not yet seen live** |
 | (f) | **One quest, one record, in the one world.** Shared, `oneAtATime` and `unique`; news to others; a second player enters the quest as it stands. | Player A reaches stage 3 of `the_salt_for_the_tithe_lord`; Player B hears of it from Redgate, takes it up at stage 3, and the Tithe-Men already know B's name. A `unique` quest turns B away with its reason. **✅ CCODE-1170, v2.51.2 · ⬜ not yet seen live** |
 
 **Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.

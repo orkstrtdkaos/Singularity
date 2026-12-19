@@ -1,0 +1,748 @@
+{
+ "_what": "CCODE-1171: three answers the model really gave, to the plan's ask and the quest's, from three seeds in the world. Read by §806 of tests/how_it_works.mjs. Nobody here is in the game.",
+ "trials": [
+  {
+   "here": "wellspring",
+   "need": {
+    "key": "wellspring:someone-has-come-to-wellspring-specifica",
+    "kind": "place",
+    "id": "wellspring",
+    "name": "Wellspring",
+    "at": "wellspring",
+    "days": 0,
+    "text": "Someone has come to Wellspring specifically to feel something for the first time, and it may kill them"
+   },
+   "people": [
+    "the_lost_chord_seeker",
+    "the_clockmother",
+    "corisande_of_the_glass_porch",
+    "the_hundred_faces",
+    "the_pattern_prophet",
+    "adept_sona",
+    "bren-thalle",
+    "cassiel-ord",
+    "castellan_brannoch",
+    "deni-cors",
+    "hierarch_brightmantle",
+    "marshal_veyn",
+    "mediator_corran",
+    "planmaster_wyncote",
+    "silas-mother",
+    "solvace",
+    "speaker_istvane",
+    "veyra_lance",
+    "walker_elder_thren",
+    "warden-coll",
+    "warden_mother_redgate",
+    "wend_elder_saba",
+    "young_ent_lissome",
+    "wenna_hesketh"
+   ],
+   "places": [
+    "wellspring",
+    "wellspring_gate_yard",
+    "the_thinning",
+    "the_slow_stair",
+    "the_slow_hour_gate_yard",
+    "the_hall_of_mirrors_gate_yard",
+    "the_slow_hour",
+    "the_hall_of_mirrors",
+    "cloudform_gate_yard",
+    "cloudform",
+    "bedrock",
+    "bedrock_gate_yard"
+   ],
+   "plan": {
+    "shape": "patient",
+    "name": "The Guest Who Wanted to Feel",
+    "heart": "A traveller has come to Wellspring to feel something for the first time, and the tide halls are giving her far more than she can bear, and no one will say it is too much.",
+    "truth": "The Seeker is not chasing wonder: she lost the ability to feel after a grief she could not carry, and she has been told by Solvace that one true, unbroken sight at the spring tide will restore it. The halls amplify what they meet, so the dose is the danger; she is hiding how many times she has already gone in, and she wants a witness only so no one can stop her.",
+    "pays": "The Seeker, whose heart will fail in the flood of a spring-tide hall within days, and Solvace, who would carry that as the cost of 'showing something true'.",
+    "giver": "corisande_of_the_glass_porch",
+    "parts": [
+     {
+      "as": "the one who came to feel, and is hiding how much already",
+      "id": "the_lost_chord_seeker",
+      "brief": null,
+      "at": "wellspring"
+     },
+     {
+      "as": "the one who promised her a true sight and keeps offering more",
+      "id": "solvace",
+      "brief": null,
+      "at": "wellspring_gate_yard"
+     },
+     {
+      "as": "the one who wrote her name at the porch and noticed she arrived alone and already shaking",
+      "id": "corisande_of_the_glass_porch",
+      "brief": null,
+      "at": "the_hall_of_mirrors_gate_yard"
+     }
+    ],
+    "places": [
+     "the_hall_of_mirrors_gate_yard",
+     "wellspring_gate_yard",
+     "wellspring"
+    ],
+    "ends": [
+     "The player gets the Seeker to feel in small measures away from the great halls: she recovers slowly, but Solvace is shamed and loses the people who trusted their lens.",
+     "The player stops her outright: she is safe but still numb, and she leaves Wellspring bitter at everyone who kept her from what she came for.",
+     "The player says nothing and stands witness at her request: she feels everything at once, and Corisande and the player carry what follows."
+    ]
+   },
+   "made": [],
+   "quest": {
+    "name": "The Guest Who Wanted to Feel",
+    "axis": "body_mind",
+    "traditions": [
+     "blazeborn"
+    ],
+    "premise": "A traveller signed the visitors' roll at the end of the Glass Porch four evenings ago, and every evening since she has gone down to the tide halls and come back grey in the face and smiling. Corisande, who greets everyone who comes up the Porch, says nobody in Wellspring will tell the guest it is too much, because the halls are meant to be given freely. She cannot follow her into the halls: the roll is hers to keep and she does not leave the Porch while guests are arriving, and the traveller smiles at her and says she is only enjoying herself. She is asking you because you are a stranger the traveller has no reason to be polite to.",
+    "stakes": "Spring tide is in three nights. The great hall on the water is the strongest in the city, and what she meets there will be thrown back at her many times over. If nobody gets to her first, her heart will fail in that hall. Solvace, who sold her the promise, would have to live as the one who showed her something true and killed her with it, and the people who trust their lens would learn what it costs.",
+    "truth": "The traveller lost the ability to feel after a grief she could not carry. Solvace told her one true, unbroken sight at the spring tide would give it back, and Solvace keeps offering more. She has already gone into the halls far more times than the roll shows, and she is hiding the count. She asked for a witness only so that no one could stop her. The halls amplify whatever they meet, so the dose is the danger, not the wonder. Small measures, away from the great halls, would bring the feeling back slowly. A great one all at once will not be survived.",
+    "knownBy": [
+     "solvace"
+    ],
+    "calledHere": [
+     "The Glass Porch",
+     "The Tide Halls",
+     "The Spring Hall"
+    ],
+    "stages": [
+     {
+      "title": "The name in the roll",
+      "objective": "Ask Corisande which guest she is worried about, and read that guest's line in the visitors' roll with her at the end of the Glass Porch.",
+      "condition": "Corisande turns the roll toward you and says the guest's name aloud, twice, and which halls she has been writing herself into.",
+      "change": "You know the traveller's name and that she has gone down to a tide hall every evening since she arrived. Corisande has not seen her since yesterday morning and does not know where she sleeps.",
+      "locationId": "the_hall_of_mirrors_gate_yard",
+      "site": "Corisande's table at the end of the Glass Porch",
+      "there": "Corisande, the visitors' roll, and the mirrors showing you from nine angles."
+     },
+     {
+      "title": "Find her where she sits",
+      "objective": "Go to the tide halls in Wellspring and find the traveller. Talk to her where she is, on the tiers, without pulling her out.",
+      "condition": "Find her on the lowest tier of whichever hall she is in tonight. Say Corisande sent you, or sit beside her until she speaks.",
+      "change": "The traveller has spoken to you. She says she is fine, and that she is waiting for spring tide, and that someone in Glasshome has promised her it. She gives you Solvace's name. She is shaking, and she will not say how long she has been coming.",
+      "locationId": "wellspring",
+      "site": "the lowest tier of a tide hall, nearest the water",
+      "there": "The traveller, sitting alone, and the open hall facing the tide."
+     },
+     {
+      "title": "What was promised",
+      "objective": "Find Solvace at the lens bench and ask what was promised to the traveller, and how many times Solvace has shown her.",
+      "condition": "Get Solvace, who talks without stopping, to say plainly what the traveller was told and which hall and which hour Solvace has in mind for spring tide.",
+      "change": "Solvace has told you the hall and the hour: the great hall on the water, at the top of the tide, three nights from now. You know the promise was one unbroken sight. Solvace has not counted the times and does not like being asked to.",
+      "locationId": "wellspring",
+      "site": "Solvace's lens bench on the water front",
+      "there": "Solvace, the lenses, and the offer of something true to look at."
+     },
+     {
+      "title": "Spring tide",
+      "objective": "Be at the great hall before the top of the tide, and decide with the traveller, or against her, how she meets it.",
+      "condition": "Reach the hall at the hour Solvace gave, and reach the traveller before she goes down the tiers: by persuading her, by carrying her out, or by sitting with her through it.",
+      "change": "What happens to the traveller at the tide is settled, one way or another, and Corisande knows how it went.",
+      "locationId": "wellspring",
+      "site": "the great hall on the water, at the top of the tide",
+      "there": "The traveller on the lowest tier, Solvace nearby, and the water rising to the hall's open front."
+     }
+    ],
+    "routes": [
+     "Talk her down. Sit with her through an evening, ask her what she lost and how long ago, and offer her small things to feel instead: cold water on her feet at the Tide Steps, one sound. It takes the days you have, and she may hear it as being told she is broken.",
+     "Stop it by force. Lift her out of the hall, lock the door of the room she sleeps in, tell Solvace to leave her be. She is safe on the night, and she will not forgive you.",
+     "Stand witness as she asked. Say nothing, sit where she can see you, and be there when it comes. She gets the thing she came for, and you will carry whatever follows."
+    ],
+    "outcomes": [
+     {
+      "name": "Small Measures",
+      "summary": "She is walked away from the great hall and given feeling in doses she can bear. It will take her a long while, and Solvace is shamed for it.",
+      "narration": [
+       "You take her to the Tide Steps instead, and the first thing she feels in three years is the cold of the pool through her boots. She cries, and then laughs at herself for crying, and comes back every morning after that.",
+       "Solvace says at the roll that the lens was wrong, in front of those who had trusted it, and some of them do not come back to the bench."
+      ],
+      "effects": [
+       {
+        "type": "ally",
+        "npc": "the_lost_chord_seeker",
+        "note": "you stayed and chose the slow way with her, and she is getting better"
+       },
+       {
+        "type": "npc_state",
+        "npc": "solvace",
+        "state": "shamed",
+        "note": "admitted the promise was wrong and lost the people who trusted the lens"
+       },
+       {
+        "type": "disposition",
+        "people": "blazeborn",
+        "delta": -1
+       },
+       {
+        "type": "xp",
+        "amount": 50
+       }
+      ]
+     },
+     {
+      "name": "Kept Out",
+      "summary": "You stop her outright. She is alive, and still numb, and she leaves Wellspring angry at everyone who stood in her way.",
+      "narration": [
+       "The tide goes over the great hall with nobody on its lowest tier. She is in a room above the Porch, furious and quiet, and in the morning she asks Corisande to strike her name out of the roll.",
+       "Corisande writes it out of the roll and does not say goodbye in the usual way, and for the first time since you met her she does not ask your name twice."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "the_lost_chord_seeker",
+        "state": "bitter",
+        "note": "kept from what she came for, and left the city angry at everyone who stopped her"
+       },
+       {
+        "type": "person",
+        "npc": "corisande_of_the_glass_porch",
+        "delta": -1
+       },
+       {
+        "type": "codex_fact",
+        "topic": "the_glass_porch_roll",
+        "fact": "A guest who is struck from the roll at the Glass Porch is no longer a stranger to anyone there, and is not welcome back."
+       }
+      ]
+     },
+     {
+      "name": "The Witness",
+      "summary": "You do as she asked. She feels everything at once, and you and Corisande carry what comes after.",
+      "narration": [
+       "You sit on the tier beside her and say nothing, and when the tide comes in she is looking at the water and weeping the way a child does, wholly. When she stops she does not get up.",
+       "Corisande writes the traveller's name in the roll one last time, in her own hand, and asks you to say it aloud with her. She will ask for it again, every day, for a long time."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "the_lost_chord_seeker",
+        "state": "lost",
+        "note": "felt everything at once at spring tide, and her heart did not hold"
+       },
+       {
+        "type": "npc_state",
+        "npc": "corisande_of_the_glass_porch",
+        "state": "grieving",
+        "note": "she let a stranger leave the Porch unknown, and writes the name each day"
+       },
+       {
+        "type": "person",
+        "npc": "corisande_of_the_glass_porch",
+        "delta": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "here": "the_thinning",
+   "need": {
+    "key": "wellspring:a-syllogist-envoy-is-here-and-is-being-s",
+    "kind": "place",
+    "id": "wellspring",
+    "name": "Wellspring",
+    "at": "wellspring",
+    "days": 1.3,
+    "text": "A Syllogist envoy is here and is being slowly, kindly destroyed"
+   },
+   "people": [
+    "the_lost_chord_seeker",
+    "the_pattern_prophet",
+    "the_clockmother",
+    "adept_sona",
+    "castellan_brannoch",
+    "deni-cors",
+    "marshal_veyn",
+    "mediator_corran",
+    "veyra_lance",
+    "walker_elder_thren",
+    "wend_elder_saba",
+    "young_ent_lissome",
+    "wenna_hesketh",
+    "the_ender_who_forgot",
+    "the_one_who_stayed_embodied",
+    "prodigal_gearheart",
+    "iselde_the_wanderer",
+    "the_unbound_churn",
+    "the_one_called_zeus",
+    "the_one_called_loki",
+    "the_one_called_athena",
+    "the_one_called_ares",
+    "bren-thalle",
+    "cassiel-ord"
+   ],
+   "places": [
+    "cloudform",
+    "cloudform_gate_yard",
+    "wellspring",
+    "wellspring_gate_yard",
+    "the_slow_hour",
+    "the_slow_hour_gate_yard",
+    "the_thinning",
+    "the_slow_stair",
+    "bedrock_gate_yard",
+    "cairnhold_gate_yard",
+    "choirheight_gate_yard",
+    "dw_the_thinedge"
+   ],
+   "plan": {
+    "shape": "rescue",
+    "name": "The Envoy Who Was Warmed Away",
+    "heart": "A Syllogist envoy sent to Wellspring to argue her people's terms is being gently unmade by the kindness around her, and her people are about to rely on her report.",
+    "truth": "The envoy is not being harmed by anyone's malice: the philosopher who hosts her has been coaxing her out of strict reasoning because she asked him to, having wanted for years to stop living only by proof. She is hiding that she has already written a report that bends toward what Wellspring wants rather than what is true, so the Syllogists' terms rest on a lie she can no longer tell from her own thinking.",
+    "pays": "The Syllogists, who will sign a treaty built on a false report, and the envoy, who will lose the habit of reasoning that was all her people ever valued her for.",
+    "giver": "the_one_called_athena",
+    "parts": [
+     {
+      "as": "the envoy being slowly undone",
+      "id": null,
+      "brief": "Orsolya Vael, a grown Syllogist envoy who has reasoned by proof all her life and has lately begun to find it cold. She wants to be allowed to change without being called a traitor, and has not told anyone how far she has already gone.",
+      "at": "wellspring"
+     },
+     {
+      "as": "the kind host who is doing it",
+      "id": "the_one_who_stayed_embodied",
+      "brief": null,
+      "at": "wellspring"
+     },
+     {
+      "as": "the courier who carries the envoy's reports home and has read them",
+      "id": "iselde_the_wanderer",
+      "brief": null,
+      "at": "wellspring_gate_yard"
+     },
+     {
+      "as": "the one who was asked after the decision, and is asking now",
+      "id": "the_one_called_athena",
+      "brief": null,
+      "at": "the_slow_hour"
+     }
+    ],
+    "places": [
+     "the_slow_hour",
+     "wellspring_gate_yard",
+     "wellspring"
+    ],
+    "ends": [
+     "The player gets the report corrected and the envoy home: the treaty holds on true terms, but the host loses a friend and the envoy goes back unable to be what she was.",
+     "The player lets the envoy choose to stay: she is whole in her own way, but the Syllogists are left with a treaty on a false report and Iselde must tell them.",
+     "The player exposes the report openly: the deal fails, and both the envoy and her host are shamed, but nobody signs a lie."
+    ]
+   },
+   "made": [
+    {
+     "id": "orsolya_vael",
+     "name": "Orsolya Vael",
+     "role": "the envoy being slowly undone",
+     "description": "Orsolya Vael, a grown Syllogist envoy who has reasoned by proof all her life and has lately begun to find it cold. She wants to be allowed to change without being called a traitor, and has not told anyone how far she has already gone.",
+     "homeLocation": "wellspring",
+     "sex": "female",
+     "age": 30,
+     "want": "She wants to be allowed to change without being called a traitor, and has not told anyone how far she has already gone."
+    }
+   ],
+   "quest": {
+    "name": "The Envoy Who Was Warmed Away",
+    "axis": "falsehood_truth",
+    "traditions": [
+     "syllogist",
+     "horizon"
+    ],
+    "premise": "Orsolya Vael was sent from the Syllogists to Wellspring to argue their terms, and her reports home have changed: the first was a column of figures, the last reads like a letter from a friend. The One Called Athena, who sent her, was told of the matter only after her council had agreed to sign on the strength of that last report, when she had asked to be told before. She cannot go to Wellspring herself: the one who sends an envoy may not visit her until the terms are signed, and a Master seen to doubt her own envoy undoes the terms by doing so. She is asking you because you can walk into the tide halls as a guest and ask the questions she cannot.",
+    "stakes": "The terms are to be read and signed at The Slow Hour at the next striking of the great clock. If they are signed on this report, the Syllogists pay a tithe they cannot carry, for years, on a lie that was written in good faith. And the envoy, who is only valued at home for how she reasons, will have lost the habit of it before anyone notices she has gone.",
+    "truth": "Nobody is doing this to her. The philosopher who hosts her, who goes down to the water each evening and comes home to his body each night, has been drawing her out of strict reasoning because she asked him to. She has wanted for years to stop living only by proof. She has also already written a report that bends toward what Wellspring wants instead of what the figures say, and she can no longer tell which of the two reports is hers. Her courier, who carries the reports home, has read every one and has not said so.",
+    "knownBy": [
+     "iselde_the_wanderer",
+     "the_one_who_stayed_embodied"
+    ],
+    "calledHere": [
+     "The Warmed Report",
+     "The Last Letter",
+     "The Striking Hour"
+    ],
+    "stages": [
+     {
+      "title": "What the courier carries",
+      "objective": "Find Iselde Wend at the Tide Steps and ask her to let you read the last two reports she carried home for the envoy.",
+      "condition": "Iselde lets you read both. She will, if you say Athena sent you and ask her plainly. She will not if you take them.",
+      "change": "You have read both reports. The first says the tithe Wellspring asks is twice what the Syllogists can pay. The second says it is fair. The figures at the foot of the second are the same as the first. Iselde says she noticed, and did not know whom to tell.",
+      "locationId": "wellspring_gate_yard",
+      "site": "the foot of the Tide Steps, where couriers come up out of the pool",
+      "there": "Iselde, wet to the knees, and the envoy's sealed satchel."
+     },
+     {
+      "title": "The one who hosts her",
+      "objective": "Go to the host's house in Wellspring and ask him what he and the envoy talk about in the evenings.",
+      "condition": "Speak with him, and ask to see the table where the envoy has been working. He will say what they do; he will not say what she wrote.",
+      "change": "He has told you he is helping her to stop thinking only in proofs, and that she asked him to. He does not know what she wrote in the last report. The table has a half-worked sum on it that stops partway.",
+      "locationId": "wellspring",
+      "site": "the host's open hall, and the table in its second tier",
+      "there": "The host, the envoy's half-worked sum, and the water at the front of the hall."
+     },
+     {
+      "title": "Work it again",
+      "objective": "Find Orsolya Vael alone, and put the half-worked sum in front of her and ask her to finish it.",
+      "condition": "She finishes the sum, with the figures from the first report in front of her. If she will not, you must get her to say why not.",
+      "change": "She has finished it, and it comes out where the first report did. She cannot say why she wrote the second one the way she did, and she asks you not to tell anyone yet.",
+      "locationId": "wellspring",
+      "site": "the steps of the tide hall where she sits in the afternoons",
+      "there": "Orsolya Vael, who is calm and a little too pleased to see you."
+     },
+     {
+      "title": "Before the striking",
+      "objective": "Bring the finished sum, or Orsolya herself, to the clock-tower court at The Slow Hour before the terms are read.",
+      "condition": "Reach The Slow Hour before the great clock strikes and put the matter before Athena. Orsolya has to come, or the sum has to be carried without her.",
+      "change": "The terms have been read or have not, and Athena has said in front of her council what she knows.",
+      "locationId": "the_slow_hour",
+      "site": "the court below the great clock, where terms are read and signed",
+      "there": "Athena, her council, a dozen clock-faces, and the pendulums open to the court."
+     }
+    ],
+    "routes": [
+     "Bring the correction. Take the finished sum to Athena and let the report be rewritten on true figures. The terms hold, and the envoy goes home as she was before, which she did not want.",
+     "Let her choose. Take Orsolya's word on what she wants and bring it to Athena as it is. She stays, whole in her own way, and her people sign a treaty on a false report.",
+     "Say it in the court. Read both reports aloud at the striking and let the council decide. Nobody signs a lie, and nobody is spared."
+    ],
+    "outcomes": [
+     {
+      "name": "True Terms",
+      "summary": "The report is corrected and the envoy goes home. The terms hold, and the host loses a friend.",
+      "narration": [
+       "Orsolya is taken back to the Syllogists and sits through the reading of the terms in a quiet grey room. She can do the sums again, but she says it is like walking on a leg that has been set wrong.",
+       "The host walks the water front alone in the evenings for a season and sets her place at his table out of habit."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "orsolya_vael",
+        "state": "returned",
+        "note": "went home on true terms, able to reason, but not what she was"
+       },
+       {
+        "type": "npc_state",
+        "npc": "the_one_who_stayed_embodied",
+        "state": "bereft",
+        "note": "lost the friend he was helping to change"
+       },
+       {
+        "type": "disposition",
+        "people": "syllogist",
+        "delta": 1
+       },
+       {
+        "type": "xp",
+        "amount": 50
+       }
+      ]
+     },
+     {
+      "name": "She Stays",
+      "summary": "Orsolya chooses to remain in Wellspring. She is her own person, and her people are left with a treaty on a false report.",
+      "narration": [
+       "Athena hears it all and is quiet, and then the terms are signed anyway, because the council has already agreed and she has asked too late.",
+       "Iselde carries the news home herself, and it is she who has to say aloud what the report was."
+      ],
+      "effects": [
+       {
+        "type": "ally",
+        "npc": "orsolya_vael",
+        "note": "you let her choose what she is, and she remembers it"
+       },
+       {
+        "type": "npc_state",
+        "npc": "iselde_the_wanderer",
+        "state": "burdened",
+        "note": "had to tell the Syllogists their terms rest on a false report"
+       },
+       {
+        "type": "disposition",
+        "people": "syllogist",
+        "delta": -2
+       }
+      ]
+     },
+     {
+      "name": "Read Aloud",
+      "summary": "Both reports are read in the court. The deal falls through, and the envoy and her host are both shamed, but nobody signs a lie.",
+      "narration": [
+       "The council hears the first report and then the second, and Athena says she should have been told. The terms are not signed, and Orsolya is called home.",
+       "The host is named as the one who warmed her, and he does not argue it. He says he was asked, and that is not thought a defence."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "orsolya_vael",
+        "state": "shamed",
+        "note": "her report was read aloud and she was called home"
+       },
+       {
+        "type": "npc_state",
+        "npc": "the_one_who_stayed_embodied",
+        "state": "shamed",
+        "note": "named in the court as the one who warmed her"
+       },
+       {
+        "type": "person",
+        "npc": "the_one_called_athena",
+        "delta": 1
+       },
+       {
+        "type": "codex_fact",
+        "topic": "the_slow_hour_terms",
+        "fact": "The Syllogists' terms with Wellspring were not signed on the day, after the envoy's reports were read aloud in the clock-tower court."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "here": "harmonic_heights_terrace",
+   "need": {
+    "key": "tuning-warden-lower-terrace:the-warden-council-logged-a-missing-appr",
+    "kind": "person",
+    "id": "tuning-warden-lower-terrace",
+    "name": "Maren Vasse",
+    "at": "harmonic_heights_terrace",
+    "days": 0,
+    "text": "The Warden Council logged a missing apprentice as unsanctioned solo practice and gave it low priority"
+   },
+   "people": [
+    "tuning-warden-lower-terrace",
+    "elder_resonance",
+    "farren",
+    "sister_alder",
+    "burr_the_foundling",
+    "the_old_stag",
+    "warden_isolde",
+    "mother_sallowmire",
+    "reed_mother_ossa",
+    "the_ferryman_tam",
+    "young_hollis",
+    "the_mire_man",
+    "dessa_wyck",
+    "greta_waystation",
+    "sable_the_runner",
+    "aro_horizon",
+    "vantia_stillhold",
+    "the_nine_year_master",
+    "the_undefeated"
+   ],
+   "places": [
+    "harmonic_heights_terrace",
+    "the_drifts_edge",
+    "thornwake_glade",
+    "greywater_stilts",
+    "old_switchback",
+    "the_great_coliseum"
+   ],
+   "plan": {
+    "shape": "record",
+    "name": "Logged Low, Lost in the Fog",
+    "heart": "An apprentice of the Lower Terrace is missing and the Warden Council has written her off as careless solo practice, and the one person who knows better has not yet said so.",
+    "truth": "The apprentice, a pupil of Farren's, was quietly measuring the water failing beneath the Terraces and found that Elder Resonance's own surveys had shown the fault years ago. She went to the Drift's Edge to take a reading no one could dispute. The 'solo practice' entry keeps the matter small, and the Elder, though she did not order it, is relieved by it.",
+    "pays": "The apprentice, who is out at the Drift's Edge in the fog and will not come back unless someone looks, and the Terraces, whose water keeps failing while the old surveys stay buried.",
+    "giver": "tuning-warden-lower-terrace",
+    "parts": [
+     {
+      "as": "the warden who wrote the entry and is not sure she should have",
+      "id": "tuning-warden-lower-terrace",
+      "brief": null,
+      "at": "harmonic_heights_terrace"
+     },
+     {
+      "as": "the Master who would rather the entry stand",
+      "id": "elder_resonance",
+      "brief": null,
+      "at": "harmonic_heights_terrace"
+     },
+     {
+      "as": "the old teacher who knows what the apprentice was measuring",
+      "id": "farren",
+      "brief": null,
+      "at": "harmonic_heights_terrace"
+     },
+     {
+      "as": "the missing apprentice",
+      "id": null,
+      "brief": "Tessin Orrel, a grown tuning-apprentice of the Lower Terrace, stubborn and exact. She wants her measurements believed by the Council, and she has stayed at the Drift's Edge longer than was wise to get them.",
+      "at": "the_drifts_edge"
+     }
+    ],
+    "places": [
+     "harmonic_heights_terrace",
+     "the_drifts_edge"
+    ],
+    "ends": [
+     "The player brings Tessin back with her readings and the old surveys are read aloud: the water crisis is faced, but Elder Resonance loses her standing and Maren must answer for the entry.",
+     "The player finds Tessin but the entry is struck out quietly: she is safe and the Elder keeps her place, but the Terraces' water goes on failing and Farren is left with the truth he cannot use.",
+     "The player does not reach the Drift's Edge in time: the record stands as written, and Tessin and her teacher pay for it."
+    ]
+   },
+   "made": [
+    {
+     "id": "tessin_orrel",
+     "name": "Tessin Orrel",
+     "role": "the missing apprentice",
+     "description": "Tessin Orrel, a grown tuning-apprentice of the Lower Terrace, stubborn and exact. She wants her measurements believed by the Council, and she has stayed at the Drift's Edge longer than was wise to get them.",
+     "homeLocation": "the_drifts_edge",
+     "sex": "female",
+     "age": 30,
+     "want": "She wants her measurements believed by the Council, and she has stayed at the Drift's Edge longer than was wise to get them."
+    }
+   ],
+   "quest": {
+    "name": "Logged Low, Lost in the Fog",
+    "axis": "falsehood_truth",
+    "traditions": [
+     "harmonic"
+    ],
+    "premise": "Tessin Orrel, an apprentice of the Lower Terrace, has not come back in six days, and the Warden Council's log says she is absent for solo practice. Maren Vasse, who keeps the log, has written what the Council told her to write and is asking what should go to the Council before she writes it down again. She cannot go looking herself: a tuning-warden who leaves her post is logged for it, and the entry would then say she doubted the Council. She is asking you because you are nobody's apprentice, and nobody will log where you go.",
+    "stakes": "Tessin is out at the Drift's Edge in the fog, and nobody is going to look unless someone does. If the entry stands, she is not found, her teacher spends the winter with what she told him and no way to use it, and the water under the Terraces keeps failing while the old surveys stay buried. The Elder, who did not order any of it, would rest easier for it, and would not be able to say why.",
+    "truth": "Tessin was measuring the water failing beneath the Terraces, and found that Elder Resonance's own surveys had shown the same fault years ago and were never acted on. She went to the Drift's Edge to take a reading no one on the Heights could dispute. The 'solo practice' entry keeps the matter small, and the Elder, who did not write it, is relieved by it. Her teacher knows what she was measuring and has not said so, because he has no standing to prove it alone.",
+    "knownBy": [
+     "farren"
+    ],
+    "calledHere": [
+     "The Drift's Edge",
+     "The Failing Water",
+     "The Solo Practice Entry"
+    ],
+    "stages": [
+     {
+      "title": "What she left behind",
+      "objective": "Ask Maren for the Council's entry on Tessin, then go to Tessin's practice room on the Lower Terrace and see what she took and what she left.",
+      "condition": "Maren lets you into the room and reads the entry aloud. You find Tessin's notebook, or the place where her rods hang with one gone.",
+      "change": "The entry says only 'solo practice'. Tessin took one tuned rod, a fog-lantern and her measuring cord, and left her notebook. The last page names Farren Quire as the only person who has seen her figures, and the Drift's Edge as where she wanted to take the last reading.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "Tessin's practice room on the Lower Terrace",
+      "there": "Maren, the Council's entry, and a rack of hanging rods with one gap."
+     },
+     {
+      "title": "The teacher who did not say",
+      "objective": "Go up to Farren Quire on the Second Terrace and ask him what Tessin was measuring, and how she meant to find her way back.",
+      "condition": "Put her notebook in his hands and ask plainly. He will talk, once he sees someone has read it.",
+      "change": "Farren has told you she was measuring the water under the Terraces, that it is failing, and that the Elder's own old surveys show the same fault. He has given you her return tone, a note you can sound in fog, and she will answer it. He has no way to prove any of this without her readings.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "Farren's study on the Second Terrace",
+      "there": "Farren Quire, a wall of old charts, and a tuning fork he does not put down."
+     },
+     {
+      "title": "Into the fog",
+      "objective": "Go to the Drift's Edge, sound Tessin's return tone at the broken field walls, and follow her answer into the fog to find her.",
+      "condition": "Reach the walls, sound the note and walk toward whatever answers it, past the figures standing in the fog with their mouths open.",
+      "change": "You have found Tessin. She is cold and tired, and has her readings in an oilskin. She says she will not come back without them being believed. She gives them to you to carry.",
+      "locationId": "the_drifts_edge",
+      "site": "the broken field walls at the front of the fog",
+      "there": "Tessin Orrel, the colourless figures, and a fog that does not thin when you walk."
+     },
+     {
+      "title": "What goes in the log",
+      "objective": "Bring Tessin and her readings to Maren, and decide with her what goes to the Council and what the log will say.",
+      "condition": "Take the readings to Maren and to Elder Resonance together, or to one, and make them say aloud what they know of the old surveys.",
+      "change": "The entry is either struck out, struck out quietly, or read against the surveys in front of the Council, and Elder Resonance has answered.",
+      "locationId": "harmonic_heights_terrace",
+      "site": "the Warden Council's table on the Lower Terrace",
+      "there": "Maren, Elder Resonance, Tessin if she is well enough to stand, and the log."
+     }
+    ],
+    "routes": [
+     "Read it all aloud. Put the old surveys and Tessin's readings before the whole Council. The water is faced, and the Elder pays for it.",
+     "Bring her home quietly. Get Tessin back and the entry struck out without a word of why, and spare the Elder. Tessin is safe, and the water goes on failing.",
+     "Go fast and alone. Do not stop to ask the Council or Farren, and follow her tracks into the fog while they are fresh. It is quicker, and it costs you the readings if you cannot read them."
+    ],
+    "outcomes": [
+     {
+      "name": "Read Aloud",
+      "summary": "Tessin comes home with her readings and the old surveys are read before the Council. The water is faced, and the Elder loses her standing.",
+      "narration": [
+       "Elder Resonance stands to hear the old surveys read in her own hand, and says only that they were not wrong. She steps down from the table before she is asked to.",
+       "Maren is asked to answer for the entry and does, in the same level voice, and the log is rewritten in front of her."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "elder_resonance",
+        "state": "fallen",
+        "note": "the old surveys were read in her own hand and she stood down"
+       },
+       {
+        "type": "npc_state",
+        "npc": "tuning-warden-lower-terrace",
+        "state": "answerable",
+        "note": "has to answer to the Council for the solo practice entry"
+       },
+       {
+        "type": "ally",
+        "npc": "tessin_orrel",
+        "note": "you brought her out of the fog and made them believe her readings"
+       },
+       {
+        "type": "xp",
+        "amount": 55
+       }
+      ]
+     },
+     {
+      "name": "Struck Quietly",
+      "summary": "Tessin is safe and the entry is struck out without a word of why. The Elder keeps her place, the water keeps failing, and Farren is left with a truth he cannot use.",
+      "narration": [
+       "Tessin sleeps for two days and wakes to a log that says nothing about her at all. Maren tells her the matter is closed and does not look up.",
+       "Farren keeps the readings in a drawer. He takes them out each evening and puts them back."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "tessin_orrel",
+        "state": "safe",
+        "note": "found and brought home, but her readings are not believed"
+       },
+       {
+        "type": "npc_state",
+        "npc": "farren",
+        "state": "silenced",
+        "note": "holds the truth and cannot use it"
+       },
+       {
+        "type": "disposition",
+        "people": "harmonic",
+        "delta": -1
+       }
+      ]
+     },
+     {
+      "name": "Too Late",
+      "summary": "The Drift's Edge is not reached in time. The record stands as written, and Tessin and her teacher pay for it.",
+      "narration": [
+       "The fog front has moved over the field walls when you come back, and nobody answers the note. Tessin's name stays in the log as 'solo practice', and then, a season later, as 'lost'.",
+       "Farren pins what he has of her figures to the wall of his study and does not take them down."
+      ],
+      "effects": [
+       {
+        "type": "npc_state",
+        "npc": "tessin_orrel",
+        "state": "lost",
+        "note": "not found in the fog at the Drift's Edge"
+       },
+       {
+        "type": "npc_state",
+        "npc": "farren",
+        "state": "grieving",
+        "note": "lost his apprentice and the proof with her"
+       },
+       {
+        "type": "codex_fact",
+        "topic": "the_failing_water",
+        "fact": "The water beneath the Lower Terrace is failing, and old surveys that showed it were never acted on."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

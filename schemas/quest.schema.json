@@ -233,6 +233,7 @@
   },
   "knownBy": { "type": "array", "description": "CCODE-1169: people who have heard of it and why they would say so, [{ id, why }]. Anybody who lives where it starts has heard of it already." },
   "postedAt": { "type": "array", "description": "CCODE-1169: other places it can be come upon, a notice or a grave: [{ at, as }] or place ids." },
+  "truth": { "type": "string", "description": "for the GM: what is really going on, which the player is there to work out. Never shown, and never written into a save" },
   "oneAtATime": { "type": "boolean", "description": "CCODE-1170: nobody else can take it up while somebody is on it. They hear who is." },
   "unique": { "type": ["object", "boolean"], "description": "CCODE-1170: only one character ever: { reason }, the reason in the world, told to whoever is turned away." },
   "asks": { "type": "object", "description": "CCODE-1169: whom it would ask: { traditions: [], standing: { people, least }, afterQuest, note }. Anybody else who comes by only hears of it." },

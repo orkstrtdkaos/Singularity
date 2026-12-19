@@ -433,6 +433,30 @@
     "app.js"
    ]
   },
+  "quest-plan": {
+   "model": "claude-sonnet-5-5",
+   "budget": 1600,
+   "name": "Something new in the world",
+   "icon": "🌱",
+   "stage": "making",
+   "takes": "A seed left in a person or a place near them, the shapes the written quests come in, the people already there, and the places.",
+   "gives": "A plan: which shape, what is really going on, who pays if nobody acts, who plays each part, where, and how it can end.",
+   "calledFrom": [
+    "app.js"
+   ]
+  },
+  "quest-write": {
+   "model": "claude-sonnet-5-5",
+   "budget": 4500,
+   "name": "Something new in the world",
+   "icon": "🌱",
+   "stage": "making",
+   "takes": "The plan, the people in it as they are, the places, and the written quest of that shape.",
+   "gives": "A whole quest: its stages, its ways, its endings and what each one changes.",
+   "calledFrom": [
+    "app.js"
+   ]
+  },
   "regard": {
    "model": "claude-haiku-5-5",
    "budget": 600,

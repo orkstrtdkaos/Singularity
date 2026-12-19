@@ -130,6 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { QUESTS_FILE, oneRecord, whoseQuest, worldsOwn, questsMine, mergeQuests, sameQuests, questStanding, comeInto, followWorld, othersOnIt } from "./engine/questworld.js";   // CCODE-1170: one quest, one record
+import { MADE_FILE, MAKE, creating, libraryOf, nearEnough, seedsNear, spokenFor, questNeeded, pickSeed, planAsk, checkPlan, questAsk, checkQuest, filedAs, mergeMade, takeIn, unused } from "./engine/creator.js";   // CCODE-1171: something new, made whole and told to everybody
 import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
@@ -285,7 +286,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.51.2";
+const APP_VERSION = "2.51.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -10226,6 +10227,7 @@ function questsToWorld() { if (_fireTestDry || _questsTimer) return; _questsTime
 /** What this game knows of its quests goes into the one record, and what others have done comes back: brought further, or over. Once a world day, and at once after a change. Never holds up a beat. */
 async function syncQuests({ now = false } = {}) {
   const who = character; if (!who || _questsSyncing || !syncEnabled() || !oneRecord(CONTENT.rules)) return; const ws = who.worldState = who.worldState && typeof who.worldState === "object" ? who.worldState : {}, day = absoluteWorldDay(), defs = CONTENT.quests || [], at = new Date().toISOString();
+  if (CONTENT.madeRead !== day) await readMade();   // CCODE-1171: what anybody has made since, before anything is asked of it
   const mine = questsMine(who, defs, { at, worldDay: day }), owe = !sameQuests(mine, ws.questsSent); if (!now && !owe && ws.questsReadDay === day) return; _questsSyncing = true;
   try {
     let all = (await fetchRepoJSON(QUESTS_FILE).catch(() => null))?.quests || {};
@@ -10235,6 +10237,45 @@ async function syncQuests({ now = false } = {}) {
     saveCharacter(who);
   } catch (err) { console.warn("[quests] the one record was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _questsSyncing = false; }
+}
+/* ═════ ⛔ CCODE-1171 (one list §11 and §12 (e), (g); Erik, 12-18: "When something new is needed in the game… the creator figures out what it is, what it needs… passes it to the creators who create those things then back to the
+ * others who need to know they exist") — THE CREATOR. `engine/creator.js` has the plan, the quest keeper's library and the checks. Here: who and what is near, the calls, and the filing. Never on a beat's time. ═════ */
+/** What has been made, as this game last read it. → the file's quests, by id. */
+const madeQuests = () => CONTENT.madeQuests || {};
+/** The file of made quests, read: its quests join the written ones behind their doors, and its people are in the world. */
+async function readMade() { const got = (await fetchRepoJSON(MADE_FILE).catch(() => null))?.quests; CONTENT.madeRead = absoluteWorldDay(); if (got) { CONTENT.madeQuests = mergeMade(madeQuests(), got); takeIn(CONTENT.madeQuests, CONTENT); } return madeQuests(); }
+/** Days from here to every named place, gates and all: a few at a time, so nothing on the page stands still. */
+async function daysToPlaces() { const out = {}; let n = 0; for (const l of Object.values(CONTENT.locations || {})) { if (!l?.id || !l.name || l._gen) continue; out[l.id] = daysTo(l.id); if (++n % 6 === 0) await new Promise(r => setTimeout(r, 0)); } return out; }
+/** Somebody a quest needs who isn't in the world yet, made as anybody is made. Nothing of them goes into this character's save: they are filed with the quest, for everybody. → the person, or null. */
+async function makePerson1171(part, c) {
+  const at = CONTENT.locations?.[part.at] || hereNow(), maker = { id: c.id, name: c.name, level: c.level, currentLocationId: at.id, generated: {}, npcRegistry: c.npcRegistry }, day = absoluteWorldDay();
+  const rec = await generate("npc", { location: at, character: maker, playerKey: getPlayerKey(), day, hint: part.brief, why: part.as, birthPower: c.level, rating: "PG", known: { authored: CONTENT.npcs, generated: {} }, examples: pickExamples("npc", at), substrate: CONTENT.substrate, genBudget: 1, traditionIndex: CONTENT.traditionIndex,
+    ...mintWorld(CONTENT, peopleVocabNow()), avoidNames: namesToAvoid(allCharactersOnDevice(), 24), namingAesthetic: namingAestheticHere(), nameOffers: namesFreeHere(c, at, CONTENT).map(n => n.name) }, { callJSON: callClaudeJSON, schema: CONTENT.genSchemas?.npc, ...genContractDeps() }).catch(() => null);
+  if (!rec?.id || CONTENT.npcs[rec.id] || rec._gen?.stubbed || rec.nameProvisional) return null; rec.homeLocation = at.id; return rec;
+}
+/** ⛔ A QUEST, WHEN ONE IS NEEDED: from a seed near here, planned, its missing people made, written, checked, and filed as one change. Anything that fails is dropped whole. `force`: the developer's button. → the quest's name, or why not. */
+async function growAQuest({ force = false } = {}) {
+  const c = character; if (!c || _fireTestDry || !creating(CONTENT.rules) || !doorsOn(CONTENT.rules) || !syncEnabled() || !getApiKey()) return "off"; const beat = Number(c.actionCount) || 0, day = absoluteWorldDay(), key = whoseQuest(c);
+  const need0 = () => questNeeded(c, { open: questsOpen(), made: madeQuests(), world: c.worldState?.quests || {}, key, beat, worldDay: day, busy: !!(activeEnc() || c.plotBoard?.emergency || sceneState?.intimate || sharedScene || c.journey?.underway) });
+  if (!force) { const n = need0(); if (!n.ok) return n.why; } const before = c.questMade; if (before?.at && Date.now() - before.at < 300000) return "one is being made"; c.questMade = { beat, day, at: Date.now() };
+  const failed = (why) => { c.questMade = { beat: beat - MAKE.beats + 8, day: null, why }; console.warn("[creator]", why); return why; };
+  try {
+    await readMade(); if (!force) { const n = need0(); if (!n.ok) { c.questMade = before; return n.why; } }
+    const far = await daysToPlaces(), near = nearEnough(far), all = CONTENT.quests || [], need = pickSeed(seedsNear(near, { npcs: CONTENT.npcs, locations: CONTENT.locations, made: madeQuests(), quests: all })); if (!need) return failed("nothing near here to grow one from");
+    const spoken = spokenFor(all, CONTENT.npcs), off = (id) => Math.abs((far[id] ?? 99) - need.days), ids = new Set(near.map(n => n.id)), mine = new Set(allCharactersOnDevice().map(x => x?.id));
+    const people = Object.values(CONTENT.npcs).filter(n => n?.id && n.name && ids.has(n.homeLocation) && !spoken.has(n.id) && !mine.has(n.id) && !n.wasPlayed && !/^(?:dead|departed)/i.test(n.status || "") && !isMinorSubject(n)).sort((a, b) => (b.id === need.id) - (a.id === need.id) || off(a.homeLocation) - off(b.homeLocation)).slice(0, 24);
+    const places = near.map(n => CONTENT.locations[n.id]).sort((a, b) => off(a.id) - off(b.id)).slice(0, 12), library = libraryOf(all), peoples = Object.keys(CONTENT.traditionIndex?.byId || {}), hereabouts = [...new Set(people.map(p => p.domains?.primary).filter(Boolean))];
+    const ask = async (task, { system, user }) => callClaudeJSON([{ role: "user", content: user }], { task, system }).catch(() => null);
+    let p = null; for (let n = 0; n < 2 && !p?.ok; n++) p = checkPlan(await ask("quest-plan", planAsk(need, { people, places, far, library, peoples: hereabouts, again: p ? p.faults.join("; ") : null })), { people, places, library, need });   // sent back once, with the reason
+    if (!p.ok) return failed(`the plan: ${p.faults.join("; ")}`); const plan = p.plan, made = [];
+    for (const part of plan.parts) if (part.key) { const who = (await makePerson1171(part, c)) || (await makePerson1171(part, c)); if (!who) return failed(`nobody was made for "${part.as}"`); made.push(who); part.id = who.id; part.name = who.name; }
+    const cast = [...new Set([plan.giver, ...plan.parts.map(x => x.id)])].map(id => made.find(m => m.id === id) || CONTENT.npcs[id]).filter(Boolean), axes = [...new Set(all.filter(q => !q._made).map(q => q.axis).filter(Boolean))], never = allCharactersOnDevice().map(x => x?.name).filter(Boolean);
+    let got = null, again = null; for (let n = 0; n < 2 && !got?.ok; n++) { got = checkQuest(await ask("quest-write", questAsk(plan, { people: cast, places, exemplar: library.find(s => s.id === plan.shape)?.exemplar, axes, peoples, again })), plan, { people: cast, places, quests: all, axes, peoples, never, region: need.kind === "place" ? CONTENT.locations[need.id]?.regionId : CONTENT.locations[need.at]?.regionId, madeIds: Object.keys(madeQuests()) }); again = got.faults.join("; "); }
+    if (!got?.ok) return failed(`the quest: ${again}`);
+    const row = filedAs(got.def, { people: made, need, by: { key, name: c.name }, worldDay: day, at: new Date().toISOString() }); let filed = false, now = null;
+    await pushMergedFile(MADE_FILE, (fresh) => { now = fresh?.quests || {}; filed = !now[row.def.id] && !Object.values(now).some(m => m.seed && m.seed === row.seed); return filed ? { schemaVersion: 1, quests: (now = mergeMade(now, { [row.def.id]: row })), lastTick: row.at } : null; }, `quests: ${row.def.name}, new in the world`);
+    CONTENT.madeQuests = mergeMade(madeQuests(), now || {}); takeIn(CONTENT.madeQuests, CONTENT); if (!filed) return failed("somebody else grew one from that first"); c.questMade = { beat, day, id: row.def.id }; if (c === character) saveCharacter(c); return row.def.name;
+  } catch (err) { return failed(err?.message || String(err)); }
 }
 /** Who else is on the quests they have, for the storyteller. */
 const questsOthers = () => (oneRecord(CONTENT.rules) ? othersOnIt(character, CONTENT.quests || [], character?.worldState?.quests || {}) : null);
@@ -18939,6 +18980,7 @@ function boardTick991(turn = null, resolution = null) {
       if (p) { pendingPlotPush = slowLine(p); character.plotBoard.push = { ...p, beat: b, slow: true }; noteNudge(character, p, b); }
     }
     if (turn) workComes1162(turn, resolution);   // CCODE-1162: last, and only on a beat with nothing else pushing
+    if (!_fireTestDry) setTimeout(() => growAQuest(), 12000);   // CCODE-1171: a new quest for the world, when one is needed
     nextArc997();   // …and when their own story is over, the next rises from what it left
   } catch (err) { console.warn("[board] skipped:", err?.message); }
 }
@@ -29567,6 +29609,12 @@ function daysWords(n) { const d = Number(n) >= 10 ? Math.round(n) : Math.round(n
 
 /** SNG-BATCH-7 Phase 3 + SNG-065: the full quest log — available (startable, structured) /
  *  active / resolved / completed / failed, with stakes + current stage. */
+/** CCODE-1171, for the developer: what has been made for the world, what nobody has touched in a month of its days, and a button that grows one now. */
+function madeHTML1171() {
+  const all = Object.values(madeQuests()), W = character?.worldState?.quests || {}, old = new Set(unused(madeQuests(), W, absoluteWorldDay()).map(u => u.id));
+  return `<div class="codex-group"><div class="codex-group-title">🔧 Made for the world (${all.length})</div>${all.map(m => `<div class="quest-note">${esc(`${m.def.name}: from ${m.from?.name || "a need"}, for ${m.madeBy?.name || "somebody"}, day ${m.day}${m.people?.length ? `, with ${m.people.map(p => p.name).join(" and ")}` : ""}${old.has(m.def.id) ? ". Nobody has touched it in a month" : ""}`)}</div>`).join("")}
+    <button class="btn secondary" id="grow-quest" style="margin-top:6px">Grow a quest now</button> <span class="hint" id="grow-said"></span></div>`;
+}
 function renderQuestLog() {
   const q = myQuests();
   const group = (...sts) => q.filter(x => sts.includes(x.status));
@@ -29601,8 +29649,10 @@ function renderQuestLog() {
     ${q.length ? section("Active", group("active")) + section("Resolved", group("resolved")) + section("Completed", group("completed")) + section("Failed, or let go", group("failed"))
       : (availSection ? "" : "<div class='insight'>No undertakings yet — the valley will provide.</div>")}
     <button class="btn secondary" id="ql-back" style="margin-top:12px">Back to the valley</button>
+    ${isDevMode() ? madeHTML1171() : ""}
   </div>`);
   for (const b of app.querySelectorAll("[data-quest]")) b.onclick = () => renderQuestDetail(b.dataset.quest);
+  const grow1171 = document.getElementById("grow-quest"); if (grow1171) grow1171.onclick = async () => { grow1171.disabled = true; grow1171.textContent = "Growing one…"; const said = await growAQuest({ force: true }); if (document.getElementById("grow-quest")) { renderQuestLog(); const at = document.getElementById("grow-said"); if (at) at.textContent = said; } };
   for (const b of app.querySelectorAll("[data-startquest]")) b.onclick = () => {
     // BATCH-11 146f: the start lookup must search the SAME spliced array the listing
     // uses — the generated personalArc is not in CONTENT.quests, so looking only there

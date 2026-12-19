@@ -2051,17 +2051,17 @@
       "name": "Dorrin Tallow Haske",
       "canonId": "merrin_tallows_sister",
       "intro": {
-        "role": "former door-keeper of the Halls of Wellspring",
+        "role": "net-loft keeper, Merrin's sister",
         "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
-        "firstSeenDay": 12,
+        "firstSeenDay": 11,
         "where": "wellspring",
         "metBy": {
           "characterId": "char-mxlyr5pq",
           "name": "Maren Tollaway"
         }
       },
-      "role": "former door-keeper of the Halls of Wellspring",
-      "roleSince": 171,
+      "role": "net-loft keeper, Merrin's sister",
+      "roleSince": 172,
       "roleBy": {
         "characterId": "char-mxlyr5pq",
         "name": "Maren Tollaway"
@@ -2080,6 +2080,42 @@
           "characterId": "char-msgpisca",
           "name": "Splarf"
         }
+      }
+    },
+    "wellspring-yard-keeper": {
+      "id": "wellspring-yard-keeper",
+      "name": "Hesper Marlowe Dunn",
+      "canonId": "wellspring_yard_keeper",
+      "intro": {
+        "role": "yard-keeper",
+        "description": "A heavy woman in a tide-grey coat who counts hay bales and keeps hire accounts on a slate.",
+        "firstSeenDay": 10,
+        "where": "wellspring",
+        "metBy": {
+          "characterId": "char-mxlyr5pq",
+          "name": "Maren Tollaway"
+        }
+      }
+    },
+    "merrin-tallow": {
+      "id": "merrin-tallow",
+      "name": "Merrin Tallow",
+      "canonId": "merrin_tallow",
+      "intro": {
+        "role": "former door-keeper of the Halls of Wellspring",
+        "description": "A former door-keeper who sits at the window in the back room of her sister's net-loft. Her hearing has gone; she reads lips, and needs to be faced to follow speech.",
+        "firstSeenDay": 11,
+        "where": "wellspring",
+        "metBy": {
+          "characterId": "char-mxlyr5pq",
+          "name": "Maren Tollaway"
+        }
+      },
+      "role": "former door-keeper of the Halls of Wellspring",
+      "roleSince": 171,
+      "roleBy": {
+        "characterId": "char-mxlyr5pq",
+        "name": "Maren Tollaway"
       }
     }
   },

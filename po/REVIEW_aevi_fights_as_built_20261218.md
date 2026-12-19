@@ -176,3 +176,25 @@ For Vell, reading every turn and never reading both win 45. Across Silas's reads
 **Not done:** what a read reveals (their craft, who they are going for) is not shown on the cards as counters. The game has it (`senseVisibility`, `revealTarget`); I have not wired it.
 
 **Also from his third example.** The foe sized to Silas (threat 133, his power) is built at level 67 with attributes of 9 and rank-6 crafts: chance 112 against Silas's 76 with a rank-1 Radiant Lance. That is `opponentSheetSynthesis` turning threat into rank. Whether "power" and "threat" should meet there is a question for CCode.
+
+## 10 · Concealing in the sense step, and what a read tells you (Erik, 21:28)
+
+[E] "you're supposed to be able to choose to conceal during the read step too.. it's a choice, read or conceal. look it up."
+
+Looked up. He is right, and the bench was missing it. The sense step is a choice of three (SNG-500 §4, CCODE-211, SNG-517, CCODE-78):
+
+| You spend the step | What it does |
+|---|---|
+| **Reading** | The contest in §9. Earns a tier of knowledge and a bonus on your action |
+| **Concealing** | Only a craft its author tagged `obscure` (16 in the catalogue). You do not look, so you learn nothing. Their read is opposed by the roll you made, never less than your passive guardedness, and **a tie is yours**. Beat their read cleanly and **you** earn the bonus action. Their beaten read comes off them and onto your action |
+| **Guarding early** | A ward, shield or resist. You do not look. The guard is standing before your action and for the round after |
+
+Silas holds two obscure crafts, Afterimage and Soul Stare. Vell holds none. Tried through the real turn: Silas concealing with Afterimage against the foe his size earned the bonus action 53 times in 100, and their read of him came to nothing 105 times in 200. So this is also where "more from their failure" lives: in one run their failed read against his concealment was worth +9 to his action.
+
+**A question for CCode.** The app's panel builds the sense step's list from `senseFunctions` and `guardFunctions` only (`app.js`, near line 32880). Afterimage's rows are conceal, deceive and move, so as far as I can see the panel never offers it in that step, and the choice Erik describes is reachable only by typing. Have I misread it?
+
+**What a read tells you.** Also in the game and missing from the bench until now. From the action step, at tier 1 the panel names what they are set to do next; at tier 2 it names the craft and how hard, and which of your crafts answers it best, scored on the matchup table. It can do this honestly because the foe's choice is the engine's and is fixed by the state. Checked: the move shown matched the move they then made 791 times in 791.
+
+**On the bench now:** the sense hand deals reads, one concealment if you hold one, and one early guard. After a read, a box says what they are set to do next, and each card shows its edge against that move and which one answers it best.
+
+**This is the piece that makes the matchup weight matter** (§8). You are told their next move and which card answers it, and the answer is worth 1 to 3 points in 100.

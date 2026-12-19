@@ -4,3 +4,4 @@ export { startEncounter, contestSheetFor } from "../../../engine/encounters.js";
 export { characterPower, threatBand } from "../../../engine/threat.js";
 export { appraiseOpponent } from "../../../engine/sense.js";
 export { mulberry32 } from "../../../tests/lib/fightharness.mjs";
+export { opponentPolicy, matchupBonus } from "../../../engine/skill_battle.js";

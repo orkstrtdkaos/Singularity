@@ -39,10 +39,13 @@ Review: none (not a spec: a finding with measurements and three questions. No ch
 
 **Measured through `playTurn`** (150 fights, `zone_raider_duel` at threat = the character's power, one simple hand): Silas never reading wins 33; reading every turn with a free read 26; with his tier-4 read at 7 energy, 7. Vell 45 either way. Your 09-11 note has reading every turn at 88 to 70 for never. Different hands and foes, I am sure; please run yours.
 
-**Three questions for you:**
+**Added 21:28 [E]:** "you're supposed to be able to choose to conceal during the read step too.. it's a choice, read or conceal." It is, in the engine. A fourth question below.
+
+**Four questions for you:**
 1. Is it intended that the degree and the worth are judged on different margins?
 2. Does your harness still show reading paying at level 30 and up, against a foe built from threat = power?
 3. A foe at threat 133 is level 67 with rank-6 crafts against a level-34 with rank-1 to 3. Is that where power and threat are meant to meet?
+4. The panel builds the sense step from `senseFunctions` and `guardFunctions` (`app.js` near 32880). An `obscure` craft whose verbs are conceal, deceive and move (Afterimage) is in neither. Can a player pick a concealment in the sense step without typing it? (§10)
 
 ### Q72 · ⚓ 2026-12-18 · WHAT A FIGHT DOES TODAY: THE ANCHOR, AND ONE QUESTION ABOUT A PERSON'S FALLBACK KIT. `po/REVIEW_aevi_fights_as_built_20261218.md`
 

@@ -2926,6 +2926,18 @@
             "want": "Maren Tollaway's road-sheet and fair dealing kept on schedule, the mare fed and the trade settled",
             "from": "mind",
             "took": "you bargained for the sheet, so the fair price was met as you asked"
+          },
+          {
+            "day": 13,
+            "scene": "27:13",
+            "turn": 208,
+            "did": "served",
+            "by": 0,
+            "how": "you drew the crossing fair and marked where she balks",
+            "want": "knowing exactly where the grey mare will refuse at the second river-mouth",
+            "from": "mind",
+            "held": "one scene moves them once",
+            "carried": true
           }
         ],
         "duty": {
@@ -2943,6 +2955,12 @@
           "n": 0,
           "why": [],
           "day": 13
+        },
+        "carry": {
+          "day": 13,
+          "scene": "27:13",
+          "want": "knowing exactly where the grey mare will refuse at the second river-mouth",
+          "by": "you drew the crossing fair and marked where she balks"
         }
       },
       "metLevels": 1,
@@ -14200,8 +14218,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797675748966,
-  "rev": 1233,
+  "updatedAt": 1797675760213,
+  "rev": 1237,
   "corrections": [
     {
       "kind": "purse",
@@ -20844,15 +20862,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 227,
+    "asked": 228,
     "failed": 1,
-    "ms": 344539,
-    "read": 843073,
-    "wrote": 18691,
+    "ms": 346581,
+    "read": 848702,
+    "wrote": 18825,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 133,
+    "dropped": 135,
     "log": [
       {
         "day": 8,
@@ -21101,18 +21119,6 @@
       {
         "day": 12,
         "kind": "new",
-        "words": "Merrin's hand comes out of her shawl. She does not speak. She puts one finger on the cord where it lies across Sol's knee, at the place where the fourth band ends",
-        "why": "that is a clue on its file"
-      },
-      {
-        "day": 12,
-        "kind": "against",
-        "words": "The track runs down toward the water through the reeds, firm along the left where you drew it.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 12,
-        "kind": "new",
         "words": "a faint pressure on the inside of the ear like a held note",
         "why": "those words aren't in the telling"
       },
@@ -21157,6 +21163,18 @@
         "kind": "against",
         "words": "\"Not yet, girl.\"",
         "why": "somebody only says it"
+      },
+      {
+        "day": 13,
+        "kind": "against",
+        "words": "she then closed the leaf and laid it with the walker's strap under her hand to keep together, shut",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 13,
+        "kind": "new",
+        "words": "the far landing, past the salt-works",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 62,
@@ -22636,7 +22654,7 @@
         "costed": 51,
         "plain": 415453,
         "kept": 1133905,
-        "checked": 51,
+        "checked": 52,
         "read": 3268355,
         "midCosted": 40,
         "money": 1,
@@ -25913,7 +25931,8 @@
       "at": "wellspring",
       "room": "The Horse Yard",
       "on": true,
-      "seen": 13
+      "seen": 13,
+      "is": "owed"
     }
   ],
   "_caseNo": 116,
@@ -26134,12 +26153,12 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 71,
+    "asked": 72,
     "failed": 0,
     "cut": 4,
     "mystery": 49,
     "back": 22,
-    "owed": 10,
+    "owed": 11,
     "mood": 17,
     "same": 16,
     "clues": 31,
@@ -26149,18 +26168,10 @@
     "left": 0,
     "cold": 4,
     "moved": 13,
-    "ms": 1089081,
-    "read": 465234,
-    "wrote": 93574,
+    "ms": 1090445,
+    "read": 473236,
+    "wrote": 93690,
     "log": [
-      {
-        "day": 11,
-        "id": "m80",
-        "ask": "whether Motet knew Ysenkar closed the gap",
-        "is": "over",
-        "by": "obvious",
-        "beats": 1
-      },
       {
         "day": 11,
         "id": "m95",
@@ -26367,29 +26378,16 @@
         "id": "m115",
         "ask": "Maren has offered Hesper a gate map of the strand road and Hesper has named her price",
         "is": "owed"
+      },
+      {
+        "day": 13,
+        "id": "m116",
+        "ask": "Hesper will have Pell's boy burn a frame for the map by evening",
+        "is": "owed"
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-18T12:25:09.157Z",
-        "day": 12,
-        "wrote": 595,
-        "ms": 4161,
-        "asked": 1,
-        "chars": 1683,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1624,
-            "clues": 3
-          }
-        ]
-      },
       {
         "at": "2026-12-19T04:22:41.372Z",
         "day": 12,
@@ -26484,6 +26482,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-19T10:22:30.475Z",
+        "day": 13,
+        "wrote": 116,
+        "ms": 1364,
+        "asked": 1,
+        "chars": 252,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "owed",
+            "chars": 204,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
@@ -26551,30 +26568,17 @@
     },
     "n": 208,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 209,
-    "asked": 203,
+    "beats": 210,
+    "asked": 204,
     "failed": 0,
-    "ms": 323479,
-    "read": 309096,
-    "wrote": 24519,
+    "ms": 324863,
+    "read": 311157,
+    "wrote": 24620,
     "up": 44,
     "down": 34,
-    "held": 34,
+    "held": 35,
     "talk": 18,
     "moves": [
-      {
-        "day": 7,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 1,
-        "now": -3,
-        "want": "to be witnessed and acknowledged as the keeper of a true count",
-        "how": "you spoke to it directly and named what was counted, what stopped, and that you remain",
-        "held": "",
-        "from": "mind",
-        "cost": "you bound yourself to the place by speaking it aloud where it cannot be unspoken"
-      },
       {
         "day": 7,
         "id": "sol-tidewell-old-counts",
@@ -27049,6 +27053,19 @@
         "how": "you turned down her loft and took oats and bread for the mare and you",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 13,
+        "id": "wellspring-yard-keeper",
+        "name": "Hesper Marlowe Dunn",
+        "was": 2,
+        "by": 0,
+        "now": 2,
+        "want": "knowing exactly where the grey mare will refuse at the second river-mouth",
+        "how": "you drew the crossing fair and marked where she balks",
+        "held": "one scene moves them once",
+        "from": "mind",
+        "carried": true
       }
     ],
     "refused": [
@@ -27746,6 +27763,6 @@
   "questMade": {
     "beat": 263,
     "day": 172,
-    "at": 1797675693526
+    "id": "made_the_song_before_the_fever"
   }
 }

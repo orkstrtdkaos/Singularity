@@ -21,6 +21,20 @@ const by = (f) => (a, b) => { const x = f(a), y = f(b); for (let i = 0; i < x.le
 /** Everything the glass shows of the world, from `CONTENT`: the peoples round the ring with their seats, their great figures and their folk, the crafts, the roads, the arcs, and the Crossing. `stageOf(arcId)`
  *  is where the world has an arc now. `lore` is the three files the game keeps as prose for the storyteller and the glass reads by field (`GLASS_LORE`); without them the glass says less. Pure. */
 export const GLASS_LORE = { profiles: "content/packs/valley/lore/tradition_profiles.json", reaches: "content/packs/valley/lore/the_twelve_reaches.json", wards: "content/packs/valley/lore/crossing_wards.json" };
+const PLAIN_VERBS = new Set(["mend", "restore", "heal"]), FEW = ["", "one", "two", "three", "four", "five", "six"];
+const spanOf = (h) => (h < 1 ? "a few minutes" : h === 1 ? "about an hour" : h < 24 ? `about ${h} hours` : h < 36 ? "about a day" : h < 24 * 14 ? `about ${Math.round(h / 24)} days` : h < 24 * 60 ? `about ${Math.round(h / 168)} weeks` : `about ${Math.round(h / 730)} months`);
+/** ⛔ CCODE-1165 (Aevi's P188, F442): WHAT A CRAFT'S NUMBERS MEAN, IN WORDS. The card opened with the catalogue's own shorthand ("Rated 5 of 10 across a scope of 2 for about six hours"), on 306 of 432 crafts, with the good description
+ *  folded under it. The description opens the card now, and these stand under the fold. `a`: the craft as authored. Pure → a list of short sentences. */
+export function craftInWords(a) {
+  const m = a?.mechanic || {}, n = (v) => (v !== null && v !== "" && typeof v !== "object" && Number.isFinite(Number(v)) ? Number(v) : null), out = [], verbs = arr(a?.functions).map(f => (typeof f === "string" ? f : f?.verb)), mends = verbs.some(v => PLAIN_VERBS.has(v)), d = m.dice && n(m.dice.n) && n(m.dice.d) ? `${m.dice.n}d${m.dice.d}${n(m.plus) ? `+${n(m.plus)}` : ""}` : null;
+  if (d) out.push(mends ? `Gives back ${d} health.` : `Does ${d} harm${typeof m.damageType === "string" && m.damageType !== "none" ? ` (${m.damageType})` : ""}.`);
+  if (n(m.soak)) out.push(`Takes ${n(m.soak)} off each blow that lands.`);
+  if (n(m.magnitude)) out.push(`Its strength is ${n(m.magnitude) <= 3 ? "slight" : n(m.magnitude) <= 6 ? "middling" : n(m.magnitude) <= 8 ? "strong" : "as strong as a craft's gets"}: ${n(m.magnitude)} in 10.`);
+  if (n(m.targets) != null && n(m.targets) > 0) out.push(n(m.targets) === 1 ? "Works on one at a time." : `Works on up to ${FEW[n(m.targets)] || n(m.targets)} at once.`);
+  if (n(m.range) != null) out.push(n(m.range) <= 1 ? "Needs to be within arm's reach." : `Reaches ${n(m.range)} paces.`);
+  if (n(m.duration)) out.push(`Holds for ${spanOf(n(m.duration))}; in a fight, for rounds.`);
+  return out;
+}
 export function glassData(content = {}, { stageOf = null, lore = {} } = {}) {
   const locs = content.locations || {}, places = Object.values(locs), idx = content.traditionIndex?.byId || {}, em = content.rules?.energyMap?.traditions || {}, fv = content.functionVocabulary?.families || {};
   const verbs = (vs) => arr(Array.isArray(vs) ? vs : vs?.verbs).map(v => (typeof v === "string" ? v : v?.verb)), v2f = {}; for (const [f, vs] of Object.entries(fv)) for (const v of verbs(vs)) v2f[v] = f;
@@ -59,7 +73,7 @@ export function glassData(content = {}, { stageOf = null, lore = {} } = {}) {
   }
   const crafts = Object.values(content.abilities || {}).filter(a => a?.id && a.tradition && !a._gen).map(a => {
     const fns = arr(a.functions).map(f => (typeof f === "string" ? f : f?.verb)), p = cl(a.plainly);
-    return { id: a.id, n: a.name, t: a.tier, tr: a.tradition, f: v2f[fns.find(f => v2f[f])] ?? null, at: a.learnedAt ?? null, fn: fns, p: smartClamp(p, 220), d: cl(a.description), pl: cl(a.plainly), e: a.energyCost ?? null, lv: a.levelReq ?? null, nf: cl(a.notFor),
+    return { id: a.id, n: a.name, t: a.tier, tr: a.tradition, f: v2f[fns.find(f => v2f[f])] ?? null, at: a.learnedAt ?? null, fn: fns, p: smartClamp(p, 220), d: cl(a.description), pl: cl(a.plainly), num: craftInWords(a), e: a.energyCost ?? null, lv: a.levelReq ?? null, nf: cl(a.notFor),
       rk: arr(a.tree).filter(r => r && typeof r === "object").map(r => [cl(r.name), cl(r.grants), cl(r.cannot), r.functions || []]) }; });
   const wards = lore.wards?.wards || lore.wards || {};
   const roads = Object.entries(locs).filter(([, l]) => l?.betweenCrossingAnd).map(([id, l]) => ({ town: l.name, bearing: l.worldPos?.longitude, ward: (wards[id] && typeof wards[id] === "object" ? wards[id].name : wards[id]) ?? null }));

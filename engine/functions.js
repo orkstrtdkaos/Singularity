@@ -147,7 +147,8 @@ export function archetypeFamilies(coreFunctions = [], index) {
  *  matters at creation is the PROLOGUE (a revealed preference: the paths the player actually chose), with
  *  the bio as a lighter, honest nudge. Grants are excluded upstream (never suggest what is already free).
  *  Only crafts that earn a reason are returned — a suggestion without a reason is just a different wall. Pure. */
-export function suggestForCreation({ learnable = [], character = {}, prologueTags = {}, bio = {}, fnIndex = null, traditionIndex = null, catalog = {}, primary = null, archetypeFams = null, archetypeName = null, max = 5 } = {}) {
+const NTH = ["the first", "the second", "the third", "the fourth"];
+export function suggestForCreation({ learnable = [], character = {}, prologueTags = {}, bio = {}, fnIndex = null, traditionIndex = null, catalog = {}, primary = null, archetypeFams = null, archetypeVerbs = null, archetypeName = null, max = 5 } = {}) {
   const base = recommendSkills(character, learnable, { fnIndex, traditionIndex, primary, catalog, max: learnable.length });
   const byId = new Map(base.map(s => [s.abilityId, s]));
   const favTrad = Object.entries(prologueTags || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
@@ -159,14 +160,21 @@ export function suggestForCreation({ learnable = [], character = {}, prologueTag
     const fams = familiesOfAbility(ab, fnIndex);
     const trad = traditionIndex ? traditionOf(ab, traditionIndex) : null;
     let bonus = 0, why = null;
-    if (lens && fams.some(f => lens.has(f))) { bonus += 3; why = `fits the ${archetypeName || "chosen"} path`; } // the explicit shape the player chose — the strongest steer
+    // ⛔ CCODE-1165 (Aevi's P181, F430): A SHAPE IS ITS OWN VERBS, IN ITS OWN ORDER. Seer's two were turned into Know and Influence, every craft in either got the same three points, and price decided: five shapes of six gave one list
+    const own = (archetypeVerbs || []).map((v, i) => ({ v, i })).filter(x => (ab.functions || []).some(f => (typeof f === "string" ? f : f?.verb) === x.v)), does = own[0] || null;
+    if (does) { bonus += 6 - Math.min(3, does.i) + Math.min(2, own.length - 1); why = `${NTH[does.i] || "one more"} thing ${((n) => `${/^[aeiou]/.test(n) ? "an" : "a"} ${n}`)(String(archetypeName || "shape").split(" / ")[0].toLowerCase())} does: ${does.v}`; }
+    else if (lens && fams.some(f => lens.has(f))) { bonus += archetypeVerbs ? 1 : 3; why = `fits the ${archetypeName || "chosen"} path`; } // the explicit shape the player chose — the strongest steer
     const n = favOf(trad);
     if (n > 0) { bonus += 2 + Math.min(3, n); if (!why) why = `you took the ${prettyTrad(trad)} path ${n === 1 ? "once" : n + " times"} in your prologue`; }
     else if (bioText) { const hit = String(ab.name || "").toLowerCase().split(/[\s—-]+/).find(w => w.length > 3 && bioText.includes(w)); if (hit) { bonus += 2; if (!why) why = "it echoes what you wrote about yourself"; } }
-    return { ...s, score: (s.score || 0) + bonus, why: why || s.why };
+    return { ...s, score: (s.score || 0) + bonus, why: why || s.why, verb: does?.v || null };
   }).filter(s => s.score > 0);
   scored.sort((a, b) => b.score - a.score || (a.cost ?? 99) - (b.cost ?? 99));
-  return scored.slice(0, Math.max(0, max));
+  if (!archetypeVerbs?.length) return scored.slice(0, Math.max(0, max)).map(({ verb, ...s }) => s);
+  // …and a list that does one thing five times is one suggestion: a verb shown twice counts for less, so the shape's other verbs come in. The first keeps its lead
+  const out = [], shown = {}, pool = [...scored], worth = (s) => s.score - (s.verb ? Math.max(0, (shown[s.verb] || 0) - (s.verb === archetypeVerbs[0] ? 2 : 0)) * 3 : 0);
+  while (pool.length && out.length < max) { const next = pool.reduce((m, s) => (worth(s) > worth(m) ? s : m), pool[0]); pool.splice(pool.indexOf(next), 1); if (next.verb) shown[next.verb] = (shown[next.verb] || 0) + 1; const { verb, ...s } = next; out.push(s); }
+  return out;
 }
 
 // SNG-124: the 8-family display system — a stable color + glyph per family (added as CSS `.fn-fam-*`

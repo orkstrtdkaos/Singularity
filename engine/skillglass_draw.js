@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bar input,#bar button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);backdrop-filter:blur(6px)}
 #bar input{width:226px;outline:none}#bar input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 #bar button[aria-pressed=true]{background:var(--ink);color:#11131f;border-color:var(--ink)}
+#btns{display:contents}
 #hint{color:var(--dim);font-size:12.5px;padding-left:4px;text-shadow:0 1px 4px #000}
 #card{position:absolute;right:12px;top:12px;width:min(330px,calc(100% - 24px));max-height:calc(100% - var(--bar,38px) - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;backdrop-filter:blur(8px);display:none}
 #card h2{margin:0 0 2px;font-size:19px;font-weight:600}
@@ -30,7 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #card .chip.mine{border-color:var(--gold);color:var(--gold)}
 #card .go{display:inline-block;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 #card .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--dim)}
-@container (max-width:720px){#bar{right:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar>*{flex:none;white-space:nowrap}#card{top:auto;bottom:calc(var(--bar,38px) + 24px);right:8px;left:8px;width:auto;max-height:42%}#hint{display:none}}
+@container (max-width:720px){#bar{right:12px;gap:6px}#bar input{flex:1 1 100%;width:100%}#btns{display:flex;gap:6px;flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}#bar button{flex:none;white-space:nowrap;padding:8px 11px;font-size:13px}#card{top:auto;bottom:calc(var(--bar,38px) + 24px);right:8px;left:8px;width:auto;max-height:50%}#hint{display:none}}
 
 #card .buy{display:inline-block;margin-top:10px;background:var(--gold);color:#11131f;border:0;border-radius:999px;padding:7px 14px;font-weight:600}#card .buy[disabled]{opacity:.55;cursor:default}#card .why{display:block;color:var(--dim);font-size:13px;margin-top:6px}#card img.pic{width:100%;max-height:min(58cqh,460px);object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;margin:6px 0 8px;cursor:zoom-in}#advice{color:#7fe3d0}
 @container (max-width:720px){#hint{display:none}}`;
@@ -40,10 +41,10 @@ const BODY = `<canvas id="cv" aria-label="A glass orb holding the world of craft
 <div id="sugg"></div>
 <div id="bar">
   <input id="q" placeholder="A craft, act, person or place" autocomplete="off" aria-label="Find a craft">
-  <button id="mine" aria-pressed="false"></button>
+  <span id="btns"><button id="mine" aria-pressed="false"></button>
   <button id="opp" style="display:none"></button>
   <button id="advice" style="display:none"></button><button id="arcsBtn" aria-pressed="true">Arcs: on</button><button id="viewBtn" style="display:none">Showing: everything</button><button id="prev" style="display:none"></button><button id="next" style="display:none"></button>
-  <button id="home" style="display:none">Reset view</button>
+  <button id="home" style="display:none">Reset view</button></span>
   <span id="hint">Drag to turn the glass. Tap a people to go there.</span>
 </div>`;
 
@@ -687,6 +688,9 @@ const STARS = [...Array(150)].map((_, i) => [hash(i) * TAU, (hash(i + 99) - .5) 
 let hits = [], boxes = [], selQ = null, HOV = null;
 function label(txt, x, y, opt = {}) {
   const size = opt.size || 12.5; g.font = `${opt.weight || 500} ${size}px system-ui,-apple-system,"Segoe UI",sans-serif`; const w = g.measureText(txt).width + 8, bx = { x: x - (opt.align === "left" ? 0 : w / 2), y: y - size, w, h: size + 5 };
+  // ⛔ CCODE-1165 (Aevi's P177): a name whose place is in the glass is read whole: it is moved in from the edge, and drawn smaller when the glass is narrower than it. At 390 px they were cut at both sides ("hat Wakes Beneath")
+  if ((x <= -24 && bx.x + w > 0) || (x >= W + 24 && bx.x < W)) return false;   // its place is out of sight, and a piece of a name says nothing
+  if (x > -24 && x < W + 24) { if (w > W - 8 && size > 8) return label(txt, x, y, { ...opt, size: Math.max(8, size * (W - 8) / w) }); if (w > W - 8 && / /.test(txt)) return label(txt.replace(/…$/, "").replace(/\s+\S+$/, "") + "…", x, y, opt); const to = clamp(bx.x, 4, Math.max(4, W - 4 - w)); x += to - bx.x; bx.x = to; }
   if (!opt.force) for (const b of boxes) if (bx.x < b.x + b.w && bx.x + bx.w > b.x && bx.y < b.y + b.h && bx.y + bx.h > b.y) return false;
   boxes.push(bx); g.textAlign = opt.align === "left" ? "left" : "center"; g.globalAlpha = opt.a ?? 1; g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = "rgba(4,6,14,.85)"; g.strokeText(txt, x, y); g.fillStyle = opt.c || "#efe7d6"; g.fillText(txt, x, y); g.globalAlpha = 1; return true;
 }
@@ -887,8 +891,8 @@ function showCard() {
     const pl = t.crafts.filter(c => PLAN.has(c.id)); if (pl.length) h += `<h3 style="color:#7fe3d0">Planned to learn</h3>` + chips(pl);
     if (t.kids.length) h += `<h3>At ${esc(t.seat)}</h3><p>${t.kids.map(esc).join(" · ")}</p>`; h += folkChips(t.folk);
     for (let tier = 1; tier <= 5; tier++) { const row = t.crafts.filter(c => c.t === tier); if (!row.length) continue; h += `<h3>${["At the gate", "On the road", "Further out", "Near the seat", "At the seat"][tier - 1]} · tier ${tier}</h3>` + chips(row); } }
-  else { const c = sel, src = PIC("craft_" + c.id); h += `<h2>${esc(c.n)}</h2><div class="sub">${esc(t.name)} · tier ${c.t}${c.lv ? " · level " + c.lv : ""}${c.e != null ? " · " + c.e + " energy" : ""}${c.foot >= 0 ? " · learned at " + esc(t.foots[c.foot].name.replace(/ \(no town.*/, "")) : c.at ? " · learned at a foothill" : ""}</div>${learnHtml(c)}${src ? `<img class="pic" alt="${esc((who || sel).n)}" src="${esc(src)}" data-pic="1" onerror="this.remove()">` : ""}<div class="row" style="margin:8px 0">${(c.fn || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div><p>${esc(c.pl || c.p)}</p>`
-      + `<details><summary style="cursor:pointer;color:var(--gold);margin:6px 0">All of it, as the catalogue has it</summary><p class="say">${esc(c.d)}</p>${(c.rk || []).map((r, i) => `<h3>Rank ${i + 1} · ${esc(r[0])}${r[3] && r[3].length ? " · " + r[3].map(esc).join(", ") : ""}</h3><p>${esc(r[1])}</p>${r[2] ? `<p class="sub">It cannot: ${esc(r[2])}</p>` : ""}`).join("")}${c.nf ? `<h3>Not for</h3><p class="sub">${esc(c.nf)}</p>` : ""}</details>`
+  else { const c = sel, src = PIC("craft_" + c.id); h += `<h2>${esc(c.n)}</h2><div class="sub">${esc(t.name)} · tier ${c.t}${c.lv ? " · level " + c.lv : ""}${c.e != null ? " · " + c.e + " energy" : ""}${c.foot >= 0 ? " · learned at " + esc(t.foots[c.foot].name.replace(/ \(no town.*/, "")) : c.at ? " · learned at a foothill" : ""}</div><p class="say">${esc(c.d || c.pl || c.p)}</p>${learnHtml(c)}${src ? `<img class="pic" alt="${esc((who || sel).n)}" src="${esc(src)}" data-pic="1" onerror="this.remove()">` : ""}<div class="row" style="margin:8px 0">${(c.fn || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>`
+      + `<details><summary style="cursor:pointer;color:var(--gold);margin:6px 0">What its numbers mean, and its ranks</summary>${(c.num || []).length ? `<ul style="margin:6px 0;padding-left:18px">${c.num.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(c.rk || []).map((r, i) => `<h3>Rank ${i + 1} · ${esc(r[0])}${r[3] && r[3].length ? " · " + r[3].map(esc).join(", ") : ""}</h3><p>${esc(r[1])}</p>${r[2] ? `<p class="sub">It cannot: ${esc(r[2])}</p>` : ""}`).join("")}${c.nf ? `<h3>Not for</h3><p class="sub">${esc(c.nf)}</p>` : ""}</details>`
       + (src ? "" : `<p class="sub">No picture has been drawn for this craft yet.</p>`)
       + (MINE.has(c.id) ? "" : `<button class="go" data-plan="${c.id}" style="border-color:#7fe3d0;color:#7fe3d0">${PLAN.has(c.id) ? "Planned · take it off the plan" : "Plan to learn this"}</button> `) + (api.onOpen ? `<button class="go" data-open="${c.id}">Its full page</button> ` : "") + `<button class="go" data-go="plate">Back to the plate</button>`; }
   card.innerHTML = h; card.style.display = "block"; card.scrollTop = 0; }
@@ -922,8 +926,13 @@ for (const pl of (DATA.crossing.places || [])) PLACES.push({ n: pl.n, hub: true,
 function goPlace(pl) { if (pl.hub) { goHub(); spot = pl.spot || null; showCard(); } else { goPlate(pl.t); if (pl.spot) { spot = pl.spot; showCard(); } } }
 function applyAct(a) { $("q").value = a; query = a; if (mode !== "orb" && cur) { actFilter = a; query = ""; $("q").value = ""; } showCard(); $("sugg").style.display = "none"; $("q").blur(); }
 $("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); if (mode !== "orb" && cur && ACTS.has(query)) { actFilter = query; showCard(); } else if (mode === "orb" && !hub && !arcSel) showCard(); suggest(); });
-$("q").addEventListener("focus", suggest); $("q").addEventListener("blur", () => setTimeout(() => { $("sugg").style.display = "none"; }, 180));
-$("sugg").addEventListener("mousedown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); const done = () => { $("q").value = ""; query = ""; $("sugg").style.display = "none"; $("q").blur(); }; if (b.dataset.sact) applyAct(b.dataset.sact); else if (b.dataset.craft) { done(); goCraft(CBY[b.dataset.craft]); } else if (b.dataset.person) { done(); const p = PBY[b.dataset.person]; if (p) goPerson(p); } else if (b.dataset.place) { done(); goPlace(PLACES[+b.dataset.place]); } });
+$("q").addEventListener("focus", suggest); const leaveList = () => setTimeout(() => { const at = root.activeElement; if (at !== $("q") && !$("sugg").contains(at)) $("sugg").style.display = "none"; }, 180); $("q").addEventListener("blur", leaveList); $("sugg").addEventListener("focusout", leaveList);
+// CCODE-1165 (P177): the list under the box takes the keyboard too: down into it, the arrows along it, Enter for the one it stands on, Escape back to the box
+$("sugg").addEventListener("mousedown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); take(b); });
+$("sugg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && e.detail === 0) take(b); });
+$("sugg").addEventListener("keydown", (e) => { const all = [...$("sugg").querySelectorAll("button")], i = all.indexOf(root.activeElement); if (e.key === "Escape") { e.preventDefault(); $("q").focus(); return; } const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!step || i < 0) return; e.preventDefault(); if (i + step < 0) $("q").focus(); else all[Math.min(all.length - 1, i + step)].focus(); });
+$("q").addEventListener("keydown", (e) => { if (e.key !== "ArrowDown") return; const first = $("sugg").style.display !== "none" && $("sugg").querySelector("button"); if (first) { e.preventDefault(); first.focus(); } });
+function take(b) { const done = () => { $("q").value = ""; query = ""; $("sugg").style.display = "none"; $("q").blur(); }; if (b.dataset.sact) applyAct(b.dataset.sact); else if (b.dataset.craft) { done(); goCraft(CBY[b.dataset.craft]); } else if (b.dataset.person) { done(); const p = PBY[b.dataset.person]; if (p) goPerson(p); } else if (b.dataset.place) { done(); goPlace(PLACES[+b.dataset.place]); } }
 { const dl = document.createElement("datalist"); dl.id = "acts"; dl.innerHTML = [...ACTS].sort().map(a => `<option value="${a}">`).join(""); root.appendChild(dl); }
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query) { const has = (n) => String(n || "").toLowerCase().includes(query), c = C.find(c => has(c.n) && TBY[c.tr]), p = c ? null : Object.values(PBY).find(p => has(p.n)), pl = c || p ? null : PLACES.find(pl => has(pl.n)); if (!c && !p && !pl) return; $("q").value = ""; query = ""; $("sugg").style.display = "none"; e.target.blur(); if (c) goCraft(c); else if (p) goPerson(p); else goPlace(pl); } });   // Enter takes the first craft, person or place the list offers (S76, F449)
 

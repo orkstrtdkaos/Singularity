@@ -69,3 +69,11 @@ I asked the game's own model for two each, from the saves as they are. All four 
 > **The Lamp Left Lit.** Verity leaves a lamp burning each night for a sister-in-law who hasn't come, and the two haven't spoken since Dellan died.
 
 Those are examples. Hers will be written when she plays.
+
+## P177, P181, P188: the glass, its cards, and the shapes (CCODE-1165, v2.50.8)
+
+- **P177.** At 390 px no name is cut: one near the edge is moved in, one too long for the glass is drawn smaller, and one whose place is out of sight isn't drawn. The search has a line of its own, and the buttons another, so "Arcs" shows. Inside a people there are six buttons, and that line slides. In the list under the box, the down arrow goes in, the arrows move along it, Enter takes one, and Escape goes back.
+- **P188.** The card opens with the description. Under the fold it says what the numbers mean: "Its strength is middling: 5 in 10. Works on one at a time. Reaches 20 paces. Holds for about an hour; in a fight, for rounds." The catalogue's `plainly` isn't shown on it at all now, so you needn't rewrite the 306.
+- **P181.** A shape steers by its own verbs, the first on its list most, and a list that does one thing over and over makes room for the others. For a Syllogist the six shapes give six lists. A Seer's: Way Out, Body-Read, Cold-Read, False Stance, Loose Thread, each with its reason ("the first thing a seer does: reveal").
+
+Not done: names piled on each other where many stand close, inside a people.

@@ -3,12 +3,14 @@
 // keeps its own styles in a root of its own, so nothing of the game's reaches it and nothing of its reaches the game, and it stops when its box is taken away.
 //
 // api: { name, mine(), next(), plan(), gate(id) → { ok, price, why }, advice() → [{ id, why }], picture(key) → address, places(people) → [[key, how far, name]], found(people),
-//        onPlan(id, on), onBuy(id) → what to say, onOpen(id), onPicture(kind, id, address) }. Every one of them may be missing.
+//        panel(screen) → the shape the card was left in, onPanel(screen, shape), onWhole() when all of it is asked for, onPlan(id, on), onBuy(id) → what to say, onOpen(id), onPicture(kind, id, address) }. Every one of them may be missing.
+
+import { panelOf, PANEL_CSS, PANEL_BODY } from "./glasspanel.js";   // CCODE-1177: the card is a window that can be moved, sized and folded
 
 const CSS = `:host{container-type:size;display:block;position:relative;overflow:hidden;color-scheme:dark;--ink:#efe7d6;--dim:#a3a4b8;--gold:#f2c46b;--line:rgba(239,231,214,.16);--panel:rgba(10,12,24,.82)}
 *{box-sizing:border-box}
 :host{background:#05070f;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:contain}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:var(--hands,none);display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 #crumb{position:absolute;left:14px;top:12px;font-size:15px;text-shadow:0 1px 6px #000;z-index:3}
 #crumb button{background:none;border:0;padding:2px 0;color:var(--gold)}
@@ -19,8 +21,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bar input{width:226px;outline:none}#bar input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 #bar button[aria-pressed=true]{background:var(--ink);color:#11131f;border-color:var(--ink)}
 #btns{display:contents}
+#home{display:none!important}
 #hint{color:var(--dim);font-size:12.5px;padding-left:4px;text-shadow:0 1px 4px #000}
-#card{position:absolute;right:12px;top:12px;width:min(330px,calc(100% - 24px));max-height:calc(100% - var(--bar,38px) - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;backdrop-filter:blur(8px);display:none}
+#card{position:relative;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 14px;touch-action:var(--hands,pan-y);display:none}
 #card h2{margin:0 0 2px;font-size:19px;font-weight:600}
 #card .sub{color:var(--dim);font-size:13px;margin-bottom:8px}
 #card p{margin:8px 0}
@@ -30,14 +33,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #card .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 #card .chip.mine{border-color:var(--gold);color:var(--gold)}
 #card .go{display:inline-block;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-#card .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--dim)}
-@container (max-width:720px){#bar{right:12px;gap:6px}#bar input{flex:1 1 100%;width:100%}#btns{display:flex;gap:6px;flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}#bar button{flex:none;white-space:nowrap;padding:8px 11px;font-size:13px}#card{top:auto;bottom:calc(var(--bar,38px) + 24px);right:8px;left:8px;width:auto;max-height:50%}#hint{display:none}}
+#zoom{position:absolute;left:12px;top:44px;z-index:5;display:flex;flex-direction:column;gap:6px}#zoom button{width:38px;height:38px;padding:0;font-size:18px;line-height:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);touch-action:manipulation}#zoom #whole[data-away]{border-color:var(--gold);color:var(--gold)}
+@container (max-width:720px){#bar{right:12px;gap:6px}#bar input{flex:1 1 100%;width:100%}#btns{display:flex;gap:6px;flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}#bar button{flex:none;white-space:nowrap;padding:8px 11px;font-size:13px}#bar input{font-size:16px}#btns{touch-action:var(--hands,pan-x)}#zoom{flex-direction:row}#zoom button{width:42px;height:42px}#hint{display:none}}
 
 #card .buy{display:inline-block;margin-top:10px;background:var(--gold);color:#11131f;border:0;border-radius:999px;padding:7px 14px;font-weight:600}#card .buy[disabled]{opacity:.55;cursor:default}#card .why{display:block;color:var(--dim);font-size:13px;margin-top:6px}#card img.pic{width:100%;max-height:min(58cqh,460px);object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;margin:6px 0 8px;cursor:zoom-in}#advice{color:#7fe3d0}
-@container (max-width:720px){#hint{display:none}}`;
+@container (max-width:720px){#hint{display:none}}
+${PANEL_CSS}`;
 const BODY = `<canvas id="cv" aria-label="A glass orb holding the world of crafts. Drag to turn it, tap a people to go there."></canvas>
 <div id="crumb"></div>
-<div id="card"></div>
+${PANEL_BODY}
+<div id="zoom"><button id="zin" title="Closer" aria-label="Closer">＋</button><button id="zout" title="Further off" aria-label="Further off">－</button><button id="whole" title="See all of it" aria-label="See all of it">⤢</button></div>
 <div id="sugg"></div>
 <div id="bar">
   <input id="q" placeholder="A craft, act, person or place" autocomplete="off" aria-label="Find a craft">
@@ -877,7 +882,9 @@ function craftHtml(c, t) { const src = PIC("craft_" + c.id); return `<h2>${esc(c
       + `<details><summary style="cursor:pointer;color:var(--gold);margin:6px 0">What its numbers mean, and its ranks</summary>${(c.num || []).length ? `<ul style="margin:6px 0;padding-left:18px">${c.num.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(c.rk || []).map((r, i) => `<h3>Rank ${i + 1} · ${esc(r[0])}${r[3] && r[3].length ? " · " + r[3].map(esc).join(", ") : ""}</h3><p>${esc(r[1])}</p>${r[2] ? `<p class="sub">It cannot: ${esc(r[2])}</p>` : ""}`).join("")}${c.nf ? `<h3>Not for</h3><p class="sub">${esc(c.nf)}</p>` : ""}</details>`
       + (src ? "" : `<p class="sub">No picture has been drawn for this craft yet.</p>`)
       + (MINE.has(c.id) ? "" : `<button class="go" data-plan="${c.id}" style="border-color:#7fe3d0;color:#7fe3d0">${PLAN.has(c.id) ? "Planned · take it off the plan" : "Plan to learn this"}</button> `) + (api.onOpen ? `<button class="go" data-open="${c.id}">Its full page</button> ` : "") + `<button class="go" data-go="${t ? "plate" : "hub"}">${t ? "Back to the plate" : "Back to the Crossing"}</button>`; }
-function showCard() {
+const win = panelOf(root, host, { kept: (s) => api.panel?.(s) || null, keep: (s, shape) => api.onPanel?.(s, shape) });
+function showCard() { writeCard(); win.frame(); }
+function writeCard() {
   const chips = (list) => `<div class="row">` + list.map(c => `<button class="chip${MINE.has(c.id) ? " mine" : ""}" data-craft="${c.id}">${esc(c.n)}</button>`).join("") + `</div>`, folkChips = (list) => { let o = ""; for (let k = 0; k < 5; k++) { const row = list.filter(p => p.k === k); if (row.length) o += `<h3>${TIERWORD[k]}</h3><div class="row">` + row.map(p => `<button class="chip" data-person="${esc(p.id)}"${p.al === "villain" ? ' style="border-color:rgba(196,70,84,.8)"' : p.al === "hero" ? ' style="border-color:var(--gold)"' : ""}>${esc(p.n)}</button>`).join("") + `</div>`; } return o; };
   if (who && who.veil) { const f = FOUND(cur); card.innerHTML = `<button class="x" data-go="plate" aria-label="Back">×</button><h2>A mystery of ${esc(String(cur.domain || "").toLowerCase())}</h2><div class="sub">Past the end of ${esc(cur.name)}' walk · ${f.filter(Boolean).length} of ${MYST.length} found</div><p class="say">Something stands out here, further than the seat and further than the Precursors. Nothing in the Valley names it.</p><h3>What you have found</h3>` + MYST.map((m, i) => `<p><b>${m}</b><br><span class="sub">${f[i] ? esc(f[i]) : "Not yet found."}</span></p>`).join(""); card.style.display = "block"; return; }
   if (who) { const p = who, cold = /afterling/i.test(p.role + " " + p.kind), src = PIC("person_" + p.id); let h = `<button class="x" data-go="${hub || !p.t ? "hub" : "plate"}" aria-label="Back">×</button><h2>${esc(p.n)}</h2>${src ? `<img class="pic" alt="${esc((who || sel).n)}" src="${esc(src)}" data-pic="1" onerror="this.remove()">` : ""}<div class="sub">${p.pc ? "Precursor" : TIERONE[p.k]}${p.al ? " · " + esc(SIDEWORD[p.al] || p.al) : ""}${p.kind ? " · " + esc(p.kind) : ""}${cold ? " · Afterling" : ""}${p.t ? " · " + esc(p.t.name) : " · the Crossing"}${p.home ? " · " + esc(p.home) : ""}</div>`;
@@ -930,6 +937,9 @@ $("viewBtn").onclick = () => { const was = view; view = view === "all" ? "crafts
 function follow() { MINE.clear(); for (const id of api.mine?.() || []) if (CBY[id]) MINE.add(id); NEXT.clear(); for (const id of api.next?.() || []) if (CBY[id] && !MINE.has(id)) NEXT.add(id); PLAN.clear(); for (const id of api.plan?.() || []) if (CBY[id] && !MINE.has(id)) PLAN.add(id); showCard(); }
 $("opp").onclick = goOpposite; $("prev").onclick = () => goStep(-1); $("next").onclick = () => goStep(1);
 $("home").onclick = () => { if (cur) { flyTo(homeCam(cur), 700); } };
+// ⛔ CCODE-1177 (Erik, on a phone: "stuck inside a zoomed glass window without being able to see the clickable areas outside it to zoom back out"): closer, further off and all of it, in the corner of the glass at every step of it. The one way back had been the last of a row that slides, and wasn't there at all over the whole world
+const wholeCam = () => (mode === "orb" ? (hub ? { yaw: cam.yaw, pitch: .86, dist: 1.0, tx: 0, ty: 0, tz: 0, focus: 0 } : orbCam()) : homeCam(cur)), nearer = (k) => { if (fly) return; touched = true; cam.dist = clamp(cam.dist * k, ZMIN(), ZMAX()); };
+$("zin").onclick = () => nearer(.78); $("zout").onclick = () => nearer(1.28); $("whole").onclick = () => { api.onWhole?.(); flyTo(wholeCam(), 700); };
 const mb = $("mine"); mb.textContent = api.name ? api.name.split(" ")[0] + "'s road" : "Your road"; mb.onclick = () => { mineOn = !mineOn; mb.setAttribute("aria-pressed", mineOn); if (mode !== "orb") showCard(); };
 function suggest() { const box = $("sugg"), typed = $("q").value.trim().toLowerCase(), here = mode !== "orb" && cur ? (cur.prof.cover || []) : [...ACTS].sort(), acts = here.filter(a => !typed || a.startsWith(typed)), mine2 = (c) => mode === "orb" || c.tr === cur?.id, names = typed.length >= 2 ? C.filter(c => c.n.toLowerCase().includes(typed)).sort((a, b) => Number(mine2(b)) - Number(mine2(a))).slice(0, 6) : [], folk = typed.length >= 2 ? Object.values(PBY).filter(p => p.n && p.n.toLowerCase().includes(typed)).slice(0, 6) : [], spots = typed.length >= 2 ? PLACES.filter(pl => pl.n.toLowerCase().includes(typed)).slice(0, 6) : [];
   if (root.activeElement !== $("q")) { box.style.display = "none"; return; } if (!acts.length && !names.length && !folk.length && !spots.length) { box.innerHTML = typed.length >= 2 ? `<span class="sub" role="status">Nothing in the glass goes by “${esc(typed)}”.</span>` : ""; box.style.display = typed.length >= 2 ? "flex" : "none"; return; } box.innerHTML = (acts.length ? `<span class="sub">${mode !== "orb" && cur ? "What " + esc(cur.name.replace(/^The /, "the ")) + " can do" : "Kinds of act"}</span>` + acts.map(a => `<button data-sact="${a}">${a}</button>`).join("") : "") + (names.length ? `<span class="sub">Crafts</span>` + names.map(c => `<button data-craft="${c.id}">${esc(c.n)}${mine2(c) ? "" : ` <span class="sub">${esc(String(TBY[c.tr]?.name || FOLKSAY(c.tr)).replace(/^The /, ""))}</span>`}</button>`).join("") : "") + (folk.length ? `<span class="sub">People</span>` + folk.map(p => `<button data-person="${esc(p.id)}">${esc(p.n)}</button>`).join("") : "") + (spots.length ? `<span class="sub">Places</span>` + spots.map(pl => `<button data-place="${PLACES.indexOf(pl)}">${esc(pl.n)}</button>`).join("") : ""); box.style.display = "flex"; }

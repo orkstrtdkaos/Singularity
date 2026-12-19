@@ -800,7 +800,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 }
 
 .graph-wrap { position: relative; height: min(82vh, calc(100vh - 190px)); min-height: 420px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel2); } /* SNG-218 §3 (Erik): taller canvas — more room to read the wheel */
-#skill-svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#skill-svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: var(--hands, none); }
 #skill-svg:active { cursor: grabbing; }
 /* The wheel, or the glass beside it (CCODE-1150) */
 .wheel-mode { display: inline-flex; gap: 0; margin: 0 0 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -811,6 +811,16 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .graph-zoom-ctl { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
 .graph-zoom-ctl button { width: 30px; height: 30px; font-size: 16px; line-height: 1; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); cursor: pointer; }
 .graph-zoom-ctl button:hover { border-color: var(--accent2); color: var(--accent2); }
+/* CCODE-1177 (Erik, on a phone: stuck inside the glass, and the skill circle, with no way back out). While the browser itself is zoomed in, whatever turns under a finger gives the fingers back to it (engine/pagezoom.js) */
+html.page-zoomed { --hands: auto; }
+#page-zoom-out { position: fixed; z-index: 1200; transform-origin: 0 0; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 999px; background: var(--panel); color: var(--ink); font: 600 15px/1.2 var(--font-ui); white-space: nowrap; box-shadow: 0 4px 18px rgba(0,0,0,.6); touch-action: manipulation; }
+@media (pointer: coarse) {
+  /* an iPhone zooms in on any box smaller than this when it is tapped, and doesn't come back */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea, .sheet-edit textarea { font-size: 16px; }
+  .graph-zoom-ctl button { width: 42px; height: 42px; font-size: 19px; }
+  /* some of the page is always beside it, to scroll by */
+  .graph-wrap { height: min(66dvh, calc(100dvh - 190px)); min-height: 340px; }
+}
 /* SNG-053 image lightbox */
 img[data-lightbox] { cursor: zoom-in; }
 .lightbox:focus { outline: none; }   /* CCODE-825: the whole screen is the box, and a ring around it says nothing */

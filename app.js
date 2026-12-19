@@ -132,6 +132,7 @@ import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, e
 import { QUESTS_FILE, oneRecord, whoseQuest, worldsOwn, questsMine, mergeQuests, sameQuests, questStanding, comeInto, followWorld, othersOnIt } from "./engine/questworld.js";   // CCODE-1170: one quest, one record
 import { MADE_FILE, MAKE, creating, libraryOf, nearEnough, seedsNear, spokenFor, questNeeded, pickSeed, planAsk, checkPlan, questAsk, checkQuest, filedAs, mergeMade, takeIn, unused, answeredBy } from "./engine/creator.js";   // CCODE-1171: something new, made whole and told to everybody
 import { CRAFTS_FILE, craftsShared, craftsToOffer, mergeCrafts, judgeCraft, craftsWaiting, intoTheBook, craftsNews } from "./engine/madecrafts.js";   // CCODE-1173: a craft the game made waits for a yes
+import { watchPageZoom, pageZoomed, zoomPageOut } from "./engine/pagezoom.js";   // CCODE-1177: the way back out when the phone itself has zoomed in
 import { writtenRipples, owedRipples, rippleAsk, checkRipples, rippleSeeds } from "./engine/ripples.js";   // CCODE-1172: what an ending changes for other people
 import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
@@ -288,7 +289,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.52.3";
+const APP_VERSION = "2.52.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1242,6 +1243,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   // profiles both said "Erik" — reproduced in a browser, it deleted her profile, wrote a redirect, and re-keyed Adelheid
   // onto his folder. A person saying who they are is the answer that heuristic was guessing at. `dedupePlayers` still
   // exists and is still tested; nothing runs it behind anyone's back.
+  watchPageZoom(window, { surface: () => !!document.querySelector(".glass-host, #skill-svg, [data-fingers]") });   // CCODE-1177
   renderPlayerPick();
 })();
 
@@ -21511,6 +21513,7 @@ function bindGesture(el, { onDown = null, onMove = null, onUp = null, onZoom = n
   const spanOf = (tt) => Math.hypot(tt[0].clientX - tt[1].clientX, tt[0].clientY - tt[1].clientY);
   const midOf = (tt) => ({ x: (tt[0].clientX + tt[1].clientX) / 2, y: (tt[0].clientY + tt[1].clientY) / 2 });
   on("touchstart", (e) => {
+    if (pageZoomed()) { pinch = null; drag = null; return; }   // CCODE-1177: the page is zoomed, and the fingers are the browser's
     if (e.touches.length >= 2) { pinch = { span: spanOf(e.touches) }; if (drag) finish(); }
     else if (e.touches[0]) { pinch = null; start(e.touches[0].clientX, e.touches[0].clientY); }
   }, { passive: false });
@@ -21525,7 +21528,7 @@ function bindGesture(el, { onDown = null, onMove = null, onUp = null, onZoom = n
       pinch.span = span;                       // ⛑ incremental, so a slow pinch is not a jump at the end
       return;
     }
-    if (e.touches[0]) { e.preventDefault(); moveTo(e.touches[0].clientX, e.touches[0].clientY); }
+    if (e.touches[0] && drag) { e.preventDefault(); moveTo(e.touches[0].clientX, e.touches[0].clientY); }
   }, { passive: false });
   on("touchend", (e) => {
     if (e.touches.length < 2) pinch = null;
@@ -21542,7 +21545,7 @@ function bindGesture(el, { onDown = null, onMove = null, onUp = null, onZoom = n
   }, { passive: false });
   on("touchcancel", () => { pinch = null; if (drag) finish(); }, { passive: true });
 
-  el.style.touchAction = "none";
+  el.style.touchAction = "var(--hands, none)"; el.dataset.fingers = "1";
   el._gesture = bound;
 }
 
@@ -25709,6 +25712,8 @@ function glassPicture(key) {
   if (kind === "place") return Object.values(CONTENT.traditionIndex?.byId || {}).some(t => normName(t?.locus) === normName(CONTENT.locations?.[id]?.name)) ? placePicture(id) : locationImageFor(id);
   return null;
 }
+/** CCODE-1177: how the glass's card was left on this device, by the size of the screen. `set`: what has changed. */
+function glassPanel(set = null) { let all = {}; try { all = JSON.parse(localStorage.getItem("singularity.glassPanel") || "{}") || {}; } catch { all = {}; } if (set) { all = { ...all, ...set }; try { localStorage.setItem("singularity.glassPanel", JSON.stringify(all)); } catch { /* for this page only, then */ } } return all; }
 /** Stand the glass in `slot`: the one already turning, or a new one. → the glass's view, or null when the screen has moved on. */
 async function standGlass(slot, { craft = null } = {}) {
   const keyNow = () => `${character?.id || "world"}|${Object.keys(CONTENT.abilities || {}).length}`, key = keyNow();   // CCODE-1174: a craft that has come into the book since is in the glass too
@@ -25723,6 +25728,7 @@ async function standGlass(slot, { craft = null } = {}) {
       gate: character ? glassGate : null, advice: () => [...wheelRecommended].map(id => ({ id, why: (character?._suggestCache?.picks || []).find(p => p.abilityId === id)?.why || "" })),
       picture: glassPicture, places: t => { const s = seats[t]; if (!s?.seatId) return []; return [[`place_${s.seatId}`, 0.9, s.seat], ...Object.values(CONTENT.locations || {}).filter(l => l?.parentId === s.seatId && locationImageFor(l.id)).slice(0, 3).map((l, i) => [`place_${l.id}`, 0.2 + i * 0.25, l.name])]; },
       onPlan: character ? (id, on) => { planCraft(character, id, on); saveCharacter(character); } : null, onBuy: character ? glassLearn : null,
+      panel: (screen) => glassPanel()[screen] || null, onPanel: (screen, shape) => glassPanel({ [screen]: shape }), onWhole: () => { if (pageZoomed()) zoomPageOut(); },   // CCODE-1177
       onOpen: id => { const t = entityHover(`skill:${id}`); if (t) showPopoverText(t, {}); },
       onPicture: (kind, id) => { if (kind === "person") { const who = subjectOf(id, "figure", whoIsCtx()) || subjectOf(id, "npc", whoIsCtx()); if (who) showWhoIs(who); } else { const t = entityHover(`skill:${id}`); if (t) showPopoverText(t, {}); } } });
     _glass = { key, host, view };
@@ -26046,9 +26052,9 @@ function renderSkillWheel(selectedId = null, status = "") {
     <div class="wheel-split">
     <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">
-        <button id="gz-in" title="Zoom in">＋</button>
+        <button id="gz-in" title="Zoom in" aria-label="Zoom in">＋</button>
         <button id="gz-out" title="Zoom out">－</button>
-        <button id="gz-fit" title="Fit to view">⤢</button>
+        <button id="gz-fit" title="See all of it" aria-label="See all of it">⤢</button>
       </div>
       ${svg}
     </div>
@@ -26211,9 +26217,9 @@ function renderSkillGraph(selectedId = null, status = "") {
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent); margin-bottom:8px">${esc(status)}</div>` : ""}
     <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">
-        <button id="gz-in" title="Zoom in">＋</button>
+        <button id="gz-in" title="Zoom in" aria-label="Zoom in">＋</button>
         <button id="gz-out" title="Zoom out">－</button>
-        <button id="gz-fit" title="Fit to view">⤢</button>
+        <button id="gz-fit" title="See all of it" aria-label="See all of it">⤢</button>
       </div>
       ${svg}
     </div>
@@ -26308,6 +26314,7 @@ function wireSkillGraphViewport() {
   const spanOf = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   const midOf = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
   svg.addEventListener("touchstart", e => {
+    if (pageZoomed()) { pinch = null; up(); return; }   // CCODE-1177: the page is zoomed, and the fingers are the browser's
     if (e.touches.length >= 2) { pinch = { span: spanOf(e.touches), k: (graphViews[graphSurface] || { k: 1 }).k }; up(); }
     else if (e.touches[0]) { pinch = null; down(e.touches[0].clientX, e.touches[0].clientY); }
   }, { passive: true });
@@ -26335,7 +26342,7 @@ function wireSkillGraphViewport() {
   const ctl = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
   ctl("gz-in", () => zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25));
   ctl("gz-out", () => zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.25));
-  ctl("gz-fit", () => { graphViews[graphSurface] = null; apply(); });
+  ctl("gz-fit", () => { if (pageZoomed()) zoomPageOut(); graphViews[graphSurface] = { k: 1, tx: 0, ty: 0 }; apply(); });   // CCODE-1177: kept as a view, or a phone's next drawing of it went straight back in to their own people
   apply();
 }
 

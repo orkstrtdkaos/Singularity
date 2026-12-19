@@ -356,12 +356,243 @@
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "wellspring",
+    "turns": [
+      {
+        "player": null,
+        "summary": "Maren returns across the chain ferry to Wellspring with the grey mare and Marrow, and is met at the horse yard by Hesper Marlowe Dunn, who asks for the hire to be settled.",
+        "narration": "The chain ferry bumps the near apron a little after midday, and Aubade has the flat tied off before you have finished thanking him. He reads the mare's legs with his thumb on the way past, says nothing, and goes back to his winch. You lead her up onto the stone with Marrow riding your shoulder, and the first thing you notice is the noise: Wellspring felt you land before you ever stepped off the boards. Somewhere up the east stair a man is laughing and it is carrying all the way down to the water.\n\nTwo days have worn the place a little. The tar kettles are lit in a different order, and a new coil of black net hangs from the piling rail where the old one was. The grey mare tugs at the lead, wanting the yard and her straw, and the yard is a short way past the stair. Hesper Marlowe Dunn is standing at her rail as you come up the lane, counting bales aloud under her breath, and she stops on seeing the mare with a rider's name on her.\n\n\"Back sound,\" she says, and runs a palm down the grey's foreleg. \"The Halls' door has your name, and the slate has the hire. Settle it, or stable her one more night and settle it in the morning.\" Her eyes go to the two folded road-sheets in your belt, and then away again, politely. Whatever you decided about the strand road, you decided it on the far side of the water. Here in the yard the day is still half left, the arcade is a short walk off, and the Brine Stair is only a little beyond that.",
+        "at": "2026-12-19T04:24:53.541Z",
+        "day": 13
+      }
+    ],
+    "lastTurn": {
+      "narration": "The chain ferry bumps the near apron a little after midday, and Aubade has the flat tied off before you have finished thanking him. He reads the mare's legs with his thumb on the way past, says nothing, and goes back to his winch. You lead her up onto the stone with Marrow riding your shoulder, and the first thing you notice is the noise: Wellspring felt you land before you ever stepped off the boards. Somewhere up the east stair a man is laughing and it is carrying all the way down to the water.\n\nTwo days have worn the place a little. The tar kettles are lit in a different order, and a new coil of black net hangs from the piling rail where the old one was. The grey mare tugs at the lead, wanting the yard and her straw, and the yard is a short way past the stair. Hesper Marlowe Dunn is standing at her rail as you come up the lane, counting bales aloud under her breath, and she stops on seeing the mare with a rider's name on her.\n\n\"Back sound,\" she says, and runs a palm down the grey's foreleg. \"The Halls' door has your name, and the slate has the hire. Settle it, or stable her one more night and settle it in the morning.\" Her eyes go to the two folded road-sheets in your belt, and then away again, politely. Whatever you decided about the strand road, you decided it on the far side of the water. Here in the yard the day is still half left, the arcade is a short walk off, and the Brine Stair is only a little beyond that.",
+      "sceneSummary": "Maren returns across the chain ferry to Wellspring with the grey mare and Marrow, and is met at the horse yard by Hesper Marlowe Dunn, who asks for the hire to be settled.",
+      "choices": [
+        {
+          "label": "Settle the hire with Hesper now, hand back the mare, and walk up to the arcade on foot",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "very easy",
+          "against": null,
+          "intentTags": [
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Ask Hesper plainly what the mare will need on a four-week road, and what a second night's stabling would cost",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Leave the mare in Hesper's keeping and go straight to the Brine Stair to tell Sol and Motet what you found at the far landing",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Lay the two road-sheets side by side on the rail and ask Marrow what it reads in them about the second river-mouth",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "against": null,
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": "the_attended_end",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          }
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "scene": {
+        "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead.",
+        "room": "The Horse Yard",
+        "npcsPresent": [
+          {
+            "name": "Hesper Marlowe Dunn",
+            "state": "at the rail, counting bales, one hand on the grey mare's foreleg"
+          },
+          {
+            "name": "Marrow",
+            "state": "on Maren's shoulder, watching the lane"
+          }
+        ],
+        "objects": [
+          "grey mare with a white blaze on a lead",
+          "hay bales stacked at the rail",
+          "hire slate on a nail by the lean-to",
+          "two folded road-sheets in Maren's belt"
+        ],
+        "threads": [
+          "the hire for the grey mare is to be settled with Hesper and the Halls",
+          "Maren means to leave for the Grief House by the strand road"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "wellspring-yard-keeper",
+          "here": true,
+          "note": "Checked the mare over at the rail and asked Maren to settle the hire today or stable her one more night.",
+          "learned": [
+            "the grey mare came back sound"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "aubade-rondel-ferryman",
+          "here": false,
+          "note": "Ferried Maren and the mare across to the near apron at midday and went back to his winch."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "came",
+          "id": "due-24",
+          "kept": "stopped",
+          "how": "Maren did not ride out at first light by the strand road; she spent the night at the far landing and came back across to Wellspring with the mare instead, so the departure is now pending."
+        },
+        {
+          "op": "add",
+          "text": "Maren returned to Wellspring on day 13 with the grey mare and found Hesper Marlowe Dunn at the horse yard asking that the hire be settled today or the mare stabled one more night.",
+          "by": "Maren Tollaway",
+          "to": "the grey mare",
+          "at": "The Horse Yard",
+          "seenBy": [
+            "Maren Tollaway",
+            "Hesper Marlowe Dunn"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Day 13, afternoon: the tar kettles in the fishers' quarter are lit in a different order and a fresh coil of black net hangs from the piling rail near the chain-ferry apron."
+        }
+      ],
+      "codexUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "stepped off the ferry and led the mare up the lane to the yard"
+      },
+      "moveTo": {
+        "location": "The Horse Yard",
+        "why": "led the grey mare from the chain-ferry apron up the lane to the yard"
+      },
+      "sceneEnded": false,
+      "_order": "scene",
+      "_tags": {
+        "tagged": 0,
+        "said": 3,
+        "bare": [
+          "Hesper Marlowe Dunn",
+          "Wellspring",
+          "Aubade"
+        ],
+        "bad": 0
+      }
+    },
+    "sceneState": {
+      "setting": "Afternoon, mid-rains, at the rail of the Wellspring horse yard past the east stair. Overcast and damp, mud underfoot, the tide-noise of the city carrying down the lane. Maren stands with the grey mare on a lead.",
+      "room": "The Horse Yard",
+      "npcsPresent": [
+        {
+          "name": "Hesper Marlowe Dunn",
+          "state": "at the rail, counting bales, one hand on the grey mare's foreleg"
+        },
+        {
+          "name": "Marrow",
+          "state": "on Maren's shoulder, watching the lane"
+        }
+      ],
+      "objects": [
+        "grey mare with a white blaze on a lead",
+        "hay bales stacked at the rail",
+        "hire slate on a nail by the lean-to",
+        "two folded road-sheets in Maren's belt"
+      ],
+      "threads": [
+        "the hire for the grey mare is to be settled with Hesper and the Halls",
+        "Maren means to leave for the Grief House by the strand road"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "the-horse-yard",
+      "name": "The Horse Yard",
+      "day": 13
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 13,
     "hour": 15,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -1190,7 +1421,7 @@
         "strain": {
           "n": 0,
           "why": [],
-          "day": 12
+          "day": 13
         },
         "carry": {
           "day": 12,
@@ -2050,7 +2281,7 @@
         "strain": {
           "n": 0,
           "why": [],
-          "day": 12
+          "day": 13
         },
         "carry": {
           "day": 12,
@@ -2293,7 +2524,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d11] Worked the chain across and asked no fare, then waited at the winch while Maren delivered her word",
         "[d11] Took Maren and the grey mare back across without comment, reading her face once and saying only that the tide was making.",
         "[d11] Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed.",
         "[d11] Swinging the flat round for the near apron, still waiting on the chain.",
@@ -2302,7 +2532,8 @@
         "[d12] Ferried Maren and the mare to the far landing and swung the flat back toward the near side, leaving her alone by the water as agreed.",
         "[d12] Came across on the lamp, was thanked, heard the water had gone quiet, and answered what he knew of the Grief House road and the mare.",
         "[d12] Read Maren's road-sheet upside down and marked the river-mouth as where the mare will balk, warning her to be through before the flood reaches the mare's knees.",
-        "[d12] Ferried Maren and the mare back across on the turning tide and left her at the near apron."
+        "[d12] Ferried Maren and the mare back across on the turning tide and left her at the near apron.",
+        "[d13] Ferried Maren and the mare across to the near apron at midday and went back to his winch."
       ],
       "knownFacts": [
         "Believes the tide will turn within the hour and wants the flat back on its own side before it does",
@@ -2466,7 +2697,7 @@
         "strain": {
           "n": 0,
           "why": [],
-          "day": 12
+          "day": 13
         }
       },
       "readIn": [
@@ -2644,11 +2875,13 @@
       "relationship": 1,
       "history": [
         "[d10] Hired Maren the grey mare for thirteen scrip, on her word and Corvane's clean scrip, to be saddled at first light.",
-        "[d11] Her demand was met: Maren left a name at the Halls."
+        "[d11] Her demand was met: Maren left a name at the Halls.",
+        "[d13] Checked the mare over at the rail and asked Maren to settle the hire today or stable her one more night."
       ],
       "knownFacts": [
         "Maren is bound for the Grief House",
-        "Maren is good for the hire because Corvane Ledgerlow's scrip is clean"
+        "Maren is good for the hire because Corvane Ledgerlow's scrip is clean",
+        "the grey mare came back sound"
       ],
       "skillsObserved": [
         "reads a traveller's means and word at a glance"
@@ -2665,9 +2898,9 @@
       "domainsSource": "derived",
       "lastSeen": {
         "locationId": "wellspring",
-        "day": 10
+        "day": 13
       },
-      "met": 1,
+      "met": 2,
       "regard": {
         "days": [
           11
@@ -2685,7 +2918,9 @@
             "big": true
           }
         ]
-      }
+      },
+      "metLevels": 0,
+      "metToward": 2
     },
     "hall-keeper-wellspring-door": {
       "id": "hall-keeper-wellspring-door",
@@ -2991,7 +3226,6 @@
     "wellspring": {
       "visits": 3,
       "notes": [
-        "[d8] The second shelf holds a buckled leather strap laid square to the third hook-and-pit mark at the cairn's foot; Maren has handled and replaced it.",
         "[d8] Motet Tidewell opened the closed-ring leaf on the high ledge on day 8 and showed Maren the margin line Ysenkar left under the ring.",
         "[d8] Below the high ledge the cold side of the hill drops through loose scree to a gully of fresh slide where a map will not hold; no mark of the first keeper's road has been found there.",
         "[d8] A buried walked path runs under the fresh slide in the cold-side gully, along the upper wall and toward a rib of old stone, with a worn pale place at hand height on the rib; the notebook lies in a crack beside it.",
@@ -3002,7 +3236,8 @@
         "[d9] Maren learned of an inland road across the reed-flats to the Pale Reach, a day's walk past the reeds, from Sol Tidewell.",
         "[d10] The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip, taking a name left at the Halls as surety.",
         "[d11] The Halls keep a larder behind the third pillar of the arcade, for those leaving on the Threnodists' business.",
-        "[d11] Wenna Rook works in the net-lofts at the far landing and has been given Verity's word; she waits for Verity to cross"
+        "[d11] Wenna Rook works in the net-lofts at the far landing and has been given Verity's word; she waits for Verity to cross",
+        "[d13] Day 13, afternoon: the tar kettles in the fishers' quarter are lit in a different order and a fresh coil of black net hangs from the piling rail near the chain-ferry apron."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -3174,7 +3409,7 @@
           "name": "The Horse Yard",
           "parentId": "wellspring",
           "day": 10,
-          "lastSeen": 11,
+          "lastSeen": 13,
           "visited": true,
           "note": "A muddy rail-and-lean-to yard past the east stair where Wellspring hires out its horses."
         },
@@ -3196,15 +3431,15 @@
         }
       },
       "lastEntered": {
-        "slug": "the-tallow-net-loft",
-        "name": "The Tallow Net-Loft",
-        "day": 11
+        "slug": "the-horse-yard",
+        "name": "The Horse Yard",
+        "day": 13
       },
       "vectorsKnown": [
         "emotional_logical",
         "death_life"
       ],
-      "seen": 11,
+      "seen": 13,
       "lastVisit": 13,
       "_containmentNotes": [
         "\"The Net-Lofts\" was placed in gen-the-far-landing-of-the-chain-ferry (the fiction named it), not wellspring"
@@ -5968,7 +6203,7 @@
         "day": 84
       }
     },
-    "turnsSinceOffer": 35,
+    "turnsSinceOffer": 36,
     "offscreenCursor": 9,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -13971,8 +14206,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797654275645,
-  "rev": 1200,
+  "updatedAt": 1797654293541,
+  "rev": 1201,
   "corrections": [
     {
       "kind": "purse",
@@ -17928,6 +18163,18 @@
         "marrow",
         "aubade-rondel-ferryman"
       ]
+    },
+    {
+      "id": "f252",
+      "text": "Maren returned to Wellspring on day 13 with the grey mare and found Hesper Marlowe Dunn at the horse yard asking that the hire be settled today or the mare stabled one more night.",
+      "day": 13,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the grey mare",
+      "at": "The Horse Yard",
+      "saw": [
+        "wellspring-yard-keeper"
+      ]
     }
   ],
   "regionsKnown": {
@@ -18759,13 +19006,13 @@
     {
       "id": "sess-4",
       "startedAt": "2026-12-19T04:21:28.076Z",
-      "lastAt": "2026-12-19T04:23:48.806Z",
+      "lastAt": "2026-12-19T04:24:53.303Z",
       "startDay": 172,
       "endDay": 172,
-      "beats": 3
+      "beats": 4
     }
   ],
-  "_sincePair": 67,
+  "_sincePair": 68,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -18774,30 +19021,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I go down beside Merrin at her pace, my face turned so she can read it, all the way to the sill where Sol and Motet keep their count. I say her name to them once, and theirs to her, and then I sit down on the end of the sill and keep quiet.",
-      "summary": "Maren walked Merrin Tallow down to the Brine Stair, introduced her to Sol and Motet by name, and sat quietly on the sill; Merrin touched the cord at the end of the fourth band.",
-      "narration": "You go down the east stair at her pace, one step and a pause, your face turned toward her at every landing so she can read your mouth if she wants it. Rain drips off the eaves onto the tar kettles. Merrin keeps one hand on the rail and the other inside her shawl, where the page with your name is. Dorrin follows two steps behind with the loaf-cloth, and Marrow drops from the lintel to the rail and rides ahead of you, one post at a time.\n\nThe Brine Stair is wet and nearly empty. Sol sits on the sill with the cord across her knees; Motet sits an arm's length from her, awake, her back to the doorframe. Both look up at the sound of three pairs of feet. Merrin stops two steps from the sill and does not come nearer. You stand square to the sill so she can see your mouth. \"Sol. Motet,\" you say, plain and unhurried. \"This is Merrin Tallow.\" Then you turn the other way, face to her. \"Merrin, this is Sol, and this is Motet. They keep the count.\"\n\nNobody answers. Sol's thumb stops on the cord. Motet's eyes go to Merrin's shawl, her hands, her face, and stay there. You say nothing more. You sit down on the far end of the sill with the wet stone cold through your coat and look at the water, and Dorrin lowers herself onto the step below, tearing the loaf-cloth open. After a while Merrin's hand comes out of her shawl. She does not speak. She puts one finger on the cord where it lies across Sol's knee, at the place where the fourth band ends and nothing has been wound after it.",
-      "degree": "success",
-      "at": "2026-12-18T10:23:13.650Z",
-      "day": 12,
-      "names": [
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Keep your eyes on the water and let Merrin and the two keepers find their own first words",
       "summary": "Maren kept quiet on the Brine Stair sill while Merrin Tallow met Sol and Motet; Merrin asked why the count stops at four, and Sol drew the cord toward the empty place beside her.",
@@ -18907,32 +19130,32 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 262,
-    "choices": 261,
-    "characterDeltas": 225,
-    "scene": 261,
-    "npcUpdates": 227,
+    "sceneSummary": 263,
+    "choices": 262,
+    "characterDeltas": 226,
+    "scene": 262,
+    "npcUpdates": 228,
     "codexUpdates": 120,
-    "placeUpdates": 54,
-    "timeOps": 233,
-    "sceneEnded": 233,
+    "placeUpdates": 55,
+    "timeOps": 234,
+    "sceneEnded": 234,
     "questUpdates": 98,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 207,
+    "factUpdates": 208,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 9,
-    "moveTo": 42,
+    "moveTo": 43,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 215,
+    "_tags": 216,
     "ledgerEvents": 7,
     "_beats": 22,
-    "_order": 211,
+    "_order": 212,
     "names": 157,
     "debtOps": 1,
     "threadOps": 43,
@@ -18943,7 +19166,7 @@
     "narration_full": 1,
     "_drains": 2
   },
-  "_opTurns": 262,
+  "_opTurns": 263,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-19T04:21:28.883Z",
@@ -19448,7 +19671,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 265,
+    "read": 266,
     "found": 2,
     "last": [
       {
@@ -19775,24 +19998,24 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
-  "_safeFor": 0,
+  "_ideaAgo": 0,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 242,
-    "choices": 914,
-    "fitting": 597,
-    "hardestFits": 194,
+    "turns": 243,
+    "choices": 917,
+    "fitting": 600,
+    "hardestFits": 195,
     "hard": 191,
-    "withCompany": 242,
-    "theirs": 55,
+    "withCompany": 243,
+    "theirs": 56,
     "reach": 6,
     "against": 8,
     "craftOff": 16,
     "listsAgainst": 8
   },
   "_choiceLed": [
-    "",
     "stone_read",
+    "",
     ""
   ],
   "lean": {
@@ -20582,7 +20805,16 @@
         "sol-tidewell-old-counts",
         "motet-tidewell-brine-stair",
         "marrow"
-      ]
+      ],
+      "came": "stopped",
+      "on": {
+        "day": 13,
+        "how": "Maren did not ride out at first light by the strand road; she spent the night at the far landing and came back across to Wellspring with the mare instead, so the departure is now pending.",
+        "saw": [
+          "wellspring-yard-keeper",
+          "marrow"
+        ]
+      }
     }
   ],
   "_continuity": {
@@ -22015,11 +22247,6 @@
   "_nameTags": [
     {
       "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
-      "tagged": 2,
       "said": 5,
       "bad": 0,
       "bare": [
@@ -22315,6 +22542,16 @@
         "Dorrin",
         "Motet"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 3,
+      "bad": 0,
+      "bare": [
+        "Hesper Marlowe Dunn",
+        "Wellspring",
+        "Aubade"
+      ]
     }
   ],
   "_orderTrial": {
@@ -22351,15 +22588,15 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 47,
-        "costed": 45,
-        "plain": 366706,
-        "kept": 1005851,
+        "turns": 48,
+        "costed": 46,
+        "plain": 373925,
+        "kept": 1041167,
         "checked": 46,
-        "read": 2845201,
-        "midCosted": 35,
+        "read": 2900883,
+        "midCosted": 36,
         "money": 1,
-        "midKept": 147332
+        "midKept": 182648
       }
     },
     "pairs": [
@@ -22533,65 +22770,6 @@
       "on": false,
       "seen": 7,
       "is": "owed"
-    },
-    {
-      "id": "m12",
-      "ask": "Corvane's glance toward the shed side: what he already knows about it",
-      "asks": [
-        "Corvane's glance toward the shed side: what he already knows about it"
-      ],
-      "day": 3,
-      "beats": 5,
-      "at": "wellspring",
-      "room": "The Ledger Desks",
-      "on": false,
-      "seen": 3,
-      "is": "mystery",
-      "answer": "Corvane's glance toward the shed side tells Maren that he knows she has read the held thing's containment from the gaps and spirals she mapped, and he has named Sol Tidewell to keep the secret in the ledger-keepers' hands where it can be managed, rather than letting Maren ask the shed guardians directly and break Carol's warning. Corvane serves the city's figurists and the ledger-keepers' claim on the counts. If Maren questions Carol or Pell about the shed, the oath that binds them will fracture under direct naming. By sending her to Sol…",
-      "clues": [
-        {
-          "what": "Corvane's first question to Maren about what she carries, and his immediate glance toward the shed side when she names closing paths",
-          "where": "Corvane's desk, when Maren first asks about closing paths"
-        },
-        {
-          "what": "Corvane's judgment that the rings' wind is older than the Threnodist halls, spoken to the ledger rather than to Maren",
-          "where": "Corvane's desk, when he studies her two drawings"
-        },
-        {
-          "what": "Corvane's instruction that Sol will want to see the closed ring first, not the open ones—a choice that determines what Sol will read and what she will hide",
-          "where": "Corvane's desk, when he sends Maren to the last desk past the shuttered lamp"
-        },
-        {
-          "what": "The way Marrow watches Corvane Ledgerlow after he names Sol, and what Marrow's attention means about what he has read in Corvane's intent",
-          "where": "The lamp-niche above Corvane's desk, where Marrow has turned to watch him"
-        }
-      ],
-      "why": "The ledger-keepers have authority over the written record and can claim the held thing as part of the city's formal keeping, which gives them power over both the secret and the quarter that guards it. Corvane's glance…",
-      "herring": "Corvane's offer to tell Maren the keeper's name reads as simple help, but it is a move in a larger game to keep the secret inside the city's formal structures rather than letting it spill into the quarter's unwritten bonds.",
-      "end": "Sol Tidewell names Corvane as the figurist who guided Maren to the ledgers, and Sol reveals that Corvane sent her there knowing the counts would show what the closed ring means. Maren then understands that Corvane has moved the secret out of Carol's hands and into the city's…",
-      "left": {
-        "how": "somebody",
-        "what": "Carol Lyall reads the fact that Maren has gone to Sol and not returned as confirmation that Corvane has claimed the secret for the ledger-keepers, and she begins to speak the oath aloud to Pell, breaking the compact herself rather than let it be broken by the city's hand.",
-        "who": "Carol Lyall",
-        "days": 2
-      },
-      "by": [
-        "Corvane Ledgerlow"
-      ],
-      "since": 3,
-      "filed": 9,
-      "back": {
-        "kind": "quest",
-        "id": "the-thin-door",
-        "name": "The Thin Door"
-      },
-      "heard": 3,
-      "over": {
-        "day": 5,
-        "by": "somebody",
-        "how": "Carol Lyall reads the fact that Maren has gone to Sol and not returned as confirmation that Corvane has claimed the secret for the ledger-keepers, and she begins to speak the oath aloud to Pell, breaking the compact herself rather than let it be broken by the city's hand.",
-        "who": "Carol Lyall"
-      }
     },
     {
       "id": "m13",
@@ -23329,7 +23507,7 @@
       },
       "since": 5,
       "filed": 22,
-      "heard": 0,
+      "heard": 1,
       "cold": 13,
       "coldHow": "Aubade keeps the secret of that crossing and what he let stand, and it stays his alone."
     },
@@ -24090,7 +24268,7 @@
       ],
       "since": 7,
       "filed": 36,
-      "heard": 0,
+      "heard": 1,
       "over": {
         "day": 13,
         "by": "somebody",
@@ -24483,7 +24661,7 @@
       ],
       "since": 8,
       "filed": 44,
-      "heard": 0,
+      "heard": 1,
       "over": {
         "day": 12,
         "by": "obvious",
@@ -24794,7 +24972,7 @@
       "since": 9,
       "filed": 50,
       "held": 9,
-      "heard": 0,
+      "heard": 1,
       "over": {
         "day": 12,
         "by": "obvious",
@@ -25321,15 +25499,16 @@
     },
     {
       "id": "m101",
-      "ask": "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find",
+      "ask": "Maren means to leave for the Grief House by the strand road",
       "asks": [
-        "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find"
+        "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find",
+        "Maren means to leave for the Grief House by the strand road"
       ],
       "day": 12,
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
-      "on": false,
-      "seen": 12,
+      "on": true,
+      "seen": 13,
       "is": "mood"
     },
     {
@@ -25546,7 +25725,7 @@
       "day": 12,
       "beats": 4,
       "at": "gen-the-far-landing-of-the-chain-ferry",
-      "on": true,
+      "on": false,
       "seen": 12,
       "is": "mystery",
       "answer": "The water's line will not hold still on the page because the tide-cuts at the far landing keep shifting with the turn, and the blank curve is where the tide has not yet decided its edge. Maren's hand fails at the waterline only because the ebbing tide is at the turn that Motet and Ysenkar both mark as the moment a keeping closes. Maren wants the thin place drawn true, and the water is the one thing that will not stay where she sets it, which is the same unfinished turn the first keeper left open.",
@@ -25587,7 +25766,7 @@
       "day": 12,
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
-      "on": true,
+      "on": false,
       "seen": 12,
       "is": "mood"
     },
@@ -25600,7 +25779,7 @@
       "day": 12,
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
-      "on": true,
+      "on": false,
       "seen": 12,
       "is": "mystery",
       "answer": "Merrin and Dorrin went down the strand toward the Grief House together while Maren was at the water, Dorrin with half a loaf in her pocket and Merrin with her shawl, leaving Sol and Motet on the sill with the cord. Merrin wants to hear the Grief House's quiet for herself after the count-stopping talk, and Dorrin will not let her sister go alone.",
@@ -25633,11 +25812,24 @@
       ],
       "since": 12,
       "filed": 65
+    },
+    {
+      "id": "m113",
+      "ask": "the hire for the grey mare is to be settled with Hesper and the Halls",
+      "asks": [
+        "the hire for the grey mare is to be settled with Hesper and the Halls"
+      ],
+      "day": 13,
+      "beats": 0,
+      "at": "wellspring",
+      "room": "The Horse Yard",
+      "on": true,
+      "seen": 13
     }
   ],
-  "_caseNo": 112,
+  "_caseNo": 113,
   "_wordsTold": {
-    "tellings": 211,
+    "tellings": 212,
     "said": 12,
     "bare": 12,
     "words": {
@@ -25729,6 +25921,13 @@
         "plans": 5,
         "closed": 29,
         "told": 4
+      },
+      {
+        "day": 13,
+        "open": 0,
+        "plans": 5,
+        "closed": 30,
+        "told": 3
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -26222,7 +26421,7 @@
     },
     "unasked": 7
   },
-  "syncedAt": 1797654165795,
+  "syncedAt": 1797654275645,
   "_opLedger": {
     "threadOps": {
       "applied": 47,
@@ -26258,10 +26457,11 @@
         "n": 0
       },
       "journey-wellspring-172": {
-        "n": 0
+        "n": 0,
+        "over": true
       }
     },
-    "n": 202,
+    "n": 203,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 205,
     "asked": 199,
@@ -26909,14 +27109,6 @@
   "_placeNames": [
     {
       "ok": 0,
-      "fixed": 1,
-      "flag": 0,
-      "put": [
-        "Wellspring"
-      ]
-    },
-    {
-      "ok": 0,
       "fixed": 0,
       "flag": 1,
       "odd": [
@@ -26996,6 +27188,11 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 0
     },
@@ -27132,7 +27329,7 @@
       }
     }
   },
-  "_lastToldAt": 1797654228617,
+  "_lastToldAt": 1797654293140,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -27152,7 +27349,7 @@
   "hungers": {},
   "hungersReadDay": 172,
   "plotBoard": {
-    "beat": 27,
+    "beat": 28,
     "seen": {
       "arc:maren-tollaway_3_personal_arc": {
         "sig": "q0|0",
@@ -27164,12 +27361,12 @@
         "at": 1,
         "from": 1
       },
-      "thread:m34": {
-        "sig": "c1",
-        "at": 1,
-        "from": 1
+      "mission:m-power_halls_of_wellspring-172": {
+        "sig": "mm-power_halls_of_wellspring-172",
+        "at": 28,
+        "from": 28
       },
-      "thread:m47": {
+      "thread:m34": {
         "sig": "c1",
         "at": 1,
         "from": 1
@@ -27181,11 +27378,6 @@
       },
       "thread:m58": {
         "sig": "c3",
-        "at": 1,
-        "from": 1
-      },
-      "thread:m63": {
-        "sig": "c1",
         "at": 1,
         "from": 1
       },
@@ -27228,12 +27420,17 @@
         "sig": "c1",
         "at": 26,
         "from": 24
+      },
+      "thread:m112": {
+        "sig": "c0",
+        "at": 28,
+        "from": 28
       }
     },
     "swirl": {
       "n": 0,
-      "place": "gen-the-far-landing-of-the-chain-ferry",
-      "with": "marrow|motet tidewell|sol tidewell|the grey mare"
+      "place": "wellspring",
+      "with": "hesper marlowe dunn|marrow"
     },
     "hp": 108,
     "landed": [
@@ -27251,10 +27448,6 @@
       "quest:the-thin-door-answers"
     ],
     "weights": [
-      {
-        "at": 16,
-        "w": "ordinary"
-      },
       {
         "at": 17,
         "w": "ordinary"
@@ -27298,10 +27491,19 @@
       {
         "at": 27,
         "w": "ordinary"
+      },
+      {
+        "at": 28,
+        "w": "ordinary"
       }
     ],
-    "moved": [],
-    "at": "2026-12-19T04:23:49.078Z",
+    "moved": [
+      "opened: 38 of The Halls of Wellspring's hall-keepers, keeners and the tide-watch",
+      "closed: thread:m47",
+      "closed: thread:m63",
+      "came: due-24"
+    ],
+    "at": "2026-12-19T04:24:53.540Z",
     "ledger": [
       {
         "at": 4,
@@ -27405,8 +27607,5 @@
   "aurasOff": {
     "marrow": true
   },
-  "passage": null,
-  "_mindTurn": {
-    "made": null
-  }
+  "passage": null
 }

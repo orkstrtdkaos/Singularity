@@ -1137,7 +1137,8 @@
         "Holds a steady watch under pressure.",
         "Held the watch above while sending Splarf down alone",
         "Reads a holding stillness by the weight behind it.",
-        "Steadies an injured animal with a steady palm while keeping watch."
+        "Steadies an injured animal with a steady palm while keeping watch.",
+        "Hold the Aperture"
       ],
       "status": "active",
       "gender": "Woman",
@@ -1603,6 +1604,11 @@
         },
         {
           "abilityId": "own-animal-steadying",
+          "level": 1,
+          "gainedDay": 6
+        },
+        {
+          "abilityId": "hold_the_aperture",
           "level": 1,
           "gainedDay": 6
         }
@@ -15025,8 +15031,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797631701757,
-  "rev": 675,
+  "updatedAt": 1797647691325,
+  "rev": 676,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16207,6 +16213,15 @@
       "why": "repaired via the Repair panel",
       "worldDay": 37,
       "at": "2026-08-06T14:49:32.036Z"
+    },
+    {
+      "kind": "person",
+      "id": "cevaine",
+      "from": null,
+      "to": "Hold the Aperture, rank 1",
+      "why": "Her own history: she held a sealed boundary open by pure discipline (Erik)",
+      "worldDay": null,
+      "at": "2026-12-19T02:34:51.000Z"
     }
   ],
   "_pendingLedger": [],

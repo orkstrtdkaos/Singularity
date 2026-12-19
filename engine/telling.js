@@ -28,6 +28,7 @@ const NOT_DONE = /\b(?:don['’]t|do not|won['’]t|would|could|might|offer|prom
 const MONEY_IT = "(?:it|them|(?:the|your|that) (?:[\\w]+[ -])?(?:coins?|crystals?|money|shards?|marks|sum|fee))";
 const SENT_BACK = new RegExp(`\\b(?:push|slide|hand|give|press|hold|wave|shove|toss)(?:s|es)? ${MONEY_IT} (?:straight |right )?(?:back|away|off)\\b|\\b(?:won['’]t|will not|doesn['’]t|does not|refuses to) (?:take|touch|accept|have) (?:${MONEY_IT}|any)\\b`, "i");
 const same = (a, b) => !!a && !!b && a.currency === b.currency && Math.abs(a.amount - b.amount) < 0.005;
+const GIVES_IT_BACK = new RegExp(`\\b(?:${GIVES}|return)\\b[^.;!?]*\\b(?:back|the (?:one|two|three|four|five|six|seven|eight|nine|ten|money|coins?|fee|pay))\\b`, "i");
 /** The sum an act hands over, or null: "Hand Aske the half-crystal now", "pay the ferryman two crystal", "find him, and give him three old coin". Not an offer, a promise or a question. Pure. */
 export function sumHandedOver(act) {
   const s = unspoken(act); if (!s || /^\(/.test(s) || /^(?:offer|promise|ask|refuse|threaten|pretend)\b/i.test(s)) return null;
@@ -57,6 +58,7 @@ export function moneyTold({ act = "", narration = "", exchangeOps = [], debtOps 
     if (NOT_DONE.test(x) || SENT_BACK.test(x)) continue;
     const out = GIVE_TOLD.test(x) && TO_THEM.test(x), into = /\b(?:into|in|across to|over to) your (?:hand|hands|palm|purse)\b|\b(?:hands|gives|pays|tosses|passes|slides|counts) (?:it |them )?(?:to |out to )?you\b/i.test(x), sum = out || into ? moneyNamed(x)[0] : null;
     if (!sum || isThing(sum) || paid(sum)) continue;
+    if (out && GIVES_IT_BACK.test(unspoken(act)) && !NOT_DONE.test(unspoken(act))) { const p = paidTo(act, people) || paidTo(x, people); return { settle: { op: "pay", amount: sum.amount, ...(sum.currency ? { currency: sum.currency } : {}), ...(p ? { to: p } : {}) } }; }   // ⛔ CCODE-1166 (P162 (b)): "give back the four he's just given me" names no money; the telling does, and both hand it over
     return { ask: { op: into ? "receive" : "pay", amount: sum.amount, ...(sum.currency ? { currency: sum.currency } : {}), words: was.slice(0, 160) } };   // prose-cap-ok: the same
   }
   return null;

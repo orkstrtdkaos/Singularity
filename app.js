@@ -252,7 +252,7 @@ import { clearOnRest, applyCondition, activeConditions } from "./engine/conditio
 // see is the same failure as one that does not exist.
 import { credit, baseValueOf, currencyDefs, ensurePurse, purseLine, worthOf, purseBand, held } from "./engine/purse.js";   // CCODE-441: exchangeOps go through market.applyMoneyOps now
 import { payAt, earnAt, priceHere, incomeHere, saidPaid, saidEarned, moneyLine, moneyLabel, moneyClassOf, placeName, startingPurseFloor } from "./engine/money.js";
-import { sellQuote, sellFromPack, exchangeRatesHere, exchangeAt, applyMoneyOps } from "./engine/market.js";   // ⛔ CCODE-440: a hold is a local market   // ⛔ CCODE-437: money by place   // CCODE-405: calling a unit together is paid for
+import { sellQuote, sellFromPack, exchangeRatesHere, exchangeAt, applyMoneyOps, moneyAsMeant, alreadyPaid } from "./engine/market.js";   // ⛔ CCODE-440: a hold is a local market   // ⛔ CCODE-437: money by place   // CCODE-405: calling a unit together is paid for
 import { bargainOutcome } from "./engine/economy.js";
 import { capabilityMenu, resolveTier } from "./engine/capabilities.js";
 // ⛔ CCODE-239 — PROJECTS TICK. `engine/projects.js` shipped green with all six exports reachable only
@@ -282,7 +282,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.8";
+const APP_VERSION = "2.50.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9559,7 +9559,7 @@ async function maybeThinkPowers() {
   if (ws.powerMindsDay === day && lastJolt() <= (Number(ws.powerMindsSeen) || 0)) return;
   _powerThinking = true;
   try {
-    const by = who.id || "local", season = mindSeason(day), shared = syncEnabled(), key = !!getApiKey(), arcs = (CONTENT.greaterArcs || []).filter(a => a?.id);
+    const by = who.id || "local", season = mindSeason(day), shared = syncEnabled(), key = !!getApiKey() && mindOn(), arcs = (CONTENT.greaterArcs || []).filter(a => a?.id);
     const fileOf = (minds) => ({ schemaVersion: 1, region: "valley", minds, lastTick: new Date().toISOString() });
     if (shared) { const remote = await fetchRepoJSON(MINDS_FILE).catch(() => null); if (remote?.minds) ws.powerMinds = mergeMinds(ws.powerMinds, remote.minds); }
     // ⛔ CCODE-1138 (one list §13): what is true in the world now, each power told the part within its reach; one that thought before it changed thinks again
@@ -10063,6 +10063,7 @@ async function maybeTick() {
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
   try { warnOfArcTurns(); } catch (err) { console.warn("[arcs] no warning said:", err?.message); }   // CCODE-1139
+  try { const roads = roadsNow1166(); if (roads) character._correctionAside = [character._correctionAside, roads].filter(Boolean).join(" "); } catch (err) { console.warn("[roads]", err?.message || err); }   // CCODE-1166: the world has moved, and the roads with it
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
   if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);
   if (!_fireTestDry) setTimeout(() => syncPictureList(), 7500);   // CCODE-1132: what last night's run drew   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
@@ -13685,6 +13686,7 @@ async function enterPlay() {
   setTimeout(() => maybeChooseNemesis(), 2500);
   setTimeout(() => maybeAskLivedStages(), 3500);   // CCODE-760: asks only when it is owed
   setTimeout(() => { maybeAskSex(); maybeAllocateSexes(); maybeReadTrade(); }, 3000);   // CCODE-943: a character made before it was asked is asked, and everybody met is given one
+  try { const roads = roadsNow1166(); if (roads) character._correctionAside = [character._correctionAside, roads].filter(Boolean).join(" "); } catch (err) { console.warn("[roads]", err?.message || err); }   // CCODE-1166
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
   try { metBefore(character, myQuests(), { here: character.currentLocationId, locations: CONTENT.locations || {} }); } catch (err) { console.warn("[places]", err?.message || err); }   // CCODE-839
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
@@ -15757,9 +15759,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       }
     }
   }
-  for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — out of your pack.`); }
+  // ⛔ CCODE-1166 (Aevi's P179, F426): food the storyteller took out of the pack itself fed nobody. What the act and the telling both eat is eaten here, once, with what eating it does; unless the reply gave the energy or the health itself
+  const _eats = ask ? [] : eatenInStory({ act: playerWords || "", narration: turn.narration || "", inventory: character.inventory || [], removed: Number(d.energy) > 0 || Number(d.health) > 0 ? d.inventoryRemove || [] : [] }), _eaten = new Set(_eats.flatMap(it => [it.name, it.customName]).filter(Boolean).map(n => normName(n)));
+  for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; if (_eaten.has(normName(nm))) continue; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — out of your pack.`); }
   // ⛔ CCODE-973 (Aevi's P166, F393): FOOD EATEN IN THE STORY LEAVES THE PACK, and does what eating it does. A bag of several days gives up one (CCODE-969).
-  if (!ask) for (const it of eatenInStory({ act: playerWords || "", narration: turn.narration || "", inventory: character.inventory || [], removed: d.inventoryRemove || [] })) {
+  if (!ask) for (const it of _eats) {
     const nm = it.customName || it.name, day = eatADayFrom(character, it, CONTENT.rules, CONTENT.items || {}), fx = day ? day.fx : consumeItem(character, it.name);
     const got = [fx?.health ? `${fx.health > 0 ? "+" : ""}${fx.health} health` : null, fx?.energy ? `${fx.energy > 0 ? "+" : ""}${fx.energy} energy` : null].filter(Boolean);
     _invNotes.push(`${nm}: eaten${got.length ? ` (${got.join(", ")})` : ""}${day ? `; ${day.daysLeft ? `${day.daysLeft} ${day.daysLeft === 1 ? "day" : "days"} left in it` : "that was the last of it"}` : ""}.`);
@@ -16174,6 +16178,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   });
   // ⛔ CCODE-836 (Aevi's F232): a debt settled and paid in one beat is paid once, and the purse says so
   const folk836 = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id })), holder836 = to => (folk836.find(p => p.id === to) || seatOf(to, folk836))?.id || to;
+  // ⛔ CCODE-1166 (P161): "four coin" is the money of the place, for whatever is paid, comes in, or is agreed for work; put right before anything compares two sums
+  const asMeant1166 = (ops) => moneyAsMeant(ops, { said: `${playerWords || ""}\n${turn.narration || ""}`, purse: character.purse || {}, regionId: hereRegionId(), economy: CONTENT.rules?.economy || null });
+  if (turn.exchangeOps?.length) { const short = turn.exchangeOps.indexOf(turn._stoppedShort); turn.exchangeOps = asMeant1166(turn.exchangeOps); if (short >= 0) turn._stoppedShort = turn.exchangeOps[short]; } if (turn.workOps?.length) turn.workOps = asMeant1166(turn.workOps);
   const once836 = paidOnce(character, turn.debtOps, turn.exchangeOps, { whoIs: holder836, regionId: hereRegionId(), short: ask ? null : turn._stoppedShort || null }), settled836 = [];
   applyStep("debtOps", () => {
     const rec = applyDebtOps(character, once836.debtOps, { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
@@ -16257,9 +16264,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (short812) { turn.exchangeOps = (turn.exchangeOps || []).filter(o => o !== turn._stoppedShort); once836.exchangeOps = once836.exchangeOps.filter(o => o !== turn._stoppedShort); }
     if (!ask && (turn._finished || short812)) character._toldShort = [...(character._toldShort || []), { at: new Date().toISOString(), finished: !!turn._finished }].slice(-10);
     const told809 = ask || turn._round || settled || short812 ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
+    const left1166 = !ask && character._moneyTold && !character._moneyTold.short ? character._moneyTold : null;
     if (!ask) { if (short812 || told809?.ask) character._moneyTold = short812 || told809.ask; else delete character._moneyTold; }
     if (!ask && (short812 || told809?.ask || told809?.settle)) countOrder(turn._order, { money: 1 });   // CCODE-827: told, and the GM's ops didn't have it
-    const sent = told809?.settle ? [told809.settle] : once836.exchangeOps;
+    const whoPaid1166 = (o) => String(holder836(o.with || o.from || o.by || "") || "").toLowerCase(), now1166 = { beat: Number(character.actionCount) || 0, at: character.currentLocationId };
+    const meant1166 = told809?.settle ? asMeant1166([told809.settle]) : once836.exchangeOps;
+    const twice1166 = ask ? [] : meant1166.filter(o => alreadyPaid(character._gotHere, o, { who: whoPaid1166(o), said: turn.narration || "", ...now1166 })), sent = meant1166.filter(o => !twice1166.includes(o));   // ⛔ CCODE-1166 (P161, P162)
     const rec = applyMoneyOps(character, sent, {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
     // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
@@ -16274,6 +16284,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     for (const c of once836.cleared) if (rec[sent.indexOf(c.pay)]?.settled) settleDebt(character, c.key, { how: "paid", day: absoluteWorldDay() });
     rec.unshift(...settled836);
     if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[settled836.length]?.ok }].slice(-10);
+    if (!ask) character._gotHere = [...(character._gotHere || []).filter(g => now1166.beat - g.beat <= 12), ...sent.flatMap((o, i) => (o?.op === "receive" && rec[settled836.length + i]?.settled && whoPaid1166(o) ? [{ who: whoPaid1166(o), amount: Number(o.amount) || 0, currency: o.currency || null, ...now1166 }] : []))].slice(-8);
+    for (const o of twice1166) { const by = character.npcRegistry?.[whoPaid1166(o)]?.name || o.with || o.from || "They", sum = o.currency ? moneyLabel(o.amount, o.currency, o.regionId || hereRegionId()) : `${o.amount} crystal`; rec.push({ op: "receive", ok: false, why: `${by} had already paid you ${sum}` }); (turn._notDone ||= []).push(`"receive" ${sum} from ${by}: they paid that same sum a little while ago, so it wasn't paid again. If this is a second payment, send it again with "again": true`); }
+    if (left1166 && !sent.length && !told809 && !(turn.debtOps || []).length && !(turn.workOps || []).length) character._correctionAside = [character._correctionAside, `The story spoke of ${left1166.op === "receive" ? "your being paid" : "your paying"} ${left1166.currency ? moneyLabel(left1166.amount, left1166.currency, hereRegionId()) : `${left1166.amount} crystal`} last time, and your purse did not move.`].filter(Boolean).join(" ");   // P162 (b): an ask that went unanswered is said, never dropped
     const refused441 = rec.filter(r => r && r.ok === false).map(r => r.why).filter(Boolean);
     const moved = rec.filter(r => r?.settled && r.said).map(r => `${r.said}.`);   // CCODE-791: a purse that moves says so under the beat, so one that doesn't is noticed
     if (moved.length) character._correctionAside = [character._correctionAside, moved.join(" ")].filter(Boolean).join(" ");
@@ -19690,6 +19703,12 @@ function replanHere() {
   logJourney(again);
 }
 
+/** ⛔ CCODE-1166 (Aevi's P163, F390): the world's arcs slow the roads, and a planned road kept the days it was laid with till somebody pressed a tick. Laid again when play opens and when the world has moved, and said when it differs. → the words, or "". */
+function roadsNow1166() {
+  const j = character?.journey; if (!j || j.underway || j.fromId !== character.currentLocationId) return ""; const was = Number(chosenWay(j)?.days);
+  replanHere(); const is = Number(chosenWay(character.journey)?.days); if (!Number.isFinite(was) || !Number.isFinite(is) || Math.abs(is - was) < 0.2) return ""; saveCharacter(character);
+  return `The roads have changed: the way to ${character.journey.destName} is ${daysWords(is)} now, not ${daysWords(was)}.`;
+}
 /** CCODE-794 (Aevi's U40): could the purse pay this here? Asked of a copy, by the same door that takes the money. */
 function coversHere(value) {
   try { return !!payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null })?.ok; } catch { return true; }

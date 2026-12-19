@@ -107,7 +107,18 @@ function untilIn(w) {
   for (const t of w.matchAll(/\b(?:through to|through till|to|into)\s+(?:the\s+)?/g)) { const rest = w.slice(t.index + t[0].length); if (PART_SAID.test(cutOf(rest))) return Object.assign([t[0] + rest, rest], { index: t.index }); }
   return null;
 }
+/** The sentences of an act, with what is said aloud kept whole. Pure. */
+function ownSentences(words) {
+  const out = []; let at = 0, open = false; const t = String(words || "");
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (c === "“") open = true; else if (c === "”") open = false; else if (c === '"') open = !open; if (!open && /[.!;\n]/.test(c) && /^["”’')]*\s/.test(t.slice(i + 1))) { out.push(t.slice(at, i + 1)); at = i + 1; } }
+  out.push(t.slice(at)); return out.map(x => x.trim()).filter(Boolean);
+}
+/** ⛔ CCODE-1166 (Aevi's P178, F423): "I ask if there's net that wants mending. Then I sit and mend it until the light goes." was no wait: the asking in the first sentence cancelled the hour in the second. Each sentence answers for itself. */
 export function waitsUntil(words, now, coming = []) {
+  const all = ownSentences(words); if (all.length < 2 || /\?\s*["'”’]?\s*$/.test(String(words || ""))) return waitIn(words, now, coming);
+  for (const s of all) { const h = waitIn(s, now, coming); if (h != null) return h; } return null;
+}
+function waitIn(words, now, coming = []) {
   const w = plain(words), m = untilIn(w); if (!m || !Number.isFinite(now)) return null;
   const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1);
   const cut = cutOf(m[1]), what = DAYS_END.test(cut) ? "dusk" : cut;

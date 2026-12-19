@@ -77,3 +77,15 @@ Those are examples. Hers will be written when she plays.
 - **P181.** A shape steers by its own verbs, the first on its list most, and a list that does one thing over and over makes room for the others. For a Syllogist the six shapes give six lists. A Seer's: Way Out, Body-Read, Cold-Read, False Stance, Loose Thread, each with its reason ("the first thing a seer does: reveal").
 
 Not done: names piled on each other where many stand close, inside a people.
+
+## Six older rows, checked against main first: all still open, now built (CCODE-1166, v2.50.9)
+
+- **P161.** "Four coin" is the money of the place, for pay, for what comes in, and for work agreed. "Old coin", said in the act or the telling, is old coin. If she pays and holds that many old coins, she pays with those. Played on her save: four coin from Aubade came in as 4 Feeling Coast scrip.
+- **P162 (a).** The same sum from the same hand, in the same place within a dozen turns, is paid once. The player reads "Aubade Rondel had already paid you 4 Feeling Coast scrip". The storyteller is told too, and can send it again as a second payment. Words like "another four" let it through.
+- **P162 (b).** "Give back the four he's just given me": the act hands it over, the telling names the sum, and the purse moves. If an ask about money goes unanswered, the player is told the purse didn't move. *Her four too many are still in her save, untouched.*
+- **P163.** A planned road is laid again when play opens and after the world's tick. It says "The roads have changed: … is 38.4 days now, not 52.8" when the difference is a fifth of a day or more.
+- **P176.** With minds off for the visit, no power's mind is claimed or asked. The seeds and jolts still move.
+- **P178.** Each sentence answers for its own hour.
+- **P179.** Food the storyteller took out itself is eaten, once, with its energy, unless the reply gave the energy too. A bag of several days gives up one day and stays.
+
+P158, P159, P160, P165, P170 and P171 are built already (CCODE-1107, 929, 978, 969, 974); their rows still say open.

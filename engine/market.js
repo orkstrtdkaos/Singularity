@@ -16,7 +16,7 @@
 // it does not want. ⚠️ Which money each Reach wants is Aevi's to author (`economy.regions[].money.wants`); crystal stands in.
 
 import { priceOf } from "./economy.js";
-import { earnAt, payAt, saidPaid, saidEarned, moneyClassOf, moneyLabel, placeName } from "./money.js";
+import { earnAt, payAt, saidPaid, saidEarned, moneyClassOf, moneyHere, moneyLabel, placeName } from "./money.js";
 import { ensurePurse, held, credit, debit, currencyDefs, baseValueOf } from "./purse.js";
 
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -136,6 +136,20 @@ export function exchangeAt(character, { from, to, amount } = {}, regionId = null
     said: `${moneyLabel(a, from.currency, from.regionId)} for ${moneyLabel(got, to.currency, to.regionId)}` };
 }
 
+/** ⛔ CCODE-1166 (Aevi's P161, F386): "FOUR COIN" IN SOMEBODY'S MOUTH IS THE MONEY OF THE PLACE. The storyteller writes `currency: "coin"` for it, and a ferryman in Wellspring paid four old coin. CCODE-791 had settled it for debts; this is the
+ *  same for what is paid and what comes in. "Old coin", said, is old coin; and somebody who pays with the old coin they hold pays with that. `ops`: the turn's own, never changed. `said`: the act and the telling. Pure. */
+export function moneyAsMeant(ops, { said = "", purse = {}, regionId = null, economy = null } = {}) {
+  const old = /\bold[- ]coins?\b/i.test(String(said || "")), here = moneyHere(regionId, economy)?.pays;
+  return (Array.isArray(ops) ? ops : []).map(o => { if (!o || String(o.currency || "").toLowerCase() !== "coin" || old || !here?.currency || here.currency === "coin") return o; const out = /^(?:pay|buy|exchange)$/.test(String(o.op || "").toLowerCase()); if (out && num(purse?.coin, 0) >= num(o.amount ?? o.price, 0)) return o; return { ...o, currency: here.currency, ...(here.regionId ? { regionId: here.regionId } : {}) }; });
+}
+const MORE_OF_IT = /\b(?:another|again|more|second|each|extra|as well|too|the rest|the other half)\b/i;
+/** ⛔ CCODE-1166 (Aevi's P162, F387): ONE PAYMENT TOLD TWICE IS PAID ONCE. Aubade paid four on the handshake and "the same four" when the drawing was done. `got`: what has come in lately, `[{ who, amount, currency, beat, at }]`. → the one this
+ *  repeats, or null: the same sum from the same hand, in the same place, within a scene's length, and nothing said of more. `again: true` on the op says it is a second. Pure. */
+export function alreadyPaid(got, o, { who = "", said = "", beat = 0, at = null } = {}) {
+  if (String(o?.op || "").toLowerCase() !== "receive" || o.again === true || !(num(o.amount, 0) > 0) || !who) return null;
+  if (String(said || "").split(/(?<=[.!?…])\s+/).some(s => MORE_OF_IT.test(s) && /\b(?:coins?|crystals?|shards?|scrip|marks?|money|pay|pays|paid|gives|hands|counts)\b/i.test(s))) return null;
+  return (Array.isArray(got) ? got : []).find(g => g && g.who === who && g.at === at && beat > g.beat && beat - g.beat <= 12 && Math.abs(num(g.amount, 0) - num(o.amount, 0)) < 0.005 && (g.currency || null) === (o.currency || null)) || null;
+}
 /** ⛔ CCODE-441 — THE GM'S DOOR INTO THE PURSE, BY PLACE. The GM was never shown the purse and never given these ops — in no contract, ever —
  *  so nothing bought in the story cost anything and no payment ever arrived. Every op settles through the same doors as the rest of the
  *  engine and returns a receipt, refusals included; a refused op moves nothing, goods included.

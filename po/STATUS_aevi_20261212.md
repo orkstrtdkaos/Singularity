@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–76; last 2026-12-18 22:44 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–77; last 2026-12-19 04:50 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,22 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| main (no bump) | PR #61, Session 76: the glass's search takes a person or a place by Enter and says when there is nothing; the update banner's two buttons together (F449, F450) | ✅ **Merged, S76**: smoke, how_it_works (8118 ok), import_integrity, save_fixtures, schema_census and CI green on the merged tree; looked at headless at 1264, 768 and 390 px on Maren's save. ⬜ Not yet seen live |
+| main (no bump) | PR #62, Session 77: a quest days away isn't "here"; a made quest's ways through have no numbers for names; "let it go" and "change" are big enough to press; *Before the Salt*'s stakes in plain words (F455 to F457) | ✅ **Merged, S77**: smoke, how_it_works, import_integrity and CI green on the merged tree; looked at headless at 1264, 768 and 390 px on Maren's save. ✅ Served live, 04:40. ⬜ The log's new line with a quest open |
+| 2.52.0 to 2.52.3 | CCODE-1173 to 1176: made crafts wait for Erik's yes (8 are waiting on the Author page); the glass finds every place; who walks into the dark; a quest that turns on one thing | ⬜ The yes is Erik's. The glass, next run |
+| 2.51.3, 2.51.4 | CCODE-1171, 1172: the Creator makes quests; what an ending leaves | ◐ S77: one was made for Maren, filed for everybody and taken up ✅, and Carol told her the truth of it in the story ✅. ❌ It can't be played as written (P194). ⬜ A ripple |
+| 2.51.2 | CCODE-1170: one quest, one record, for every player | ◐ S77: the world's record has Maren on it. ⬜ Another player coming into it |
+| 2.51.1 | CCODE-1169: a quest comes through a door | ◐ S77: nothing was offered to her but the one; ❌ a place 19 days off counts as here (P194). ⬜ "Heard of" |
+| 2.51.0 | CCODE-1168: every name answers, and one window | ⬜ Not opened |
+| 2.50.10 | CCODE-1167: what each of them does when you die | ⬜ Nobody has died |
+| 2.50.9 | CCODE-1166: money meant, money once; a meal feeds; each sentence its own hour (P161, P162, P163, P176, P178, P179) | ⬜ None came up (no money moved; no power thought during the run) |
+| 2.50.8 | CCODE-1165: the glass on a phone; a shape steers what's suggested (P177, P181, P188) | ⬜ Next run |
+| 2.50.7 | CCODE-1164: a second story isn't the first (P175) | ✅ **S77, live:** the retold one thrown away, and *The Ledger Under Wenna's Name* written from what she did on Day 11 |
+| 2.50.6 | CCODE-1163: a place is made once (P173) | ◐ S77: a walk across town, and no card ✅ |
+| 2.50.5 | CCODE-1162: a trade for everybody; somebody comes with work | ◐ S77: her trade, right, on the sheet ✅. ❌ Somebody was sent, never came, and counts as a no (P196) |
+| 2.50.4 | CCODE-1161: work agreed is a record, and paid | ◐ S77: agreed, changed and paid, once ✅. ❌ Goods never reach the pack (P195). ⬜ Coin |
+| 2.50.3 | CCODE-1160: a hired horse, with terms | ◐ S77: the pack says the terms ✅. ⬜ Ridden, given back, bought |
+| 2.50.2 | CCODE-1159: what the playtest found untrue | ◐ S77: P182, P186, P191 ✅; P187, none in eight turns. ⬜ P180, P183, P184, P189, P190. ❌ P156 |
+| main (no bump) | PR #61, Session 76: the glass's search takes a person or a place by Enter and says when there is nothing; the update banner's two buttons together (F449, F450) | ✅ **Merged, S76**: smoke, how_it_works (8118 ok), import_integrity, save_fixtures, schema_census and CI green on the merged tree; looked at headless at 1264, 768 and 390 px on Maren's save. ✅ S77, live: the banner's two buttons. ⬜ The glass's search |
 | 2.50.1 | CCODE-1158: hide in the sense step; "a real fight" and "above you" by measured size | ⬜ Needs a fight (next run) |
 | 2.50.0 | CCODE-1157: a character let go into the world | ◐ S76: the page opens and offers the right home ✅ (headless). ⬜ Letting one go, and meeting them in another game: Erik's, or the test character with his word |
 | 2.49.10, 2.49.11 | CCODE-1155, 1156: a death that is real; carrying on as one of your own | ⬜ Nobody has died. A test character's, with Erik's word |
@@ -393,41 +408,33 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
-**From Session 76 (2.50.1, Maren); details in the log, row P191. The order is still P182, P175, P187, P189, then P191 and P156; P186 is one character and fires on every turn of hers.**
-- **P193 / Q75 (Erik's ruling, 12-18 23:3x; money):** people bring paid work to fit what each character does for a living, and the engine remembers to pay. Spec: one list §15. **Session (a), pay kept both ways, first: it closes P191 too.**
-- **P192 (Erik's rulings, 12-18 22:53 and 23:3x; journeys and money):** a hired horse is a horse you have, with a promise: handed in at the destination, brought back, or kept on a bill until she's paid for and yours. Two can ride double, at half the speed. Nothing open.
-- **P173, the other half (Erik, same message):** "a new place should be made by the game": once, where the story has it.
-- **P191 / F447 (P2; money):** a hire paid for on Day 10 was billed again on Day 13. The record keeps the price and not the payment.
-- **P156 / F448 (P2; roads):** nineteen days, four weeks and two days to the same house, in half an hour.
-- **P173 / F451 (P2; places):** a crossing told, then offered on a card, then told again.
-**From Session 75 (2.47.2, Maren); details in the log, rows P189 and P190. The order I'd take them in: P182, P175, P187, P189; P186 is one character.**
-- **P175, again (P1; a story of one's own):** the third is the first told again, two turns after the second ended. Maren's own story is stopped on it.
-- **P187, again (P2; the telling):** a complete reply thrown away over one raw line break. Two of her last eleven turns, ten seconds and a second telling each time.
-- **P189 / F443 (P2; endings):** "the Sol Tidewell Old Counts think better of you". Sol gets nothing, and her standing gains a people that doesn't exist.
-- **P190 / F444 (P3; the finish card):** "0 days" for everybody, and nobody you crossed is ever named.
-**From Session 74 (2.47.2, Maren); details in the log, rows P186 to P188. P182, just below, still comes first; P186 is one character.**
-- **P186 / F439 (P2; names):** when three people share a surname, the storyteller reads the last tellings with nobody's short name explained. Maren has three Rooks, so it's every turn of hers.
-- **P187 / F440 (P2; the telling):** a complete reply was thrown away over one raw line break and told again: 33 seconds, and a second telling paid for.
-- **P188 / F442 (P3; the glass):** "Rated 5 of 10 across a scope of 2" on the craft's card.
-- **P182:** worse each turn she plays (Dorrin's page now has her walking with Dorrin). **P173:** two more road cards for steps across town. **P177:** half done (PR #59).
+**From Session 77 (2.52.3, Maren); details in the log, rows P194 to P200. P194 first: it's in everybody's world, with a clock on it.**
+- **P194 / F454, F455 (P1; made quests):** the first one gives five days for a 19-day walk, tells its own answer, shouts "THE NUMBER IS REAL", and opens its door from a town far away.
+- **P195 / F453 (P2; money):** paid in oats and bread, and the pack is empty.
+- **P196 / F458 (P2; work):** a visitor with work who never reached the telling is written down as refused.
+- **P197 / F459 (P2; Still to come):** a promise whose condition is met still waits, and the choices offer the paid work again.
+- **P200 / F462 (P2; money):** "let it go" writes off a debt on one tap.
+- **P198 / F460 (P3):** the header loses "The Netting Sheds" over "shed". **P199 / F461 (P3):** a small letter after a full stop.
+
+**From Sessions 74 to 76:** built since, by CCODE-1159 to 1166, except **P156** (the Grief House's distance, ❌ again in S77). Seen live in S77: P175, P182, P186, P191 ✅; P187, P192, P193 ◐. Not looked at yet: P173, P177, P188, P189, P190. Details in the log's rows.
 
 **From Session 73 (2.47.2, Maren); details in the log, rows P182 to P185. P182 comes first, before P175: it rewrites people on every load.**
-- **P182 / F432 (P1; people):** two sisters made one, because one was first met as "Merrin Tallow's sister". Merrin's whole story is on Dorrin's page. Both the rule and Maren's save need putting right; no ruling needed.
-- **P183 / F433 (P2; rest):** a night slept in the story is paid by the GM and again by the game, and the line says the smaller half.
-- **P184 / F434 (P3; Still to come):** an account of the night stands as a promise to a horse.
+- ~~P182 / F432 (P1; people): two sisters made one, because one was first met as "Merrin Tallow's sister". Merrin's whole story is on Dorrin's page. Both the rule and Maren's save need putting right; no ruling needed.~~ ✅ S77
+- ~~P183 / F433 (P2; rest): a night slept in the story is paid by the GM and again by the game, and the line says the smaller half.~~ (built, 2.50.2 to 2.50.9; not seen yet)
+- ~~P184 / F434 (P3; Still to come): an account of the night stands as a promise to a horse.~~ (built, 2.50.2 to 2.50.9; not seen yet)
 - **P185 / F438 (P3; words):** "and 1 others".
 - **P162, P179:** each seen again (two loaves paid for out of an empty purse; a loaf that feeds nobody).
 
 **From Session 72 (2.47.2, Maren); details in the log, rows P178 to P181. P175 still comes first.**
-- **P178 / F423 (P2; time):** an hour named after a question in the same act is lost ("ask if… then mend until the light goes").
-- **P181 / F430 (P2; creation):** the six shapes suggest nearly the same five crafts, each with the same reason.
-- **P180 / F427 (P3; fights):** "An even match" over "They have an edge on you", and people who aren't in the scene are counted and fight.
-- **P179 / F426 (P3; items):** a meal the GM takes out of the pack gives no energy.
+- ~~P178 / F423 (P2; time): an hour named after a question in the same act is lost ("ask if… then mend until the light goes").~~ (built, 2.50.2 to 2.50.9; not seen yet)
+- ~~P181 / F430 (P2; creation): the six shapes suggest nearly the same five crafts, each with the same reason.~~ (built, 2.50.2 to 2.50.9; not seen yet)
+- ~~P180 / F427 (P3; fights): "An even match" over "They have an edge on you", and people who aren't in the scene are counted and fight.~~ (built, 2.50.2 to 2.50.9; not seen yet)
+- ~~P179 / F426 (P3; items): a meal the GM takes out of the pack gives no energy.~~ (built, 2.50.2 to 2.50.9; not seen yet)
 
 **From Session 71 (2.47.2, Maren); details in the log, rows P175 to P177, P173 and P109. P175 first.**
-- **P175 / F419 (P1; her own story):** a second personal story retells the first, with the example's own endings, and is set in a place that doesn't exist.
-- **P177 / F421 (P2; with Q61):** the glass's controls are below the fold, a phone cuts its names, the keyboard can't reach it.
-- **P176 / F420 (P3; cost):** `?mind=0` doesn't hold the powers' minds.
+- ~~P175 / F419 (P1; her own story): a second personal story retells the first, with the example's own endings, and is set in a place that doesn't exist.~~ ✅ S77
+- ~~P177 / F421 (P2; with Q61): the glass's controls are below the fold, a phone cuts its names, the keyboard can't reach it.~~ (built, 2.50.2 to 2.50.9; not seen yet)
+- ~~P176 / F420 (P3; cost): `?mind=0` doesn't hold the powers' minds.~~ (built, 2.50.2 to 2.50.9; not seen yet)
 - **P109:** "Take the road to The Strand Road", which is on no map.
 - *The rows below from Sessions 67 to 70 (P164 to P174) are built, 2.40.15 to 2.40.18; what has been seen is in section 2.*
 

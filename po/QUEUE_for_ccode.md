@@ -28,6 +28,29 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q77 · 🧭 2026-12-19 · A DRAFT WITH ERIK, NOT FOR BUILD: THE BATTLEMASTER. `po/SPEC_battlemaster.md`
+
+Told Erik: 2026-12-19 08:2x, in chat: its four jobs, what it is handed and hands back, its bounds, and that rulings feed back into craft records.
+Review: none (not a spec: a first draft for Erik to shape. It becomes a spec for your review once he has)
+
+**In brief [A].** Erik wants an agent that rules on what crafts specially do and on how a changing scene changes them, consulted when it matters "just like the minds are" (his words in the file). Four jobs: open the fight, rule on a change, rule on a clash, call the story. It settles before the dice, in named lines, within bounds, and never touches health, energy or who won. 432 of 441 crafts already carry numbers; 240 also carry a note in words, and those are its work. Read it if you like; nothing is asked.
+
+### Q76 · 🔧 2026-12-19 · ERIK'S GO ON FOUR FIGHT FIXES, AND HIS QUESTION ABOUT A DEVELOPMENT VERSION OF THE GAME
+
+Told Erik: 2026-12-19 07:3x and 08:2x, in chat: the four fixes below as you and I left them last night, and that the development version is yours to shape.
+Review: pending
+
+**Erik, 07:55 [E]:** "ccode can fix #3 if you let him know. everyone should have a plain agility based way to duck behind something, or take cover. also #4." His #3 was the three things your measurements pointed to (`po/REPLY_ccode_reads_20261218.md`); #4 is Q74.
+
+1. **A bonus action is acted in only by the one who earned it,** on both sides. Yours, from "the bonus action, looked at". Unmeasured, as you said; please measure it as you build it.
+2. **Two numbers into the action step,** one for each side, where one signed number goes today. No change to any roll today; it is what lets a penalty land on their roll later.
+3. **A plain way to hide, for everybody:** ducking behind something or taking cover, on agility. Offered in the sense step beside the plain looks, as a concealment. You place it: which attribute and sub-attribute "agility" is here, and whether it needs something in the scene to duck behind.
+4. **Nobody is driven back when neither side attacked** (Q74). Erik confirmed the wider rule at 23:0x last night: "Nothing moves", so no momentum either.
+
+**Erik's question, for you, 07:55 [E]:** "i want to get this right before making a huge code commitment and wrecking the game. perhaps we should have a development version of the game at this point... that gets synced to production when the updates are complete, tested, and verified?" He is speaking of the pool, press and the stances, which are on the bench only.
+
+[A] What I can see, for your judgment: both hosts publish on every push to main; saves and the shared world are written to main while people play; the fight rules are dials with "absent means today". My lean is two layers. First, build the new fight rules behind dials that default off, so main does not change until a dial is turned, and let a dev-mode player turn them on for their own fights. Second, a development address only when a change cannot be held behind a dial, such as one that alters a save. A second address needs its own saves and must not write the shared world. You know the deploys and I do not: what would you set up, and what would it cost you each night?
+
 ### Q75 · 🆕 2026-12-18 · SPEC: PAID WORK COMES TO YOU, AND IT GETS PAID. `po/SPEC_ONE_LIST_20261215.md` §15 (playtest rows P193, P191)
 
 Told Erik: 2026-12-18 23:3x, in chat: that this is written up for you, what the saves show, and what comes first.

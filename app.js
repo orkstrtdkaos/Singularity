@@ -288,7 +288,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.52.0";
+const APP_VERSION = "2.52.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -25691,11 +25691,11 @@ function glassPicture(key) {
 }
 /** Stand the glass in `slot`: the one already turning, or a new one. → the glass's view, or null when the screen has moved on. */
 async function standGlass(slot, { craft = null } = {}) {
-  const key = character?.id || "world";
+  const keyNow = () => `${character?.id || "world"}|${Object.keys(CONTENT.abilities || {}).length}`, key = keyNow();   // CCODE-1174: a craft that has come into the book since is in the glass too
   if (_glass && _glass.key !== key) dropGlass();
   if (!_glass) {
     slot.innerHTML = `<p class="hint glass-wait" role="status">The glass is turning…</p>`;
-    const lore = await glassLore(); if (!slot.isConnected || (character?.id || "world") !== key) return null;
+    const lore = await glassLore(); if (!slot.isConnected || keyNow() !== key) return null;
     const world = { ...CONTENT, abilities: fullCatalog() }, data = glassData(world, { lore, stageOf: id => arcStageNow(CONTENT, character || {}, id) }), seats = Object.fromEntries(data.traditions.map(t => [t.id, t]));
     const host = document.createElement("div"); host.className = "glass-host"; slot.innerHTML = ""; slot.appendChild(host);
     const model = () => (character ? buildWheelModel(character).nodes : []);

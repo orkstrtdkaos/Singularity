@@ -39,10 +39,10 @@ The list went stale within a day: CCode stopped writing versions beside items, a
   3. **You buy from the glass,** at the Library's price, through the same gate. ✅ CCODE-1150, v2.49.5 · ⬜ not yet seen live
   4. **The advisor's pick, with its reason.** ✅ CCODE-1150, v2.49.5 · ⬜ not yet seen live
   5. **Arcs and mysteries come from the save and the world** (the arc state from `world/arcs/world.json`, CCODE-1139). ✅ arcs, CCODE-1150, v2.49.5 · ⬜ not yet seen live · ⬜ mysteries: the glass is ready to be told, and no save keeps any yet
-  6. **The jewels, the Marches, and the "everything that heals" chooser.**
+  6. **The jewels, the Marches, and the "everything that heals" chooser.** ✅ jewels and chooser, CCODE-1150, v2.49.5; the Marches, CCODE-1174, v2.52.1 · ⬜ not yet seen live
   7. **Pictures from the shared index, by rating** (crafts, people and seats; Erik 12:31 and 12:34). ✅ CCODE-1150, v2.49.5 (186 crafts, 152 people) · ⬜ not yet seen live
   8. **Then the old map goes:** Island mode and `energymap*.js`, once 2 and 3 work (Erik ruled 06:55). ✅ CCODE-1150, v2.49.5 · ⬜ not yet seen live
-  9. **The spin, the crowded middle, and showing arcs where the world stands** (Aevi's look, §10).
+  9. **The spin, the crowded middle, and showing arcs where the world stands** (Aevi's look, §10). ✅ CCODE-1150, v2.49.5 (the spin, the arcs) and CCODE-1174, v2.52.1 (the names) · ⬜ not yet seen live
 - **Done when:** Erik, playing Splarf, levels up, opens the skill path and sees the glass with Splarf's crafts and next steps. He plans one, buys one, reloads, and both are still there. The arcs show where the world stands, and every craft that has a picture at his rating shows it.
 
 6. **Added 2026-12-18 (Erik, 06:47: "wrap all that up in the current spec… edit that one"; 06:49: the glass and its connections too): yesterday's rulings, in this order.** Each has its own section below; nothing here waits on Erik except the two marked ⬜.

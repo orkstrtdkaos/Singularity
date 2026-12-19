@@ -90,7 +90,16 @@ export function glassData(content = {}, { stageOf = null, lore = {} } = {}) {
     return { id: a.id, n: a.name, scale: a.scale ?? null, stage: Number.isFinite(now) && now > 0 ? now : a.currentStage || 1, stages, say: first(a.tendency), pace: cl(a.pressure), where: a.crossesRegions || [], links: Object.entries(w).sort((p, q) => q[1] - p[1]).slice(0, 6), stakes, who: who.slice(0, 8), hinge, push };
   });
   const inside = places.filter(l => l?.parentId === "the_crossing" || locs[l?.parentId]?.parentId === "the_crossing"), council = vals(content.powers).find(p => p?.id === "power_council_of_mavens"), cp = [...inside.map(l => ({ id: l.id, n: l.name, say: first(l.descriptionSeed) })), ...(council ? [{ id: "council", n: council.name, say: first(council.plainly) }] : [])], cids = new Set([...cp.map(x => x.id), "the_crossing"]);
-  return { traditions, crafts, roads, hub, fams: Object.entries(fv).map(([f, vs]) => [f, verbs(vs)]), fam: v2f, valley: first(twelve.the_valley_placement), arcs,
+  /* ⛔ CCODE-1174: EVERY WRITTEN PLACE IS IN THE GLASS. It knew a people's seat, its town's parts, its foothills, its gate and its Reach, and nobody typing "Cairnhold" or "Millbrook" found anything: 92 of 169. Each has its own bearing and its own
+   * distance from the Crossing, so each stands on the people's walk nearest its own, as the jewels do. */
+  const known = new Set(traditions.flatMap(t => [t.seat, ...t.kids, ...t.foots.map(f => f.name), ...(t.gate ? [t.gate.name] : []), ...t.jewels.map(j => j.n)]).concat(cp.map(x => x.n)).filter(Boolean)), byBearing = [...traditions].sort((a, b) => a.bearing - b.bearing);
+  const spots = places.filter(l => l?.id && l.name && !l._gen && l.worldPos?.longitude != null).map(l => {
+    const off = (t) => angle((l.worldPos.longitude || 0) - t.bearing), t = traditions.reduce((m, x) => (Math.abs(off(x)) < Math.abs(off(m)) ? x : m)), at = (l.worldPos.colatitude || 0) / 90;
+    return { id: l.id, n: l.name, in: locs[l.parentId]?.name || null, say: first(l.descriptionSeed) || first(l.appearance), t: t.id, at, lat: off(t) * Math.PI / 180, long: l.worldPos.longitude, hub: at <= .05, known: known.has(l.name) }; });
+  // …and what lies between two peoples' walks: the March, with the places in it and who lives there
+  const marches = byBearing.map((a, i) => { const b = byBearing[(i + 1) % byBearing.length], half = angle(b.bearing - a.bearing) / 2, mid = a.bearing + half, inIt = spots.filter(p => !p.hub && p.at < 1.1 && Math.abs(angle(p.long - mid)) <= Math.abs(half) * .4), ids = new Set(inIt.map(p => p.id));
+    return { a: a.id, b: b.id, places: inIt.map(p => p.id), who: everyone.filter(x => x.name && ids.has(x.homeLocation)).map(x => x.id) }; });
+  return { traditions, crafts, places: spots, marches, march: first(twelve.marches), folkCrafts: Object.fromEntries(Object.values(idx).filter(t => t?.traditionId && !tids.has(t.traditionId)).map(t => [t.traditionId, t.name])), roads, hub, fams: Object.entries(fv).map(([f, vs]) => [f, verbs(vs)]), fam: v2f, valley: first(twelve.the_valley_placement), arcs,
     crossing: { hub, folk: standing(folk.crossing || []), foothills: fh.map(f => ({ name: footName(f), say: first(locs[f.place]?.descriptionSeed) || (side[f.id] && !f.name ? cl(side[f.id].oneLine) : ""), parents: Object.keys(f.parents).filter(o => tname[o]) })), say: first(locs.the_crossing?.descriptionSeed), places: cp,
       residents: everyone.filter(x => cids.has(x.homeLocation) && x.name).map(x => [x.id, x.homeLocation]) } };
 }

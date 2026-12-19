@@ -371,9 +371,10 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
   // ⛔ R10 (D32, CCODE-864): FAR GROUND REACHES TO TIER II. It fell through uncapped, so a people across the circle could be learned to their capstones
   // at a price; the ruling has been "far 2" since September. Joining them (acquiring) is how to go deeper.
   const far = cap(STATION_CEILING.far);
+  const onRing = Number.isFinite(steps) && steps <= 24;   // CCODE-1174: what has no seat on the ring is no number of steps away ("a people 99 steps from yours")
   return T <= far
-    ? { allowed: true, penalty, band: "far", reason: `${Number.isFinite(steps) ? steps : "many"} steps from your nearest domain — costs more, to tier ${far}` }
-    : { allowed: false, penalty, band: "far", reason: `a people ${Number.isFinite(steps) ? steps : "many"} steps from yours: their crafts reach you to Tier ${romanTier(far)}. Join them to go deeper` };
+    ? { allowed: true, penalty, band: "far", reason: onRing ? `${steps} steps from your nearest domain — costs more, to tier ${far}` : `a braid between peoples — costs more, to tier ${far}` }
+    : { allowed: false, penalty, band: "far", reason: onRing ? `a people ${steps} steps from yours: their crafts reach you to Tier ${romanTier(far)}. Join them to go deeper` : `it comes of braiding the crafts of two peoples, and nobody teaches it whole. What is between peoples reaches you to Tier ${romanTier(far)}` };
 }
 
 /** SNG-062 + SNG-125: crystallize domains from the tradition-tags a player ACCRUED by how they played

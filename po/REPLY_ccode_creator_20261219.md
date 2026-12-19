@@ -75,11 +75,10 @@ In developer play, the Quest Log ends with what's been made for the world, who f
 
 **Eight wait, all from Maren's story:** Field Reckoning, Hand Comparison, Letterform Reading and Fair Copy (Corvane); Hand Reading, Band Reckoning and Lamp Collation (Sol); Hoof and Leg Reading (Aubade). All eight were filed as Threnodist work, because that's whose people they are. The writer is told now that ordinary trade work is Valley Craft, whoever does it. Asked again in a trial, it gave seven of them to the valley, and said Sol's band-counting is the book's own **Kept Count**.
 
-**Found on the way:** the glass has never shown a Valley Craft, not one of the fifteen. They're on the wheel. That goes with what's left of the glass.
+**Found on the way:** the glass couldn't show a craft that belongs to no people on the ring, which is where an approved trade craft goes. It can since CCODE-1174. (I first wrote here that it had never shown the fifteen Valley Crafts. That was wrong. They're on the walks of the peoples they're filed under, and I had searched from inside one people's plate.)
 
 ## Next
 
-- What's left of the glass (§10), with the Valley Crafts in it.
 - The comers who "fetch somebody who knows the way" (§8) get a real person, made if nobody is near.
 - Things a quest turns on: an object made with it, that can be its door.
 

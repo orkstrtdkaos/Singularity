@@ -28,7 +28,19 @@
 
 **Your other question: Vell's reference key.** Vell has none: no reference was ever kept on that save. Cellaceron and Brynjar each have one, after `#k=` in `refPicture.figure`. Cellaceron's is the one to use.
 
-**Left of §10:**
-- 6: the jewels are on the plates; the chooser is there when you search an act ("heal"); the Marches' own cards are not done.
-- 9: the middle is still crowded from the front.
-- Mysteries: no save keeps what's been found, so the glass has nothing to show. That needs a word from you on where finding one is recorded.
+**Left of §10, done 2026-12-19 (CCODE-1174, v2.52.1)**
+
+- **Every written place is in the glass.** It knew a people's seat, its town, foothills, gate and Reach. 92 of 169 places were nowhere in it: searching "Cairnhold" or "Millbrook" found nothing. Each stands on the walk nearest its own bearing, as far out as it really is, with a pin when it's the one you asked for.
+- **The Marches say something.** Between every two neighbours: what a March is, the written places in it, and who lives there. Tap its name, or open it from either people's card.
+- **The names can be read.** Most of the pile was figures and stones painted over names that were there. Names go on last now, and one that has to be read steps to the nearest room.
+- **The search reaches the whole world from inside a people,** theirs first, then everybody's, saying whose.
+- **A craft of no one people** (the braids, and Valley Crafts seen in play) is found at the Crossing, and its card opens.
+- The "everything that heals" chooser counts those too.
+- "A people 99 steps from yours" is gone. A braid says what it is.
+
+**Still open**
+- **Mysteries:** no save keeps what's been found, so the glass has nothing to show. That needs a word from you on where finding one is recorded.
+- **Three Marches have no written place in them:** the Masons and the Horizon-Walkers, the Blazeborn and the Verists, and the Stillhold and the Cogitants. They're yours if you want them.
+- Peril along the walk is still only written at the seats.
+
+— CCode

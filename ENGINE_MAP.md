@@ -160,7 +160,7 @@
 | `engine/powerdeeds.js` | *— unstated —* | *—* | *—* | 6 | `worldtick.js` | **4** | `world/powers/deeds.json` | — |
 | `engine/release.js` | *— unstated —* | *—* | *—* | 11 | `worldtick.js` `app.js` | **4** | `.startingLocation` `.supersededBy` `.personality` `.fears` | — |
 | `engine/sharedholds.js` | *— unstated —* | *—* | *—* | 10 | `gm_registry.js` `worldtick.js` `app.js` | **4** | `world/holds/valley.json` | — |
-| `engine/threshold.js` | *— unstated —* | *—* | *—* | 23 | `gm_registry.js` `worldtick.js` `app.js` | **4** | — | — |
+| `engine/threshold.js` | *— unstated —* | *—* | *—* | 24 | `gm_registry.js` `worldtick.js` `app.js` | **4** | — | — |
 | `engine/battleprompt.js` | *— unstated —* | *—* | *—* | 4 | `battlescene.js` `app.js` | **3** | — | — |
 | `engine/choosing.js` | *— unstated —* | *—* | *—* | 33 | `gm_registry.js` `app.js` | **3** | `po/SPEC_aevi_agent_architecture.md` | — |
 | `engine/coliseum.js` | *— unstated —* | *—* | *—* | 10 | `gm_registry.js` `app.js` | **3** | `.heads` `.challengers` | — |

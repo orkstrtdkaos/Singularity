@@ -479,7 +479,7 @@ need ("a quest: seal a villain at the Last Cairn")
 | (b) | **Filed into the one world, and told.** | A person made in Maren's world shows in a second test player's registry and on the People list, with `madeFor`. **✅ CCODE-1171, v2.51.3, for a quest and the people it needs · ⬜ not yet seen live** |
 | (c) | **Quest and ripple makers.** | A made quest passes content CI's quest checks unchanged; a made ripple lands in `changes` and moves on the world tick. **✅ quests: CCODE-1171, v2.51.3; ripples: CCODE-1172, v2.51.4 · ⬜ not yet seen live** |
 | (d) | **The skill maker,** waiting on Erik's approval. | A made craft sits inside its tradition's lanes, is marked `madeInPlay`, and can't be learned in another world until approved. **✅ CCODE-1173, v2.52.0 · ⬜ not yet seen live** (8 from Maren's story wait on Erik) |
-| (e) | **`generateRequest` goes through the Creator;** §8's rescues and seals ask it for allies and sealers. | A storyteller asking for "a tollhand at the lower gate" gets one person, by the same door, told to everyone. **✅ CCODE-1172, v2.51.4 · ⬜ not yet seen live** (§8's comers still fetch only who is written; next) |
+| (e) | **`generateRequest` goes through the Creator;** §8's rescues and seals ask it for allies and sealers. | A storyteller asking for "a tollhand at the lower gate" gets one person, by the same door, told to everyone. **✅ CCODE-1172, v2.51.4 · ⬜ not yet seen live** **✅ §8's: CCODE-1175, v2.52.2 · ⬜ not yet seen live** |
 
 **Rollback:** `rules.create.door` = `off` | `shadow` | `live`. Off is today's `generate`, exactly.
 

@@ -61,7 +61,7 @@ After the scene, on a line of its own, write PICTURE: and then one sentence sayi
 }
 /** A reach that failed, told from the side of the one it was for. `leg`: one of `courseOf`'s. Pure → `{ system, user }`. */
 export function reachSceneAsk(character, leg, f = {}) {
-  const me = character?.name || "the character", who = leg.stranger ? "an Ashwarden, a stranger who walks for the ones nobody comes for" : list(arr(leg.names));
+  const me = character?.name || "the character", who = leg.stranger ? `${leg.names?.[0] && leg.names[0] !== "an Ashwarden" ? `${leg.names[0]}, ` : ""}an Ashwarden, a stranger who walks for the ones nobody comes for` : list(arr(leg.names));
   return { system: `You are the storyteller of SINGULARITY. A character the player has played for a long time is dead, and somebody has just reached into the dark for them and failed. Tell it from inside the dark: 130 to 200 words, second person, present tense, in paragraphs. Who comes, how the dead one knows them, how close it is, and how the hold goes. It has failed already, as it is written: don't soften it, and don't say why. No numbers, no rules, no new people, no moral. Never give the dead one words. ${said(f.ratingLine) || "Keep it within a PG-13 ceiling."} Prose only.`,
     user: [`THE ONE IN THE DARK: ${me}. They were in ${DARK[leg.depth >= 2 ? 2 : 1]}`, `WHO CAME: ${who}.`, leg.depth >= 2 ? "AFTER IT FAILED: the way closed. Nobody's craft reaches where they are now." : `AFTER IT FAILED: they went down into ${DARK[2]}`, f.heldTo ? `WHAT THEY HOLD ON TO DOWN THERE, in the player's own words: "${smartClamp(said(f.heldTo), 240)}"` : "", lifeOf(character).close.length ? `WHO MATTERED MOST TO THEM: ${list(lifeOf(character).close)}.` : ""].filter(Boolean).join("\n\n") };
 }

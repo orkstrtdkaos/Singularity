@@ -88,10 +88,10 @@ const DID = { go: () => "set out at once", gather: (g) => `went for ${g || "some
 const FOE_DID = { seal: () => "set out for the body, to close the way behind them", gather: () => "set out for the body, and not alone", leave: () => "has let the dead lie" };
 /** What each of them did, for the page and the storyteller: `[{ id, name, does, line, says, why, foe? }]`, the last two in their own voice. Foes who left it aren't told of. Pure. */
 export function whatTheyDid(fall, { guide = null } = {}) {
-  const g = guide || fall?.guide?.name || null;
+  const g = guide || fall?.guide?.name || fall?.walker?.name || null;
   return [...arr(fall?.comers).filter(c => c.mind).map(c => ({ id: c.id, name: c.name, does: c.mind.does, line: `${c.name} ${DID[c.mind.does](g)}.`, says: c.mind.says || "", why: c.mind.was ? "" : c.mind.why || "" })),
     ...arr(fall?.foes).filter(f => f.mind && f.mind.does !== "leave").map(f => ({ id: f.id, name: f.name, does: f.mind.does, line: `${f.name} ${FOE_DID[f.mind.does]()}.`, says: f.mind.says || "", why: f.mind.why || "", foe: true }))];
 }
 const AFTER = { go: (d) => `Went into the dark after ${d}.`, gather: (d, g) => `Went to fetch ${g || "somebody who knew the way"}, to bring ${d} back.`, sing: (d) => `Held ${d}'s name while they were in the dark.`, keep: (d) => `Stayed by ${d}'s body and kept it.`, cant: (d, g, why) => `Did not come when ${d} died.${why ? ` Their reason: "${why}"` : ""}` };
 /** What goes on each one's own record, once the one they did it for is back. Pure → `[{ id, text }]`. */
-export const keptOfIt = (fall, dead) => arr(fall?.comers).filter(c => c.mind).map(c => ({ id: c.id, text: AFTER[c.mind.does](dead, fall?.guide?.name, c.mind.why) }));
+export const keptOfIt = (fall, dead) => arr(fall?.comers).filter(c => c.mind).map(c => ({ id: c.id, text: AFTER[c.mind.does](dead, fall?.guide?.name || fall?.walker?.name, c.mind.why) }));

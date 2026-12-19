@@ -682,7 +682,8 @@ export function mergeFallen(mine = {}, theirs = {}) {
     // CCODE-1155: one fall seen by two games keeps every reach anybody made for them, and a refusal either has heard of
     const same = rd === td && best?.fellAt && best.fellAt === other?.fellAt, tries = same ? [...(best.tries || []), ...(other.tries || []).filter(x => !(best.tries || []).some(y => y.at === x.at && y.by === x.by))].sort((a, b) => a.at - b.at) : null;
     const asked = same ? [best, other].find(x => x.asked) || null : null;   // CCODE-1167: what they decided is written once, a moment after the fall, and never lost to the copy that was sent first
-    out[k] = !same ? best : { ...best, ...(asked ? { comers: asked.comers, foes: asked.foes, guide: asked.guide || best.guide || null, asked: asked.asked } : {}), tries, ...(best.refusedAt || other.refusedAt ? { refusedAt: Math.min(best.refusedAt || Infinity, other.refusedAt || Infinity) } : {}) };
+    const walker = same ? best.walker || other.walker : null;   // CCODE-1175: who walks for them, once it is somebody
+    out[k] = !same ? best : { ...best, ...(walker ? { walker } : {}), ...(asked ? { comers: asked.comers, foes: asked.foes, guide: asked.guide || best.guide || null, asked: asked.asked } : {}), tries, ...(best.refusedAt || other.refusedAt ? { refusedAt: Math.min(best.refusedAt || Infinity, other.refusedAt || Infinity) } : {}) };
   }
   return out;
 }

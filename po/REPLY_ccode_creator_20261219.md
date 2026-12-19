@@ -77,9 +77,16 @@ In developer play, the Quest Log ends with what's been made for the world, who f
 
 **Found on the way:** the glass couldn't show a craft that belongs to no people on the ring, which is where an approved trade craft goes. It can since CCODE-1174. (I first wrote here that it had never shown the fifteen Valley Crafts. That was wrong. They're on the walks of the peoples they're filed under, and I had searched from inside one people's plate.)
 
+## The fourth part: the one who walks into the dark is somebody (CCODE-1175, v2.52.2)
+
+When nobody within six days knew the way, those who went for help fetched "an Ashwarden". So did whoever had nobody to come for them. They woke owing their life to no one in particular.
+
+Now it's one person, made once, as anybody is made: an Ashwarden, living in the Palelands, in everybody's world. The next time somebody needs them, it's the same one. The page, the dying and the waking say their name. Whoever they bring back has met them. The chances and the hours are exactly what they were.
+
+They're made the first time a death turns on them, so nobody exists yet. If you'd rather write that person yourself, do. Give them `madeFor: "to walk into the dark for somebody who has died"` under `_canon` and the game will use yours.
+
 ## Next
 
-- The comers who "fetch somebody who knows the way" (§8) get a real person, made if nobody is near.
 - Things a quest turns on: an object made with it, that can be its door.
 
 — CCode

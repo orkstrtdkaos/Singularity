@@ -17,6 +17,7 @@
 
 import { mountsAt } from "./holdings.js";
 import { withYou } from "./company.js";
+import { hiresOut, hiredMounts, hireNamed, takeHire } from "./hires.js";   // CCODE-1160: a hired horse is a horse you have, with terms
 import { effectiveEnergyCost } from "./progression.js";
 
 export const ALL = 99;
@@ -26,7 +27,7 @@ export const PACE_DEFAULTS = Object.freeze({
   fly: 6,                      // ⚠️ mine, shown to Erik as proposed; he changed only the riding
   hire: {
     base: 2, perDay: 0.25, most: 15,   // in crystal, for each rider: a short hire is a meal and a bed, and the longest is still less than owning one
-    buy: 20,
+    buy: 20, days: 10,   // `buy` is also what a hired one is worth, where its bill stops (Erik, 12-18); `days`: what a hire's money covers when nobody says (CCODE-1160)
     maxDanger: 2,              // nobody keeps a livery yard in perilous country
     tags: ["settlement", "city", "town", "village", "market", "trade", "travel", "road", "waypoint", "outpost", "farming", "gate_yard"],
   },
@@ -112,7 +113,7 @@ const heldBy = (list) => (Array.isArray(list) ? list : []).map(a => typeof a ===
 /** What another player's game may know about how you travel: the crafts that carry, and how many mounts you have. No names, no prose. Pure. */
 export function travelGiftsOf(character, rules = {}) {
   const R = paceRules(rules), held = heldBy(character?.abilities);
-  return { crafts: held.filter(a => R.crafts[a.id] || R.overland.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count };
+  return { crafts: held.filter(a => R.crafts[a.id] || R.overland.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count + hiredMounts(character) };
 }
 
 /** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted, unless they are a
@@ -156,15 +157,17 @@ export function carriersFor(character, { fromId = null, rules = {}, abilities = 
   const road = character?.journey?.underway ? character.journey.riding : null;
   if (road) found.push({ ...road });
   const lent = passageHere(character, fromId);
-  if (lent) found.push({ ...lent.carrier });
+  if (lent && (lent.carrier.how !== "ride" || who.count <= 2)) found.push({ ...lent.carrier, ...(lent.carrier.how === "ride" && who.count === 2 ? { speed: R.ride / 2, double: true } : {}) });   // CCODE-1160
   const kinds = rules?.economy?.holdFeatures?.kinds || null;
   const kept = kinds ? mountsAt(character, fromId, { features: { kinds } }) : null;
   if (kept) found.push({ how: "ride", way: "road", speed: R.ride, name: `from ${kept.hold.name || kept.hold.id} (${String(kept.feature.name || kept.feature.kind).split(" — ")[0]})`, stable: true });
   const mine = mountsOwned(character, rules);
   const guards = (list) => list.some(a => a.id === R.guardian.id && a.rank >= R.guardian.from) ? 1 : 0;
   const grown = (character?.companions || []).length ? guards(heldBy(character?.abilities)) : 0;
-  const mounts = mine.count + grown + who.players.reduce((n, m) => n + (Number(m.carry?.mounts) || 0), 0);
-  if (mounts >= who.count) found.push({ how: "ride", way: "road", speed: R.ride, name: who.count > 1 ? "your own mounts" : mine.count ? `your ${String(mine.names[0]).replace(/^(a|an|the|your)\s+/i, "").replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase())}` : "your grown guardian" });
+  const hired = hiresOut(character), mounts = mine.count + hiredMounts(character) + grown + who.players.reduce((n, m) => n + (Number(m.carry?.mounts) || 0), 0);
+  // ⛔ CCODE-1160 (Erik, 12-18: "you can ride double but at half the speed"): a horse carries one at its full pace, or two at half, and never three; the party goes at the pace of its slowest horse
+  const double = mounts < who.count && mounts * 2 >= who.count, whose = hired.length && !mine.count ? hired[0].what : mine.count ? `your ${String(mine.names[0]).replace(/^(a|an|the|your)\s+/i, "").replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase())}` : "your grown guardian";
+  if (mounts >= who.count || (mounts && double)) found.push({ how: "ride", way: "road", speed: double ? R.ride / 2 : R.ride, ...(double ? { double: true } : {}), ...(hired.length && !mine.count ? { hireId: hired[0].id } : {}), name: `${mounts > 1 || who.count > 2 ? (hired.length ? "the horses you have" : "your own mounts") : whose}${double ? ", two to a horse" : ""}` });
 
   const best = (way) => found.filter(f => f.way === way).sort((a, b) => b.speed - a.speed || a.toll - b.toll || 0)[0] || null;
   return { riders: who.count, road: best("road"), air: best("air"), open: best("open"), mountsShort: Math.max(0, who.count - mounts), only };
@@ -235,11 +238,15 @@ export function passageHere(character, fromId = null) {
 
 /** ⛔ SOMEONE AGREED TO CARRY THEM. The GM says who and how; how fast is the table's, never the GM's. A craft must be one this person really holds, at a rank
  *  that takes passengers. Mutates `character.passage`. Returns the lines to show. */
-export function applyPassageOps(character, ops = [], { placeId = null, day = null, rules = {}, npcs = {}, abilities = {}, riders = 1 } = {}) {
+export function applyPassageOps(character, ops = [], { placeId = null, day = null, rules = {}, npcs = {}, abilities = {}, riders = 1, clockDay = 0, placeName = null, payTo = null, idOf = null, terms = null, onReturn = null, onLost = null } = {}) {
   const said = [], R = paceRules(rules);
   for (const op of Array.isArray(ops) ? ops.slice(0, 3) : []) {
     const kind = String(op?.op || "lend").toLowerCase();
-    if (kind === "end") { if (character.passage) { said.push(`${character.passage.by || "Your way there"} will not carry you after all.`); character.passage = null; } continue; }
+    // ⛔ CCODE-1160: an animal that isn't theirs, given back or lost. The engine settles what is owed
+    if (["return", "returned", "hand_in", "lost", "killed", "dead", "stolen"].includes(kind)) { const h = hireNamed(character, op.what || op.by || ""), go = /^(?:return|returned|hand_in)$/.test(kind) ? onReturn : onLost; const line = h && go ? go(h, op.how || kind) : null; if (line) said.push(line); continue; }
+    if (kind === "end") { if (character.passage) { said.push(`${character.passage.by || "Your way there"} will not carry you after all.`); character.passage = null; }
+      else { const h = hireNamed(character, op.what || op.by || ""); if (h && h.day === clockDay) { h.status = "taken back"; h.ended = { day: clockDay }; said.push(`${h.by} will not let you have ${h.what} after all.`); } }   // CCODE-1160: withdrawn the day it was offered
+      continue; }
     if (kind !== "lend") continue;
     const by = String(op.by || "").trim().slice(0, 60), how = String(op.how || "").toLowerCase();
     if (!by) continue;
@@ -254,7 +261,13 @@ export function applyPassageOps(character, ops = [], { placeId = null, day = nul
       if (!s) { said.push(`${by} does not have a craft that would carry you.`); continue; }
       if (s.others < Math.max(1, riders)) { said.push(`${by}'s ${name} ${s.others ? `carries ${s.others}, and there are ${riders} of you` : "carries only the one who works it"}.`); continue; }
       carrier = { how: "craft", way: s.way, speed: s.speed || 1, hours: s.hours || null, name, by, craftId: op.abilityId, toll: 0, tell: s.tell || null };
-    } else if (how === "ride") carrier = { how, way: "road", speed: R.ride, name: `what ${by} lent you`, by, toll: 0 };
+    } else if (how === "ride") {
+      // ⛔ CCODE-1160 (Erik, 12-18: "a hired horse is still a horse a character has"): it is a horse they have from now on, with terms, and no longer an offer good for one road
+      const days = Number(op.days) > 0 ? Number(op.days) : null, had = hiresOut(character).find(h => (h.byId && h.byId === idOf?.(by)) || h.by.toLowerCase() === by.toLowerCase());
+      if (had && (!op.what || hireNamed(character, op.what) === had)) { if (days && had.terms === "hired") { had.paidTo = Math.max(Number(had.paidTo) || 0, clockDay) + days; said.push(`${had.what.charAt(0).toUpperCase()}${had.what.slice(1)} is paid for to day ${had.paidTo} now.`); } continue; }
+      const h = takeHire(character, { what: op.what, by, byId: idOf?.(by) || null, placeId, placeName, day: clockDay, days, price: !!op.price || !!payTo?.(by), count: op.count, rules });
+      said.push(`${h.what.charAt(0).toUpperCase()}${h.what.slice(1)} is with you. ${terms ? terms(h) : ""}`.trim()); continue;
+    }
     else if (how === "machine") carrier = { how, way: "road", speed: R.machine, name: "a machine", by, toll: 0 };
     else if (how === "fly") carrier = { how, way: "air", speed: R.fly, name: "flight", by, toll: 0 };
     if (!carrier) continue;

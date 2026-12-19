@@ -115,6 +115,7 @@ import { benchForGM } from "./coliseum.js";
 import { holderOfGate, isLatticeGate, latticeGates } from "./gatehold.js";   // ✅ SNG-663 §2c: whose arch this is, and whether it is one of the Lattice's   // SNG-634 C5: who holds the ground you are standing on
 import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agreed and not yet walked
 import { passageForGM, rideToldForGM } from "./pace.js";
+import { hiresForGM } from "./hires.js";   // CCODE-1160
 import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
@@ -1013,9 +1014,9 @@ export const GM_CONTEXT = [
       return deathWordForGM(cards, { here: { placeId: here, regionId: L[here]?.regionId || null }, worldDay: day, regionOf: (id) => L[id]?.regionId || null,
         homeOf: (id) => roster.find(f => f?.id === id)?.homeLocation || null });
     } },
-  { key: "passageDetail", slot: "so", changes: "scene", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
-    reachedBy: "a passageOps lend (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
-    build: (env) => [passageForGM(env.character), rideToldForGM(env.character?._rideTold)].filter(Boolean).join("\n") || null },
+  { key: "passageDetail", slot: "so", changes: "scene", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how", "every animal with them that is hired or lent: whose, to what day it is paid, what is owed, where it goes back"],
+    reachedBy: "a passageOps lend, or a horse hired on the road card (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
+    build: (env) => [hiresForGM(env.character, Number(env.character?.clock?.day) || 0, { location: typeof env.location === "string" ? env.CONTENT?.locations?.[env.location] : env.location, rules: env.CONTENT?.rules || {}, price: env.app?.priceSaid1160 || undefined }), passageForGM(env.character), rideToldForGM(env.character?._rideTold)].filter(Boolean).join("\n") || null },
   { key: "powersHereDetail", slot: "world", changes: "scene", builder: "powers.powersHoldingForGM (SNG-634 C5)", carries: ["a power whose reach covers this place", "what it can field and what it holds HERE", "whether this character has already taken it"],
     reachedBy: "always (empty at the 120 of 143 places nobody holds)", spec: "SNG-634", views: ["turn", "ask"],
     build: (env) => powersHoldingForGM(env.location?.id || env.character?.currentLocationId,

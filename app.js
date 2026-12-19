@@ -123,13 +123,14 @@ import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
 // duplicated in this codebase, and each time the copies drifted before anyone noticed.
 wireDeathModel(DeathModel);
 import { carriageOf, voyageOf, isMoored, canSail, sailHolding, voyageLine, featureRuling, canBuildOn } from "./engine/carriage.js";
-import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mountsAt, healingAt, quarteringOf, vaultOf, chargeOf, chargeWord, depositToVault, withdrawFromVault, holdingFieldSources, sellPlanFor, stockPolicyFor, clearingQuote, startClearing, clearingHands, setClearingHands, payArrears, arrearsSaid, holdRepairCost } from "./engine/holdings.js";   // ⛔ CCODE-429: a hold has room · CCODE-430: a yard trains   // B6b: the holding that moves
+import { recordDebt, roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mountsAt, healingAt, quarteringOf, vaultOf, chargeOf, chargeWord, depositToVault, withdrawFromVault, holdingFieldSources, sellPlanFor, stockPolicyFor, clearingQuote, startClearing, clearingHands, setClearingHands, payArrears, arrearsSaid, holdRepairCost } from "./engine/holdings.js";   // ⛔ CCODE-429: a hold has room · CCODE-430: a yard trains   // B6b: the holding that moves
 import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, paidOnce, payOff, settleDebt, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
+import { hiresOut, hireOwed, atItsWorth, takenBackAt, handBack, makeTheirs, loseHire, leftOfIt, hirePaid, takeHire, termsSaid } from "./engine/hires.js";   // CCODE-1160: a hired horse is a horse you have
 import { canRelease, releaseDraft, homesFor, personFrom, settledNews, fillAsk, readFill } from "./engine/release.js";   // CCODE-1157: a character let go into the world
 import { deathSceneAsk, reachSceneAsk, readDeathScene } from "./engine/deathscene.js";   // CCODE-1156: the dying, told
 import { whoCarriesOn, theOneWhoFell, whoTheyKnow, characterFrom, questToBringBack, wayIn, carryOnForGM, playedBack, otherSide, pointsUnspent } from "./engine/carryon.js";   // CCODE-1156: carrying on as one of your own people
@@ -177,7 +178,7 @@ import { FEED, feedOn, worldDigest, feedFor, newsDayFor, sharedArcStage } from "
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { applyPassageOps, ridersOf, rideTold, passageHere } from "./engine/pace.js";   // CCODE-772: what carries you
+import { applyPassageOps, ridersOf, rideTold, passageHere, paceRules } from "./engine/pace.js";   // CCODE-772: what carries you
 import { asksOffRoad, standIn, walkedPast } from "./engine/overland.js";   // CCODE-833: off the roads
 import { planJourney, isProvision, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, eatADayFrom, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
@@ -246,7 +247,7 @@ import { clearOnRest, applyCondition, activeConditions } from "./engine/conditio
 // "show the purse as a PERMANENT ROW, show a price as a number when a trade is on the table… The trader
 // SAYS 'ten for those, and I'm being generous'; the interface SAYS 10. Both." A purse the player cannot
 // see is the same failure as one that does not exist.
-import { ensurePurse, purseLine, worthOf, purseBand, held } from "./engine/purse.js";   // CCODE-441: exchangeOps go through market.applyMoneyOps now
+import { baseValueOf, currencyDefs, ensurePurse, purseLine, worthOf, purseBand, held } from "./engine/purse.js";   // CCODE-441: exchangeOps go through market.applyMoneyOps now
 import { payAt, earnAt, priceHere, incomeHere, saidPaid, saidEarned, moneyLine, moneyLabel, moneyClassOf, placeName, startingPurseFloor } from "./engine/money.js";
 import { sellQuote, sellFromPack, exchangeRatesHere, exchangeAt, applyMoneyOps } from "./engine/market.js";   // ⛔ CCODE-440: a hold is a local market   // ⛔ CCODE-437: money by place   // CCODE-405: calling a unit together is paid for
 import { bargainOutcome } from "./engine/economy.js";
@@ -278,7 +279,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.2";
+const APP_VERSION = "2.50.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13819,7 +13820,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, choiceWays, casesNow, namesRead,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, priceSaid1160, choiceWays, casesNow, namesRead,
       daysTo,   // CCODE-837
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
@@ -16143,8 +16144,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   });
   // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
   applyStep("passageOps", () => {
-    const said = applyPassageOps(character, turn.passageOps || [], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
-      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay: character.journey && !character.journey.underway ? character.journey.stay || [] : [] }).count });
+    const said = applyPassageOps(character, turn.passageOps || [], { ...passageOpts1160(character.journey && !character.journey.underway ? character.journey.stay || [] : []), payTo: (by) => (turn.exchangeOps || []).some(o => /^(?:pay|buy)$/.test(o?.op || "") && [o.to, o.with].some(t => t && (String(t).toLowerCase() === by.toLowerCase() || character.npcRegistry?.[holder836(t)]?.name?.toLowerCase() === by.toLowerCase()))) });
     if (!said.length) return;
     character._stepAsides = [...(character._stepAsides || []), ...said].slice(-4);
     replanHere();
@@ -16196,6 +16196,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // each was added, so in ordinary play every one of them was dropped without a word: three crystals counted into a hand, and an empty purse. §475 keeps them out.
   // ⛔ CCODE-235 — THE EXCHANGE IS AN OP GROUP, not a screen. `economy.json`: "There is no shop screen and
   // there should not be one. A trader is an NPC with wants, and buying is a conversation."
+  let paidHires1160 = () => {};
   applyStep("exchangeOps", () => {
     // ⛔ CCODE-441: settled BY PLACE — a value with no money named is paid here, local first — and a refusal is said under the beat, so a
     // purchase the purse could not cover never stands in the story as if it happened
@@ -16213,6 +16214,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
     const done838 = payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
     turn._paidTo = [...(turn._paidTo || []), ...done838.map(d => d?.heldBy).filter(Boolean)];   // CCODE-838
+    paidHires1160 = () => { for (const [i, o] of sent.slice(0, 6).entries()) if (/^(?:pay|buy)$/.test(o?.op || "") && (o.to || o.with) && rec[i]?.settled) { const id = holder836(o.to || o.with), by = character.npcRegistry?.[id]?.name || o.to || o.with;
+      hirePaid(character, { byId: character.npcRegistry?.[id] ? id : null, by, paid: String(rec[i].said || "").replace(/^Paid /, "").replace(/ (?:to|for) .*$/, ""), value: valueOfPaid1160(rec[i], o), day: storyDay(), days: (turn.passageOps || []).find(p => Number(p?.days) > 0)?.days || null, rules: CONTENT.rules || {} }); } }; paidHires1160();   // CCODE-1160: the hire's money
     // ⛔ CCODE-1159 (P191): and what it was for is kept on whoever was paid, or a hire paid for is asked for again three days on
     for (const [i, o] of sent.slice(0, 6).entries()) if (o?.op === "pay" && o.to && rec[i]?.settled) { const id = holder836(o.to), p = character.npcRegistry?.[id]; if (p?.name) keepPaid(character, { id, name: p.name, day: readClock(character.clock).day,
       paid: String(rec[i].said || "").replace(/^Paid /, "").replace(new RegExp(` to ${String(o.to).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), ""), what: o.for || (ask ? "" : [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || ""), owing: Number(character.worldState?.debts?.[id]?.amount) > 0 }); }
@@ -16235,14 +16238,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (ask) return;   // CCODE-973: a question out of character hires nothing
     const people = [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})];
     const r = rideTold({ act: playerWords || "", narration: turn.narration || "", passageOps: turn.passageOps || [], planned: !!(character.journey && !character.journey.underway),
-      carried: !!passageHere(character), rules: CONTENT.rules, people });
+      carried: !!passageHere(character) || hiresOut(character).length > 0, rules: CONTENT.rules, people });
     if (!r) { delete character._rideTold; return; }
     const paidNow = (character._exchangeReceipts || []).some(x => x?.settled && /^(?:pay|buy)$/.test(x.op || ""));
     const payee = (turn.exchangeOps || []).find(o => /^(?:pay|buy)$/.test(o?.op || "") && o.to)?.to || null;
     if (!paidNow) { character._rideTold = { words: r.words, by: r.by || payee }; return; }
     delete character._rideTold;
-    const said = applyPassageOps(character, [{ op: "lend", by: r.by || payee || "the one you hired it from", how: "ride" }], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
-      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay: character.journey.stay || [] }).count });
+    const from1160 = character.npcRegistry?.[holder836(r.by || payee || "")]?.name || r.by || payee || "the one you hired it from";
+    const said = applyPassageOps(character, [{ op: "lend", by: from1160, how: "ride", price: true, what: (r.words.match(/\b(?:a|an|the)\s+((?:\p{L}+[ -]){0,3}(?:horse|pony|mule|donkey|mare|gelding|stallion|steed))\b/iu) || [])[1] || "" }], passageOpts1160(character.journey.stay || []));
+    paidHires1160();
     if (!said.length) return;
     character._stepAsides = [...(character._stepAsides || []), ...said.map(s => `${s} (the telling hired it, and you paid)`)].slice(-4);
     replanHere();
@@ -16865,6 +16869,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const hours = hoursOfTurn(turn, playerWords || resolution?.action?.label);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
+  if (!ask) hiresTurn1160();   // CCODE-1160
   if (!ask) keptByDoing(character, playerWords || resolution?.action?.label, storyHour(), { day: storyDay() });   // ⛔ CCODE-849 (F256): what they said they'd do, done
   if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever
   if (!ask) markSeen(character, character.currentLocationId, turn.moveTo ? dayBefore : storyDay());   // CCODE-828: so that coming back knows how long it has been. Days on the road are days away
@@ -19616,6 +19621,61 @@ function shortHere(value) {
   } catch { return ""; }
 }
 
+/* ═════ ⛔ CCODE-1160 (Erik, 12-18: "a hired horse is still a horse a character has, with a promise to return it at the destination, or back to the place of hire... or to continue to rack up a bill until you owe what the
+ *  horse is worth") — HIRED AND LENT ANIMALS. `engine/hires.js` has the terms; here is the money, the pack and the two buttons. ═════ */
+const priceSaid1160 = (value) => { try { return priceHere(value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null }).label; } catch { return `${value} crystal`; } };
+/** What a settled payment came to, in crystal: money named is valued as the place values it, and a price with no money named is a value already, in shards. */
+const valueOfPaid1160 = (r, o) => { const defs = currencyDefs(CONTENT.rules?.economy || null), at = (c) => Number(baseValueOf(c, defs, character?.worldState || null)) || 0, one = at("crystal") || 10; const list = Array.isArray(r?.paid) ? r.paid : o?.currency ? [{ currency: o.currency, amount: Number(o.amount ?? o.price) }] : [];
+  const v = list.reduce((n, p) => n + (Number(p.amount) || 0) * at(p.currency), 0) || (!o?.currency ? Number(o?.amount ?? o?.price) || 0 : 0); return v > 0 ? Math.round(v / one * 100) / 100 : null; };
+const Cap1160 = (t) => `${t.charAt(0).toUpperCase()}${t.slice(1)}`, hereRec1160 = () => CONTENT.locations?.[character.currentLocationId] || null;
+/** What applying a passage op needs of the game, in one place: both the storyteller's own ops and a hire the telling forgot go through it. */
+const passageOpts1160 = (stay) => ({ placeId: character.currentLocationId, placeName: hereRec1160()?.name || null, day: absoluteWorldDay(), clockDay: storyDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(), terms: (h) => termsSaid(h, storyDay(), { price: priceSaid1160 }),
+  idOf: (name) => Object.entries(character.npcRegistry || {}).find(([, n]) => n?.name && String(n.name).toLowerCase() === String(name).toLowerCase())?.[0] || null, onReturn: (h) => handInHire1160(h), onLost: (h, how) => hireLost1160(h, how),
+  riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay }).count });
+/** Given back, where it can be. What is owed is paid from the purse, or stands as a debt to whoever it is of. → the line the player reads. */
+function handInHire1160(h) {
+  const day = storyDay(), here = hereRec1160(), at = takenBackAt(h, here, CONTENT.rules || {}), owed = hireOwed(h, day);
+  if (!at) return `${Cap1160(h.what)} can't be given back here. It goes back to ${h.placeName || "where it was taken"}${h.terms === "hired" ? ", or to a yard that keeps horses" : ""}.`;
+  let how = "";
+  if (owed > 0) { const r = payAt(character, owed, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
+    if (r?.ok) how = `, and paid the ${saidPaid(r)} owing`;
+    else if (h.byId) { recordDebt(character, { holderId: h.byId, kind: "unpaid-price", amount: owed, currency: "crystal", reason: `${h.what}, kept past day ${h.paidTo}`, day: absoluteWorldDay(), communityId: here?.communityId || null }); how = `. ${priceSaid1160(owed)} is still owed to ${h.by}`; }
+    else return `The yard won't take ${h.what} back until the ${priceSaid1160(owed)} owing is paid, and you haven't got it.`; }
+  handBack(h, { day, placeName: here?.name || null }); if (character.journey && !character.journey.underway) replanHere(); saveCharacter(character);
+  return `You gave back ${h.what}${how}.`;
+}
+/** Killed, stolen or gone: what it was worth is owed at once. */
+function hireLost1160(h, how) {
+  const owed = loseHire(h, { day: storyDay(), how, rules: CONTENT.rules || {} });
+  if (h.byId) recordDebt(character, { holderId: h.byId, kind: "unpaid-price", amount: owed, currency: "crystal", reason: `${h.what}, lost while it was with you`, day: absoluteWorldDay() });
+  if (character.journey && !character.journey.underway) replanHere(); return `${Cap1160(h.what)} is gone, and it was ${h.by}'s. ${priceSaid1160(owed)}, the rest of what it was worth, is owed.`;
+}
+/** Paid for outright, at what it is worth: theirs. */
+function keepHire1160(h) {
+  const r = payAt(character, leftOfIt(h), hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null }); if (!r?.ok) return `You haven't got the ${priceSaid1160(leftOfIt(h))} left to pay on ${h.what}.`;
+  addItem(character, makeTheirs(h, { day: storyDay() }), CONTENT.items || {}); if (character.journey && !character.journey.underway) replanHere(); saveCharacter(character); return `You paid ${saidPaid(r)}. ${Cap1160(h.what)} is yours.`;
+}
+/** Said once each: the day what was paid runs out, and the day the bill reaches what the animal is worth. */
+function hiresTurn1160() {
+  const day = storyDay(), out = []; for (const h of hiresOut(character)) { if (h.terms !== "hired") continue;
+    if (atItsWorth(h, day)) { if (h.said !== "worth") { h.said = "worth"; out.push(`You owe ${priceSaid1160(leftOfIt(h))} for ${h.what}, the rest of what it is worth. The bill stops there. Pay it and it is yours.`); } }
+    else if (day > h.paidTo && !h.said) { h.said = "ran out"; out.push(`What was paid for ${h.what} ran out on day ${h.paidTo}. It is ${priceSaid1160(h.perDay)} a day now, until you give it back.`); } }
+  if (out.length) character._stepAsides = [...(character._stepAsides || []), ...out].slice(-4);
+}
+const hireRow1160 = (h, more = "") => { const day = storyDay(), at = takenBackAt(h, hereRec1160(), CONTENT.rules || {}); return `<div class="hire-row"><div><strong>${esc(Cap1160(h.what))}</strong> <span class="hint">${esc(termsSaid(h, day, { price: priceSaid1160 }))}</span></div>
+  <div class="dark-acts">${at ? `<button class="btn secondary" data-hire-back="${esc(h.id)}">Give ${h.count > 1 ? "them" : "it"} back here</button>` : ""}${h.terms === "hired" && (at === "home" || atItsWorth(h, day)) ? ` <button class="btn secondary" data-hire-buy="${esc(h.id)}">Buy ${h.count > 1 ? "them" : "it"}, ${esc(priceSaid1160(leftOfIt(h)))}</button>` : ""}${more}</div></div>`; };
+/** On arriving where it can be given back: asked once for each place, and never in the middle of anything. */
+function hireStripHtml1160() {
+  if (activeEnc() || character.journey?.underway) return ""; const here = hereRec1160(), list = hiresOut(character).filter(h => h.asked !== character.currentLocationId && takenBackAt(h, here, CONTENT.rules || {})); if (!list.length) return "";
+  return `<div class="enc-frame enc-strip enc-frame-decision" id="hire-strip"><div class="enc-frame-top"><span class="enc-frame-title">${esc(list.length > 1 ? "The horses can be given back here" : `${Cap1160(list[0].what)} can be given back here`)}</span></div>${list.map((h, i) => hireRow1160(h, i === list.length - 1 ? ` <button class="btn" data-hire-keep>Keep ${list.length > 1 || list[0].count > 1 ? "them" : "it"}</button>` : "")).join("")}</div>`;
+}
+function wireHires1160(after) {
+  const find = (id) => hiresOut(character).find(h => h.id === id);
+  for (const b of app.querySelectorAll("[data-hire-back]")) b.onclick = () => { const h = find(b.dataset.hireBack); if (h) { b.disabled = true; after(handInHire1160(h)); } };
+  for (const b of app.querySelectorAll("[data-hire-buy]")) b.onclick = () => { const h = find(b.dataset.hireBuy); if (h) { b.disabled = true; after(keepHire1160(h)); } };
+  for (const b of app.querySelectorAll("[data-hire-keep]")) b.onclick = () => { for (const h of hiresOut(character)) h.asked = character.currentLocationId; saveCharacter(character); document.getElementById("hire-strip")?.remove(); };
+}
+
 /** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
 function buyMounts() {
   const b = character?.journey?.buy;
@@ -19748,6 +19808,8 @@ async function setOutOnJourney() {
     const paid = payAt(character, way772.fee, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
     if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not set out. ${way772.choice}: ${paid?.why || "you cannot cover it"}. You could earn it, ask somebody to carry you, or go another way.` }); return; }
     way772.paid = saidPaid(paid);
+    // ⛔ CCODE-1160: a horse hired on the card is the same kind of thing as one hired in the story
+    takeHire(character, { count: way772.horses || 1, by: `the horse yard at ${hereRec1160()?.name || "the place you left"}`, placeId: character.currentLocationId, placeName: hereRec1160()?.name || null, day: storyDay(), days: way772.days, paid: way772.paid, value: way772.fee, rules: CONTENT.rules || {} });
   }
   beginRoadOn(plan, { worldDay: absoluteWorldDay() });
   if (fresh671) {   // ⛔ CCODE-932 (P157): whoever stays is left here, still of the company; whoever goes walks on, wherever they had stayed before
@@ -28971,7 +29033,7 @@ const itemKindIcon = it => ITEM_KIND_ICON[it?.kind] || "◌";
 // (the larger generated image + full description + mechanics: kind, uses, equip, growth + the use/name/drop
 // actions). Icons in the grid (fast, no quota); the image generates only for the item you actually open
 // (Erik's call). Reuses itemCard (image + mechanics + actions) inside the modal, and the ONE shared binding.
-function renderInventoryScreen(openName = null) {
+function renderInventoryScreen(openName = null, said1160 = "") {
   bannerFromGear();   // CCODE-355: the backpack shows the gear
   const kinds = itemKindsIn(character.inventory || []);   // CCODE-168: what is IN the bag, not what a list remembered
   const inv = character.inventory || [];
@@ -28993,12 +29055,14 @@ function renderInventoryScreen(openName = null) {
   chrome(`<div class="screen">
     <h2>Inventory — ${esc(character.name)} <span class="cost">(${inv.length})</span></h2>
     ${grid}${extra}
+    ${hiresOut(character).length ? `<div class="bag-section"><h3 class="codex-title bag-kind">with you, and not yours</h3>${hiresOut(character).map(h => hireRow1160(h)).join("")}</div>` : ""}<p class="hint" role="status" id="hire-said">${esc(said1160)}</p>
     <button class="btn secondary" id="inv-back" style="margin-top:10px">Back</button>
   </div>
   ${openIt ? `<div class="item-detail-modal" id="item-modal"><div class="item-detail-sheet" role="dialog" aria-modal="true" aria-label="${esc(displayName(openIt))}" tabindex="-1">
     <button class="item-modal-close" id="item-modal-close" title="Close" aria-label="Close">✕</button>
     ${itemCard(openIt, { open: true, showPin: true })}${growth}
   </div></div>` : ""}`);
+  wireHires1160((line) => renderInventoryScreen(openName, line));   // CCODE-1160
   for (const b of app.querySelectorAll("[data-inv]")) b.onclick = () => renderInventoryScreen(openName === b.dataset.inv ? null : b.dataset.inv);
   // F406: the card takes the keyboard when it opens, and gives it back to the item's tile when it goes (Escape is the backdrop's tap, above).
   const backTo = () => [...app.querySelectorAll("[data-inv]")].find(b => b.dataset.inv === openName)?.focus({ preventScroll: true });
@@ -34832,7 +34896,7 @@ function renderPlay(turn, opts = {}) {
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
         <div class="dec-roads">${roads}${av993.closed.map(o => `<span class="dec-road dec-road-shut" aria-disabled="true" style="opacity:.45;cursor:default"><span class="dec-road-name">${esc(o.name)}</span><span class="dec-road-hint">${esc(o.why || "")}</span></span>`).join("")}</div>${more}</div>`;
-    })()}${backStripHtml1156()}${deathWarningHtml()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
+    })()}${backStripHtml1156()}${hireStripHtml1160()}${deathWarningHtml()}${deadStripHtml()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
     // so "your steward finished the forge" sat between a distant arc and a stranger's deed reading exactly
@@ -35310,6 +35374,7 @@ function renderPlay(turn, opts = {}) {
   };
   { const d = app.querySelector("[data-into-dark]"); if (d) d.onclick = () => renderTheDark({ fresh: true }); for (const b of app.querySelectorAll("[data-play-back]")) b.onclick = async () => { character.metAgain = b.dataset.playBack; saveCharacter(character); const d = loadCharacter(b.dataset.playBack); if (!d) return; character = migrate(d); if (inTheDark(character)) await renderTheDark({ fresh: true }); else await enterPlay(); };
     { const on = app.querySelector("[data-play-on]"); if (on) on.onclick = () => { character.metAgain = character.carriedFrom?.characterId || null; saveCharacter(character); document.getElementById("back-strip")?.remove(); }; }   // CCODE-1156
+    wireHires1160((line) => renderPlay(character.activeScene?.lastTurn || null, { aside: line }));
     const w = document.getElementById("death-warned"); if (w) w.onclick = () => { character.warnedOfDeath = true; saveCharacter(character); document.getElementById("death-warning")?.remove(); }; }   // CCODE-1155
   // SNG-126: recruit a strong-bonded present NPC into your company (roles from their authored record),
   // and part ways with a recruited ally. partner is bond-derived (SNG-108), never set here.

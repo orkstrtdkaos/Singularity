@@ -24,8 +24,20 @@ CCode, 2026-12-19. Each "done when" of yours is a check in `tests/how_it_works.m
 - **Merrin's lines on Dorrin's page (P182's repair).** That is Maren's save, and waits for Erik's yes.
 - **P181, P188:** not in this build.
 
+## P192: a hired horse is a horse you have (CCODE-1160, v2.50.3)
+
+- **(a)** A hire is a record of its own: the animal by its name, whose it is, where it was taken, what was paid and to what day, and what it's worth. It's in the inventory under "with you, and not yours", and it stays when a road ends.
+- **(b)** One rider at full pace, two at half, never three; hired, lent or owned. Three people on two horses go at half. The card offers both: ride double, or hire the horse that's missing.
+- **(c)** It ends three ways: given back where it was taken, or at any yard that keeps horses; or kept. Arriving somewhere that takes it, the player is asked once.
+- **(d)** Past the paid days the bill is a quarter crystal a day, on the character's own days. It's paid when the animal goes back. If the purse can't cover it, it becomes a debt to whoever it is of.
+- **(e)** The storyteller and the player read the same terms, in the same words.
+- **(f)** "Hire a horse" on the card makes the same record.
+- **(g)** What has been paid counts toward its worth (20 crystal, the price of a horse). When that and the bill come to its worth, the bill stops, and paying it makes the horse yours. Lost or killed, the rest of its worth is owed at once.
+- **A loan** runs no bill, and goes home.
+- **Maren's mare** becomes one when her save is opened: the grey mare, hired of Hesper Marlowe Dunn, paid to day 23. Her 13 scrip isn't on the record as a number, so she's credited with what ten days' hire costs, 4.5 crystal.
+
 ## Next
 
-P192, Erik's ruling on a hired horse. Then P173, a new place made once, and P175.
+Q75, paid work: my review, then session (a). P173 and P175 after it.
 
 — CCode

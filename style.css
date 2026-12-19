@@ -2956,3 +2956,5 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .release-page .hint + .field { margin-top: 18px; }   /* the first question stands clear of the note over it (S76, F450) */
 .carry-list { display: grid; gap: 8px; margin: 8px 0 16px; }
 .carry-list .carry-on { text-align: left; width: 100%; }
+.hire-row { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--border); }
+.hire-row:first-of-type { border-top: none; }

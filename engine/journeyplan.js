@@ -314,7 +314,7 @@ export function planJourney({ character, destId, content = null, locations = {},
   if (ground && liveryAt(locations[fromId], rules) && by.mountsShort && 1 - 1 / P.ride > march) {
     const m = 1 - 1 / P.ride, o = pace(ground, m), fee = hireCost(by.mountsShort, o.days, rules);
     const hired = { how: "ride", way: "road", speed: P.ride, name: by.mountsShort > 1 ? "hired horses" : "a hired horse", hired: true };
-    options.push({ ...wayOf({ ...o, label: onFoot(o.label, hired), carrier: hired }, options.length, locations, m, content, s, lesser), fee,
+    options.push({ ...wayOf({ ...o, label: onFoot(o.label, hired), carrier: hired }, options.length, locations, m, content, s, lesser), fee, horses: by.mountsShort,
       choice: `${by.mountsShort > 1 ? `Hire ${by.mountsShort} horses` : "Hire a horse"} for ${priced ? priced(fee) : `${fee} crystal`}` });
   }
   if (by.air) {

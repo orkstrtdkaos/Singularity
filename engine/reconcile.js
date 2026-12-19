@@ -24,6 +24,7 @@ import { personName, looksLikeRole } from "./names.js";
 import { movedBecause } from "./npcgrown.js";   // CCODE-1159
 import { sexFromGender, sexUnsaid, normalizeSex, mergePeople, correctKnownNames, knownNameWords } from "./npcs.js";
 import { clockWorldPairs, clockNowPair, worldDayOfClockDay } from "./worldtime.js";   // CCODE-878: step 103
+import { takeHire } from "./hires.js";   // CCODE-1160: step 109
 import { tidyJourneys } from "./journeyplan.js";   // CCODE-794: step 100
 import { foldPlayer } from "./partybond.js";   // CCODE-777: somebody else's character is nobody's townsperson
 import { holdPurposeOf } from "./assignments.js";   // ✅ Aevi item 13: a charge knows which hold and which purpose it is about   // ⛔ step 75: Erik's ruling — the sex matches the gender, and gender leads   // ⛔ step 73: everyone already met has the name the world knows them by
@@ -3565,6 +3566,16 @@ export const CHARACTER_STEPS = [
       const fix = (o) => { for (const e of Array.isArray(o?.effects) ? o.effects : []) if (e?.type === "disposition" && reg[e.people]?.name) { e.type = "person"; e.npc = e.people; delete e.people; delete e._unknownPeople; } };
       for (const q of [...(Array.isArray(c?.quests) ? c.quests : []), c?.personalArc]) for (const o of Array.isArray(q?.outcomes) ? q.outcomes : []) fix(o);
       return notes.length ? { applied: notes } : {};
+    }
+  },
+  {
+    version: 109, id: "a-hired-horse-is-a-horse-you-have", playerFacing: true,
+    // ⛔ CCODE-1160 (Erik, 12-18; Aevi's P192): a ride standing as an offer for one road becomes the animal itself, with its terms. Paid, it is covered for a hire's usual days from today; nothing says what day it was paid to
+    apply: (c, ctx) => {
+      const p = c?.passage; if (p?.carrier?.how !== "ride") return {};
+      const who = Object.entries(c.npcRegistry || {}).find(([, n]) => n?.name && p.by && String(n.name).toLowerCase() === String(p.by).toLowerCase()), name = String(p.carrier.name || ""), lent = /\blent\b/i.test(name) && !/\bhired\b/i.test(name);
+      const h = takeHire(c, { what: lent && /^what\b/i.test(name) ? "" : name, by: p.by, byId: who?.[0] || null, placeId: p.placeId || null, placeName: ctx?.content?.locations?.[p.placeId]?.name || null, day: Number(c.clock?.day) || 0, paid: lent ? null : "as agreed" });
+      c.passage = null; return { applied: [`${h.what.charAt(0).toUpperCase()}${h.what.slice(1)} is with you until you give it back, ${h.terms === "hired" ? `paid for to day ${h.paidTo}` : "lent"}: it is in your inventory, with its terms.`] };
     }
   },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content

@@ -20090,7 +20090,7 @@ console.log("\n── §247 · who is playing is chosen, not assumed ──");
   check("§247: ⛑ the topbar IS the banner on every screen, and a screen's own pictures are taken once and never inherited",
     /topbar-band/.test(APP247) && /const plates = _bannerPlates; _bannerPlates = null;/.test(APP247)
     // ⚠️ `\r?\n`: a checkout on Windows writes CRLF, and a gate that pins "\n" goes red on a rebase that changed nothing
-    && /function renderWorldTab\(\) \{\r?\n  bannerFrom\("events"\);/.test(APP247) && /function renderInventoryScreen\(openName = null\) \{\r?\n  bannerFromGear\(\);/.test(APP247));
+    && /function renderWorldTab\(\) \{\r?\n  bannerFrom\("events"\);/.test(APP247) && /function renderInventoryScreen\(openName = null, said1160 = ""\) \{\r?\n  bannerFromGear\(\);/.test(APP247));
   check("§247: …six slots always, so two pictures take turns instead of leaving the band dark for most of its cycle",
     /Array\.from\(\{ length: 6 \}, \(_, i\) => own\[i % own\.length\]\)/.test(APP247));
   const court247 = rj("players/player-54seyk/profile.json");
@@ -39880,8 +39880,8 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   // ── everybody or nobody ──
   const with1 = { company: [{ npcId: "pell" }], npcRegistry: { pell: { name: "Pell", abilities: [] } } };
   const two = plan(who({ ...with1, inventory: [horse] }));
-  check("§460: ⛔ one horse does not carry two: the way is offered when it carries everybody, and hiring asks for the one that is lacking",
-    near(two.options[0].days, w0.days) && /^Hire a horse/.test(hire(two).choice) && two.buy.count === 1 && near(plan(who({ ...with1, inventory: [{ ...horse, qty: 2 }] })).options[0].days, w0.days / 4));
+  check("§460: ⛔ one horse carries two at half its pace (Erik 12-18, CCODE-1160), and hiring asks for the one that is lacking",
+    near(two.options[0].days, w0.days / 2) && /^Hire a horse/.test(hire(two).choice) && two.buy.count === 1 && near(plan(who({ ...with1, inventory: [{ ...horse, qty: 2 }] })).options[0].days, w0.days / 4));
   check("§460: a companion keeps up by itself — the raven, the hound and the motes need no horse", foot.riders === 1 && P.ridersOf(who({ company: [{ npcId: "marrow" }] }), { companionIds: ["marrow"] }).count === 1);
 
   // ── crafts ──
@@ -39923,7 +39923,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   const c2 = who(), s2 = P.applyPassageOps(c2, [{ op: "lend", by: "Cassa Redsail", how: "craft", abilityId: "waygate" }, { op: "lend", by: "A carter", how: "craft", abilityId: "lucky_fall" }], opts(c2));
   check("§460: ⛔ …never by a craft they do not have, whoever says so", s2.every(l => /does not have a craft/.test(l)) && !c2.passage && P.applyPassageOps(c2, [{ op: "lend", by: "Tolvess the Unhurried", how: "craft", abilityId: "lucky_fall" }], opts(c2)).some(l => /carries only the one who works it/.test(l)));
   const c3 = who(); P.applyPassageOps(c3, [{ op: "lend", by: "The carter", how: "ride", speed: 40, days: 1 }], opts(c3));
-  check("§460: ⛔ how fast is the engine's and never the telling's, and an offer withdrawn is gone", c3.passage.carrier.speed === 4 && near(plan(c3).options[0].days, w0.days / 4) && /will not carry you/.test(P.applyPassageOps(c3, [{ op: "end" }], opts(c3))[0]) && c3.passage === null);
+  check("§460: ⛔ how fast is the engine's and never the telling's, and an offer withdrawn is gone", P.carriersFor(c3, { fromId: c3.currentLocationId, rules: C.rules }).road.speed === 4 && near(plan(c3).options[0].days, w0.days / 4) && /will not let you have/.test(P.applyPassageOps(c3, [{ op: "end" }], opts(c3))[0]) && near(plan(c3).options[0].days, w0.days) && !c3.passage);   // CCODE-1160: a ride is the animal itself, with them from then on
 
   // ── the arcs, said ──
   const fx = [{ kind: "travelCost", arcName: "What Wakes Beneath", mult: 1.6, why: "a" }, { kind: "travelCost", arcName: "The Poles Pull", mult: 2.2, why: "b" }, { kind: "npcMood" }];
@@ -39953,7 +39953,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   check("§460: ⛔ a hired horse is paid for before the road begins, and a purse that cannot stays where it is", set.indexOf("payAt(character, way772.fee") > 0 && set.indexOf("payAt(character, way772.fee") < set.indexOf("beginRoadOn(plan") && /if \(!paid\?\.ok\) \{[^\n]*return; \}/.test(set));
   check("§460: ⛔ what slows the road is charged once: a plan that has it in its days is walked at its days", /plan && plan\.slow === undefined \? travelCostFactor/.test(fn("function reachOnRoad(")) && (A.match(/reachOnRoad\(leg\.toId, out\.hours, \{[^}]*plan, leg \}\)/g) || []).length === 2 && !/travelCostFactor/.test(fn("async function travelTo(")));
   check("§460: every plan is laid with who could carry them, the one laid on the road too", (A.match(/\.\.\.carriedBy772\(\)/g) || []).length === 2);
-  check("§460: the GM has the operation, is told how fast is not its to say, and reads the offer back", /"passageOps": \[\{"op": "lend\|end"/.test(rd("engine/gm.js")) && /THE ENGINE SAYS HOW FAST/.test(rd("engine/gm.js")) && /applyStep\("passageOps"/.test(A) && /passageForGM\(env\.character\)/.test(rd("engine/gm_registry.js")));
+  check("§460: the GM has the operation, is told how fast is not its to say, and reads the offer back", /"passageOps": \[\{"op": "lend\|end\|return\|lost"/.test(rd("engine/gm.js")) && /THE ENGINE SAYS HOW FAST/.test(rd("engine/gm.js")) && /applyStep\("passageOps"/.test(A) && /passageForGM\(env\.character\)/.test(rd("engine/gm_registry.js")));
   check("§460: the save field is declared", !!JSON.parse(rd("schemas/character.schema.json")).properties.passage);
 }
 
@@ -40736,7 +40736,7 @@ console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, 
   // P43, U40
   const road = { companions: ["quill", "marrow"], npcRegistry: {}, company: [] }, people = Object.values(C.companions).filter(c => c.person).map(c => c.id);
   check("§478: a companion who is a person needs a horse; a bird, a hound and the motes keep up", people.sort().join() === "quill,tal" && P.ridersOf(road, { companionIds: Object.keys(C.companions), riders: people }).count === 2 && P.ridersOf({ ...road, companions: ["marrow", "aevi", "bristle"] }, { riders: people }).count === 1 && P.ridersOf({ ...road, companions: ["quill"], company: [{ npcId: "quill" }] }, { riders: people }).count === 2);
-  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 3 &&   /* CCODE-970: and the hire the telling made */ /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
+  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 2 && (A.match(/passageOpts1160\(/g) || []).length === 2 &&   /* CCODE-1160: the op and the hire the telling made ask through one place */ /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
 
   // P53
   const pic = (kind, ratingLevel, text = "Vell, a copyist, at her desk", o = {}) => ART.sanitizeImagePrompt(text, { kind, ratingLevel, ...o });
@@ -41696,7 +41696,7 @@ console.log("\n── §496 · a promise, a meeting or a thing set going has an 
     const sys = GM.tierParts({ character: { name: "Vell", subAttributes: {}, attributes: {}, abilities: [] }, location: { id: "cut", name: "Orrin's Cut" }, comingDetail: said, rules: {}, time: {} });
     check("§496: it reaches the GM after the last cache point", sys.player.some(p => /^## WHAT IS STILL TO COME \(HARD/.test(p) && /⛔ DUE/.test(p)) && ![...sys.system, ...sys.world].some(p => /## WHAT IS STILL TO COME/.test(p)) && row("comingDetail").views.join() === "turn" && row("comingAskDetail").views.join() === "ask" && !/⛔ DUE:|GM only/.test(row("comingAskDetail").build(env))); }
   check("§496: the GM has the rule, the op and the field", /\nDUE\. WHAT IS STILL TO COME HAS AN HOUR\./.test(rd("engine/gm.js")) && /hide\|came\|tell"/.test(rd("engine/gm.js")) && /"due": "ONLY for what is still to come/.test(rd("engine/gm.js")));
-  check("§496: ⛔ in play it is dated by the hour the beat ends at, and what went by is counted once the clock has moved", /now: hoursAt\(readClock\(k\)\), placeName:/.test(APP) && /settleJobsNow\(\);[^\n]*\n(?:\s+if \(!ask\) keptByDoing\([^\n]*\n)?\s+if \(!ask\) comingTick\(character, storyHour\(\)/.test(APP) && /now: storyHour\(\), rung: mindRung/.test(APP));
+  check("§496: ⛔ in play it is dated by the hour the beat ends at, and what went by is counted once the clock has moved", /now: hoursAt\(readClock\(k\)\), placeName:/.test(APP) && /settleJobsNow\(\);[^\n]*\n(?:\s+if \(!ask\) hiresTurn1160\([^\n]*\n)?(?:\s+if \(!ask\) keptByDoing\([^\n]*\n)?\s+if \(!ask\) comingTick\(character, storyHour\(\)/.test(APP) && /now: storyHour\(\), rung: mindRung/.test(APP));
   check("§496: the player has it beside the quests, on the quest log, and as one line over the scene when it is near", /\$\{comingHtml\(\)\}/.test(APP) && /\$\{comingHtml\(\{ most: 40, done: 30 \}\)\}/.test(APP) && /\$\{nextUpHtml\(\)\}\s*\n\s*<div class="location-tag loc-head"/.test(APP));
   { const { placeSlip } = await import("../engine/intent.js"), at = { heights: { name: "Harmonic Heights — Lower Terrace" }, sw: { name: "Switchback" }, way: { name: "Wayhouse" }, st: { name: "The Stopped" }, mill: { name: "Millbrook" } }, sl = (s, h = "heights") => placeSlip(s, h, at)?.id || null;
     check("§496: ⛔ a common word isn't a place: the GM was asked each turn whether Vell had gone to Switchback, from \"the foot of the lower switchback\"", sl("Indoors at the store-keeper's hut at the foot of the lower switchback.") === null && sl("The wayhouse interior, early dawn.") === null && sl("The left root-wall where Branch has stopped.") === null && sl("On the ledge above Switchback, dusk.") === "sw" && sl("Back room of Mara's Wayhouse.", "mill") === "way" && sl("Switchback, the lower stair.") === "sw"); }
@@ -48229,13 +48229,13 @@ console.log("\n── §655 · a horse hired in the story is on the road (CCODE-
   check("§655: ⛔ with money paid this turn the engine puts it on the road and says so; without, the storyteller is asked next turn",
     /const paidNow = \(character\._exchangeReceipts \|\| \[\]\)\.some\(x => x\?\.settled && \/\^\(\?:pay\|buy\)\$\/\.test\(x\.op \|\| ""\)\);/.test(A)
     && /if \(!paidNow\) \{ character\._rideTold = \{ words: r\.words, by: r\.by \|\| payee \}; return; \}/.test(A)
-    && /applyPassageOps\(character, \[\{ op: "lend", by: r\.by \|\| payee \|\| "the one you hired it from", how: "ride" \}\]/.test(A)
+    && /applyPassageOps\(character, \[\{ op: "lend", by: from1160, how: "ride", price: true,/.test(A)
     && A.indexOf("character._exchangeReceipts = rec.filter(") < A.indexOf("const paidNow = (character._exchangeReceipts")
     && /rideToldForGM\(env\.character\?\._rideTold\)/.test(REG)
     && /send "passageOps": \[\{"op":"lend","by":"Hesper Dunn","how":"ride"\}\] in this reply/.test(P.rideToldForGM({ words: yard, by: "Hesper Dunn" })) && P.rideToldForGM(null) === null);
   check("§655: ⛔ the ask can put it on the road, and is never to say a hire is on record when the context doesn't",
     /And WHO CARRIES THEM \(passageOps\): somebody has agreed to carry\nthem, or hired or lent them something to ride/.test(G.replace(/\r\n/g, "\n"))
-    && /A hire is on their\nrecord ONLY when the context says somebody "has agreed to carry them"; if it doesn't say so, nothing is, and never tell them it is\./.test(G.replace(/\r\n/g, "\n")));
+    && /A hire is on their\nrecord ONLY when the context names the animal and its terms, or says somebody "has agreed to carry them"; if it doesn't say so, nothing is, and never tell them it is\./.test(G.replace(/\r\n/g, "\n")));
 
   const c = { establishedFacts: [{ id: "f207", text: "Hesper Dunn hired Maren Tollaway a grey mare", day: 10 }] };
   const n1 = F.applyFactUpdates(c, [{ op: "resolve", text: "Hesper Dunn hired Maren Tollaway a grey mare", how: "the hire is now in force" }], { day: 11 });
@@ -51452,6 +51452,46 @@ console.log("\n── §794 · what the playtest found untrue (CCODE-1159) ─�
   const side = (n) => WT.worldTabHtml({ arcs: [{ id: "x", name: "X", stageName: "S", direction: "holding", movers: { pushing: [], against: [] }, for: Array.from({ length: n }, (_, i) => ({ name: `P${i}`, lean: "l" })), against: [] }] });
   check("§794: P185: one more is \"1 other\"", /and \$\{list\.length - 3\} other\$\{list\.length === 4 \? "" : "s"\}/.test(rd("engine/worldtab.js")));
   check("§794: the page that lets somebody go calls them what they are", /c\.sex === "female"\) \? \{ they: "she", them: "her"/.test(app) && /Anybody can meet \$\{W\.them\}/.test(app) && /class="roster-go">let go/.test(app));
+}
+
+/* ═════ §795 — A HIRED HORSE IS A HORSE YOU HAVE, WITH TERMS (CCODE-1160; Erik, 12-18; Aevi's P192) ═════
+ * "a hired horse is still a horse a character has, with a promise to return it at the destination, or back to the place of hire... or to continue to rack up a bill until you owe what the horse is worth." */
+console.log("\n── §795 · a hired horse is a horse you have (CCODE-1160) ──");
+{
+  const H = await import("../engine/hires.js"), P = await import("../engine/pace.js"), J = await import("../engine/journeyplan.js"), RC = await import("../engine/reconcile.js"), C = await (await import("./headless_content.mjs")).loadContentHeadless(), rules = C.rules, app = rd("app.js").replace(/\r\n/g, "\n"), gm = rd("engine/gm.js"), dial = P.paceRules(rules).hire;
+  const maren = (o = {}) => ({ name: "Maren", clock: { day: 10, hour: 9 }, currentLocationId: "wellspring", npcRegistry: { hesper: { id: "hesper", name: "Hesper Marlowe Dunn" }, sol: { id: "sol", name: "Sol" } }, company: [], companions: [], abilities: [], inventory: [], ...o }), here = C.locations.wellspring, wild = Object.values(C.locations).find(l => Number(l.dangerLevel) > dial.maxDanger && l.id !== "wellspring"), yard = Object.values(C.locations).find(l => l.id !== "wellspring" && P.liveryAt(l, rules));
+  const c = maren(), mare = H.takeHire(c, { what: "a grey mare with a white blaze you hired of Hesper", by: "Hesper Marlowe Dunn", byId: "hesper", placeId: "wellspring", placeName: "Wellspring", day: 10, days: 12.4, paid: "13 scrip", value: 4, rules });
+  check("§795: ⛔ taken, it is a thing they have: the animal by its name, whose it is, where it was taken, what was paid and to what day, and what it is worth; they ride it, one to a horse",
+    mare.what === "the grey mare with a white blaze" && mare.terms === "hired" && mare.paidTo === 23 && mare.worth === dial.buy && mare.byId === "hesper" && H.hiredMounts(c) === 1 && P.carriersFor(c, { fromId: "wellspring", rules }).road.name === mare.what && P.carriersFor(c, { fromId: "wellspring", rules }).mountsShort === 0, mare);
+  const sol = { npcId: "sol", roles: [] }, motet = { npcId: "motet", roles: [] }, road = (n, horses) => { const p = P.carriersFor(maren({ npcRegistry: { sol: { id: "sol", name: "Sol" }, motet: { id: "motet", name: "Motet" } }, company: [sol, motet].slice(0, n - 1), hires: horses ? [{ ...mare, count: horses }] : [] }), { fromId: "wellspring", rules }); return [p.road?.speed ?? null, p.mountsShort]; };
+  check("§795: ⛔ ERIK: two can ride double, at half the speed, and never three; the party goes at the pace of its slowest horse; and the card still prices the horse that is missing",
+    JSON.stringify([road(1, 1), road(2, 1), road(3, 1), road(3, 2), road(2, 2), road(2, 0)]) === JSON.stringify([[4, 0], [2, 1], [null, 2], [2, 1], [4, 0], [null, 2]]) && P.carriersFor(maren({ company: [sol], hires: [{ ...mare }] }), { fromId: "wellspring", rules }).road.name === `${mare.what}, two to a horse` && P.carriersFor(maren({ company: [sol], inventory: [{ name: "Riding horse", kind: "misc", qty: 1 }] }), { fromId: "wellspring", rules }).road.speed === 2, [road(1, 1), road(2, 1), road(3, 1), road(3, 2), road(2, 2), road(2, 0)]);
+  check("§795: ⛔ kept past what was paid, a bill runs by the day, never before, and stops when that and what was paid already come to what the animal is worth", H.hireOwed(mare, 23) === 0 && H.hireOwed(mare, 25) === 2 * dial.perDay && H.hireOwed(mare, 23 + 1000) === dial.buy - 4 && H.leftOfIt(mare) === dial.buy - 4 && H.atItsWorth(mare, 23 + (dial.buy - 4) / dial.perDay) && !H.atItsWorth(mare, 40), [H.hireOwed(mare, 25), H.hireOwed(mare, 1023)]);
+  const loan = H.takeHire(maren(), { what: "the pony", by: "Sol", placeId: "wellspring", placeName: "Wellspring", day: 10, rules });
+  check("§795: a loan runs no bill and goes home; a hire goes home, or to any yard that keeps horses, and nowhere else", loan.terms === "lent" && H.hireOwed(loan, 500) === 0 && H.takenBackAt(mare, here, rules) === "home" && H.takenBackAt(mare, yard, rules) === "yard" && H.takenBackAt(mare, wild, rules) === null && H.takenBackAt(loan, yard, rules) === null && H.takenBackAt(loan, here, rules) === "home");
+  const say = (n) => `${n} scrip`, t1 = H.termsSaid(mare, 13, { price: say }), t2 = H.termsSaid(mare, 25, { price: say }), t3 = H.termsSaid(mare, 900, { price: say });
+  check("§795: ⛔ the terms are said: whose it is, where it goes back, to what day it is paid, what is owed so far and where that stops", /^Hesper Marlowe Dunn's, hired\. One rider, or two at half the pace\. Back to Wellspring, or handed in at a yard on the way\. Paid to day 23; after that 0\.25 scrip a day, up to 16 scrip, and then it is yours\.$/.test(t1) && /0\.5 scrip owed so far, 0\.25 scrip more each day, up to 16 scrip; pay that, and it is yours/.test(t2) && /You owe 16 scrip, the rest of what it is worth, and the bill has stopped\. Pay it and it is yours\./.test(t3), [t1, t2, t3]);
+  const told = H.hiresForGM(maren({ hires: [mare] }), 13, { location: here, rules, price: say });
+  check("§795: the storyteller is told the same, that it is never asked for again, and how it ends", /Paid to day 23/.test(told) && /here, where it was taken/.test(told) && /never ask again for what is paid/.test(told) && /"op":"return"/.test(told) && /"op":"lost"/.test(told) && H.hiresForGM(maren(), 13) === null && /"op": "lend\|end\|return\|lost"/.test(gm));
+  // the storyteller's ops
+  const g = maren(), opts = (o = {}) => ({ placeId: "wellspring", placeName: "Wellspring", rules, clockDay: 10, idOf: (n) => (n === "Hesper Marlowe Dunn" ? "hesper" : null), terms: (h) => H.termsSaid(h, 10), ...o }), s1 = P.applyPassageOps(g, [{ op: "lend", by: "Hesper Marlowe Dunn", how: "ride", what: "the grey mare", price: true }], opts());
+  check("§795: ⛔ hired in the story, it is the animal from then on and no offer for one road; not paid for yet, it says so", g.passage == null && g.hires.length === 1 && g.hires[0].what === "the grey mare" && g.hires[0].paid === null && g.hires[0].terms === "hired" && g.hires[0].paidTo === 10 && /The grey mare is with you\. .*Nothing paid yet/.test(s1[0]), s1);
+  const paid = { ...H.hirePaid(g, { byId: "hesper", paid: "13 scrip", day: 10, rules }) }, again = H.hirePaid(g, { byId: "hesper", paid: "2 scrip", day: 11, rules }), s2 = P.applyPassageOps(g, [{ op: "lend", by: "Hesper Marlowe Dunn", how: "ride", what: "the grey mare", days: 5 }], opts({ clockDay: 12 }));
+  check("§795: ⛔ the money settles it once, for the days agreed or a hire's usual ones; more days agreed are added to it; hired of the same person twice is the same horse", paid.paid === "13 scrip" && paid.given === P.hireCost(1, dial.days, rules) && paid.paidTo === 10 + dial.days && again === null && g.hires.length === 1 && g.hires[0].paidTo === 25 && /paid for to day 25 now/.test(s2[0]), g.hires);
+  let sent = []; P.applyPassageOps(g, [{ op: "return", what: "the mare" }, { op: "lost", what: "mare", how: "a fall on the ice" }], opts({ onReturn: (h) => { sent.push("back " + h.id); return "x"; }, onLost: (h, how) => { sent.push(`lost ${how}`); return "y"; } }));
+  check("§795: given back or lost, it is found by how the story calls it, and the engine settles it; another carrier is still an offer for one road", sent.join("; ") === "back hire-1; lost a fall on the ice" && (() => { const f = maren(); P.applyPassageOps(f, [{ op: "lend", by: "Sol", how: "machine" }], opts()); return f.passage.carrier.how === "machine" && !f.hires; })(), sent);
+  // the ends
+  const e = { ...mare }, bought = H.makeTheirs(e, { day: 30 }), l = { ...mare }, owed = H.loseHire(l, { day: 14, how: "wolves", rules });
+  check("§795: ⛔ paid for at its worth, it is theirs, a beast in the pack the road knows for a mount; lost, what is left of its worth is owed at once (Erik: yes to both)", e.status === "yours" && /^Grey mare/.test(bought.name) && P.isMount(bought, rules) && l.status === "lost" && owed === dial.buy - 4 && H.loseHire({ ...loan }, { rules }) === dial.buy && H.hiresOut({ hires: [e, l, { ...mare, status: "given back" }, mare] }).length === 1, bought);
+  // a road ends, and it is still there
+  const r = maren({ hires: [{ ...mare }], quests: [], journey: { id: "j", underway: { at: 0 }, destId: yard.id } }); J.completeJourneyOn(r, r.journey);
+  check("§795: ⛔ a road ends and the horse is still with them", H.hiresOut(r).length === 1 && r.passage === null);
+  // old saves, the card, and play
+  const old = maren({ clock: { day: 13 }, reconcileVersion: 108, passage: { by: "Hesper Marlowe Dunn", placeId: "wellspring", day: 172, carrier: { how: "ride", way: "road", speed: 4, name: "the grey mare you hired of Hesper Marlowe Dunn", by: "Hesper Marlowe Dunn", toll: 0 } } }); RC.reconcile(old, "character", { content: { locations: C.locations } });
+  check("§795: ⛔ a mare on record as an offer is the mare herself when the save is opened: hired, paid to day 23, to go back to Wellspring", old.passage === null && old.hires.length === 1 && old.hires[0].what === "the grey mare" && old.hires[0].paidTo === 23 && old.hires[0].placeName === here.name && old.hires[0].byId === "hesper", old.hires);
+  const back = app.slice(app.indexOf("function handInHire1160("), app.indexOf("function hireLost1160("));
+  check("§795: ⛔ in play: what is owed is paid from the purse, or stands as a debt to whoever it is of; a yard with nobody's name won't take it back unpaid; a horse hired on the card is the same kind of thing, one for each who needs one; asked about once in each place it can go back",
+    /payAt\(character, owed/.test(back) && /payAt\(character, leftOfIt\(h\)/.test(app) && /value: valueOfPaid1160\(rec\[i\], o\)/.test(app) && back.indexOf("payAt(character, owed") < back.indexOf("recordDebt(character, { holderId: h.byId") && back.indexOf("won't take") < back.indexOf("handBack(h,") && /takeHire\(character, \{ count: way772\.horses \|\| 1/.test(app) && /horses: by\.mountsShort,/.test(rd("engine/journeyplan.js")) && /h\.asked !== character\.currentLocationId && takenBackAt/.test(app) && /\$\{hireStripHtml1160\(\)\}/.test(app) && /with you, and not yours/.test(app) && (app.match(/hiresTurn1160\(\)/g) || []).length === 2);
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

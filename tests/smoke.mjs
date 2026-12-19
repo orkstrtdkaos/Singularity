@@ -971,9 +971,9 @@ for (let i = 0; i < 2; i++) evts.push(...growBond(bonded, 'aevi', 'encounter', r
 for (let i = 0; i < 20; i++) growBond(bonded, 'aevi', 'encounter', rules);
 check('bond clamps at 10', bondOf(bonded, 'aevi', rules).bond === 10);
 const aeviDef = JSON.parse(readFileSync(join(root, 'content/packs/valley/companions/aevi.json'), 'utf8'));
-check('aevi carries bondGrants + stages (PO content)', aeviDef.bondGrants?.id === 'motes-vigil' && aeviDef.stages?.length === 2);
+check('aevi carries bondGrants + stages (PO content)', aeviDef.bondGrants?.id === 'motes-vigil' && aeviDef.stages?.length === 3);   // CCODE-1152: Aevi wrote the third, The Watcher Woken
 const gmBlock = companionsForGM([aeviDef], bonded, rules);
-check('GM block carries bond + stage-2 hints', gmBlock.includes('stage 2') && gmBlock.includes('Kindled Chorus'));
+check('GM block carries bond + stage hints: the third at bond 10, the second at 5', gmBlock.includes('stage 3') && gmBlock.includes('The Watcher Woken') && (b => b.includes('stage 2') && b.includes('Kindled Chorus'))(companionsForGM([aeviDef], { ...bonded, companionBonds: { ...bonded.companionBonds, aevi: 5 } }, rules)));
 
 // --- SNG-009 hotfix ---
 const { salvageOps } = await import('../engine/gm.js');

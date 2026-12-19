@@ -40753,7 +40753,7 @@ console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, 
   check("§478: ⛔ the suggestions stand still while two are picked from them", /if \(state\._suggHeld\?\.for !== heldFor\) state\._suggHeld = /.test(A) && !/heldFor = JSON\.stringify\([^;]*state\.abilities/.test(A));
   check("§478: the wall shows the steps that went before, and the last step has no rest to press on with", /run\.receipts\.filter\(r => r\.index < failed\.index\)/.test(A) && /failed\.index >= g\.actions\.length - 1 \? "Accept the failure and finish"/.test(A));
   check("§478: Repair never ticks a lowered rank by itself; a play-style card says where it came from in words", /data-fix="\$\{i\}" \$\{an\.kind === "rankOverPractice" \? "" : "checked"\}/.test(A) && /"part of where you came from — it does not fade"/.test(rd("engine/playerprofile.js")));
-  const S = rd("engine/sync.js"), bs = S.slice(S.indexOf("export async function backupSaves(")); check("§478: the profile asks the repo once before its first write after a reload", /!_profileUp\.has\(profile\.playerKey\) && sameBody\(await fetchRepoJSON\([^)]*\)\.catch\(\(\) => null\), profile\)\) _profileUp\.set/.test(bs) && bs.indexOf("_profileUp.has(") < bs.indexOf("await pushOwnedFile("));
+  const S = rd("engine/sync.js"), bs = S.slice(S.indexOf("export async function backupSaves(")); check("§478: the profile asks the repo once before its first write after a reload", /if \(!_profileUp\.has\(profile\.playerKey\)\) \{\s*const theirs = await fetchRepoJSON\([^)]*\)\.catch\(\(\) => null\);[\s\S]*?if \(sameBody\(theirs, profile\)\) _profileUp\.set/.test(bs) && bs.indexOf("_profileUp.has(") < bs.indexOf("await pushOwnedFile("));
 }
 
 /* ═════ §479 — WHO THINKS, AND SHEETS THAT GROW BY THEMSELVES (CCODE-795) ═════ */
@@ -50246,8 +50246,8 @@ console.log("\n── §765 · Aevi's woman shape, and the companion who is part
   const three = { id: "t3", stages: [{ stage: "1" }, { stage: "2" }, { stage: "3" }], shapeAt: { stage: 2, shape: "woman" }, fullFormAt: { stage: 3 } }, mini = { rules, companions: { t3: three } };
   K.resolveShapes(mini);
   const at = (b) => K.companionAs(three, { companionBonds: { t3: b } });
-  check("§765: ⛔ the shape is authored by STAGE and becomes that stage's bond at load: Aevi's coherent shape at her stage 2, her full physical form at a stage 3 not yet written (never, until it is)",
-    aevi.shapeAt.stage === 2 && aevi.shapeAt.bond === K.companionStageThresholds(aevi.stages.length, rules)[0] && aevi.fullFormAt?.stage === 3 && aevi.fullFormAt.bond === null && legend.shapeAt.bond === aevi.shapeAt.bond
+  check("§765: ⛔ the shape is authored by STAGE and becomes that stage's bond at load: Aevi's coherent shape at her stage 2, her full physical form at her stage 3 (written by Aevi on 12-18), and a stage nobody has written never comes",
+    aevi.shapeAt.stage === 2 && aevi.shapeAt.bond === K.companionStageThresholds(aevi.stages.length, rules)[0] && aevi.fullFormAt?.stage === 3 && aevi.fullFormAt.bond === K.companionStageThresholds(aevi.stages.length, rules)[1] && legend.shapeAt.bond === aevi.shapeAt.bond && (() => { const two = { id: "t2", stages: [{ stage: "1" }, { stage: "2" }], shapeAt: { stage: 2, shape: "woman" }, fullFormAt: { stage: 3 } }; K.resolveShapes({ rules, companions: { t2: two } }); return two.fullFormAt.bond === null; })()
     && three.shapeAt.bond === K.companionStageThresholds(3, rules)[0] && three.fullFormAt.bond === K.companionStageThresholds(3, rules)[1] && at(three.shapeAt.bond).form === "coherent" && at(three.fullFormAt.bond).form === "physical"
     && /has taken full physical form, a woman/.test(K.companionsForGM([at(10)], { companionBonds: { t3: 10 } }, rules) || ""), JSON.stringify({ a: aevi.shapeAt, f: aevi.fullFormAt, three: [three.shapeAt, three.fullFormAt] }));
   const ch = { id: "char-t", name: "T", sex: "male", companions: ["aevi_the_watcher"], companionBonds: { aevi_the_watcher: 10 }, bondLog: [{ companionId: "aevi_the_watcher", delta: 1 }, { companionId: "bristle", delta: 1 }],
@@ -50302,7 +50302,7 @@ console.log("\n── §767 · the picture list, and the 5:30 pm run (CCODE-1132
   const env = (o = {}) => ({ PICTURES_KV: KV, AI, DRAW: "game", ALLOWANCE: "10000", MARGIN: "500", ...o });
   const pic = (w) => `https://singularity-art.orkstrtdkaos.workers.dev/prompt/${encodeURIComponent(`a test picture ${w}`)}?width=1024&height=1024&seed=7&nologo=true&with=flux-2-klein-4b`;
   const wanted = { wanted: { p1: { key: "p1", url: pic(1), want: 1, at: "1" }, p2: { key: "p2", url: pic(2), want: 3, at: "2" }, p3: { key: "p3", url: pic(3), want: 1, at: "0", done: { day: "x" } } } };
-  const fetchList = async () => ({ ok: true, json: async () => wanted }), now = new Date("2026-12-18T23:30:00Z");
+  const fetchList = async () => ({ ok: true, json: async () => wanted }), now = new Date();   // CCODE-1152: the real day. The service counts a drawing on its own clock, so a day written here was right for one day only
   const first = await WK.nightRun(env(), { now, fetchList }), budget = await (await worker.fetch(new Request("https://s/budget"), env())).json();
   check("§767: ⛔ the night run draws the waiting ones, most wanted first, counts each at what the game's table says it costs, and keeps its report for every game",
     first.drawn.map(d => d.url).join() === [pic(2), pic(1)].join() && first.drawn.every(d => d.ok && d.how === "drawn") && painted === 2 && Math.abs(first.spent - 2 * P.costOfURL(pic(1))) < 0.01
@@ -51090,6 +51090,46 @@ console.log("\n── §786 · real crafts, a whole mind, and a wait that ends (
   const GM = await import("../engine/gm.js"), steady = C.abilities.steady_soul;
   check("§786: ⛔ a craft used for what its own card says it can't do is told so in that beat, whatever the roll: Steady the Soul was rolled three times to heal a wound, and nobody said it doesn't heal the body", /Healing the body/.test([].concat(steady.notFor).join(" ")) && /WHAT STEADY THE SOUL CAN'T DO: Healing the body; compelling calm\. If that is what the player is after here, it doesn't come, whatever the roll/.test(GM.resolutionForGM({ degree: "failure", roll: 80, chance: 60, action: { label: "Use Steady the Soul to heal him" }, crafts: [{ id: "steady_soul", name: "Steady the Soul", cost: 4, cannot: [].concat(steady.notFor).join("; ").replace(/\.$/, "") }] })) && !/CAN'T DO/.test(GM.resolutionForGM({ degree: "success", roll: 10, chance: 60, action: { label: "x" }, crafts: [{ id: "a", name: "A", cost: 1, cannot: "" }] })) && /cannot: \[\]\.concat\(fullCatalog\(\)\[c\.id\]\?\.notFor/.test(app));
   check("§786: the play does all of it: the reach and the circle's peoples go with the ask, the board is told what was let go and what was only waited, and Settings says what Fast costs", /const reach = craftsInReach\(owing\.n, \{ catalog/.test(app) && /letGo: \(character\._cases\?\.log/.test(app) && /waited: onlyWaits\(/.test(app) && /shorter and plainer, and it loses the thread more/.test(app));
+}
+
+/* ═════ §787 — THE LATER CHOICE OF HOW THE STORY IS TOLD WINS, AND A SHAPE HAS A LOOK (CCODE-1152; Erik and Aevi, 12-18) ═════
+ * Erik: "yes, switch my profile to Standard." A device's own copy of the profile always stood and went up over the shared one, so a choice made elsewhere was put back by the next device that played.
+ * Aevi: "Read `shapeLook[c.form]` in place of `appearance` once the shape is reached." */
+console.log("\n── §787 · the later choice wins, and a shape has a look (CCODE-1152) ──");
+{
+  const S = await import("../engine/settings.js"), K = await import("../engine/companions.js"), A = await import("../engine/art.js"), Y = await import("../engine/sync.js"), app = rd("app.js").replace(/\r\n/g, "\n");
+  const mine = () => ({ playerKey: "player-t", displayName: "T", narrationTier: "fast", presence: "peopled", wishes: "more storms", rating: { ceiling: "PG-13", minor: true }, ttsVoice: { name: "x" } });
+  const theirs = { playerKey: "player-t", displayName: "T", narrationTier: "standard", presence: "peopled", settingsAt: "2026-12-19T01:00:00.000Z", rating: { ceiling: "R+", adultVerified: true } };
+  const a = mine(), took = S.takeLaterSettings(a, theirs);
+  check("§787: ⛔ a choice made later, anywhere, is taken in: the telling goes from Fast to Standard, what was cleared is cleared, and what is the same is left", a.narrationTier === "standard" && !("wishes" in a) && a.presence === "peopled" && took.sort().join() === "narrationTier,wishes" && a.settingsAt === theirs.settingsAt, { a, took });
+  check("§787: ⛔ the content rating, the adult check and the young player's mark never come from a file", JSON.stringify(a.rating) === JSON.stringify(mine().rating) && !S.TOLD_HOW.some(k => /rating|adult|minor|key|name/i.test(k)));
+  const b = S.choseSettings({ ...mine(), narrationTier: "rich" }, "2026-12-19T02:00:00.000Z");
+  check("§787: this device's own choice stands when it is the later one, and a copy nobody dated never replaces anything", S.takeLaterSettings(b, theirs).length === 0 && b.narrationTier === "rich" && S.takeLaterSettings(mine(), { ...theirs, settingsAt: undefined }).length === 0 && S.takeLaterSettings(a, theirs).length === 0);
+  // the real push, on a pretend GitHub: the shared file's later choice is in the copy that goes up
+  const real = globalThis.fetch, ls = globalThis.localStorage, puts = [], box = new Map([["singularity.sync", JSON.stringify({ owner: "o", repo: "r", pat: "p" })]]);
+  globalThis.localStorage = { getItem: k => box.get(k) ?? null, setItem: (k, v) => box.set(k, String(v)), removeItem: k => box.delete(k), key: i => [...box.keys()][i] ?? null, get length() { return box.size; } };
+  let gone = null, on = false;
+  try {
+    Y.setSyncConfig({ owner: "o", repo: "r", pat: "p" }); on = Y.syncEnabled();
+    globalThis.fetch = async (url, o = {}) => {
+      if (o.method === "PUT") { puts.push([String(url), JSON.parse(Buffer.from(JSON.parse(o.body).content, "base64").toString("utf8"))]); return { ok: true, status: 200, json: async () => ({ content: { sha: "n" } }), headers: new Map() }; }
+      const body = /players\/player-t\/profile\.json/.test(String(url)) ? theirs : null;
+      return body ? { ok: true, status: 200, json: async () => ({ sha: "s", encoding: "base64", content: Buffer.from(JSON.stringify(body)).toString("base64") }), text: async () => JSON.stringify(body), headers: new Map() } : { ok: false, status: 404, json: async () => ({}), text: async () => "", headers: new Map() };
+    };
+    const live = mine(); gone = { r: await Y.backupSaves({ id: "char-t", playerKey: "player-t", name: "T", rev: 1 }, live), live };
+  } finally { globalThis.fetch = real; if (ls === undefined) delete globalThis.localStorage; else globalThis.localStorage = ls; }
+  const up = puts.filter(([u]) => /profile\.json/.test(u)).pop()?.[1];
+  check("§787: ⛔ the save that used to put the old setting back takes the new one in first: what goes up says Standard, the game in front of the player does too, and is told so", on && gone.live.narrationTier === "standard" && (gone.r.settings || []).includes("narrationTier") && up?.narrationTier === "standard" && up.rating.minor === true, { on, r: gone?.r, up });
+  check("§787: …and it is asked when somebody says who is playing, kept on the device at each save, and the Settings screen dates every choice",
+    /function settingsFrom\(theirs\) \{ if \(profile && theirs && theirs\.playerKey === profile\.playerKey && takeLaterSettings\(profile, theirs\)\.length\) saveProfile\(profile\); \}/.test(app) && (app.match(/settingsFrom\(/g) || []).length === 4 && (app.match(/settingsCame/g) || []).length === 3 && /choseSettings\(profile\);/.test(app));
+  const C = await (await import("./headless_content.mjs")).loadContentHeadless(), aevi = C.companions.aevi, at = b => K.companionAs(aevi, { companionBonds: { aevi: b } }), [two, three] = K.companionStageThresholds(aevi.stages.length, C.rules);
+  check(`§787: ⛔ Aevi looks like the shape she has taken: motes below bond ${two}, a woman of motes from ${two}, a woman from ${three}, on her page, in her portrait and to the storyteller`,
+    at(two - 1).appearance === aevi.appearance && at(two).appearance === aevi.shapeLook.coherent && at(three).appearance === aevi.shapeLook.physical && K.companionsForGM([at(three)], { companionBonds: { aevi: three } }, C.rules).includes(`Appearance: ${aevi.shapeLook.physical}`));
+  const seeds = [two - 1, two, three].map(b => K.companionArtSeed(at(b))), rec = c => ({ name: c.name, gender: c.gender, beast: !c.person && !c.shape, wholeLook: !!c.shaped, role: c.shaped ? undefined : c.role, appearance: c.appearance, look: c.appearance }), words = A.assembleImagePrompt("npc", rec(at(three)), {});
+  check("§787: …each shape has a portrait of its own, so her first face isn't shown for her second, and her whole look goes to the painter: the dress and the cloak, not the first 200 letters, and no swarm",
+    new Set(seeds).size === 3 && seeds[0] === "companion-aevi" && /teal cloak, soft boots/.test(words) && /mosaic/.test(words) && !/swarm/.test(words) && /wholeLook: !!c\.shaped, name: c\.name, role: c\.shaped \? undefined : c\.role/.test(app), { seeds, words });
+  const plain = { name: "Q", role: "scribe", appearance: "x".repeat(150) + " " + "y".repeat(150) };
+  check("§787: nobody else's picture changes: without a shape's look the words are cut where they always were, so every address already drawn still stands", A.assembleImagePrompt("npc", plain, {}).startsWith(plain.appearance.slice(0, 200) + ", character portrait") && !K.companionAs(C.companions.quill, { companionBonds: { quill: 10 } }).shaped);
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

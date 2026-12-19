@@ -941,7 +941,8 @@ export function npcPromptSeed(npc = {}, character = {}, ctx = {}) {
   const people = !authored && ctx.aesthetic?.people ? String(ctx.aesthetic.people) : null;
   const doing = npc.description || npc.role || null;
   // ⛔ CCODE-964 (§25 rules 2 and 3): only what is there, and how many heads tall
-  const lead = sayWhatIs(String(authored || people || doing || npc.name || "a person").slice(0, 200)) || npc.name || "a person";
+  // CCODE-1152: a look written for a picture (`wholeLook`, a companion's shape) goes whole. Everyone else keeps the 200 they were drawn with, or every face in the game would be drawn again
+  const words = String(authored || people || doing || npc.name || "a person"), lead = sayWhatIs(npc.wholeLook ? smartClamp(words, 640) : words.slice(0, 200)) || npc.name || "a person";
   const bits = [`${lead}, character portrait`];
   if (npc.name) bits.push(`named ${npc.name}`);
   if (npc.gender || npc.pronouns) bits.push(String(npc.gender || npc.pronouns).slice(0, 40)); // SNG-143: state gender explicitly so the generator can't default (the Pell-rendered-male fix)

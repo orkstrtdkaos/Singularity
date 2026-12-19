@@ -206,6 +206,7 @@
    "type": "array",
    "description": "present on 69 of 70"
   },
+  "age": { "type": "integer", "description": "How old they are, in years (CCODE-1152). Their own age decides whether they are a grown person, before any number in their words: the same field, and the same meaning, as npc.schema.json's." },
   "deathRoad": {
    "type": [
     "object",

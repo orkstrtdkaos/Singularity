@@ -129,6 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { choseSettings, takeLaterSettings } from "./engine/settings.js";   // CCODE-1152: the later choice of how the story is told wins, on every device
 import { storedAt, WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
 import { ART_SERVICE, firstAddress, canonLookRecord } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
@@ -272,7 +273,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.6";
+const APP_VERSION = "2.49.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1376,7 +1377,7 @@ async function flushSync() {
   const id = c.id, rev = c.rev || 0, sent = Number(c.updatedAt) || 0;
   noteTrying(id, sent);   // AEVI P111: written down before it goes, in case this tab is gone before the answer comes
   try {
-    const r = await backupSaves(c, profile);
+    const r = await backupSaves(c, profile); if (r?.settings) settingsCame(r);   // CCODE-1152
     const ok = !!r?.ok;
     noteLastPush(id, { at: Date.now(), rev, sent, ok, reason: r?.reason || null });
     if (ok) landed(c, sent);   // ⛔ CCODE-849 (P89)
@@ -1538,6 +1539,9 @@ async function renderPlayerPick(msg = "") {
  *  own copy stands — it holds whatever this device has not sent up yet.
  *  ⛑ And any copy of one of this player's characters that a device re-keyed to someone else is handed back, because the
  *  folder a save lives in is the ownership record. */
+/** ⛔ CCODE-1152 — HOW THE STORY IS TOLD, FROM WHICHEVER COPY CHOSE LAST: another device's, or the shared file's (`engine/settings.js`). Asked when somebody says who is playing, and again at the first save. */
+function settingsFrom(theirs) { if (profile && theirs && theirs.playerKey === profile.playerKey && takeLaterSettings(profile, theirs).length) saveProfile(profile); }
+const settingsCame = r => { if (r?.settings?.length && profile) saveProfile(profile); };
 async function selectPlayer(entry) {
   if (!entry?.playerKey) return;
   const local = loadProfile(entry.playerKey);
@@ -1545,7 +1549,9 @@ async function selectPlayer(entry) {
   if (rp && (!local || String(local.displayName || "") !== String(rp.displayName || "") || local.retired)) saveProfile(rp);
   choosePlayer(entry.playerKey);
   loadIdentity();
+  settingsFrom(rp);
   if (syncEnabled()) {
+    try { if (!rp) settingsFrom(await fetchRepoJSON(`players/${entry.playerKey}/profile.json`)); } catch { /* the first save asks again */ }
     try {
       const files = await ghList(`characters/${entry.playerKey}/`);
       const fixed = repairOwnership(entry.playerKey, files.filter(f => f.endsWith(".json")).map(f => f.replace(/\.json$/, "")));
@@ -2587,7 +2593,7 @@ function companionPortrait(c) {
     { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { keeps: keepsForSubject("figure", artSeed) } });
   return url ? { url, artSeed } : null;
 }
-const companionArtRecord = c => ({ id: companionArtSeed(c), beast: !c.person, name: c.name, role: c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
+const companionArtRecord = c => ({ id: companionArtSeed(c), beast: !c.person && !c.shape, wholeLook: !!c.shaped, name: c.name, role: c.shaped ? undefined : c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
 /** The companion a portrait seed or a codex entry is about, as this character knows them; null for anybody else. */
 function companionOfSeed(seed) {
   const s = String(seed || "").replace(/^(whois-)+/, "");
@@ -2674,6 +2680,8 @@ function canonSubjectOf(artSeed) {
   if (/^whois-death-/.test(raw)) return null;
   // ⛑ CCODE-747: nor is a companion whose gender THIS player chose how the whole family's companion looks
   if (/^companion-.+-(female|male|neither)$/.test(raw)) return null;
+  // CCODE-1152: and a shape they have taken isn't how they look in their first one
+  if (/^companion-.+-(coherent|physical)$/.test(raw)) return null;
   return raw.replace(/^(whois-|companion-)/, "");
 }
 
@@ -5695,6 +5703,7 @@ function renderSettings(note = "") {
     profile.contentGenerator = document.getElementById("set-contentgen").checked; // SNG-134 P4: canon-author toggle (SNG-132 engine reads it)
     profile.narrationTier = (v => ["fast", "standard", "rich"].includes(v) ? v : "standard")(document.getElementById("set-narrationtier").value); // SNG-242 §5: default telling tier (fast=Haiku)
     { const b = document.getElementById("set-basic"); if (b) { profile.plan = { ...(profile.plan || {}) }; if (b.checked) profile.plan.basic = true; else delete profile.plan.basic; if (!Object.keys(profile.plan).length) delete profile.plan; } }   // CCODE-844
+    choseSettings(profile);   // CCODE-1152: this is the latest choice, for every device
     saveProfile(profile);
     setApiKey(document.getElementById("set-key").value);
     setArtMode(document.getElementById("set-art").value);
@@ -5878,6 +5887,7 @@ async function renderDiscoverCharacters(entry) {
   if (entry.profile) { const lp = loadProfile(entry.playerKey); if (!lp || String(lp.displayName || "") !== String(entry.profile.displayName || "") || lp.retired) saveProfile(entry.profile); }
   choosePlayer(entry.playerKey);
   loadIdentity();
+  settingsFrom(entry.profile);
   chrome(`<div class="screen">
     <h2>${esc(entry.displayName)}'s characters</h2>
     <p class="hint" style="margin-bottom:12px">From the shared world. Adopt one to play it here — its latest save comes with it.</p>
@@ -16870,6 +16880,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // so a player whose tab was out-raced never learned their save did not go up. Once per session, on the play surface,
     // and kept for the next start of play. Off the critical path: applyTurn never waits on the network.
     backupSaves(character, profile).then(r => {
+      settingsCame(r);   // CCODE-1152
       if (!r || r.ok || r.reason !== "remote-newer" || _pushRefusedSaid) return;
       _pushRefusedSaid = true;
       const line = PUSH_REFUSED_LINE;

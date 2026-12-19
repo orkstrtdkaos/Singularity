@@ -358,12 +358,16 @@ export function companionAs(base, character = {}) {
   if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
   // ⛔ CCODE-1130 (Erik, 12-18): an Aevi-style companion takes a shape at a bond (`shapeAt: { bond, shape }`): Aevi, her woman shape at bond 3
   const held = Number(character?.companionBonds?.[base.id]) || 0, reached = (a) => a?.bond != null && held >= Number(a.bond);   // CCODE-1132: a stage not written yet never comes
-  if (base.shapeAt?.shape && reached(base.shapeAt)) c = { ...c, shape: String(base.shapeAt.shape), form: reached(base.fullFormAt) ? "physical" : "coherent" };
+  if (base.shapeAt?.shape && reached(base.shapeAt)) {
+    const form = reached(base.fullFormAt) ? "physical" : "coherent", look = String(base.shapeLook?.[form] || "").trim();
+    // ⛔ CCODE-1152 (Aevi, 12-18: "Read `shapeLook[c.form]` in place of `appearance` once the shape is reached"): how they look in the shape they have taken, for the page, the portrait and the storyteller alike
+    c = { ...c, shape: String(base.shapeAt.shape), form, ...(look ? { appearance: companionProse(base, chosen, look), shaped: true } : {}) };
+  }
   return dn ? { ...c, name: dn, canonicalName: base.name } : c;
 }
 
-/** The seed their portrait is drawn and kept under. A chosen gender has its own, or the old face (yours, or the world's) would still be shown. */
-export const companionArtSeed = c => `companion-${c.id}${c.genderChosen ? `-${c.gender}` : ""}`;
+/** The seed their portrait is drawn and kept under. A chosen gender has its own, or the old face (yours, or the world's) would still be shown; so has each shape they take (CCODE-1152). */
+export const companionArtSeed = c => `companion-${c.id}${c.shaped ? `-${c.form}` : ""}${c.genderChosen ? `-${c.gender}` : ""}`;
 
 /** Resolve a character's companion ids against the loaded content. */
 export function activeCompanions(character, companionCatalog = {}) {

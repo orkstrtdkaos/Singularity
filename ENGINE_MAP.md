@@ -4,7 +4,7 @@
 > Mechanical columns are derived from the static import graph, which is complete: `app.js` contains **zero dynamic imports**.
 > **`purpose`, `player-visible surface` and `what makes it fire` are AUTHORED** in `scripts/engine_map.authored.json` and are never overwritten by a regeneration.
 
-**218 modules · 120/218 described.** Two flags carry the defect shapes this map exists to catch. **`player-visible surface: NONE`** (L1) is how a capability gets built, tested, and never met. **`what makes it fire: NONE` on a module that DOES have a surface** (L2, "permission isn't initiative") is how a capability the player can reach still never happens — the teacher gate that never fired.
+**219 modules · 120/219 described.** Two flags carry the defect shapes this map exists to catch. **`player-visible surface: NONE`** (L1) is how a capability gets built, tested, and never met. **`what makes it fire: NONE` on a module that DOES have a surface** (L2, "permission isn't initiative") is how a capability the player can reach still never happens — the teacher gate that never fired.
 
 **How each derived column is measured** — so the columns can be trusted or corrected rather than believed:
 
@@ -105,6 +105,7 @@
 | `engine/worldengine.js` | *— unstated —* | *—* | *—* | 21 | `quests.js` `worldtick.js` `app.js` | **85** | `world/arcs/world.json` `.arcAffinity` | — |
 | `engine/build.js` | *— unstated —* | *—* | *—* | 7 | `sync.js` `synctalk.js` `app.js` | **15** | `version.json` | — |
 | `engine/resolve.js` | Deterministic d100 action resolution — the model never rolls; this turns an action and its modifiers into a rolled degree of success the whole engine reads. Pure. | Indirect but constant: the success-chance readout before acting and the outcome degree the narration is handed. No panel of its own — it is the dice under everything. | Every action that resolves — and every encounter, gambit and skill-battle round routes its roll through here. | 10 | `gambit.js` `gm.js` `jobs.js` `journeyroad.js` `opposed.js` `sense.js` `skill_battle.js` `app.js` | **14** | — | — |
+| `engine/settings.js` | *— unstated —* | *—* | *—* | 4 | `sync.js` `app.js` | **14** | — | — |
 | `engine/targeting.js` | *— unstated —* | *—* | *—* | 9 | `sense.js` `skill_battle.js` | **14** | `jsconfig.json` | — |
 | `engine/sync.js` | GitHub transport for the shared world, swappable by design — nothing outside this file knows the world lives on GitHub. Character/profile backup, ledger append, shared-scene primitives. | The save-sync status and the shared-world writes; localStorage stays authoritative and this is the optional layer on top. | A save/backup, a ledger append, or a shared-scene write in a co-op session. | 27 | `outbox.js` `party.js` `worldtick.js` `app.js` | **13** | `version.json` | — |
 | `engine/damagetypes.js` | *— unstated —* | *—* | *—* | 7 | `activecrafts.js` `skill_battle.js` `app.js` | **12** | `craft_mechanics.json` | — |

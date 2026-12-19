@@ -8,10 +8,11 @@
 // (b) APPEND-ONLY ledger files, retried on SHA conflict with a fresh read.
 // Region state is written by the world-tick only. Nobody edits shared files in place.
 
-// ⛔ CCODE-394: THE ONE IMPORT THIS FILE HAS, and it is here rather than injected on purpose — a guard the app has to remember to
+// ⛔ CCODE-394: ONE OF THE TWO IMPORTS THIS FILE HAS (CCODE-1152 added `settings.js`, a leaf too), and it is here rather than injected on purpose — a guard the app has to remember to
 // install is a guard that will one day not be installed (the four doors, every time). `build.js` is a leaf: a version constant and a
 // fetch that answers "not stale" whenever it cannot ask.
 import { staleBuild } from "./build.js";
+import { takeLaterSettings } from "./settings.js";
 
 const API = "https://api.github.com";
 const GH_TIMEOUT_MS = 12000; // SNG-115: per-request deadline — a stalled GitHub write must never hang the caller forever
@@ -576,10 +577,15 @@ export async function backupSaves(character, profile) {
   }
   if (profile) {
     try {
-      const body = JSON.stringify(profile);
+      let body = JSON.stringify(profile);
       // CCODE-794 (P41, what was left of it): the memory of what went up lives in the page, so the first write after every reload sent the same bytes again
       // (19:51 and 19:53). Ask the repo once. A copy that cannot be read is written over, as before: this file has no guard to fail.
-      if (!_profileUp.has(profile.playerKey) && sameBody(await fetchRepoJSON(`players/${profile.playerKey}/profile.json`).catch(() => null), profile)) _profileUp.set(profile.playerKey, body);
+      if (!_profileUp.has(profile.playerKey)) {
+        const theirs = await fetchRepoJSON(`players/${profile.playerKey}/profile.json`).catch(() => null);
+        // ⛔ CCODE-1152: settings chosen later, on another device or in the shared file, are taken in before this copy goes up over them
+        const took = takeLaterSettings(profile, theirs); if (took.length) { r = { ...r, settings: took }; body = JSON.stringify(profile); }
+        if (sameBody(theirs, profile)) _profileUp.set(profile.playerKey, body);
+      }
       if (_profileUp.get(profile.playerKey) !== body) {   // CCODE-773 (P41): 132 of 136 `profile:` commits on 12-12 changed nothing
         await pushOwnedFile(`players/${profile.playerKey}/profile.json`, profile, `profile: ${profile.playerKey}`);
         _profileUp.set(profile.playerKey, body);
@@ -588,7 +594,7 @@ export async function backupSaves(character, profile) {
       console.warn("[sync] the profile failed (play continues):", err.message);
       // ⚠️ THE CHARACTER'S VERDICT SURVIVES THIS. A failed profile is worth saying out loud — it carries the character list —
       // but it is not the save, and it must never again be able to overwrite the save's answer with its own.
-      if (r?.ok) return { ok: true, reason: "pushed", profileFailed: err.message, file: "profile" };
+      if (r?.ok) return { ok: true, reason: "pushed", profileFailed: err.message, file: "profile", ...(r.settings ? { settings: r.settings } : {}) };
       return { ...r, profileFailed: err.message };
     }
   }

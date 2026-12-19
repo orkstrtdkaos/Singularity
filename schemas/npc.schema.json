@@ -210,6 +210,10 @@
    ],
    "description": "⛔ R24: set at generation, documented at first materialisation. Gates romance. ⚡ SNG-561 — THREE DEFINITIONS DISAGREED AND THIS WAS THE ODD ONE: the GM contract says male|female|none, applyNpcUpdates accepts [male, female, none], and this enum admitted null but not none — so a generator told to answer 'none' would have been refused by the validator. ⚠️ THE TWO ARE DIFFERENT ANSWERS AND romanceable() READS THEM APART: null = NEVER SET (a hard exclusion, because R24 excludes rather than guesses); 'none' = THIS BEING HAS NO SEX (an answer, not a blank — a constellation of motes needs nothing authored to exclude it). Both refuse romance; only one of them is a gap."
   },
+  "shapeLook": {
+   "type": "object",
+   "description": "CCODE-1152 (Aevi, 12-18): how they look in each shape they take, by its name (Aevi: `coherent`, `physical`). It stands in place of `appearance` while they are in it, on the page, in their picture and to the storyteller."
+  },
   "shapeAt": {
    "type": "object",
    "description": "CCODE-1130: the shape this person takes once the character's bond with them, or with their companion part (`companionId`), reaches `bond`."

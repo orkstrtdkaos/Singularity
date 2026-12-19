@@ -14556,8 +14556,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797676036684,
-  "rev": 1255,
+  "updatedAt": 1797676038245,
+  "rev": 1258,
   "corrections": [
     {
       "kind": "purse",
@@ -21242,16 +21242,23 @@
         "carol-lyall-bonesetter",
         "marrow"
       ],
-      "looks": 1
+      "looks": 2,
+      "from": 331,
+      "till": 355,
+      "d": 13,
+      "sprung": {
+        "day": 13,
+        "how": "Maren's promise to wake Carol at first bell is set, but first bell has not yet sounded."
+      }
     }
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 232,
+    "asked": 233,
     "failed": 2,
-    "ms": 353409,
-    "read": 868923,
-    "wrote": 19123,
+    "ms": 354698,
+    "read": 873738,
+    "wrote": 19141,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -23039,7 +23046,7 @@
         "costed": 56,
         "plain": 470570,
         "kept": 1133905,
-        "checked": 55,
+        "checked": 56,
         "read": 3732045,
         "midCosted": 45,
         "money": 1,
@@ -26473,17 +26480,17 @@
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
-    "asked": 16,
+    "asked": 17,
     "failed": 0,
-    "things": 18,
+    "things": 19,
     "kept": 8,
     "broken": 1,
-    "now": 1,
+    "now": 2,
     "quiet": 8,
     "dropped": 1,
-    "ms": 26437,
-    "read": 44735,
-    "wrote": 1864,
+    "ms": 27487,
+    "read": 47549,
+    "wrote": 1956,
     "log": [
       {
         "day": 4,
@@ -26581,6 +26588,13 @@
         "came": "now",
         "how": "The fair copy of the strand-road map is still to be drawn, so the frame has not yet been burned.",
         "words": "There is one thing left to do before the light goes: spread a clean sheet, and draw the strand road fair."
+      },
+      {
+        "day": 13,
+        "text": "Maren will wake Carol Lyall at first bell if anything comes to the bench that wants more than Maren can give.",
+        "came": "now",
+        "how": "Maren's promise to wake Carol at first bell is set, but first bell has not yet sounded.",
+        "words": "\"First bell,\" you say, \"whatever walks in.\""
       }
     ]
   },
@@ -27000,12 +27014,12 @@
     },
     "n": 213,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 214,
-    "asked": 208,
+    "beats": 215,
+    "asked": 209,
     "failed": 0,
-    "ms": 331430,
-    "read": 319126,
-    "wrote": 25016,
+    "ms": 332978,
+    "read": 321096,
+    "wrote": 25112,
     "up": 44,
     "down": 34,
     "held": 35,
@@ -27504,13 +27518,6 @@
       {
         "day": 10,
         "name": "Corvane Ledgerlow",
-        "by": "you gave me a day's copying and supper at my own desk",
-        "why": "it named nothing they want",
-        "mind": true
-      },
-      {
-        "day": 10,
-        "name": "Corvane Ledgerlow",
         "delta": 1,
         "by": "you copied a full day's sheets, left every break broken and marked, and let him check them against the originals before he paid you",
         "why": "it neither helped nor hurt anything they want"
@@ -27638,6 +27645,13 @@
         "day": 13,
         "name": "Carol Lyall",
         "by": "you offered to sit her bench and call her if a bone came in",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 13,
+        "name": "Carol Lyall",
+        "by": "you promised to wake her at first bell and told her to lie down",
         "why": "that was talk",
         "mind": true
       }

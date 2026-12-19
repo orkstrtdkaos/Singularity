@@ -35,7 +35,7 @@ const TIER_MEANING = {
 
 /** Build the lookup index once per render: every name the world can answer for → its id and kind.
  *  Longest names first, so "Neth, Who Has Buried More Than She Has Known" wins over "Neth". */
-export function knownIndex({ roster = [], arcs = [], codexTopics = {}, titles = {}, npcs = [], places = [], creatures = [], objects = [] } = {}) {
+export function knownIndex({ roster = [], arcs = [], codexTopics = {}, titles = {}, npcs = [], places = [], creatures = [], objects = [], quests = [], peoples = [], powers = [], crafts = [] } = {}) {
   const entries = [];
   // ⚠️ DEDUPED BY NAME, FIRST SOURCE WINS. The same person legitimately appears in more than one
   // source — a roster figure who also has a codex page, a met NPC who earned one — and two entries with
@@ -107,6 +107,13 @@ export function knownIndex({ roster = [], arcs = [], codexTopics = {}, titles = 
   for (const p of places) if (p?.name && !shortEnough(p.name)) push(p.name, p.id, "place");
   for (const c of creatures) if (c?.name && !shortEnough(c.name)) push(c.name, c.id, "creature");
   for (const o of objects) if (o?.name && !shortEnough(o.name)) push(o.name, o.id, "thing");
+  // ⛔ CCODE-1168 (Aevi's Q66 (d)): a quest, a people, a power and a craft answer to their names too. Last, so a person, a place or a thing of the same name keeps its card; and a craft only by a name of more than one word, because
+  // "Breach", "Tilt" and "Dim" are words before they are crafts (110 of the 441 are one word)
+  const twoWords = (nm) => /[\s-]/.test(String(nm || "").replace(/^The /, "").trim());
+  for (const q of quests) if (twoWords(q?.name)) push(q.name, q.id, "quest");
+  for (const p of peoples) if (p?.name) { push(p.name, p.id, "people"); const bare = p.name.replace(/^The /, ""); if (bare.length > 4) push(bare, p.id, "people"); }
+  for (const p of powers) if (twoWords(p?.name)) push(p.name, p.id, "power");
+  for (const c of crafts) if (twoWords(c?.name)) push(c.name, c.id, "craft");
   for (const rung of Object.keys(TIER_MEANING)) push(rung, rung, "tier");
 
   // ⛔ CCODE-400 (Erik) — AND THE FIRST NAME ON ITS OWN, WHICH IS WHAT THE GM ACTUALLY WRITES. He reported *Halvex* and *Vessin* plain in

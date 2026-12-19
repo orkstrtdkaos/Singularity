@@ -12,6 +12,7 @@ import { whoIs, placeIs } from "./whois.js";
 import { canonicalPersonId } from "./npcs.js";
 import { factParts, fullerFacts } from "./codex.js";
 import { normName } from "./namematch.js";
+import { craftInWords } from "./skillglass.js";   // CCODE-1168: what a craft's numbers mean, said once
 
 export const SUBJECT = { facts: 4, look: 200 };
 const said = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
@@ -56,11 +57,47 @@ export function placeSubject(id, { character = {}, content = {} } = {}) {
   const parts = [{ head: "What you know", lines: factsOf(page?.topic, [line]) }, { head: "You and it", lines: map.filter(t => visit.test(t)) }, { head: "On the map", lines: map.filter(t => !visit.test(t)) }].filter(p => p.lines.length);
   return { id, kind: "place", label: loc.name || id, line, look: "", parts, lines: [line, ...parts.flatMap(p => p.lines)], codexId: page?.id || null };
 }
+/* ⛔ CCODE-1168 (Aevi's Q66, step (d)): FOUR KINDS HAD NO CARD AT ALL. A craft's name in a telling, a quest's, a people's and a power's were plain words; each answers now, from the record that is already kept of it. */
+/** The opening of something: its first sentence, and the next when that is only a word or two ("Raising."). Anything in brackets that is the catalogue talking to itself is left out. */
+const opening = (v, max = 320) => { const t = said(v).replace(/\s*\([^()]*_[^()]*\)/g, ""), one = first(t, max); return one.length >= 24 || one.length >= t.length ? one : first(t.slice(one.length).trim(), max) ? `${one} ${first(t.slice(one.length).trim(), max)}` : one; };
+/** A craft: what it is, what its numbers mean, and whether this character holds it. `catalog` is the game's, with their own made ones in it. Pure. */
+export function craftSubject(id, { character = {}, content = {}, catalog = null } = {}) {
+  const c = (catalog || content.abilities || {})[id]; if (!c?.name) return null; const held = (character?.abilities || []).find(a => a?.abilityId === id), people = content.traditionIndex?.byId?.[c.tradition]?.name || null;
+  const line = opening(c.description || c.plainly) || `${c.name}.`, rank = held ? (c.tree || []).find(r => Number(r?.rank) === Number(held.level)) : null;
+  const parts = [{ head: "You and it", lines: held ? [`You hold it at rank ${held.level || 1}${rank?.name ? `, ${rank.name}` : ""}.`, first(rank?.grants, 220)].filter(Boolean) : ["You don't hold it."] }, { head: "What its numbers mean", lines: craftInWords(c) }, { head: "Whose it is", lines: [people ? `A craft of ${people.replace(/^The /, "the ")}${c.tier ? `, tier ${c.tier}` : ""}.` : "", c.notFor ? `Not for: ${opening(c.notFor, 240).replace(/^[A-Z](?![A-Z])/, x => x.toLowerCase())}` : ""].filter(Boolean) }].filter(p => p.lines.length);
+  return { id, kind: "craft", label: c.name, line, look: "", parts, lines: [line, ...parts.flatMap(p => p.lines)], codexId: null };
+}
+/** A quest of theirs: what it's about, where it stands, and how it ended when it has. Pure. */
+export function questSubject(id, { character = {}, quests = null } = {}) {
+  const q = (quests || character?.quests || []).find(x => x?.id === id); if (!q) return null; const at = (q.stages || [])[q.stageIndex || 0], over = !["active", "available", "returning", "travelling"].includes(String(q.status || "active")), ending = over ? (q.outcomes || []).find(o => o?.id === q.outcomeId || o?.name === q.outcomeName) : null;
+  const line = first(q.premise || q.summary || q.description, 320) || stop(said(q.title)); const parts = [{ head: over ? "How it ended" : "Where it stands", lines: over ? [stop(said(q.outcomeName || ending?.name || (q.status === "failed" ? "It failed" : "It is done"))), first(ending?.summary)].filter(Boolean) : [at ? stop(said(at.objective || at.name)) : "", (q.stages || []).length > 1 ? `Part ${Math.min((q.stageIndex || 0) + 1, q.stages.length)} of ${q.stages.length}.` : ""].filter(Boolean) }, { head: "Lately", lines: (q.progress || []).slice(-2).map(t => stop(said(typeof t === "string" ? t : t?.text))).filter(Boolean) }].filter(p => p.lines.length);
+  return { id, kind: "quest", label: said(q.title) || id, line, look: "", parts, lines: [line, ...parts.flatMap(p => p.lines)], codexId: null };
+}
+/** One of the peoples: who they are, how it looks where they live, their craft, and how they think of this character. Pure. */
+export function peopleSubject(id, { character = {}, content = {} } = {}) {
+  const t = content.traditionIndex?.byId?.[id]; if (!t?.name) return null; const line = stop(cap(said(t.civilization).replace(/^The [^—]+ — /, "").replace(/^who /, "people who "))) || `${t.name}.`, opp = content.traditionIndex.byId?.[t.opposite || t.ring?.antipode], d = Number(character?.peopleDisposition?.[id]) || 0, own = character?.domains?.primary === id;
+  const region = (content.regions || []).find(r => (r.regionId || r.id) === t.region)?.name || null, page = topicFor(character, { ids: [id], label: t.name });
+  const parts = [{ head: "What you know", lines: factsOf(page?.topic, [line]) }, { head: "You and them", lines: [own ? "They are your own people." : "", d >= 3 ? "They think well of you." : d > 0 ? "They have begun to like what they hear of you." : d <= -3 ? "They think badly of you." : d < 0 ? "They have heard things of you they don't like." : ""].filter(Boolean) },
+    { head: "What the world says", lines: [t.craft ? `Their craft is ${t.craft}.` : "", region ? `They live in ${region}.` : "", t.aesthetic ? `Where they live: ${stop(said(t.aesthetic))}` : "", opp?.name ? `Furthest from them, on the other side of the world: ${opp.name.replace(/^The /, "the ")}.` : ""].filter(Boolean) }].filter(p => p.lines.length);
+  return { id, kind: "people", label: t.name, line, look: "", parts, lines: [line, ...parts.flatMap(p => p.lines)], codexId: page?.id || null };
+}
+/** A power that holds ground: what it is, where it sits, and what makes it notice somebody. ⛔ Only what anybody there could tell you: never what it wants in secret, nor its plans. Pure. */
+export function powerSubject(id, { character = {}, content = {} } = {}) {
+  const p = (content.powers && (Array.isArray(content.powers) ? content.powers.find(x => x?.id === id) : content.powers[id])) || null; if (!p?.name) return null; const seat = content.locations?.[p.seat]?.name || null, lead = content.npcs?.[p.leader]?.name || null, page = topicFor(character, { ids: [id], label: p.name });
+  const line = opening(p.plainly || p.descriptionSeed || p.description) || stop(cap(`${/^[aeiou]/i.test(said(p.kind)) ? "an" : "a"} ${said(p.kind || "power").replace(/_/g, " ")}`)); const parts = [{ head: "What you know", lines: factsOf(page?.topic, [line]) }, { head: "What the world says", lines: [seat ? `It sits at ${seat}.` : "", lead ? `${lead} leads it.` : "", p.wantsFromYou ? `What it asks of people who cross its ground: ${stop(said(p.wantsFromYou).replace(/^./, x => x.toLowerCase()))}` : ""].filter(Boolean) }].filter(x => x.lines.length);
+  return { id, kind: "power", label: p.name, line, look: "", parts, lines: [line, ...parts.flatMap(x => x.lines)], codexId: page?.id || null };
+}
+/** The kinds with no card, and why. */
+const NO_CARD = Object.freeze({ thread: "an open question is a sentence, and no name stands for it: it is on the card of the place it was left open at" });
 /** ⛔ THE ONE DOOR. `kind` is what the name was taken for; a person is a person whichever list they were found in. A kind with no subject yet answers as `whoIs` does, with its lines as one part. Pure. */
 export function subjectOf(id, kind, ctx = {}) {
   if (kind === "place") return placeSubject(id, ctx);
+  if (NO_CARD[kind]) return null;
+  const four = { craft: craftSubject, quest: questSubject, people: peopleSubject, power: powerSubject }[kind]; if (four) return four(id, ctx);
   const topic = ctx.character?.codex?.topics?.[id], person = ["figure", "npc", "person"].includes(kind) || (kind === "codex" && (topic?.kind === "person" || !!ctx.character?.npcRegistry?.[topic?.entityId || id]));
   if (kind === "codex" && topic?.kind === "place") { const at = [topic.entityId, id].find(x => ctx.content?.locations?.[x]) || Object.values(ctx.content?.locations || {}).find(l => l?.name && normName(l.name) === normName(topic.label))?.id; if (at) return placeSubject(at, ctx); }
+  // CCODE-1168: a page on a faction is about a power or a people the world already keeps; its card and its page say what the record says
+  if (kind === "codex" && topic && !["person", "place"].includes(topic.kind)) { const same = (x) => [topic.entityId, id].includes(x?.id) || normName(x?.name) === normName(topic.label), P = Object.values(ctx.content?.powers || {}).find(same), T = P ? null : Object.entries(ctx.content?.traditionIndex?.byId || {}).find(([tid, t]) => same({ id: tid, name: t?.name }) || normName(t?.name) === normName(`The ${topic.label}`)); if (P) return powerSubject(P.id, ctx); if (T) return peopleSubject(T[0], ctx); }
   const s = person ? personSubject(id, { ...ctx, label: topic?.label || null }) : null; if (s) return s;
   const k = whoIs(id, kind, ctx); return k ? { ...k, line: k.lines[0] || "", look: "", parts: k.lines.length > 1 ? [{ head: "", lines: k.lines.slice(1) }] : [] } : null;
 }

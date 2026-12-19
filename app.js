@@ -283,7 +283,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.10";
+const APP_VERSION = "2.51.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -443,18 +443,13 @@ function showHelp(id) {
   const e = helpEntry(id);
   if (!e) return;
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Explanation">
     <div class="help-short">${mdLite(e.short || "")}</div>
     ${e.more ? `<div class="help-more" id="help-more" hidden>${mdLite(e.more)}</div><button class="link-btn" id="help-more-toggle">more…</button>` : ""}
     <div class="help-foot"><button class="link-btn" id="help-lib">📖 The Library</button><button class="btn" id="help-close">Got it</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const mt = document.getElementById("help-more-toggle");
   if (mt) mt.onclick = () => { const m = document.getElementById("help-more"); m.hidden = !m.hidden; mt.textContent = m.hidden ? "more…" : "less"; };
   document.getElementById("help-lib").onclick = () => { close(); renderLibrary(); };
@@ -484,18 +479,13 @@ function showMakeHome(locationId) {
   if (!place) return;
   const cur = homeOf(character, CONTENT.locations);
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Make this place home">
     <div class="help-short"><strong>Make ${esc(place.name)} home?</strong></div>
     <div class="help-more">A home is your own place — somewhere to come back to. It stays as you leave it, safe from wear and raids; a holding is the kind somebody keeps for you.${cur ? ` Your home is ${esc(cur.name)} now; this would make ${esc(place.name)} home instead.` : ""}</div>
     <div class="help-foot"><button class="btn" id="home-yes">Make it home</button><button class="btn secondary" id="help-close">Not now</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   document.getElementById("home-yes").onclick = () => {
     const r = makeHome(character, locationId, { locations: CONTENT.locations, worldDay: absoluteWorldDay() });
     close();
@@ -511,27 +501,26 @@ function showStandingHere(communityId) {
   const tags = knownTags(character, communityId);
   const place = CONTENT.locations?.[character.currentLocationId]?.name || "here";
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Your standing here">
     <div class="help-short"><strong>${esc(s.band.charAt(0).toUpperCase() + s.band.slice(1))}</strong> in ${esc(place)} — ${esc(STANDING_MEANING[s.band] || "")}</div>
     <div class="help-more">${tags.length ? `They know you for: ${esc(tags.join(", "))}. ` : "They have heard of nothing you have done yet. "}It comes from the deeds word has carried here (${s.score >= 0 ? "+" : ""}${s.score}), and the GM reads it every turn to decide how people treat you. It does not change your dice or your prices.</div>
     <div class="help-foot"><button class="btn" id="help-close">Got it</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
 }
 
 // SNG-104: the same dismissable popover the info-dot uses, but from RAW TEXT (showHelp needs a help-id).
 // Reuses the .help-overlay/.help-card surface so the phone tap-away + Got-it dismiss is identical.
 // SNG-299 — everything the lookup is allowed to know, gathered once.
+/** ⛔ CCODE-1168 (Aevi's Q66 (e)): ONE WINDOW. Thirty places built the same one by hand, each with its own four lines to open and close it. `popShell()` makes it and puts away whatever was open; `showPop(pop)` puts it on the page, closes it on
+ *  a tap outside or on its own close button, and hands back the close. (Focus and Escape are the one watcher's, by `#help-pop`.) */
+function popShell() { document.getElementById("help-pop")?.remove(); const pop = document.createElement("div"); pop.id = "help-pop"; pop.className = "help-overlay"; return pop; }
+function showPop(pop, close = () => pop.remove()) { document.body.appendChild(pop); pop.addEventListener("click", ev => { if (ev.target === pop) close(); }); const b = pop.querySelector("#help-close"); if (b) b.onclick = close; return close; }
 function whoIsCtx() {
   const ws = character?.worldState || {};
   // CCODE-395: `faced` is what a creature's card rests on — this character's own encounter records, and nothing else
-  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile, stageOf: (id) => arcStageNow(CONTENT, character, id), lookNow: formLookOf };   // CCODE-854: the viewer, for the rating lens
+  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), catalog: fullCatalog(), quests: character ? myQuests() : [], profile, stageOf: (id) => arcStageNow(CONTENT, character, id), lookNow: formLookOf };   // CCODE-854: the viewer, for the rating lens
 }
 
 /** The popup itself. Deliberately shaped like the roll breakdown: what it is, what is known, and a way
@@ -572,8 +561,7 @@ function showMergePicker(fromId) {
       || String(a.n.name || "").localeCompare(String(b.n.name || "")));
   const players = (wholeParty()?.party || []).filter(m => m.characterId !== character.id);   // CCODE-777: or somebody another player plays
   if (!others.length && !players.length) { alert("There's no one else you know to merge them with yet."); return; }
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const line = ({ id, n, why: likelyWhy }) => {
     // ⚠️ RESOLVED AGAINST BOTH MAPS. A place you met someone at is as often one the world generated in play as
     // one that was authored, and `nameOf` here is a function-local NPC namer three thousand lines away — reaching
@@ -594,10 +582,7 @@ function showMergePicker(fromId) {
       <span class="hint">Their records combine; the kept name is the one you pick. Permanent.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const filter = document.getElementById("merge-filter");
   filter.oninput = () => {
     const q = filter.value.trim().toLowerCase();
@@ -645,8 +630,7 @@ function latelyHtml(known) {
 }
 function showWhoIs(known) {
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   // ⛔ SNG-364 (Erik) — "all of these NPCs need portraits, and the portrait needs to pop up from the new
   // tabs… just like when they fight or get killed." These world figures are the ones the tick keeps writing
   // about — Valen Sunwrack, the Thornmother, the Clockmother — and they were a NAME AND A SENTENCE. The
@@ -681,6 +665,7 @@ function showWhoIs(known) {
       const url = !rec ? null : known.kind === "place" ? placePicture(known.id) : known.kind === "creature" ? creaturePicture(rec) : thingPicture(rec);
       if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="${esc(known.kind)}" data-regen-kind="${esc(kind)}" data-regen-subject="${esc(subject)}" loading="lazy">`;
     }
+    if (!whoPortrait && known.kind === "craft") { const ab = fullCatalog()?.[known.id], url = ab ? ensureAbilityImage(ab) : null; if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="ability" data-regen-kind="ability" data-regen-subject="${esc(known.id)}" loading="lazy">`; }   // CCODE-1168
   } catch { /* a face is never worth breaking the card for */ }
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="${esc(known.label)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">${esc(known.label)} <span class="hint">· ${esc(known.kind)}</span></div>
@@ -696,15 +681,14 @@ function showWhoIs(known) {
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       ${known.codexId ? `<button class="btn secondary" id="whois-codex">📖 Read the codex page</button>` : ""}
+      ${known.kind === "craft" ? `<button class="btn secondary" id="whois-more">Its full page</button>` : known.kind === "quest" ? `<button class="btn secondary" id="whois-more">Open the quest</button>` : ""}
       <button class="btn" id="help-close">Got it</button>
     </div></div>`;
-  document.body.appendChild(pop);
+  const close = showPop(pop);
   wireSheets(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
   const cx = document.getElementById("whois-codex");
   if (cx) cx.onclick = () => { close(); renderCodexScreen("", known.codexId); };
+  const more = document.getElementById("whois-more"); if (more) more.onclick = () => { close(); if (known.kind === "craft") renderCraftList(known.id); else renderQuestDetail(known.id); };   // CCODE-1168
 }
 
 /** SNG-299 — make known names clickable, AFTER render, by walking TEXT NODES.
@@ -725,8 +709,8 @@ function whoisAsk(kind, id) {
     kind = t?.kind || kind;
   }
   if (kind === "place") return "where is this?";
-  if (["thing", "creature", "arc", "faction", "item", "object", "tier"].includes(kind)) return "what is this?";
-  return "who is this?";
+  if (["craft", "quest", "power", "thing", "creature", "arc", "faction", "item", "object", "tier"].includes(kind)) return "what is this?";
+  return kind === "people" ? "who are they?" : "who is this?";
 }
 /** CCODE-822: everything a name in a telling can be, for `resolveNames`: the likeliest first, with what its card calls that kind (none: it is known, and there is no card to open). */
 function namedThings() {
@@ -794,6 +778,9 @@ function nameIndex() {
       places: Object.values(CONTENT.locations || {}).map(l => ({ id: l.id, name: l.name })),
       creatures: ((CONTENT.bestiary?.roster) || (Array.isArray(CONTENT.bestiary) ? CONTENT.bestiary : [])).map(b => ({ id: b?.id, name: b?.name })),
       objects: (character.inventory || []).flatMap(it => [{ id: it.customName || it.name, name: it.customName || null }, { id: it.name, name: it.name }]).filter(x => x.name),
+      // CCODE-1168: and what they are in the middle of, the peoples, the powers, and the crafts
+      quests: myQuests().map(q => ({ id: q.id, name: q.title })), peoples: Object.entries(CONTENT.traditionIndex?.byId || {}).filter(([, t]) => t?.bearer === "civilization").map(([id, t]) => ({ id, name: t.name })),
+      powers: Object.values(CONTENT.powers || {}).map(p => ({ id: p?.id, name: p?.name })), crafts: Object.entries(fullCatalog() || {}).map(([id, c]) => ({ id, name: c?.name })),
     });
 }
 function linkifyKnown(root) {
@@ -864,14 +851,10 @@ function entityOdds(spec) {
 
 function showPopoverText(text, { odds = null } = {}) {
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const body = String(text).split("\n").map(l => esc(l) + (odds && l.startsWith("🎯") ? `${oddsBarHtml(odds, { wide: true })}<span class="odds-said">${esc(oddsSaid(odds))}</span>` : "")).join("<br>");
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Detail"><div class="help-short">${body}</div><div class="help-foot"><button class="btn" id="help-close">Got it</button></div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
 }
 
 // SNG-106 + CCODE-30: format the resolver's retained breakdown into the shared popover — every signed
@@ -9218,9 +9201,7 @@ function showSellFromPack(holdId, after = () => {}) {
   const rows = (character.inventory || []).map((it, i) => ({ i, q: sellQuote(it, rid, { economy: eco, catalog: cat }) }));
   const ok = rows.filter(r => r.q.sellable), not = rows.filter(r => !r.q.sellable);
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card sell-card" role="dialog" aria-label="Sell from your pack">
     <h3 class="codex-title">Sell from your pack — at ${esc(h.name || "the hold")}</h3>
     <p class="hint">${esc(moneyLine(rid, eco))}</p>
@@ -9232,9 +9213,7 @@ function showSellFromPack(holdId, after = () => {}) {
     <div class="help-foot"><span class="hint" id="sell-total">Pick what to sell.</span>
       <span><button class="btn secondary" id="sell-cancel">Keep them</button> <button class="btn" id="sell-go" disabled>Sell</button></span></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("sell-cancel").onclick = close;
   const picked = () => [...pop.querySelectorAll("[data-sell-i]:checked")].map(b => rows.find(r => String(r.i) === b.dataset.sellI)).filter(Boolean);
   const total = () => picked().reduce((a, r) => a + r.q.value, 0);
@@ -9266,9 +9245,7 @@ function showVaultDeposit(holdId, after = () => {}) {
   const rows = (character.inventory || []).map((it, i) => ({ i, it, c: chargeOf(it, cat), quest: String(it?.kind || "") === "quest" }));
   const ok = rows.filter(r => !r.quest), kept = rows.filter(r => r.quest);
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card sell-card" role="dialog" aria-label="Put things in the vault">
     <h3 class="codex-title">The vault — at ${esc(h.name || "the hold")}</h3>
     <p class="hint">What you put here stays here until you come back for it. A well or sink kept here works on the ground at this place while it is on.</p>
@@ -9279,9 +9256,7 @@ function showVaultDeposit(holdId, after = () => {}) {
     <div class="help-foot"><span class="hint" id="vault-said">Pick what to put away.</span>
       <span><button class="btn secondary" id="vault-cancel">Keep them</button> <button class="btn" id="vault-go" disabled>Put away</button></span></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("vault-cancel").onclick = close;
   const picked = () => [...pop.querySelectorAll("[data-vault-i]:checked")].map(b => rows.find(r => String(r.i) === b.dataset.vaultI)).filter(Boolean);
   const go = document.getElementById("vault-go"), said = document.getElementById("vault-said");
@@ -9308,9 +9283,7 @@ function showSellGear(holdId, after = () => {}) {
   const rid = here.regionId || null, eco = CONTENT.rules?.economy || null, authored = eco?.armory || null, A = armoryTable(authored);
   const rows = Object.entries(armoryOf(h)).filter(([, n]) => n > 0).map(([gear, n]) => ({ gear, n, g: A.gear[gear], each: gearPrice(gear, rid, { economy: eco, armory: authored }) })).filter(r => r.g);
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card sell-card" role="dialog" aria-label="Sell gear">
     <h3 class="codex-title">Sell gear — at ${esc(h.name || "the hold")}</h3>
     <p class="hint">Sold as arms, at this place's price for arms. ${esc(moneyLine(rid, eco))}</p>
@@ -9320,9 +9293,7 @@ function showSellGear(holdId, after = () => {}) {
     <div class="help-foot"><span class="hint" id="gear-total">Say how many of each.</span>
       <span><button class="btn secondary" id="gear-cancel">Keep them</button> <button class="btn" id="gear-go" disabled>Sell</button></span></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("gear-cancel").onclick = close;
   const counts = () => Object.fromEntries([...pop.querySelectorAll("[data-gear-sell]")]
     .map(i => [i.dataset.gearSell, Math.max(0, Math.min(Number(i.max) || 0, Math.floor(Number(i.value) || 0)))]).filter(([, n]) => n > 0));
@@ -9354,8 +9325,7 @@ function showRaise(holdId, index) {
   if (!q.level) { alert(q.why || "It cannot be raised."); return; }
   const have = (g) => Number(h.store?.[g]) || 0;
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Raise it a level">
     <h3 class="codex-title">Raise ${esc(q.label)} to level ${q.level}</h3>
     <p><strong>${esc(q.effect)}</strong></p>
@@ -9363,9 +9333,7 @@ function showRaise(holdId, index) {
     <p class="hint">A success raises it. Anything short of a critical failure puts the materials back in the store, and so does taking the job off the board.</p>
     <div class="help-foot"><span class="hint">${q.ok ? "" : esc(q.why || "")}</span>
       <span><button class="btn secondary" id="raise-cancel">Not now</button> <button class="btn" id="raise-go"${q.ok ? "" : " disabled"}>Make it a job</button></span></div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("raise-cancel").onclick = close;
   document.getElementById("raise-go").onclick = () => {
     const r = postRaise(character, holdId, index, { cfg: holdCfgNow(), day: (() => { try { return absoluteWorldDay(); } catch { return null; } })() });
@@ -9385,9 +9353,7 @@ function showChangeMoney(after = () => {}) {
   const key = (m) => `${m.currency}|${m.regionId || ""}`;
   const froms = [...new Map(rates.map(r => [key(r.from), r.from])).values()].filter(m => Number(held(purse, m.currency, m.regionId)) > 0);
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   const nameOf = (m) => moneyLabel(1, m.currency, m.regionId).replace(/^1 /, "");
   pop.innerHTML = `<div class="help-card change-card" role="dialog" aria-label="Change money">
     <h3 class="codex-title">Change money — ${esc(placeName(rid))}</h3>
@@ -9398,9 +9364,7 @@ function showChangeMoney(after = () => {}) {
       : `<p class="hint">Nobody here will change any money you hold.</p>`}
     <div class="help-foot"><span></span><span><button class="btn secondary" id="cm-cancel">Not now</button>${froms.length ? ` <button class="btn" id="cm-go" disabled>Change</button>` : ""}</span></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("cm-cancel").onclick = close;
   if (!froms.length) return;
   const selFrom = document.getElementById("cm-from"), selTo = document.getElementById("cm-to"), amt = document.getElementById("cm-amount");
@@ -9493,18 +9457,14 @@ function showWhatsNew({ all = false } = {}) {
   const rel = (r) => `<section class="wn-release"><h4>v${esc(r.version)}${r.date ? `<span class="hint"> · ${esc(day(r.date))}</span>` : ""}</h4>${group(shownEntries(r))}</section>`;
   const sum = (s) => `<section class="wn-release"><h4>${esc(s.title || "")}<span class="hint"> · ${esc(s.range || "")}${s.dates ? ` · ${esc(s.dates)}` : ""}</span></h4>${s.summary ? `<p class="hint">${esc(s.summary)}</p>` : ""}${group(Array.isArray(s.entries) ? s.entries : [])}</section>`;
   const rule = RELEASE_NOTES?.rule ? `${RELEASE_NOTES.rule.patch} ${RELEASE_NOTES.rule.minor} ${String(RELEASE_NOTES.rule.major || "").split(" — ")[0]}.` : "";
-  const pop = document.createElement("div");
-  pop.id = "help-pop";
-  pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card whats-new-card" role="dialog" aria-label="What's new">
     <h3 class="codex-title">What's new${all ? ` in ${esc(major)}.x` : ""}</h3>
     <div class="wn-body">${rels.map(rel).join("") || (!RELEASE_NOTES ? `<p class="hint">The notes could not be loaded just now.</p>` : !all ? `<p class="hint">Nothing new since you last looked.</p>` : "")}${sums.map(sum).join("")}</div>
     ${rule ? `<p class="hint wn-rule">${esc(rule)}</p>` : ""}
     <div class="help-foot">${all ? "<span></span>" : `<button class="link-btn" data-whats-new="all">Everything in ${esc(major)}.x</button>`}<button class="btn" id="wn-close">Got it</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("wn-close").onclick = close;
   markVersionSeen();
 }
@@ -15110,16 +15070,14 @@ function renameBraid(def, name) {
 function showBraidRename(def, onDone) {
   if (!def) return;
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const close = () => { pop.remove(); if (onDone) onDone(); };
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Rename braid">
     <div class="help-short">Rename <strong>${esc(def.name)}</strong> — the GM named it; the name is yours if you want it.</div>
     <div class="braid-moment-rename"><input id="braid-rename-in" maxlength="60" value="${esc(def.name)}"><button class="link-btn" id="braid-rename-go">Save</button></div>
     <div class="help-foot"><button class="btn" id="help-close">Done</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  showPop(pop, close);
   document.getElementById("help-close").onclick = close;
   document.getElementById("braid-rename-go").onclick = () => { const v = String(document.getElementById("braid-rename-in").value || "").trim(); if (v) { renameBraid(def, v); close(); } };
 }
@@ -15213,8 +15171,7 @@ function showCompanionPanel(companionId) {
          <div>At bond ${grantAt}, ${esc(dn)} will teach you <strong>${esc(g.name)}</strong>.</div>
          <div class="hint">What it does is ${esc(dn)}'s to show you.</div></div>`;
 
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   // ⛔ THE CARD MUST SCROLL. A companion's full record — appearance, persona, knowledge, boundaries, three
   // stages, the gift — is TALLER THAN A PHONE, and the overlay had no bound: Erik got the panel and could
   // not read the end of it. The content was right and unreachable, which is the same failure as the data
@@ -15250,9 +15207,7 @@ function showCompanionPanel(companionId) {
     </div>
     <button class="btn" id="comp-close" style="flex:0 0 auto">Close</button>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.onclick = (e) => { if (e.target === pop) close(); };
+  const close = showPop(pop);
   document.getElementById("comp-close").onclick = close;
 }
 
@@ -15345,8 +15300,7 @@ function showPlaceMoment(holding, offer) {
   if (!holding) return;
   document.getElementById("help-pop")?.remove();
   const keeper = offer?.npcName || (holding.steward ? (character.npcRegistry?.[holding.steward]?.name || holding.steward) : null);
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   // ⛔ ERIK: "have it be the actual place name." The kicker NAMES the place — ✦ RAVEN'S HOME IS YOURS ✦ —
   // because the kicker is the line the player reads before anything else, and a generic one spends that
   // position on a category. ⚠️ The generic form survives only where a name would be too long to read as a
@@ -15364,9 +15318,7 @@ function showPlaceMoment(holding, offer) {
     renameValue: holding.namedBy === "player" ? placeName : "",
     renamePlaceholder: "…or name it yourself", renameLabel: "Make it mine", closeLabel: "It is mine",
   });
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  const close = showPop(pop);
   document.getElementById("braid-moment-close").onclick = close;
   document.getElementById("braid-rename-go").onclick = () => {
     const v = String(document.getElementById("braid-rename-in").value || "").trim();
@@ -15406,8 +15358,7 @@ function showBraidMoment(def) {
   const arrow = isBondGift ? `taught to you by ${esc(def._teacherName || "your companion")} — what the bond was always for`
     : isDiscovery ? (parentList.length >= 2 ? "found in the doing — a thing neither could do apart" : "found in the doing — further than the craft alone reaches")
     : isRecognition ? "you have earned, together" : "braided together into";
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   // CCODE-26: dismissing the moment — "Hold it close", tap-away, OR after "Make it mine" (all route through
   // close) — MARKS it presented so it never re-pops. A 3-component DISCOVERY braid (Silas's "Declared
   // Threshold") never got presented=true from the mint path, and NEITHER close NOR renameBraid set it — so it
@@ -15433,8 +15384,7 @@ function showBraidMoment(def) {
     desc: def.description || "", extra: isDiscovery ? "" : braidEmergentLine(def),
     renameValue: def.minted?.namedBy === "player" ? def.name : "",
   });
-  document.body.appendChild(pop);
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  showPop(pop, close);
   document.getElementById("braid-moment-close").onclick = close;
   document.getElementById("braid-rename-go").onclick = () => {
     const v = String(document.getElementById("braid-rename-in").value || "").trim();
@@ -23224,8 +23174,7 @@ async function askToMeetUp(cardId) {
   const places = meetPlaces({ hereId: here, thereId: there, gates, between, hubId: hubWaygate(L)?.id || null, locations: L, daysTo: meetDaysTo });
   const carriers = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name && n.nameUnknown !== true && n.nameRevealed !== false && !/dead|deceased/i.test(String(n.status || "")))
     .map(([id, n]) => ({ id, name: n.name })).sort((x, y) => String(x.name).localeCompare(String(y.name)));
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Meet up" style="max-height:min(86vh,720px); overflow-y:auto">
     <div class="whois-head">Meet up with ${esc(card.name)}</div>
     ${!places.length ? `<div class="insight">None of your roads reach anywhere you could meet ${esc(card.name)} yet.</div>` : `
@@ -23238,10 +23187,7 @@ async function askToMeetUp(cardId) {
     <p class="hint">Somebody you name carries it if ${esc(card.name)} knows them too; if not, it comes as a letter. Nothing of your route goes, only the places and your days.</p>`}
     <div class="help-foot">${places.length ? `<button class="btn" id="meet-send">Send word</button>` : ""}<button class="btn secondary" id="help-close">Close</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const send = document.getElementById("meet-send");
   if (send) send.onclick = async () => {
     const c = carriers.find(r => r.id === document.getElementById("meet-carrier").value) || null;
@@ -23261,8 +23207,7 @@ async function answerWhereToMeet(id) {
   const inv = incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).find(i => i.id === id);
   if (!inv) return;
   const choices = meetChoices(inv, { daysTo: meetDaysTo, known: character.knownPlaces || [], hubId: hubWaygate(CONTENT.locations || {})?.id || null });
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Where to meet" style="max-height:min(86vh,720px); overflow-y:auto">
     <div class="whois-head">Where to meet ${esc(inv.fromName)}</div>
     ${inv.line ? `<p class="hint">"${esc(inv.line)}"</p>` : ""}
@@ -23271,10 +23216,7 @@ async function answerWhereToMeet(id) {
       : `<div class="insight">None of the places ${esc(inv.fromName)} offered can be reached from where you are yet.</div>`}
     <div class="help-foot"><button class="btn secondary" id="meet-no">Not now</button><button class="btn secondary" id="help-close">Close</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const by = inv.carrierName && knowsCarrier(character, inv) ? ` through ${inv.carrierName}` : "";
   document.getElementById("meet-no").onclick = async () => {
     try { sharedInvites = await answerMeet(id, null, character) || sharedInvites; } catch { alert(syncErrorMessage("Your answer did not go")); return; }
@@ -29739,8 +29681,7 @@ function showInvitePicker(unitId) {
   const travelers = Object.values(sharedTravelers.index?.travelers || {})
     .filter(t => t?.id && !isSelfCard(t, character) && !already.has(t.id))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Invite a fellow traveler" style="max-height:min(86vh,720px); overflow-y:auto">
     <div class="whois-head">Invite a fellow traveler into ${esc(bandPhrase(unit.name))}</div>
     ${!travelers.length ? `<div class="insight">No other traveler to ask — everyone the shared world knows is already in it, already asked, or not there yet.</div>`
@@ -29754,10 +29695,7 @@ function showInvitePicker(unitId) {
       <p class="hint">It reaches them through the one who carries it — if they have never met that person, it waits until they do. They answer yes or no, and until they do, it stays open.</p>`}
     <div class="help-foot">${travelers.length && carriers.length ? `<button class="btn" id="inv-send">Send word</button>` : ""}<button class="btn secondary" id="help-close">Close</button></div>
   </div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const send = document.getElementById("inv-send");
   if (send) send.onclick = async () => {
     const to = travelers.find(t => t.id === document.getElementById("inv-to").value);
@@ -29788,8 +29726,7 @@ function showBandMissionPicker(bandId) {
   const places = Object.entries({ ...(CONTENT.locations || {}), ...(character.generated?.location || {}) })
     .filter(([id]) => id && id !== character.currentLocationId)
     .map(([id, l]) => ({ id, name: l?.name || id })).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 200);   // prose-cap-ok: a list of PLACES
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Send ${esc(who.npcName)} on a mission" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">Send ${esc(who.npcName)} on a mission <span class="hint">· ${party.heads} go · ${esc(sayFamilies(who.does))}</span></div>
     <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">
@@ -29809,10 +29746,7 @@ function showBandMissionPicker(bandId) {
       <input id="bandmission-stake" type="text" placeholder="eleven crystal, the sealed letter…" style="width:100%" autocomplete="off">
     </div>
     <div class="help-foot" style="flex:0 0 auto"><span class="hint" id="bandmission-hint">Pick what they are to do.</span><button class="btn" id="help-close">Cancel</button></div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   for (const el of pop.querySelectorAll("[data-bandmission]")) el.onclick = () => {
     const destination = document.getElementById("bandmission-where")?.value || null;
     const stake = String(document.getElementById("bandmission-stake")?.value || "").trim() || null;
@@ -29851,8 +29785,7 @@ function showErrandPicker(npcId) {
   const askable844 = Object.entries(character.npcRegistry || {})
     .filter(([id, n]) => id !== String(npcId) && !with844.has(String(id)) && !heardOnly(n) && isRecruitable({ ...n, id }) && !turnedYouDown(n, day))
     .map(([id, n]) => ({ id, name: n.name || id })).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 60);
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Send ${esc(who.npcName)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">Send ${esc(who.npcName)} <span class="hint">· ${esc(sayFamilies(who.does))}</span></div>
     <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">
@@ -29884,10 +29817,7 @@ function showErrandPicker(npcId) {
       <span class="hint" id="errand-hint">Pick what they are to do.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   for (const el of pop.querySelectorAll("[data-errand]")) el.onclick = () => {
     const kind = el.dataset.errand;
     // ✅ CCODE-844: finding people says who for, how many, and who to ask; the charge writes itself when the player leaves it empty
@@ -29953,8 +29883,7 @@ function showContingentEditor(unitId, index) {
   if (!band || !cg) return;
   const wards = unitWardTypes();
   const does = new Set(cg.does || []);
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="What are they?">
     <div class="whois-head">What are these ${cg.n}?</div>
     <div class="codex-f"><label class="hint">They are <input type="text" id="cg-kind" list="cg-kind-list" value="${esc(cg.kind || "")}" placeholder="archers, cavalry, shieldwall…" style="width:60%"></label>
@@ -29968,10 +29897,7 @@ function showContingentEditor(unitId, index) {
       <button class="btn" id="cg-save">Keep it</button>
       <button class="btn secondary" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   // ⚑ a suggestion pre-fills the families, and the player keeps or changes them
   document.getElementById("cg-kind").oninput = (ev) => {
     const fam = UNIT_KIND_SUGGESTIONS[String(ev.target.value || "").trim().toLowerCase()];
@@ -30010,8 +29936,7 @@ function showOutfit(unitId, index) {
       <input type="number" class="armory-count" min="1" max="${heads}" step="1" value="${heads}" data-outfit-n="${esc(slot)}" aria-label="How many of them" hidden></span></div>`;
   };
   document.getElementById("help-pop")?.remove();
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Outfit them">
     <div class="whois-head">Outfit these ${heads} — from the armory at ${esc(h.name || "the hold")}</div>
     ${ARMORY_SLOTS.map(slotRow).join("")}
@@ -30020,10 +29945,7 @@ function showOutfit(unitId, index) {
       <button class="btn" id="outfit-go">Outfit them</button>
       <button class="btn secondary" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   // "how many" means something only once a kind of gear is picked
   for (const sel of pop.querySelectorAll("[data-outfit-slot]")) sel.onchange = () => {
     const n = pop.querySelector(`[data-outfit-n="${sel.dataset.outfitSlot}"]`);
@@ -30155,8 +30077,7 @@ function showPartyAddPicker() {
     })
     .sort((a, b) => (b.forward ? 1 : 0) - (a.forward ? 1 : 0) || b.level - a.level || String(a.n.name || "").localeCompare(String(b.n.name || "")));
   if (!rows.length) { alert("Everyone you know who would come is already walking with you."); return; }
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const line = (r) => `<button class="opt" data-party-take="${esc(r.id)}" data-hay="${esc(String(r.n.name || "").toLowerCase() + " " + String(r.n.role || "").toLowerCase())}" style="display:block;width:100%;text-align:left;margin:2px 0">
     ${esc(r.n.name || r.id)} <span class="cost">${esc(r.n.role || "")}${r.n.role ? " · " : ""}level ${r.level} · ${esc(r.band)}${r.forward ? " · can be brought forward" : " · stands in the line"}${here797.has(r.id) ? inIt.has(String(r.id)) ? " · here: you'll ask them in the story" : " · nearby: go to them to ask" : ""}</span></button>`;
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Ask someone to walk with you" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
@@ -30169,10 +30090,7 @@ function showPartyAddPicker() {
       <span class="hint">Closeness decides who can be brought FORWARD — a named place, a stance, a starred craft. Anyone who will come can travel with you and stand in the line.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  document.getElementById("help-close").onclick = close;
-  pop.onclick = (e) => { if (e.target === pop) close(); };
+  const close = showPop(pop);
   const filt = document.getElementById("party-filter");
   filt.oninput = () => { const q = filt.value.trim().toLowerCase();
     for (const b of pop.querySelectorAll("[data-party-take]")) b.style.display = (!q || (b.dataset.hay || "").includes(q)) ? "block" : "none"; };
@@ -30226,8 +30144,7 @@ function showBandRecruitPicker(unitId) {
     // ⚑ THE ONES WHO CLOSE A GAP FIRST, then the strongest — the screen sorts by the decision the player is making
     .sort((a, b) => b.fills.length - a.fills.length || b.level - a.level || String(a.n.name || "").localeCompare(String(b.n.name || "")));
   if (!rows.length) { alert("Everyone you know who could be asked is already standing in one of your units."); return; }
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const line = (r) => `<button class="opt" data-band-take="${esc(r.id)}" data-hay="${esc(String(r.n.name || "").toLowerCase() + " " + String(r.n.role || "").toLowerCase())}">
     ${esc(r.n.name || r.id)} <span class="cost">${esc(r.n.role || "")}${r.n.role ? " · " : ""}level ${r.level} · ${esc(r.does.map(d => d.toLowerCase()).join(", ") || "nothing named")}${r.fills.length ? ` · <strong>closes ${esc(r.fills.map(f => f.toLowerCase()).join(" and "))}</strong>` : ""}${esc(r.how)}</span></button>`;
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Recruit into ${esc(unit.name)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
@@ -30240,10 +30157,7 @@ function showBandRecruitPicker(unitId) {
       <span class="hint">Working for you is not travelling with you — standing in a unit does not put them at your side.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const filter = document.getElementById("band-filter");
   filter.oninput = () => { const q = filter.value.trim().toLowerCase();
     for (const el of pop.querySelectorAll("[data-band-take]")) el.hidden = !!q && !el.dataset.hay.includes(q); };
@@ -30295,8 +30209,7 @@ function showBandMusterPicker(unitId) {
       : "Troops are raised at a place you hold. You do not hold one yet.");
     return;
   }
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Raise hands for ${esc(unit.name)}">
     <div class="whois-head">Where do they come from?</div>
     ${rows.map(r => `<div class="codex-f" style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
@@ -30313,10 +30226,7 @@ function showBandMusterPicker(unitId) {
       <span class="hint">Hands without names: they fight as one body and are counted as a number. They draw on the same capacity your workers do.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   for (const el of pop.querySelectorAll("[data-band-raise]")) el.onclick = () => {
     const hid = el.dataset.bandRaise;
     const row = rows.find(r => r.h.id === hid);
@@ -30363,8 +30273,7 @@ function showLegionFormPicker() {
   document.getElementById("help-pop")?.remove();
   const free = unitsOf(character).filter(u => !u.inLegion && !u.isLegion);
   if (free.length < 2) { alert("A legion is formed from two or more bands standing on their own."); return; }
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Form a legion">
     <div class="whois-head">Which bands form it?</div>
     ${free.map(u => `<label class="codex-f" style="display:flex;gap:8px;align-items:baseline">
@@ -30376,10 +30285,7 @@ function showLegionFormPicker() {
       <button class="btn" id="legion-go">Form it</button>
       <button class="btn secondary" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   document.getElementById("legion-go").onclick = () => {
     const picked = [...pop.querySelectorAll(".legion-part")].filter(c => c.checked).map(c => c.value);
     const name = (document.getElementById("legion-name").value || "").trim();
@@ -30455,8 +30361,7 @@ function showLeaderPicker(unitId) {
     ...inIt.map(id => ({ id, name: character.npcRegistry?.[id]?.name || CONTENT.npcs?.[id]?.name || id, level: bandLevelOf(id) }))]
     .filter(r => r.id !== (u.leader?.id || null))
     .sort((a, b) => b.level - a.level);
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Appoint a ${esc(role)}">
     <div class="whois-head">Who ${role === "commander" ? "commands" : "captains"} ${esc(u.name)}?</div>
     ${rows.length ? rows.map(r => `<button class="opt" data-lead-take="${esc(r.id)}">${esc(r.name)}
@@ -30467,10 +30372,7 @@ function showLeaderPicker(unitId) {
       <span class="hint">A ${esc(role)} is worth a step of quality per ${step} levels to every head under them. At most it doubles what the unit already is. Crafts will reach past that ceiling when they exist.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   for (const el of pop.querySelectorAll("[data-lead-take]")) el.onclick = () => {
     const who = el.dataset.leadTake || null;
     close();
@@ -30495,8 +30397,7 @@ function showLegionPlan(byId = null) {
   let plan;
   try { plan = draftLegionPlan(character, o); } catch (err) { alert(`The plan could not be drawn up: ${err?.message || err}`); return; }
   const drafters = planDraftersFor(character, o);
-  const pop = document.createElement("div");
-  pop.id = "help-pop"; pop.className = "help-overlay";
+  const pop = popShell();
   const verb = { captain: "Captain", recruit: "Ask", muster: "Raise", form: "Form", commander: "Command" };
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="The plan" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">${plan.by ? `${esc(plan.by.name)} draws it up` : "The order of battle"}</div>
@@ -30520,10 +30421,7 @@ function showLegionPlan(byId = null) {
       ${plan.steps.length ? `<button class="btn" id="plan-do">Do all of it</button>` : ""}
       <button class="btn secondary" id="help-close">Close</button>
     </div></div>`;
-  document.body.appendChild(pop);
-  const close = () => pop.remove();
-  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
-  document.getElementById("help-close").onclick = close;
+  const close = showPop(pop);
   const sel = document.getElementById("plan-by");
   if (sel) sel.onchange = () => showLegionPlan(sel.value);   // ⚑ ask somebody else and see their arrangement
   const go = document.getElementById("plan-do");
@@ -32271,6 +32169,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         <div class="codex-kind">${esc(open.kind)}${open.entityId ? ` <span class="codex-anchor" title="The world's own record of them is behind this entry">◈${isDevMode() ? ` ${esc(open.entityId)}` : ""}</span>` : ""}${open.reference && open.facts.length <= 1 ? ` <span class="codex-anchor" title="You know of them by reputation — you have not met them, and nothing you have seen yourself is written here yet">❉ known by reputation</span>` : ""}</div>
         <h3 class="codex-title">${esc(open.label)}</h3>
         ${codexTopImage(open)}
+        ${/* ⛔ CCODE-1168 (Aevi's Q66 (c)): the page is the long form of the same subject, so it opens with the same line the card does. A page was a name, a picture and a list of facts, and never said who it was about */""}${(() => { const s = mergeMode ? null : subjectOf(open.entityId || open.id, "codex", whoIsCtx()) || null; return s && s.kind !== "codex" && !(normName(s.line).length > 12 && normName(topicReading(open).summary || open.facts?.[0] || "").startsWith(normName(s.line))) ? `<div class="subject-lead">${subjectHtml(s, { whole: false })}</div>` : ""; })()}
         ${(open.aliases || []).length ? `<div class="codex-aliases">also called: ${open.aliases.map(esc).join(" · ")}</div>` : ""}
         ${(() => {
           // SNG-BATCH-9 Phase 2: a GROWN entity carries a canon-tier badge + a one-tap ⭐ Keep
@@ -32307,6 +32206,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           return `<p class="codex-summary">${esc(r.summary)}</p>
           <details class="codex-details"><summary class="hint">Details — ${learned.length} fact${learned.length === 1 ? "" : "s"} on record${r.archived ? `, ${r.archived} older in the archive` : ""}</summary>${facts}</details>${heard}`;
         })()}
+        ${(() => { const s = subjectOf(open.entityId || open.id, "codex", whoIsCtx()); return s && s.kind !== "codex" ? subjectHtml({ line: "", parts: (s.parts || []).filter(p => p.head !== "What you know") }) : ""; })()}
         ${(() => {
           // ⛑ SNG-570/571 (Erik) — "a tidy version of [a sheet] for any NPC… revealed over time, based on what the PC
           // knows or witnesses." ⚑ MEASURED: the GM has had a full sheet for every person in the game since SNG-486;

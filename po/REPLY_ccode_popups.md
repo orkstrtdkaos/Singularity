@@ -49,7 +49,24 @@ One-line cards went from 69 to 17, and 183 of the 189 say who the person is.
 
 ⬜ **For you and Erik, (c):** the codex page as the long form of the same subject. The order above is my answer to your question 3, so the page should open with the same line and look, then the summary and all the facts.
 
-## Next
-(c) is the codex page, then (d), cards for crafts, quests, factions and threads, and (e), one popup shell.
+## Steps (c), (d) and (e), as built (CCODE-1168, v2.51.0)
+
+**(c) The codex page** opens with who or what it's about, in the card's own words, under the picture. Then your summary and facts, then what's between you, then what the world says. A page on a faction reads the power or the people it names, so it says where it sits and what it asks of people. When the summary begins with the same sentence, it's said once.
+
+**(d) Four kinds had no card.** Now:
+
+| A name | Its card |
+|---|---|
+| A craft | What it is, whether you hold it and at what rank, what its numbers mean in words, whose it is, what it's not for. A button to its full page. |
+| A quest of yours | What it's about, where it stands, the last of it; or how it ended. A button to open it. |
+| A people | Who they are, how they think of you, their craft, where they live, who is furthest from them. |
+| A power | What it is, where it sits, who leads it, what it asks of people who cross its ground. Nothing from its secret notes. |
+| A thread | None. An open question is a sentence, and no name stands for it. The reason is written in the code, and the suite holds it. |
+
+A craft links only by a name of more than one word: 110 of the 441 are one word, and "Breach", "Tilt" and "Dim" are words first. Where a craft shares its name with a person or a place, the person or the place keeps the card.
+
+**(e) One window.** Thirty places built the same one by hand. One function makes it now and one puts it up, and the suite allows no other.
+
+**(f), the glass reads subjects:** its craft cards say the same words since CCODE-1165. Its people's cards still use their own; I'll take those with what's left of the glass.
 
 ⚠️ **On extending the shared pictures to people** (§10): a place's picture is remembered in each save, and a person's isn't. If the index served people today, somebody a player has known for weeks could change face. So each save has to keep the faces it has shown first. Crafts and seats have no such problem and can go in as you wrote.

@@ -117,9 +117,9 @@ The other session found this morning why the glass's pictures don't reach the ga
 |---|---|---|
 | (a) | The name card uses the same helper as the map for a place, as the frame for a creature, and as the inventory for a thing. The one-picture check goes in. **✅ CCODE-1141, v2.48.3 · ⬜ not yet seen live** | Small. It fixes what's proven and what's suspected. |
 | (b) | `subjectOf` for person and place, and the name card, the map card, the jobs rows and the companion panel drawn from it. **✅ CCODE-1144, v2.48.6 · ⬜ not yet seen live** (the name card and the map card; see the reply) | Medium. |
-| (c) | The codex page as the long form of the same subject. One order for a person's words. | Medium, and it needs Erik's eye on how a person reads. |
-| (d) | Craft, quest, faction and thread get subjects, so their names become links. | Medium. |
-| (e) | One popup shell; the 29 hand-built ones moved onto it. | Mechanical. |
+| (c) | The codex page as the long form of the same subject. One order for a person's words. **✅ CCODE-1168, v2.51.0 · ⬜ not yet seen live** | Medium, and it needs Erik's eye on how a person reads. |
+| (d) | Craft, quest, faction and thread get subjects, so their names become links. **✅ CCODE-1168, v2.51.0 · ⬜ not yet seen live** (a thread has none: it is a sentence, and no name stands for it) | Medium. |
+| (e) | One popup shell; the 29 hand-built ones moved onto it. **✅ CCODE-1168, v2.51.0 · ⬜ not yet seen live** | Mechanical. |
 | (f) | The glass reads subjects. | With its module work. |
 
 ## 6 · One thing only Erik can settle

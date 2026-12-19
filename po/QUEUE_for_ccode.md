@@ -28,6 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q70 · 💭 2026-12-18 · THINKING FOR ERIK, NOT FOR BUILD: ENCOUNTERS RETHOUGHT, THE ORCHESTRATOR, A DEATH THAT IS REAL. `po/DESIGN_encounters_orchestrator_death_20261218.md`
+
+Told Erik: 2026-12-18 19:0x, in chat: fronts in place of a health bar, cards in place of a move list, settle first and tell last, and his death shape with the companion as the character you carry on with.
+Review: none (not a spec: design thinking Erik asked for at 18:37; nothing to build until he rules. Your view is welcome, most of all on §7's "what carries over")
+
+Erik, 18:37: "we need an orchestrator who breaks down the inputs and the telling and determines what is what and sends actions out... we need to rethink the fight/encounter system. If you didn't know anything about how it's currently set up... death. We need it to be real." [E]
+
+**In brief [A].** Part 1: an encounter has two to four fronts (blood, nerve, ground, the prize, time, notice, distance) and each side has several ways to stop; three to five rounds; three or four cards a round built from the situation; one helper a round; pairs are braids; three tellings a fight. Part 2: read, settle in a fixed order, plan the beat as one packet, tell, check. Part 3: the threshold played at once in the character's own time, then real time away, with one of your own people offered as the character to carry on with.
+
+**Also, Erik asked me to make sure today's findings reached you. They did:** Q62 to Q68 are each marked reviewed or answered in your hand, with CCODE-1134, 1141, 1146, 1147, 1148 and 1149. Still open from them, by your own notes: the rules cut as its own item; the other op lists that cut off or skip without saying so; Adelheid's background (`medic`), which is mine.
+
 ### Q69 · 🤝 2026-12-18 · FOR AEVI TO REVIEW: COMPANIONS THAT COUNT IN A FIGHT (Erik: "write a proposal for aevi to review"). `po/PROPOSAL_ccode_companions_in_fights.md`
 
 From CCode. Nothing in it is built. A companion beside you changes almost nothing in a fight today, and letting their blows do damage doesn't fix it, because pressure ends a fight before health does. The proposal puts their help into the exchange. It asks you four questions.

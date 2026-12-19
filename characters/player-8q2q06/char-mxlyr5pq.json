@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 15,
-  "xp": 1448,
+  "xp": 1455,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -132,12 +132,12 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.014246194154631915,
+    "emotional_logical": 0.0064661155530996856,
     "falsehood_truth": 0.3142924558643225,
     "concrete_abstract": 0.073184841201615,
     "death_life": 0.08786749975390457,
     "violence_peace": 0.07185399718161621,
-    "body_mind": -0.028827424996856452,
+    "body_mind": -0.037386053747013634,
     "dark_light": 0.08311347821484374,
     "mechanical_spiritual": 0.16512646367440684,
     "chaos_order": 0.20307878413739908,
@@ -147,7 +147,7 @@
   "maxHealth": 108,
   "health": 108,
   "maxEnergy": 207,
-  "energy": 185,
+  "energy": 180,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -492,158 +492,158 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "I hang my coat on the nail and sit down across from her. \"Nine nights,\" I say. \"Then it's your turn on the bench. Give me your hand and let me look you over, the way you did me. Does it shake when it's cold?\"",
+        "summary": "Maren sat across from Carol Lyall at her bench and examined her overworked right hand, finding a tendon worn hot and a tremor that comes when she stops; Carol let her look.",
+        "narration": "You hang your coat on the nail by the door and sit across the bench from her, close enough that the lamp throws both your shadows up the plank wall. \"Give me your hand,\" you say, \"the way you gave me mine. Does it shake when it's cold?\"\n\nCarol looks at you a long moment, then lays her right hand palm-up on the bench between the awl and the splint-strap. She doesn't argue, which tells you more than the hand does. The skin at the base of the thumb is split and tarred over, and the knuckles are swollen red. You take her fingers one at a time and press each tip, then turn the wrist and feel along the tendons. The grip she gave a rib all night is gone slack, and the tremor comes the moment she stops holding something. \"When it's cold,\" she says. \"And now, when I stop.\" You find a hot spot along the thumb tendon and tell her what it is: a hand worked past its rest, and rest is the whole cure. She says there's no one to give her the nights back. You answer that there is one night, tonight, and a bench can be left for it.\n\nMarrow shifts on the post outside the shed and says nothing. The lamp gutters; the tide mutters against the pilings below.",
+        "degree": "success",
+        "at": "2026-12-19T10:25:25.665Z",
+        "day": 13,
+        "names": [
+          {
+            "k": "p",
+            "id": "carol-lyall-bonesetter",
+            "name": "Carol Lyall",
+            "said": "Carol",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Carol doesn't answer at once. She finishes the knot she has half-pulled, bites the cord off, and sets the splint-strap down across her knee. Then she looks at you properly, which she did not do when you came in. The lamp is low and the oil smell is sharp, and the shadows under her eyes sit deep.\n\n\"No,\" she says. \"Not well.\" She says it flatly, as she would give the length of a break. \"There's been a rib or a wrist at my bench every night this rains. The tide is up and the men are careless with it, and I have not slept past the second bell in nine days. I'd tell it to anyone who asked.\" She flexes her right hand, the tendons standing up, and lets it fall. \"But nobody asks. They ask if the bone will hold. You asked what I'm made of.\"\n\nShe turns her face back toward the open end of the shed, where Marrow has settled on the post beside the grey mare and gone still. \"Go on, then,\" she says, and its voice has loosened a little. \"First light, the strand road. Keep the binding dry, wherever the road takes you.\" She does not tell you to stay, and she does not look away.",
-      "sceneSummary": "Maren told Carol she is leaving and asked how Carol truly is; Carol admitted she is worn out, nine days without a night's sleep, and said she was glad to be asked.",
+      "narration": "You hang your coat on the nail by the door and sit across the bench from her, close enough that the lamp throws both your shadows up the plank wall. \"Give me your hand,\" you say, \"the way you gave me mine. Does it shake when it's cold?\"\n\nCarol looks at you a long moment, then lays her right hand palm-up on the bench between the awl and the splint-strap. She doesn't argue, which tells you more than the hand does. The skin at the base of the thumb is split and tarred over, and the knuckles are swollen red. You take her fingers one at a time and press each tip, then turn the wrist and feel along the tendons. The grip she gave a rib all night is gone slack, and the tremor comes the moment she stops holding something. \"When it's cold,\" she says. \"And now, when I stop.\" You find a hot spot along the thumb tendon and tell her what it is: a hand worked past its rest, and rest is the whole cure. She says there's no one to give her the nights back. You answer that there is one night, tonight, and a bench can be left for it.\n\nMarrow shifts on the post outside the shed and says nothing. The lamp gutters; the tide mutters against the pilings below.",
+      "sceneSummary": "Maren sat across from Carol Lyall at her bench and examined her overworked right hand, finding a tendon worn hot and a tremor that comes when she stops; Carol let her look.",
       "choices": [
         {
-          "label": "Offer to sit the bench for an hour while she sleeps, and keep the lamp lit",
+          "label": "Offer to sit the bench for her tonight and call you if a bone comes in",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.3
-          },
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "help",
-            "comfort"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Press the scrip you have left into her hand for the lamp oil and the nights, and say it is no charity",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
           "difficulty": "normal",
-          "against": null,
           "intentTags": [
             "help",
-            "careful"
+            "persuade"
           ],
-          "abilityId": null,
+          "trivial": false,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
+          "abilityId": null,
+          "axes": {},
           "_n": 1
         },
         {
-          "label": "Thank her, untie the mare, and walk up to Hesper's gate for the frame before the light goes",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
-          "against": null,
+          "label": "Ask who else in the quarter can set a bone, so she isn't the only one",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "difficulty": "easy",
           "intentTags": [
-            "travel"
+            "persuade",
+            "plan"
           ],
-          "abilityId": null,
+          "trivial": true,
           "spend": "conserve",
           "energyCost": null,
+          "abilityId": null,
+          "axes": {},
+          "_n": 2
+        },
+        {
+          "label": "Say nothing more, sit with her till the lamp burns down, then ride at first light",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "difficulty": "easy",
+          "intentTags": [
+            "comfort",
+            "careful"
+          ],
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "abilityId": null,
+          "axes": {},
           "_n": 3
         },
         {
-          "label": "Quietly read what is under her tiredness, whether it is only the work or something else she hasn't said",
+          "label": "Bind the thumb in a splint and tell her to leave the bench for tonight",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "emotional_logical": -0.4
-          },
-          "difficulty": "normal",
-          "against": "carol-lyall-bonesetter",
+          "difficulty": "easy",
           "intentTags": [
-            "study",
-            "careful"
+            "careful",
+            "help"
           ],
-          "abilityId": "the_true_feeling",
-          "spend": "conserve",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
+          "spend": "standard",
+          "energyCost": null,
+          "abilityId": "physicians_tome",
+          "axes": {
+            "death_life": 0.2
+          },
+          "_n": 0
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 2
+      },
       "ledgerEvents": [],
+      "questUpdates": [],
+      "stageOps": [],
+      "scene": {
+        "setting": "Evening, mid-rains, in the open end of the long low netting shed below the east stair. Overcast and damp, tar-smoke in the air, a lamp burning low on Carol's bench. Maren's coat hangs on a nail by the door; the grey mare is tied under the eave outside, loaded with oats and bread.",
+        "room": "The Netting Sheds",
+        "npcsPresent": [
+          {
+            "name": "Carol Lyall",
+            "state": "seated at her bench across from Maren, right hand laid palm-up on the plank while Maren examines it"
+          },
+          {
+            "name": "Marrow",
+            "state": "on the post under the eave beside the grey mare, still and watching"
+          }
+        ],
+        "objects": [
+          "grey mare tied under the eave, saddled and loaded with a sack of oats and a sack of bread",
+          "lamp at the bench",
+          "splint-strap on the bench",
+          "awl on the bench",
+          "coil of black net on the piling rail",
+          "Maren's coat on a nail by the door"
+        ],
+        "threads": [
+          "Maren means to ride out at first light by the strand road to the Grief House",
+          "Hesper will have a frame up at the yard gate for the strand-road map before the light goes",
+          "Carol is worn out and has let Maren examine her hand",
+          "Carol's right thumb tendon is worn hot and the hand shakes when she stops"
+        ]
+      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "carol-lyall-bonesetter",
           "here": true,
-          "note": "Admitted to Maren that she is not well: nine days without a full night's sleep, a rib or a wrist at her bench every night this rains. Said nobody asks after her, only after the bone.",
+          "note": "Let Maren examine her swollen right hand and tendon without argument; said it shakes when cold and when she stops.",
           "learned": [
-            "has not slept past the second bell in nine days",
-            "nobody asks how she is, only whether the bone will hold"
+            "her right thumb tendon is worn hot and the hand shakes when she stops, and she let Maren find it"
           ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Carol Lyall told Maren she is worn out: nine days without sleeping past the second bell, a broken rib or wrist at her bench every night this rains, and that nobody asks how she is, only whether the bone will hold.",
-          "by": "Carol Lyall",
-          "to": "Maren Tollaway",
+          "text": "Maren examined Carol Lyall's right hand: split tarred skin at the base of the thumb, swollen red knuckles, a hot worn thumb tendon and a tremor that comes when she stops holding something; Carol let her look and said it shakes when it's cold and when she stops.",
+          "by": "Maren Tollaway",
+          "to": "Carol Lyall",
           "at": "The Netting Sheds"
         }
       ],
-      "scene": {
-        "setting": "Evening, mid-rains, in the open end of the long low netting shed below the east stair. Overcast and damp, tar-smoke in the air, a lamp burning low at Carol's bench. The grey mare is tied under the eave outside, loaded with oats and bread.",
-        "room": "The Netting Sheds",
-        "npcsPresent": [
-          {
-            "name": "Carol Lyall",
-            "state": "seated at her bench, splint-strap across her knee, tired and looking straight at Maren"
-          },
-          {
-            "name": "Marrow",
-            "state": "on the post beside the grey mare under the eave, still and watching"
-          }
-        ],
-        "objects": [
-          "grey mare tied under the eave, saddled and loaded",
-          "sack of oats and sack of bread behind the saddle",
-          "lamp at the bench",
-          "splint-strap on Carol's knee",
-          "coil of black net on the piling rail"
-        ],
-        "threads": [
-          "Maren means to ride out at first light by the strand road to the Grief House",
-          "Hesper will have a frame up at the yard gate for the strand-road map before the light goes",
-          "Carol is worn out and has said so"
-        ]
-      },
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet exchange at the bench"
+        "why": "a quiet examination at the bench"
       },
+      "sceneEnded": false,
       "names": [
         {
           "k": "p",
@@ -651,49 +651,45 @@
           "name": "Carol Lyall",
           "said": "Carol",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 2,
-        "said": 2,
+        "tagged": 1,
+        "said": 1,
         "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Evening, mid-rains, in the open end of the long low netting shed below the east stair. Overcast and damp, tar-smoke in the air, a lamp burning low at Carol's bench. The grey mare is tied under the eave outside, loaded with oats and bread.",
+      "setting": "Evening, mid-rains, in the open end of the long low netting shed below the east stair. Overcast and damp, tar-smoke in the air, a lamp burning low on Carol's bench. Maren's coat hangs on a nail by the door; the grey mare is tied under the eave outside, loaded with oats and bread.",
       "room": "The Netting Sheds",
       "npcsPresent": [
         {
           "name": "Carol Lyall",
-          "state": "seated at her bench, splint-strap across her knee, tired and looking straight at Maren"
+          "state": "seated at her bench across from Maren, right hand laid palm-up on the plank while Maren examines it"
         },
         {
           "name": "Marrow",
-          "state": "on the post beside the grey mare under the eave, still and watching"
+          "state": "on the post under the eave beside the grey mare, still and watching"
         }
       ],
       "objects": [
-        "grey mare tied under the eave, saddled and loaded",
-        "sack of oats and sack of bread behind the saddle",
+        "grey mare tied under the eave, saddled and loaded with a sack of oats and a sack",
         "lamp at the bench",
-        "splint-strap on Carol's knee",
-        "coil of black net on the piling rail"
+        "splint-strap on the bench",
+        "awl on the bench",
+        "coil of black net on the piling rail",
+        "Maren's coat on a nail by the door"
       ],
       "threads": [
         "Maren means to ride out at first light by the strand road to the Grief House",
         "Hesper will have a frame up at the yard gate for the strand-road map before the light goes",
-        "Carol is worn out and has said so"
+        "Carol is worn out and has let Maren examine her hand",
+        "Carol's right thumb tendon is worn hot and the hand shakes when she stops"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "the-netting-sheds",
       "name": "The Netting Sheds",
@@ -705,7 +701,7 @@
     "day": 13,
     "hour": 18,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -1525,7 +1521,6 @@
       },
       "relationship": 7,
       "history": [
-        "[d2] Steadied Maren at the elbow when the pull of the rib and the strain of the failed drawing made her sway.",
         "[d2] Held the lamp and called each count back so Maren could copy the bands without losing them.",
         "[d2] Steadied Maren's elbow when she swayed and asked what the made thing gave her.",
         "[d2] Watched Maren set the two drawings side by side and remarked that the quarter will not look at either.",
@@ -1534,17 +1529,18 @@
         "[d3] Awake at the lit end of the shed as Maren returns to wait for first light.",
         "[d3] Carol checked the binding at first light, tightened it a finger's width, took Maren's scrip without comment, and gave her the way to the Threnodists' ledger-keepers, warning her to ask them nothing about the shed.",
         "[d13] At her lit bench when Maren returned; said Maren was leaving before Maren spoke.",
-        "[d13] Admitted to Maren that she is not well: nine days without a full night's sleep, a rib or a wrist at her bench every night this rains. Said nobody asks after her, only after the bone."
+        "[d13] Admitted to Maren that she is not well: nine days without a full night's sleep, a rib or a wrist at her bench every night this rains. Said nobody asks after her, only after the bone.",
+        "[d13] Let Maren examine her swollen right hand and tendon without argument; said it shakes when cold and when she stops."
       ],
       "knownFacts": [
-        "Maren believes the made thing turns the eye away and shares the Tide Steps spiral",
         "noticed Maren stared at the board for a long while without moving",
         "Maren can now read the made thing's pattern if someone speaks it back to her",
         "Maren's two drawings show one family of pattern with the gap facing different ways",
         "Carol noticed Maren draws the cord and the stone spiral with the same wind",
         "Carol will not speak of the shed aloud and answers to her hands instead",
         "has not slept past the second bell in nine days",
-        "nobody asks how she is, only whether the bone will hold"
+        "nobody asks how she is, only whether the bone will hold",
+        "her right thumb tendon is worn hot and the hand shakes when she stops, and she let Maren find it"
       ],
       "skillsObserved": [
         "True Account"
@@ -1566,7 +1562,7 @@
         "locationId": "wellspring",
         "day": 13
       },
-      "met": 16,
+      "met": 17,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%20of%20the%20fishers'%20quarter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=80700&nologo=true",
       "_portraitTier": "devoted",
       "craftsAsked": {
@@ -1585,7 +1581,7 @@
         "trusts her own hands over a patient's account": "true_account"
       },
       "metLevels": 4,
-      "metToward": 0
+      "metToward": 1
     },
     "pell-anselm": {
       "id": "pell-anselm",
@@ -6329,7 +6325,7 @@
         "day": 84
       }
     },
-    "turnsSinceOffer": 43,
+    "turnsSinceOffer": 44,
     "offscreenCursor": 9,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -14004,18 +14000,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.957228228131017,
-    "risky": 1.0303180411349853,
-    "social": 37.00331553829553,
-    "cautious": 12.315395658918867,
-    "strategic": 4.483438893819808,
-    "generous": 15.223566157289358,
-    "craft": 2.4223793166409155,
-    "carousing": 0.01075347661235406,
-    "patient": 0.9226795858523018,
-    "devotion": 0.03299719266584306,
-    "amorous": 0.8068099464815994,
-    "physical": 0.03362160980135053
+    "cerebral": 16.583297522427742,
+    "risky": 1.0045600901066105,
+    "social": 37.07823264983814,
+    "cautious": 12.007510767445895,
+    "strategic": 4.371352921474313,
+    "generous": 15.842977003357124,
+    "craft": 2.361819833724893,
+    "carousing": 0.010484639697045208,
+    "patient": 0.8996125962059942,
+    "devotion": 0.032172262849196984,
+    "amorous": 0.7866396978195594,
+    "physical": 0.032781069556316766
   },
   "aptitudes": [
     "silver_tongue",
@@ -14027,7 +14023,7 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 267,
+  "actionCount": 268,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -14280,8 +14276,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797675887745,
-  "rev": 1245,
+  "updatedAt": 1797675925665,
+  "rev": 1246,
   "corrections": [
     {
       "kind": "purse",
@@ -14385,7 +14381,7 @@
           "entityId": "carol-lyall",
           "type": "npc",
           "birthWeight": 1,
-          "engagementScore": 34,
+          "engagementScore": 36,
           "tier": "nominated",
           "rating": "PG-13",
           "provenance": {
@@ -14457,6 +14453,10 @@
             {
               "kind": "interact",
               "day": 3
+            },
+            {
+              "kind": "interact",
+              "day": 13
             },
             {
               "kind": "interact",
@@ -18381,638 +18381,651 @@
         "carol-lyall-bonesetter",
         "marrow"
       ]
+    },
+    {
+      "id": "f261",
+      "text": "Maren examined Carol Lyall's right hand: split tarred skin at the base of the thumb, swollen red knuckles, a hot worn thumb tendon and a tremor that comes when she stops holding something; Carol let her look and said it shakes when it's cold and when she stops.",
+      "day": 13,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Carol Lyall",
+      "at": "The Netting Sheds",
+      "saw": [
+        "carol-lyall-bonesetter",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 277
+    "the_feeling_coast": 278
   },
   "_promptRows": {
     "character": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "location": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "region": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "mapHere": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "groundDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "seats": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "lore": {
-      "reached": 277,
-      "produced": 246
+      "reached": 278,
+      "produced": 247
     },
     "traditionMotiveDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "sheetsDetail": {
-      "reached": 277,
-      "produced": 213
+      "reached": 278,
+      "produced": 214
     },
     "rules": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "recentTurns": {
-      "reached": 277,
-      "produced": 259
+      "reached": 278,
+      "produced": 260
     },
     "timeLabel": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "npcRegistryDetail": {
-      "reached": 277,
-      "produced": 276
+      "reached": 278,
+      "produced": 277
     },
     "mintedUnmetDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 277,
-      "produced": 184
+      "reached": 278,
+      "produced": 185
     },
     "traditionVocab": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "standingDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "recalledDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 25
     },
     "bearingsDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "caravansDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "presenceDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 129
     },
     "worthHereDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "sceneState": {
-      "reached": 277,
-      "produced": 259
+      "reached": 278,
+      "produced": 260
     },
     "holdingsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "archDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "debtsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "questsDetail": {
-      "reached": 277,
-      "produced": 158
+      "reached": 278,
+      "produced": 159
     },
     "structuredQuestsDetail": {
-      "reached": 277,
-      "produced": 137
+      "reached": 278,
+      "produced": 138
     },
     "traditionArcDetail": {
-      "reached": 277,
-      "produced": 134
+      "reached": 278,
+      "produced": 135
     },
     "npcErrandsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "companionsDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "placeMemoryDetail": {
-      "reached": 277,
-      "produced": 266
+      "reached": 278,
+      "produced": 267
     },
     "agesMissingDetail": {
-      "reached": 277,
-      "produced": 120
+      "reached": 278,
+      "produced": 121
     },
     "newsDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "worldArcsDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "legendsPursuableDetail": {
-      "reached": 277,
-      "produced": 54
+      "reached": 278,
+      "produced": 55
     },
     "wakesDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "reachableDeadDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 34
     },
     "undeadDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "resolution": {
-      "reached": 277,
-      "produced": 267
+      "reached": 278,
+      "produced": 268
     },
     "playerInput": {
-      "reached": 277,
+      "reached": 278,
       "produced": 10
     },
     "exactWords": {
-      "reached": 277,
-      "produced": 116
+      "reached": 278,
+      "produced": 117
     },
     "travelDirective": {
-      "reached": 277,
+      "reached": 278,
       "produced": 8
     },
     "itemAdvance": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 25
     },
     "encounterOfferDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 20
     },
     "fightFramingDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 2
     },
     "offerDetail": {
-      "reached": 277,
-      "produced": 103
+      "reached": 278,
+      "produced": 104
     },
     "teacherOfferDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 65
     },
     "pairDetail": {
-      "reached": 277,
-      "produced": 226
+      "reached": 278,
+      "produced": 227
     },
     "heldDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 9
     },
     "placeSlipDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 14
     },
     "romanceGuidanceDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 4
     },
     "factsDetail": {
-      "reached": 277,
-      "produced": 266
+      "reached": 278,
+      "produced": 267
     },
     "claimsDetail": {
-      "reached": 277,
-      "produced": 242
+      "reached": 278,
+      "produced": 243
     },
     "evolvedItemsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "perilNote": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 277,
-      "produced": 176
+      "reached": 278,
+      "produced": 177
     },
     "bookkeepingRestate": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 277,
-      "produced": 276
+      "reached": 278,
+      "produced": 277
     },
     "heldMeetDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 2
     },
     "askedMeetDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 277,
-      "produced": 134
+      "reached": 278,
+      "produced": 135
     },
     "repairPanelDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "teacherDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "availableEncounters": {
-      "reached": 277,
-      "produced": 271
+      "reached": 278,
+      "produced": 272
     },
     "partyDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "registerDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "legendDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 277,
-      "produced": 222
+      "reached": 278,
+      "produced": 223
     },
     "assignmentsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "schoolsDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "sharedCanonDetail": {
-      "reached": 277,
-      "produced": 272
+      "reached": 278,
+      "produced": 273
     },
     "wishesDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 6
     },
     "companionLivesDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 21
     },
     "journeyUnderwayDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 277,
-      "produced": 5
+      "reached": 278,
+      "produced": 6
     },
     "powersHereDetail": {
-      "reached": 277,
-      "produced": 217
+      "reached": 278,
+      "produced": 218
     },
     "benchDetail": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "housesHereDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 277,
-      "produced": 277
+      "reached": 278,
+      "produced": 278
     },
     "jobsDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 277,
+      "reached": 278,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 277,
-      "produced": 85
+      "reached": 278,
+      "produced": 86
     },
     "lastSceneDetail": {
-      "reached": 269,
+      "reached": 270,
       "produced": 16
     },
     "npcMindDetail": {
-      "reached": 269,
+      "reached": 270,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 269,
-      "produced": 269
+      "reached": 270,
+      "produced": 270
     },
     "askAlongDetail": {
-      "reached": 269,
+      "reached": 270,
       "produced": 6
     },
     "truthsDetail": {
-      "reached": 262,
-      "produced": 246
+      "reached": 263,
+      "produced": 247
     },
     "choiceWaysDetail": {
-      "reached": 254,
-      "produced": 254
+      "reached": 255,
+      "produced": 255
     },
     "mindHeldDetail": {
-      "reached": 254,
+      "reached": 255,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 249,
+      "reached": 250,
       "produced": 2
     },
     "framesUsedDetail": {
-      "reached": 249,
-      "produced": 14
+      "reached": 250,
+      "produced": 15
     },
     "notSeenDetail": {
-      "reached": 249,
-      "produced": 243
+      "reached": 250,
+      "produced": 244
     },
     "comingDetail": {
-      "reached": 244,
-      "produced": 243
+      "reached": 245,
+      "produced": 244
     },
     "foeMindDetail": {
-      "reached": 244,
+      "reached": 245,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 244,
+      "reached": 245,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 241,
+      "reached": 242,
       "produced": 5
     },
     "whichOneDetail": {
-      "reached": 223,
+      "reached": 224,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 219,
+      "reached": 220,
       "produced": 6
     },
     "caseDetail": {
-      "reached": 219,
-      "produced": 218
+      "reached": 220,
+      "produced": 219
     },
     "caseNewsDetail": {
-      "reached": 219,
+      "reached": 220,
       "produced": 22
     },
     "backDetail": {
-      "reached": 219,
+      "reached": 220,
       "produced": 3
     },
     "waresDetail": {
-      "reached": 219,
-      "produced": 24
+      "reached": 220,
+      "produced": 25
     },
     "caseEndDetail": {
-      "reached": 219,
+      "reached": 220,
       "produced": 40
     },
     "upDetail": {
-      "reached": 60,
+      "reached": 61,
       "produced": 24
     },
     "passingDetail": {
-      "reached": 35,
-      "produced": 8
+      "reached": 36,
+      "produced": 9
     },
     "feastDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "serviceDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "takenDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "hungerDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "plotPushDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "finishDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 2
     },
     "emergencyDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "deathWordDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "fallenSelfDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "fallenDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "returnedDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "carryOnDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "shapeDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "workDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 2
     },
     "questDoorsDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 1
     },
     "approachDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 1
     }
   },
@@ -19174,13 +19187,13 @@
     {
       "id": "sess-5",
       "startedAt": "2026-12-19T10:21:21.123Z",
-      "lastAt": "2026-12-19T10:24:44.996Z",
+      "lastAt": "2026-12-19T10:25:25.282Z",
       "startDay": 172,
       "endDay": 172,
-      "beats": 5
+      "beats": 6
     }
   ],
-  "_sincePair": 75,
+  "_sincePair": 76,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -19189,13 +19202,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Climb back up the track and hang the lamp on the apron post so Aubade will cross for you",
-      "summary": "Maren climbed back up from the water and hung the lamp on the apron post at the far landing, and Aubade started the flat across.",
-      "narration": "You tuck the page into your coat and stand. Your knees have stiffened on the cold stone. The mist has thinned to a few fine drops that tick on your sleeves, and the shingle gives under your boots as you climb back up from the water. The grey mare lifts her head from the wet reeds as you pass and watches you go by.\n\nThe lamp is already lit, a small flame in its horn case, and it has burned down a finger's width since morning. You lift it from your pack and hook its ring over the empty bracket on the apron post. The iron is slick with spray. You turn the lamp until the glass faces the near bank, where the chain ferry sits low beside the winch.\n\nThen you wait, and it doesn't take long. A dark figure moves at the winch across the water, and a moment later the chain starts to clank. Aubade is taking the flat out. Marrow drops from the driftwood and stalks up the shingle after you, wet-footed and unhurried, and settles on the post beside the lamp to watch the crossing come.\n\n*✦ Your own story has begun: The Grammar of the Unanswered Door. It has its place in your quest log, and how it ends is yours to choose.*",
-      "at": "2026-12-18T12:26:43.112Z",
-      "day": 12
-    },
     {
       "player": "When the flat grounds I thank Aubade for coming so quick, and tell him the water's gone quiet and I think it'll stay so. Then I ask him what he knows about the Grief House, and whether this mare would carry me there.",
       "summary": "Maren thanked Aubade for coming quickly, told him the water had gone quiet, and asked what he knew of the Grief House and whether the grey mare could carry her there; he judged the mare sound and gave her the shingle-and-spray warnings.",
@@ -19221,20 +19227,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 270,
-    "choices": 269,
-    "characterDeltas": 229,
-    "scene": 269,
-    "npcUpdates": 235,
+    "sceneSummary": 271,
+    "choices": 270,
+    "characterDeltas": 230,
+    "scene": 270,
+    "npcUpdates": 236,
     "codexUpdates": 120,
     "placeUpdates": 55,
-    "timeOps": 241,
-    "sceneEnded": 237,
+    "timeOps": 242,
+    "sceneEnded": 238,
     "questUpdates": 98,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 215,
+    "factUpdates": 216,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -19243,11 +19249,11 @@
     "moveTo": 44,
     "discovery": 1,
     "exchangeOps": 8,
-    "_tags": 223,
+    "_tags": 224,
     "ledgerEvents": 7,
     "_beats": 22,
-    "_order": 219,
-    "names": 163,
+    "_order": 220,
+    "names": 164,
     "debtOps": 1,
     "threadOps": 43,
     "_suggest": 38,
@@ -19258,7 +19264,7 @@
     "_drains": 2,
     "workOps": 3
   },
-  "_opTurns": 270,
+  "_opTurns": 271,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-19T10:21:22.167Z",
@@ -19371,11 +19377,11 @@
   "skillUses": {
     "persuade": 63,
     "careful": 117,
-    "study": 79,
+    "study": 80,
     "scout": 26,
     "travel": 65,
-    "help": 56,
-    "rapport": 44,
+    "help": 57,
+    "rapport": 45,
     "craft": 8,
     "plan": 22,
     "obey": 1,
@@ -19385,7 +19391,7 @@
     "heal": 2,
     "give": 13,
     "rescue": 2,
-    "investigate": 58,
+    "investigate": 59,
     "discipline": 2,
     "gamble": 2,
     "risky": 9,
@@ -19764,7 +19770,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 273,
+    "read": 274,
     "found": 2,
     "last": [
       {
@@ -19840,54 +19846,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 246,
+    "asked": 247,
     "failed": 0,
-    "ms": 273246,
-    "read": 928352,
-    "wrote": 11018,
-    "gave": 1615,
-    "untold": 230,
+    "ms": 274547,
+    "read": 933120,
+    "wrote": 11051,
+    "gave": 1622,
+    "untold": 233,
     "over": 12,
     "last": [
-      {
-        "at": "2026-12-19T04:29:16.487Z",
-        "ms": 985,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Hesper Marlowe Dunn: Hired Maren the grey mare for thirteen scrip, on her word and Corvane's clean scrip, to be…"
-          },
-          {
-            "text": "The yard-keeper at Wellspring's horse yard hired Maren Tollaway a grey mare with a white blaze for thirteen scrip, to…"
-          },
-          {
-            "text": "The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip…"
-          },
-          {
-            "text": "Maren would be paid five scrip and supper at the end of the day's fair-copying at Corvane Ledgerlow's desk, once the…",
-            "untold": true
-          },
-          {
-            "text": "Corvane Ledgerlow: Checked Maren's copies line by line against the originals, said the breaks were where they were…"
-          },
-          {
-            "text": "Maren watered and fed the grey mare at the horse yard and slept in the straw beside her through the night, with Marrow…"
-          },
-          {
-            "text": "Maren returned to Wellspring on day 13 with the grey mare and found Hesper Marlowe Dunn at the horse yard asking that…"
-          },
-          {
-            "text": "A second night's stabling for the grey mare at the Wellspring horse yard costs two scrip; the thirteen-scrip hire is…"
-          },
-          {
-            "text": "Hesper Marlowe Dunn: Checked the mare over at the rail and asked Maren to settle the hire today or stable her one more…"
-          },
-          {
-            "text": "Maren would leave Wellspring for the Grief House at first light by the strand road, riding the grey mare. That was…",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-19T10:21:01.125Z",
         "ms": 1228,
@@ -20084,6 +20051,37 @@
             "untold": true
           }
         ]
+      },
+      {
+        "at": "2026-12-19T10:25:12.163Z",
+        "ms": 1301,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Carol Lyall told Maren she is worn out: nine days without sleeping past the second bell, a broken rib or wrist at her…"
+          },
+          {
+            "text": "Carol Lyall: Admitted to Maren that she is not well: nine days without a full night's sleep, a rib or a wrist at her…"
+          },
+          {
+            "text": "Carol Lyall, hearing Maren say where the rib rides proud, trusted her own hands over Maren's account; she says the rib…",
+            "untold": true
+          },
+          {
+            "text": "Maren would leave Wellspring for the Grief House at first light by the strand road, riding the grey mare. That was…",
+            "untold": true
+          },
+          {
+            "text": "Carol Lyall: At her lit bench when Maren returned; said Maren was leaving before Maren spoke."
+          },
+          {
+            "text": "Maren slept in the netting shed until first light on day 3's dawn; Carol Lyall stayed the night mending a net and gave…",
+            "untold": true
+          },
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          }
+        ]
       }
     ]
   },
@@ -20091,15 +20089,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 7,
-  "_safeFor": 3,
+  "_ideaAgo": 8,
+  "_safeFor": 4,
   "_choiceFit": {
-    "turns": 250,
-    "choices": 945,
-    "fitting": 614,
-    "hardestFits": 200,
+    "turns": 251,
+    "choices": 949,
+    "fitting": 618,
+    "hardestFits": 201,
     "hard": 194,
-    "withCompany": 250,
+    "withCompany": 251,
     "theirs": 56,
     "reach": 6,
     "against": 10,
@@ -21270,12 +21268,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 223,
+    "turns": 224,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 5,
         "came": 0,
         "chars": 521,
@@ -21283,8 +21281,8 @@
       },
       "CONTENT CEILING": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -21292,8 +21290,8 @@
       },
       "LOCATION": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 4,
         "came": 0,
         "chars": 905,
@@ -21301,8 +21299,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -21310,8 +21308,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "place",
-        "sent": 163,
-        "against": 120,
+        "sent": 164,
+        "against": 121,
         "changed": 0,
         "came": 2,
         "chars": 260,
@@ -21328,8 +21326,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 2,
         "came": 0,
         "chars": 1028,
@@ -21337,8 +21335,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 6,
         "came": 0,
         "chars": 1211,
@@ -21346,8 +21344,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "place",
-        "sent": 163,
-        "against": 120,
+        "sent": 164,
+        "against": 121,
         "changed": 0,
         "came": 2,
         "chars": 241,
@@ -21355,8 +21353,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 6,
         "came": 0,
         "chars": 573,
@@ -21364,8 +21362,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -21373,8 +21371,8 @@
       },
       "LORE": {
         "tier": "place",
-        "sent": 192,
-        "against": 144,
+        "sent": 193,
+        "against": 145,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -21382,8 +21380,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -21391,8 +21389,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1591,
@@ -21400,8 +21398,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 2,
         "came": 0,
         "chars": 1473,
@@ -21409,8 +21407,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1923,
@@ -21418,8 +21416,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 676,
@@ -21427,8 +21425,8 @@
       },
       "THE SEASON": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 224,
@@ -21436,8 +21434,8 @@
       },
       "MONEY": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 3,
         "came": 0,
         "chars": 312,
@@ -21445,8 +21443,8 @@
       },
       "ABILITY LAW": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 8,
         "came": 0,
         "chars": 17626,
@@ -21454,8 +21452,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "place",
-        "sent": 163,
-        "against": 120,
+        "sent": 164,
+        "against": 121,
         "changed": 0,
         "came": 2,
         "chars": 1178,
@@ -21463,8 +21461,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 8,
         "came": 0,
         "chars": 1290,
@@ -21472,8 +21470,8 @@
       },
       "THE PEOPLES": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -21481,8 +21479,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 4,
         "came": 0,
         "chars": 247,
@@ -21490,8 +21488,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 113,
         "came": 0,
         "chars": 12561,
@@ -21499,8 +21497,8 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 121,
         "came": 0,
         "chars": 1241,
@@ -21508,8 +21506,8 @@
       },
       "CODEX": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 112,
         "came": 0,
         "chars": 5011,
@@ -21517,8 +21515,8 @@
       },
       "LIVING WORLD": {
         "tier": "place",
-        "sent": 192,
-        "against": 144,
+        "sent": 193,
+        "against": 145,
         "changed": 6,
         "came": 1,
         "chars": 418,
@@ -21526,8 +21524,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "place",
-        "sent": 218,
-        "against": 168,
+        "sent": 219,
+        "against": 169,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -21535,8 +21533,8 @@
       },
       "PLACE HISTORY": {
         "tier": "scene",
-        "sent": 213,
-        "against": 162,
+        "sent": 214,
+        "against": 163,
         "changed": 57,
         "came": 1,
         "chars": 5420,
@@ -21544,8 +21542,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 4,
         "came": 0,
         "chars": 95,
@@ -21553,8 +21551,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "place",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 1,
         "came": 0,
         "chars": 1672,
@@ -21562,26 +21560,26 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 208,
-        "against": 153,
-        "changed": 152,
+        "sent": 209,
+        "against": 154,
+        "changed": 153,
         "came": 10,
         "chars": 1297,
         "row": "sceneState"
       },
       "SCENE PACING": {
         "tier": "now",
-        "sent": 63,
+        "sent": 64,
         "against": 39,
         "changed": 39,
-        "came": 16,
+        "came": 17,
         "chars": 203,
         "row": "scenePacingDetail"
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 11,
         "came": 0,
         "chars": 2886,
@@ -21589,8 +21587,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 1,
         "came": 0,
         "chars": 658,
@@ -21598,8 +21596,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 108,
-        "against": 84,
+        "sent": 109,
+        "against": 85,
         "changed": 35,
         "came": 1,
         "chars": 308,
@@ -21607,8 +21605,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -21616,8 +21614,8 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "scene",
-        "sent": 85,
-        "against": 68,
+        "sent": 86,
+        "against": 69,
         "changed": 44,
         "came": 0,
         "chars": 3156,
@@ -21625,8 +21623,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -21634,8 +21632,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 7,
         "came": 0,
         "chars": 944,
@@ -21652,8 +21650,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -21661,8 +21659,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 98,
         "came": 0,
         "chars": 14254,
@@ -21670,8 +21668,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 19,
         "came": 0,
         "chars": 6810,
@@ -21679,8 +21677,8 @@
       },
       "CHARACTER": {
         "tier": "character",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 127,
         "came": 0,
         "chars": 1750,
@@ -21688,8 +21686,8 @@
       },
       "CHRONICLE": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 14,
         "came": 0,
         "chars": 2921,
@@ -21697,17 +21695,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 208,
-        "against": 153,
-        "changed": 153,
+        "sent": 209,
+        "against": 154,
+        "changed": 154,
         "came": 10,
-        "chars": 4533,
+        "chars": 4636,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 40,
         "came": 0,
         "chars": 681,
@@ -21715,16 +21713,16 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 222,
-        "against": 170,
-        "changed": 170,
+        "sent": 223,
+        "against": 171,
+        "changed": 171,
         "came": 1,
-        "chars": 719
+        "chars": 723
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 103,
         "came": 0,
         "chars": 579,
@@ -21732,17 +21730,17 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 211,
-        "against": 154,
-        "changed": 154,
+        "sent": 212,
+        "against": 155,
+        "changed": 155,
         "came": 8,
-        "chars": 1864,
+        "chars": 2183,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 41,
         "came": 0,
         "chars": 1311,
@@ -21750,17 +21748,17 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 222,
-        "against": 170,
-        "changed": 114,
+        "sent": 223,
+        "against": 171,
+        "changed": 115,
         "came": 1,
-        "chars": 1678,
+        "chars": 1681,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "scene",
-        "sent": 223,
-        "against": 172,
+        "sent": 224,
+        "against": 173,
         "changed": 105,
         "came": 0,
         "chars": 2031,
@@ -21768,8 +21766,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 183,
-        "against": 133,
+        "sent": 184,
+        "against": 134,
         "changed": 0,
         "came": 6,
         "chars": 406,
@@ -21777,8 +21775,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "scene",
-        "sent": 172,
-        "against": 127,
+        "sent": 173,
+        "against": 128,
         "changed": 41,
         "came": 9,
         "chars": 700,
@@ -21795,8 +21793,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "scene",
-        "sent": 118,
-        "against": 90,
+        "sent": 119,
+        "against": 91,
         "changed": 0,
         "came": 1,
         "chars": 350,
@@ -21804,11 +21802,11 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 108,
-        "against": 37,
-        "changed": 37,
+        "sent": 109,
+        "against": 38,
+        "changed": 38,
         "came": 44,
-        "chars": 384,
+        "chars": 395,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
@@ -21822,8 +21820,8 @@
       },
       "THE SHOPS HERE TODAY": {
         "tier": "player",
-        "sent": 24,
-        "against": 10,
+        "sent": 25,
+        "against": 11,
         "changed": 4,
         "came": 10,
         "chars": 594,
@@ -21831,8 +21829,8 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "scene",
-        "sent": 218,
-        "against": 168,
+        "sent": 219,
+        "against": 169,
         "changed": 103,
         "came": 1,
         "chars": 6608,
@@ -21858,10 +21856,10 @@
       },
       "THERE IS ROOM IN THIS BEAT": {
         "tier": "now",
-        "sent": 91,
+        "sent": 92,
         "against": 33,
         "changed": 1,
-        "came": 48,
+        "came": 49,
         "chars": 1029,
         "row": "offerDetail"
       },
@@ -21965,8 +21963,8 @@
       },
       "ALREADY SAID THAT WAY": {
         "tier": "player",
-        "sent": 14,
-        "against": 7,
+        "sent": 15,
+        "against": 8,
         "changed": 3,
         "came": 6,
         "chars": 314,
@@ -21974,8 +21972,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -22019,8 +22017,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 134,
-        "against": 102,
+        "sent": 135,
+        "against": 103,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -22028,8 +22026,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "now",
-        "sent": 134,
-        "against": 102,
+        "sent": 135,
+        "against": 103,
         "changed": 4,
         "came": 0,
         "chars": 702,
@@ -22055,25 +22053,25 @@
       },
       "CHARACTER, NOW": {
         "tier": "now",
-        "sent": 55,
-        "against": 43,
-        "changed": 35,
+        "sent": 56,
+        "against": 44,
+        "changed": 36,
         "came": 0,
         "chars": 49
       },
       "SINCE THIS SCENE BEGAN": {
         "tier": "now",
-        "sent": 39,
-        "against": 26,
-        "changed": 26,
+        "sent": 40,
+        "against": 27,
+        "changed": 27,
         "came": 13,
-        "chars": 12394,
+        "chars": 12870,
         "row": "couldBeHereDetail"
       },
       "THE GREAT FIGURES YOU COULD REACH": {
         "tier": "character",
-        "sent": 50,
-        "against": 39,
+        "sent": 51,
+        "against": 40,
         "changed": 0,
         "came": 0,
         "chars": 838,
@@ -22126,8 +22124,8 @@
       },
       "PASSING THROUGH": {
         "tier": "scene",
-        "sent": 8,
-        "against": 6,
+        "sent": 9,
+        "against": 7,
         "changed": 0,
         "came": 1,
         "chars": 714,
@@ -22144,8 +22142,8 @@
       },
       "SOMEBODY HAS AGREED TO CARRY THEM": {
         "tier": "scene",
-        "sent": 5,
-        "against": 4,
+        "sent": 6,
+        "against": 5,
         "changed": 0,
         "came": 0,
         "chars": 748,
@@ -22180,11 +22178,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 148366,
-        "same": 119350,
-        "first": "SINCE THIS SCENE BEGAN"
-      },
       {
         "chars": 142376,
         "same": 114968,
@@ -22379,6 +22372,11 @@
         "chars": 156760,
         "same": 130023,
         "first": "SINCE THIS SCENE BEGAN"
+      },
+      {
+        "chars": 158085,
+        "same": 130023,
+        "first": "SINCE THIS SCENE BEGAN"
       }
     ]
   },
@@ -22401,14 +22399,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 1,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Grief House"
-      ]
-    },
     {
       "tagged": 3,
       "said": 3,
@@ -22696,6 +22686,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -22732,13 +22727,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 55,
-        "costed": 53,
-        "plain": 436620,
+        "turns": 56,
+        "costed": 54,
+        "plain": 447657,
         "kept": 1133905,
         "checked": 53,
-        "read": 3453831,
-        "midCosted": 42,
+        "read": 3546569,
+        "midCosted": 43,
         "money": 1,
         "midKept": 182648
       }
@@ -26033,9 +26028,11 @@
     },
     {
       "id": "m118",
-      "ask": "Carol is worn out and has said so",
+      "ask": "Carol's right thumb tendon is worn hot and the hand shakes when she stops",
       "asks": [
-        "Carol is worn out and has said so"
+        "Carol is worn out and has said so",
+        "Carol is worn out and has let Maren examine her hand",
+        "Carol's right thumb tendon is worn hot and the hand shakes when she stops"
       ],
       "day": 13,
       "beats": 0,
@@ -26048,7 +26045,7 @@
   ],
   "_caseNo": 118,
   "_wordsTold": {
-    "tellings": 219,
+    "tellings": 220,
     "said": 12,
     "bare": 12,
     "words": {
@@ -26626,14 +26623,14 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 168,
+    "acts": 169,
     "sent": {
-      "scene": 153,
+      "scene": 154,
       "journey": 15
     },
     "unasked": 7
   },
-  "syncedAt": 1797675760213,
+  "syncedAt": 1797675887745,
   "_opLedger": {
     "threadOps": {
       "applied": 47,
@@ -26673,7 +26670,7 @@
         "n": 0
       }
     },
-    "n": 210,
+    "n": 211,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 212,
     "asked": 206,
@@ -27320,14 +27317,6 @@
   },
   "_placeNames": [
     {
-      "ok": 1,
-      "fixed": 0,
-      "flag": 1,
-      "odd": [
-        "the Brine Stair sill"
-      ]
-    },
-    {
       "ok": 0,
       "fixed": 0,
       "flag": 0
@@ -27350,6 +27339,11 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 0
     },
@@ -27524,7 +27518,7 @@
       }
     }
   },
-  "_lastToldAt": 1797675884805,
+  "_lastToldAt": 1797675925109,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -27544,7 +27538,7 @@
   "hungers": {},
   "hungersReadDay": 172,
   "plotBoard": {
-    "beat": 35,
+    "beat": 36,
     "seen": {
       "arc:maren-tollaway_3_personal_arc": {
         "sig": "q0|0",
@@ -27623,7 +27617,7 @@
       }
     },
     "swirl": {
-      "n": 1,
+      "n": 2,
       "place": "wellspring",
       "with": "carol lyall|marrow"
     },
@@ -27643,10 +27637,6 @@
       "quest:the-thin-door-answers"
     ],
     "weights": [
-      {
-        "at": 24,
-        "w": "ordinary"
-      },
       {
         "at": 25,
         "w": "ordinary"
@@ -27690,10 +27680,14 @@
       {
         "at": 35,
         "w": "ordinary"
+      },
+      {
+        "at": 36,
+        "w": "ordinary"
       }
     ],
     "moved": [],
-    "at": "2026-12-19T10:24:45.430Z",
+    "at": "2026-12-19T10:25:25.663Z",
     "ledger": [
       {
         "at": 4,
@@ -27864,13 +27858,14 @@
   ],
   "_gotHere": [],
   "approach": {
-    "noes": 0,
+    "noes": 1,
     "day": 13,
     "beat": 264,
     "size": "big",
     "worth": 12.75,
     "told": true,
-    "toldBeat": 264
+    "toldBeat": 264,
+    "answered": "no"
   },
   "questMade": {
     "beat": 263,

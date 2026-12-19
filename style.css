@@ -945,6 +945,12 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .author-row button { flex: 0 0 auto; padding: 4px 10px; }
 /* CCODE-834: a legend's reference pictures, for developers */
 .sheets { margin: 10px 0; padding: 8px 10px; border: 1px dashed var(--border); border-radius: 8px; }
+/* CCODE-1173: a craft made in play, waiting for a yes */
+.made-craft p { margin: 6px 0; }
+.made-ranks { margin: 4px 0 6px; padding-left: 20px; }
+.made-ranks li { margin: 2px 0; }
+.made-doors { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.made-doors select { max-width: 100%; }
 .sheet-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 .sheet-cell { flex: 1 1 150px; max-width: 320px; min-width: 0; }
 .sheet-shot { margin: 4px 0 6px; }

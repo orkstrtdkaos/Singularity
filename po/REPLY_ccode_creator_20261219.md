@@ -63,10 +63,24 @@ In developer play, the Quest Log ends with what's been made for the world, who f
 
 **The Creator and the Quest Keeper are told what's true in the world now** (§13), as every mind is. The first part left that out.
 
+## The third part: new crafts wait for Erik (CCODE-1173, v2.52.0)
+
+**What was there.** When somebody in play does real work that no craft covers, a whole craft is written for them (CCODE-847, CCODE-1151). It stayed on that one person, in that one save. Erik had never seen one.
+
+**Now** each goes on one list, `world/crafts/made.json`, and waits.
+- **The Author page** shows them: what each does and can't do, its three ranks, who was doing what when it was written, and the nearest craft in the book.
+- **A yes** puts it in every game's book. It's learnt as any craft of that people is, and every game hears of it once.
+- **A no** leaves it with the one it was written for.
+- **Whose work it is** can be put right as you say yes.
+
+**Eight wait, all from Maren's story:** Field Reckoning, Hand Comparison, Letterform Reading and Fair Copy (Corvane); Hand Reading, Band Reckoning and Lamp Collation (Sol); Hoof and Leg Reading (Aubade). All eight were filed as Threnodist work, because that's whose people they are. The writer is told now that ordinary trade work is Valley Craft, whoever does it. Asked again in a trial, it gave seven of them to the valley, and said Sol's band-counting is the book's own **Kept Count**.
+
+**Found on the way:** the glass has never shown a Valley Craft, not one of the fifteen. They're on the wheel. That goes with what's left of the glass.
+
 ## Next
 
+- What's left of the glass (§10), with the Valley Crafts in it.
 - The comers who "fetch somebody who knows the way" (§8) get a real person, made if nobody is near.
 - Things a quest turns on: an object made with it, that can be its door.
-- New crafts, waiting on Erik's yes: (d).
 
 — CCode

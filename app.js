@@ -131,6 +131,7 @@ import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artif
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { QUESTS_FILE, oneRecord, whoseQuest, worldsOwn, questsMine, mergeQuests, sameQuests, questStanding, comeInto, followWorld, othersOnIt } from "./engine/questworld.js";   // CCODE-1170: one quest, one record
 import { MADE_FILE, MAKE, creating, libraryOf, nearEnough, seedsNear, spokenFor, questNeeded, pickSeed, planAsk, checkPlan, questAsk, checkQuest, filedAs, mergeMade, takeIn, unused, answeredBy } from "./engine/creator.js";   // CCODE-1171: something new, made whole and told to everybody
+import { CRAFTS_FILE, craftsShared, craftsToOffer, mergeCrafts, judgeCraft, craftsWaiting, intoTheBook, craftsNews } from "./engine/madecrafts.js";   // CCODE-1173: a craft the game made waits for a yes
 import { writtenRipples, owedRipples, rippleAsk, checkRipples, rippleSeeds } from "./engine/ripples.js";   // CCODE-1172: what an ending changes for other people
 import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
@@ -287,7 +288,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.51.4";
+const APP_VERSION = "2.52.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1227,6 +1228,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
     applyDevDials();   // SNG-263 r4: dev-only live balance overrides, applied over the loaded content
     setPortraitWorld(CONTENT);   // CCODE-1125: a portrait's words read a people's dress, a place and an item's name from here
     setHeadsTall(CONTENT.rules?.pictures?.headsTall);   // CCODE-964 (§25 rule 3): how many heads tall, by age band, is content
+    takeInMadeCrafts(keptCrafts());   // CCODE-1173: the crafts made in play that have a yes are in the book before anybody's sheet is read
     FN_INDEX = buildFunctionIndex(CONTENT.functionVocabulary); // SNG-124: verb→function-family index for coverage + badges
     GENERATABLE_TYPES = new Set(Object.keys(CONTENT.genSchemas || {})); // SNG-250 §5: derived, never a literal
     reportContractCoverage();                                  // SNG-250 §4: name any type whose two halves disagree
@@ -5557,6 +5559,7 @@ function renderAuthorPanel() {
   const genLocs = Object.values(character.generated?.location || {}).filter(l => l && !l.supersededBy); // CCODE-15: reparentable stubs
   chrome(`<div class="screen screen-ground">
     <h2>⚙ Author — god-mode <span class="dev-badge">DEV</span></h2>
+    ${craftsWaiting(CONTENT.madeCrafts || {}).length ? newCraftsHtml() : ""}
     <p class="hint" style="margin-bottom:6px">Erik-as-<strong>author</strong>, not the character. No fairness, no trace — this is the separate god-mode surface (SNG-207b), never the in-fiction GM. Safety (content-rating, minor-safety) lives in its own controls and is never touched here. Every edit is logged below.</p>
     <div class="cs-block" style="font-family:var(--font-ui);font-size:12px;margin-bottom:10px">${esc(now)}</div>
 
@@ -5580,6 +5583,7 @@ function renderAuthorPanel() {
     ${(() => { const { near, rest, people, met } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("show", f.id) || filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
       return near.length || rest.length || people.length || met.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— an approved portrait is what everybody sees on a legend's page. Fights are drawn from the figure made from it. Each drawing uses a little of the day's free allowance</span></h3>
         ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}${people.length ? `<details><summary>Everybody else who is written (${people.length})</summary>${rows(people)}</details>` : ""}${met.length ? `<details><summary>People ${esc(character.name)} has met, whom this game made (${met.length})</summary><p class="hint">Their looks are kept in this game: another game may have a stranger by the same name.</p>${rows(met)}</details>` : ""}` : ""; })()}
+    ${craftsWaiting(CONTENT.madeCrafts || {}).length ? "" : newCraftsHtml()}
     ${powerLooksHtml()}
 
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
@@ -5612,6 +5616,7 @@ function renderAuthorPanel() {
   document.getElementById("au-back").onclick = () => renderRoster();
   wireSheets(app);
   wirePowerLooks(app);   // CCODE-862
+  wireNewCrafts(app);   // CCODE-1173
 }
 
 // ---------- settings ----------
@@ -10073,6 +10078,7 @@ async function maybeTick() {
   try { const roads = roadsNow1166(); if (roads) character._correctionAside = [character._correctionAside, roads].filter(Boolean).join(" "); } catch (err) { console.warn("[roads]", err?.message || err); }   // CCODE-1166: the world has moved, and the roads with it
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
   if (!_fireTestDry) setTimeout(() => syncQuests(), 5500);   // CCODE-1170
+  if (!_fireTestDry) setTimeout(() => syncCrafts(), 8500);   // CCODE-1173
   if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);
   if (!_fireTestDry) setTimeout(() => syncPictureList(), 7500);   // CCODE-1132: what last night's run drew   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
   if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
@@ -10297,6 +10303,47 @@ async function ripplesOf(def, rec, c) {
   const at = placesOf(def).filter(id => CONTENT.locations?.[id]), regs = new Set(at.map(id => CONTENT.locations[id].regionId).filter(Boolean)), places = [...at.map(id => CONTENT.locations[id]), ...Object.values(CONTENT.locations).filter(l => l?.id && l.name && !l._gen && regs.has(l.regionId) && !at.includes(l.id))].slice(0, 10), ids = new Set(places.map(p => p.id));
   const people = Object.values(CONTENT.npcs).filter(n => n?.id && n.name && ids.has(n.homeLocation) && !/^(?:dead|departed)/i.test(n.status || "") && !isMinorSubject(n)).slice(0, 14), feed = feedOn(CONTENT.rules) ? feedFor(worldFeedNow(c), { reach: at, locations: CONTENT.locations, most: FEED.person }) : [], { system, user } = rippleAsk(def, rec, { people, places, feed });
   try { return checkRipples(await callClaudeJSON([{ role: "user", content: user }], { task: "ripple", system }), def, rec, { people, places, never: allCharactersOnDevice().map(x => x?.name).filter(Boolean) }); } catch (err) { console.warn("[ripples]", err?.message || err); return []; }
+}
+/* ═════ ⛔ CCODE-1173 (one list §11 (d); Erik, 12-18 07:30: every skill the game makes waits for his yes before it spreads) — CRAFTS MADE IN PLAY. `engine/madecrafts.js` has the rules. ═════ */
+const keptCrafts = () => { try { return JSON.parse(localStorage.getItem("singularity.madeCrafts") || "{}") || {}; } catch { return {}; } };
+/** The list as this game has it, and the ones with a yes put in the book. */
+function takeInMadeCrafts(list) {
+  if (!craftsShared(CONTENT.rules)) return 0; CONTENT.madeCrafts = list || {}; const n = intoTheBook(CONTENT.madeCrafts, CONTENT.abilities);
+  try { localStorage.setItem("singularity.madeCrafts", JSON.stringify(Object.fromEntries(Object.entries(CONTENT.madeCrafts).filter(([, r]) => r.status === "yes")))); } catch { /* read again next time */ } return n;
+}
+/** Once a world day: the list is read, what this game has to offer goes on it, and what has had a yes is in the book here too. Never holds up a beat. */
+async function syncCrafts() {
+  const who = character; if (!who || !syncEnabled() || !craftsShared(CONTENT.rules)) return; const ws = who.worldState = who.worldState && typeof who.worldState === "object" ? who.worldState : {}, day = absoluteWorldDay(); if (ws.craftsReadDay === day && CONTENT.craftsRead) return;
+  try {
+    let list = (await fetchRepoJSON(CRAFTS_FILE).catch(() => null))?.crafts || {}; const offer = craftsToOffer(who, { catalog: CONTENT.abilities, traditions: Object.keys(CONTENT.traditionIndex?.byId || {}), list, worldDay: day, at: new Date().toISOString(), key: whoseQuest(who) });
+    if (Object.keys(offer).length) await pushMergedFile(CRAFTS_FILE, (fresh) => { list = mergeCrafts(offer, fresh?.crafts || {}); return { schemaVersion: 1, crafts: list, lastTick: new Date().toISOString() }; }, `crafts: ${Object.keys(offer).length} made in play, waiting`);
+    takeInMadeCrafts(list); CONTENT.craftsRead = true; ws.craftsReadDay = day; ws.craftsTold = ws.craftsTold && typeof ws.craftsTold === "object" ? ws.craftsTold : {};
+    const news = craftsNews(list, ws.craftsTold, { peopleName: (id) => CONTENT.traditionIndex?.byId?.[id]?.name || id }); if (news.length) ws.unseenNews = [...(ws.unseenNews || []), ...news.map(n => ({ ...n, day: readClock(who.clock).day, worldDay: day }))].slice(-20);
+    if (who === character) saveCharacter(who);
+  } catch (err) { console.warn("[crafts] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+}
+/** The ones waiting, for whoever says yes or no: what each does and can't, its ranks, who was doing what when it was written, and what in the book is nearest. Developers only. */
+function newCraftsHtml() {
+  if (!isDev() || !craftsShared(CONTENT.rules)) return ""; const list = CONTENT.madeCrafts || {}, waits = craftsWaiting(list), said = Object.values(list).filter(r => r.status !== "waiting"), T = CONTENT.traditionIndex?.byId || {}, name = (id) => T[id]?.name || id;
+  const row = (r) => { const d = r.def; return `<div class="sheets made-craft" data-made-craft="${esc(d.id)}"><div class="cs-label">${esc(d.name)}</div>
+    <div class="hint">${esc(`${r.of?.name || "Somebody"}${r.of?.role ? `, ${r.of.role}` : ""}${r.by?.name ? `, in ${r.by.name}'s story` : ""}${r.seen?.length ? `: "${r.seen.join('"; "')}"` : ""}`)}</div>
+    <p>${esc(d.description)} <em>${esc(playerText(d.notFor || ""))}</em></p><ol class="made-ranks">${(d.tree || []).map(t => `<li><strong>${esc(t.name)}.</strong> ${esc(playerText(t.grants))} ${t.cannot ? `<span class="hint">${esc(`Can't: ${playerText(t.cannot)}`)}</span>` : ""}</li>`).join("")}</ol>
+    <div class="hint">${esc(`It can ${(d.functions || []).join(", ")}. It costs ${d.energyCost} energy.${r.like ? ` Nearest in the book: ${r.like.name}.` : ""}`)}</div>
+    <div class="made-doors"><label>Whose work it is <select data-craft-of>${Object.keys(T).sort((a, b) => name(a).localeCompare(name(b))).map(id => `<option value="${esc(id)}"${id === d.tradition ? " selected" : ""}>${esc(name(id))}</option>`).join("")}</select></label>
+      <button class="btn" data-craft-yes>Put it in the book</button> <button class="btn secondary" data-craft-no>Keep it theirs</button></div><div class="hint made-said" role="status"></div></div>`; };
+  return `<h3 id="new-crafts">New crafts <span class="hint" style="font-weight:400">— written in play for somebody doing real work the book has no craft for. A yes lets anybody learn it, in every game. A no leaves it with the one it was written for.</span></h3>
+    ${waits.length ? `<p class="hint">Waiting (${waits.length})</p>${waits.map(row).join("")}` : `<p class="hint">None is waiting.</p>`}${said.length ? `<details><summary>Answered (${said.length})</summary>${said.map(r => `<div class="hint">${esc(`${r.def.name}: ${r.status === "yes" ? `in the book, ${name(r.def.tradition)} work` : "kept theirs"}`)}</div>`).join("")}</details>` : ""}`;
+}
+function wireNewCrafts(root) {
+  for (const box of root?.querySelectorAll?.("[data-made-craft]") || []) {
+    const id = box.dataset.madeCraft, said = box.querySelector(".made-said"), answer = async (yes) => {
+      for (const b of box.querySelectorAll("button, select")) b.disabled = true; said.textContent = yes ? "Putting it in the book…" : "Keeping it theirs…"; let list = null;
+      try { await pushMergedFile(CRAFTS_FILE, (fresh) => { const c = fresh?.crafts || {}, r = c[id] || CONTENT.madeCrafts?.[id]; if (!r) return null; list = { ...c, [id]: judgeCraft(r, { yes, tradition: box.querySelector("[data-craft-of]")?.value || null, by: getPlayerKey(), at: new Date().toISOString() }) }; return { schemaVersion: 1, crafts: list, lastTick: new Date().toISOString() }; }, `crafts: ${yes ? "a yes" : "a no"} for ${id}`); } catch (err) { console.warn("[crafts]", err?.message || err); list = null; }
+      if (!list) { said.textContent = "Not kept: the shared world could not be reached."; for (const b of box.querySelectorAll("button, select")) b.disabled = false; return; }
+      takeInMadeCrafts(list); box.querySelector(".made-doors").remove(); said.textContent = yes ? "It's in the book, for everybody." : "It stays theirs.";
+    };
+    box.querySelector("[data-craft-yes]").onclick = () => answer(true); box.querySelector("[data-craft-no]").onclick = () => answer(false);
+  }
 }
 /** The same, and the developer is told what came of it. */
 const growNow = async (o = {}) => { const said = await growAQuest(o); if (isDevMode()) console.log(`[creator] ${o.asked ? "asked for one" : "is one needed"}: ${said}`); };

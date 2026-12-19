@@ -801,7 +801,8 @@
   "obscure": {
    "type": "boolean"
   },
-  "taughtBy": {
+  "madeInPlay": {"type": "boolean", "description": "CCODE-1173: written in play for somebody, and put in the book with a yes (world/crafts/made.json)"},
+    "taughtBy": {
    "type": "string"
   },
   "companionTaught": {

@@ -679,7 +679,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `energyCost` | 414 | `root`×414 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `carryon.js` |
 | `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `battlescene.js`, `capabilities.js` |
-| `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
+| `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `madecrafts.js` |
 | `duration` | 330 | `mechanic`×330 | ✅ READ | `activecrafts.js`, `capabilities.js`, `claims.js` |
 | `magnitude` | 319 | `mechanic`×319 | ✅ READ | `capabilities.js`, `conditions.js`, `craftmechanics.js` |
 | `rankDeltas` | 283 | `root`×283 | ✅ READ | `craftmechanics.js` |
@@ -722,7 +722,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `variance` | 15 | `mechanic`×15 | ✅ READ | `craftmechanics.js`, `app.js` |
 | `area` | 14 | `mechanic`×14 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `gm.js` |
 | `damageMix` | 13 | `mechanic`×13 | ✅ READ | `damagetypes.js` |
-| `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `npcsheet.js` |
+| `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `madecrafts.js` |
 | `sectFlavour` | 12 | `root`×12 | ✅ READ | `progression.js` |
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
 | `companionId` | 9 | `root`×9 | ✅ READ | `choosing.js`, `companionlives.js`, `companions.js` |

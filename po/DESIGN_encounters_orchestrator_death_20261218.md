@@ -186,3 +186,75 @@ The one list §8 has the dead being come for by missions on the world's clock, a
 - I have not read the fight engine's code for this. The brief was to think as if I hadn't, and Part 1 is written that way. What carries over is unknown.
 - None of this has been played. The two-front fight in §8 is the first thing that would tell us anything.
 - The orchestrator's order in §10 is reasoned, not tried.
+
+---
+
+# Part 4 · After Erik's reply (19:03 and 19:05)
+
+## 15 · What Erik ruled
+
+- [E] 19:03: "i agree with pretty much everything."
+- [E] Death: "on the death shape.. yes. I was actually thinking the same thing, so we both arrived at letting them pick up and play a companion. If they are able to resurrect the main player they get to choose which character they play that session, otherwise the other becomes an npc."
+- [E] Releasing characters: "an option to release unplayed characters into the world... if a player doesn't want to play them any more.. .or even if they just want to create new NPCs... they could do the entire character build and then release those characters as NPCs.. they can meet them as they grow and even party up and take them on as followers, or follow them."
+- [E] "playing as a companion would be interesting. This is why everything needs a character sheet."
+- [E] "PAIRS ARE BRAIDS, YES! combo skills!!"
+- [E] Orchestrator: "let's try out the orchestrator and ensure that the creator provides the variety."
+- [E] 19:05: "please consider using Silas and Pell for your example fights too."
+
+## 16 · The prototype
+
+`po/ref/fronts_fight/` is a page Erik can play, with the rules in `engine.js`. It is not the game and uses none of the game's fight code. It answers his question "can we use the simulator, or does it need to be put in the game?": neither. The simulator plays a script I write, so it cannot be played by him; putting it in the game is weeks. A page with the rules in it took an evening, and the same rules file runs headless for the numbers.
+
+One set of rules, two scenes:
+
+| | The knife on the stair | The ford at Millbrook |
+|---|---|---|
+| Who | Vell, level 13, a truth-teller and no fighter | Silas, level 34, with Pell and the Fellowship (33) |
+| Against | Hollin Marsk, one man with a knife | forty reavers |
+| Blood | his, yours | their line, your line |
+| Nerve | his nerve | their will |
+| The prize | the night book | the ford |
+| Read first | Plain Seeing | Undying Ledger (a braid Silas owns) |
+| Helpers | Quill (makes your telling land), Hessa (blocks the prize), Corv (takes a cut for you, once) | Marrow, Dara Holt's diggers, Pell on her sledge |
+
+That one rules file plays both is the finding: a duel and a band fight are the same shape at different sizes. The crafts named are ones each character has. For Silas I used four of his eight braids by name (Pale Reckoning, Death's Purpose, The Declared Threshold, You Shall Not Pass); I know Undying Ledger's parents (Deathsense and Order-Sense) and guessed at what the other four do from their names. Erik, correct me.
+
+### 16b · The numbers are too kind (4,000 fights each, same for both scenes)
+
+| Kind of player | They yield | Prize safe | Broken off | They take the prize | You go down |
+|---|---|---|---|---|---|
+| Picks at random | 13 | 4 | 24 | 51 | 5 |
+| Only ever strikes | 0 | 0 | 0 | 77 | 22 |
+| Only ever speaks | 29 | 0 | 0 | 67 | 3 |
+| Reads every round, answers what it sees | 52 | 42 | 6 | 0 | 0 |
+| Never reads, plays the odds with helpers | 83 | 0 | 14 | 2 | 1 |
+
+What is right: mashing one button loses, and striking is the worst choice for a truth-teller. What is wrong: (a) the careful reader never loses and is never hurt, so reading is too cheap and too sure; (b) the last row wins 83 in 100 without ever reading, so a boosted speech card is too strong and the other side does not adapt to it. A real version needs the foe to answer what you did last round, the read to fail sometimes, and a second foe plan. I have not tuned further because Erik should feel it first.
+
+## 17 · We have built most of this already. How to use it.
+
+I designed Part 1 as if nothing existed, as asked. Then I read what exists. Most of the parts are there under other names.
+
+| The design asks for | Already built | What is missing |
+|---|---|---|
+| A front | `encounterFrame.js` gives every kind of encounter one meter: Momentum, Ground gained, Progress across, Insight, Their resolve | An encounter carries one meter. Fronts means two to four at once, each able to end it |
+| Several ways to end | Three exits (defeat, flee, fail), and a fight that is fled becomes a chase | Ends named per front: yields, prize taken, broken off |
+| Reading the other side | The sense step of `battle_turn.js`, fog and tells in `skill_battle.js`, and the foe minds | Shown to the player as one plain line before choosing |
+| One helper a round | `orderofbattle.js` already picks each ally's best act by stance across six roles | It picks for them. The player calling one is the new part |
+| Pairs | `wovenBonus` scores a second craft folded into the round; `braids.js` counts crafts used together and mints a new craft at 5 | Offering the pair on the card, and showing the count |
+| Every size of fight | `melee.js`: duel, skirmish, melee, legion, with bands, contingents and conditions | See below |
+| Chances shown | `forecastFight` | Per card |
+
+**So the proposal is smaller than Part 1 read.** Keep `skill_battle` as the thing that resolves one card. Let a frame hold several meters. Build the round's three or four cards from the situation, using the order of battle's roles. Offer pairs from `wovenBonus`.
+
+**Legions.** A legion fight today is `legionClash` under a plan a delegate drafts. With fronts it is the same round at a larger size: the fronts are line, will and ground; the helpers are contingents (Dara's diggers are a real one, `MOVE/SUSTAIN`); the stance is the default card when the player does not choose; and "you are one figure inside it", which the code already says, becomes the player's own card each round beside the band's. The ford scene is that. The size ladder would be:
+
+- duel, skirmish: you play every card
+- melee: you play yours and call one helper; the rest act by stance
+- legion: you play yours and set the band's posture; contingents are the helpers; `legionClash` settles the lines
+
+Two gaps: the six fight roles leave out INFLUENCE and SUSTAIN, which are how a truth-teller or an Ashwarden wins; and nothing connects a band's broken condition to its will, which is the nerve front at that size.
+
+## 18 · Trying the orchestrator
+
+Not written yet. Next from me, as a spec for CCode's review: a shadow trial where the orchestrator runs beside the present storyteller on recorded tellings and we compare what each got right. The variety check Erik asked for belongs in it: the same scene asked twenty times, and a count of how many different shapes of fight the creator returned.

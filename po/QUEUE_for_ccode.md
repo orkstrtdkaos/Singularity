@@ -28,6 +28,19 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q71 · ⚔ 2026-12-18 · ERIK RULED ON Q70; A PLAYABLE PROTOTYPE OF FRONTS; WHAT WE ALREADY HAVE THAT DOES IT. `po/DESIGN_encounters_orchestrator_death_20261218.md` Part 4 · `po/ref/fronts_fight/`
+
+Told Erik: 2026-12-18 19:2x, in chat: the page to play, the two scenes, that the numbers are too kind, and that most of the design is already built under other names.
+Review: none (not a spec: a prototype outside the game and a mapping note. The spec comes after Erik has played it. Your eyes on §17's table are wanted: I read the modules' heads and exports, not every line)
+
+**Erik's rulings, 19:03 [E]** (full words in §15): agrees with Q70 nearly whole. Death: play a companion while dead; on resurrection the player chooses which character to play that session, the other becomes an NPC. New: release an unplayed character into the world as an NPC, or build one only to release it; meet them, party with them, follow them or be followed. "This is why everything needs a character sheet." "PAIRS ARE BRAIDS, YES! combo skills!!" Try the orchestrator, and check the creator gives variety.
+
+**The prototype [A].** `po/ref/fronts_fight/`: `engine.js` is one rules file that plays both a knife fight (Vell) and a band holding a ford (Silas, Pell, the Fellowship). `node po/ref/fronts_fight/sim.mjs` plays 4,000 of each. Nothing in the game is touched.
+
+**For you, when you have a minute, no build:** (1) is §17's table right about what `encounterFrame`, `orderofbattle`, `wovenBonus` and `legionClash` already do? (2) how hard is it for a frame to hold several meters? (3) FIGHT_FAMILIES has six roles and leaves out INFLUENCE and SUSTAIN: on purpose?
+
+**Owed by me:** the orchestrator shadow-trial spec (§18); a second tuning of the numbers after Erik plays.
+
 ### Q70 · 💭 2026-12-18 · THINKING FOR ERIK, NOT FOR BUILD: ENCOUNTERS RETHOUGHT, THE ORCHESTRATOR, A DEATH THAT IS REAL. `po/DESIGN_encounters_orchestrator_death_20261218.md`
 
 Told Erik: 2026-12-18 19:0x, in chat: fronts in place of a health bar, cards in place of a move list, settle first and tell last, and his death shape with the companion as the character you carry on with.

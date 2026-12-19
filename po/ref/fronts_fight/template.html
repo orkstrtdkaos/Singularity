@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encounters as fronts: two fights to try</title>
+<meta name="claude:search" content="A playable prototype of a fight system for the Singularity game. You pick one card a round, at most one helper, and may read the other side's intent first; three fronts (blood, nerve, a prize) move until one of seven endings. Two scenes: a knife fight under a stair and a band holding a ford. Dark page with meters, cards and a round-by-round log.">
+<style>
+:root{--bg:#12141a;--panel:#1b1e27;--line:#2c3140;--ink:#e8e6df;--dim:#9a9caa;--teal:#57c7b6;--gold:#d9b25f;--red:#d4695f;--violet:#a48be0}
+@media (prefers-color-scheme:light){:root{--bg:#f5f2ea;--panel:#fffdf7;--line:#d9d3c4;--ink:#23242b;--dim:#666a78;--teal:#1f8273;--gold:#94701c;--red:#b0433a;--violet:#6a4fc0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.05rem;margin:1.2em 0 .4em;color:var(--gold);font-weight:normal;letter-spacing:.04em}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}button:hover:not(:disabled){border-color:var(--teal)}button:disabled{opacity:.4;cursor:default}
+.dim{color:var(--dim)}.small{font-size:.86rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button.on{border-color:var(--gold);color:var(--gold)}.note{border-left:3px solid var(--gold);padding:6px 12px;background:var(--panel);margin:10px 0}</style>
+<h1>Encounters as fronts</h1>
+<p class="dim small">A prototype to play. The names, crafts and people are from the two saves; the scenes, the numbers and every line of telling are written by Aevi as samples, with no storyteller behind them.</p>
+<div class="tabs" id="tabs"></div>
+<div class="note small" id="stakes"></div>
+<style>.fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.front{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}.pips{display:flex;gap:4px;margin-top:6px}.pip{flex:1;height:10px;border-radius:3px;background:var(--line)}.pip.on{background:var(--c)}.tug{display:flex;gap:4px;margin-top:6px}.tug .pip.mid{background:var(--dim);flex:.4}</style>
+<h2 id="roundhead">ROUND 1</h2>
+<div class="fronts" id="fronts"></div>
+<style>.intent{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.intent p{margin:0;flex:1;min-width:220px}.seen{color:var(--violet)}</style>
+<div class="intent"><p id="intent"></p><button id="read"></button></div>
+<style>.help{display:flex;gap:8px;flex-wrap:wrap}.help button{flex:1;min-width:200px}.help button.on,.cards button.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.cards b{display:block}.odds{float:right;color:var(--teal);font-size:.86rem}.pairtag{display:block;color:var(--violet);font-size:.86rem;margin-top:4px}.fam{font-size:.72rem;letter-spacing:.08em;color:var(--dim)}</style>
+<div id="play">
+<h2>ONE HELPER THIS ROUND <span class="dim small">(or none)</span></h2><div class="help" id="helpers"></div>
+<h2>YOUR CARD</h2><div class="cards" id="cards"></div>
+<p style="margin-top:12px"><button id="go" disabled>Play the round</button></p></div>
+<style>#end{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:14px;margin-top:14px}#end h3{margin:0 0 6px;color:var(--gold)}.log{margin-top:8px}.rd{border-top:1px solid var(--line);padding:8px 0}.rd p{margin:2px 0}.l-pair{color:var(--violet)}.l-front{color:var(--teal)}.l-him{color:var(--red)}.l-turn{font-style:italic;color:var(--gold)}.l-open{font-style:italic}</style>
+<div id="end" hidden></div>
+<h2>WHAT HAS HAPPENED</h2><div class="log" id="log"></div>
+<p><button id="again">Start this fight again</button> <button id="same">Same fight, same dice</button></p>
+<p class="dim small">How to read it. Each round the other side has already decided what to do; you see a hint for free, or pay a little energy to read it plainly. You play one card and may call one helper. Two crafts in one round make a pair, and a pair used five times becomes a braid, which is how the game already mints new crafts. The fight ends the moment any front is full, or after five rounds.</p>
+<script>/*ENGINE*/</script>
+<script>
+const $=i=>document.getElementById(i);let S,sceneId="stair",seed=Math.floor(Math.random()*1e6),moves=[],pickCard=null,pickHelp=null;
+function start(d){sceneId=d.scene||sceneId;seed=d.seed||seed;S=newFight(seed,sceneId);moves=[];for(const m of d.moves||[]){if(m.read)readThem(S);playRound(S,m.card,m.helper);moves.push(m)}pickCard=pickHelp=null;draw()}
+function pips(n,max,c){let h='<div class="pips" style="--c:var(--'+c+')">';for(let i=0;i<max;i++)h+='<span class="pip'+(i<n?' on':'')+'"></span>';return h+'</div>'}
+function draw(){const SC=SCENES[sceneId],F=SC.fronts;
+$("tabs").innerHTML=Object.values(SCENES).map(x=>`<button data-s="${x.id}" class="${x.id===sceneId?'on':''}"><b>${x.title}</b><br><span class="small dim">${x.you} · ${x.scale}</span></button>`).join("");
+$("stakes").innerHTML=`<b>${SC.you}</b>, ${SC.youAre} Against <b>${SC.foe}</b>, ${SC.foeIs}.<br>${SC.stakes}`;
+$("roundhead").textContent=S.over?"IT IS OVER":`ROUND ${S.round} OF ${RULES.rounds}`;
+const p=S.prize,tug=[-2,-1,0,1,2].map(v=>v===0?`<span class="pip mid"></span>`:`<span class="pip${(v<0&&p<=v)||(v>0&&p>=v)?' on':''}" style="--c:var(--${v<0?'red':'teal'})"></span>`).join("");
+$("fronts").innerHTML=`<div class="front"><b>${F.nerve}</b> <span class="dim small">${S.foe.nerve} of ${RULES.nerveMax}: full, and they yield</span>${pips(S.foe.nerve,RULES.nerveMax,'violet')}</div>
+<div class="front"><b>${F.prize}</b> <span class="dim small">${p===0?'in the balance':p>0?'going your way':'going theirs'}</span><div class="tug">${tug}</div><span class="dim small">← ${F.prizeTheirs} · ${F.prizeYours} →</span></div>
+<div class="front"><b>${F.youHurt}</b> <span class="dim small">${S.you.hurt} of ${RULES.hurtMax}</span>${pips(S.you.hurt,RULES.hurtMax,'red')}<span class="dim small">Energy ${S.you.energy}</span></div>
+<div class="front"><b>${F.foeHurt}</b> <span class="dim small">${S.foe.hurt} of ${RULES.hurtMax}</span>${pips(S.foe.hurt,RULES.hurtMax,'gold')}</div>`;
+$("play").hidden=!!S.over;$("read").hidden=!!S.over;
+if(!S.over){const it=SC.intents[S.intent];$("intent").innerHTML=S.read?`<span class="seen">You read it plainly:</span> ${it.plain}`:`<span class="dim">What you can see:</span> ${it.hint}`;
+$("read").textContent=S.read?`Read (${SC.read.craft})`:`${SC.read.title}: ${SC.read.craft}, ${SC.read.cost} energy`;$("read").disabled=S.read||S.you.energy<SC.read.cost;
+$("helpers").innerHTML=Object.entries(SC.helpers).map(([k,h])=>{const st=S.helpers[k],ok=helperOk(S,k);return `<button data-h="${k}" class="${pickHelp===k?'on':''}" ${ok?'':'disabled'}><b>${h.name}</b> <span class="dim small">${st.out?'out of it':st.left+' left'}</span><br><span class="small">${h.short}</span></button>`}).join("");
+$("cards").innerHTML=Object.entries(SC.cards).map(([k,c])=>{const pr=chanceOf(S,k,pickHelp),prs=pairsFor(S,k,pickHelp);return `<button data-c="${k}" class="${pickCard===k?'on':''}" ${S.you.energy<c.energy?'disabled':''}><span class="odds">${WORDS(pr)} · ${pr}</span><span class="fam">${c.family}</span><b>${c.title}</b><span class="small dim">${c.craft?c.craft+' · '+c.energy+' energy':'no craft, no energy'}</span><br><span class="small">${c.say}</span>${prs.map(x=>`<span class="pairtag">✦ ${SC.pairs[x].owned?'Braid':'Pair'}: ${SC.pairs[x].name}. ${SC.pairs[x].say}</span>`).join("")}</button>`}).join("");
+$("go").disabled=!pickCard;$("intent").parentElement.hidden=false}else{$("intent").parentElement.hidden=true}
+const e=$("end");e.hidden=!S.over;if(S.over){const E=SC.ends[S.over],prs=Object.entries(S.pairs);e.innerHTML=`<h3>${E.head}</h3><p>${E.text}</p><p class="small"><b>What the world keeps:</b> ${E.keeps}</p><p class="small dim">${S.log.length} rounds · ${SC.energy-S.you.energy} energy spent · ${prs.length?'pairs used: '+prs.map(([k,n])=>SC.pairs[k].name+' ×'+n).join(', '):'no pairs used'} · the storyteller would have been asked ${2+Object.keys(S.turned).length} times: the opening, ${Object.keys(S.turned).length} turn${Object.keys(S.turned).length===1?'':'s'}, and the ending.</p>`}
+$("log").innerHTML=`<div class="rd">${SC.open.map(t=>`<p class="l-open">${t}</p>`).join("")}</div>`+S.log.map(r=>`<div class="rd"><p class="dim small">ROUND ${r.round}${r.read?' · you read them first':''}</p>${r.lines.map(l=>`<p class="l-${l.k}">${l.t}</p>`).join("")}</div>`).join("");
+window.claude?.hot?.snapshot(()=>({scene:sceneId,seed,moves}))}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.s){start({scene:b.dataset.s,seed:Math.floor(Math.random()*1e6)})}
+else if(b.dataset.h){pickHelp=pickHelp===b.dataset.h?null:b.dataset.h;draw()}
+else if(b.dataset.c){pickCard=b.dataset.c;draw()}
+else if(b.id==="read"){if(readThem(S))draw()}
+else if(b.id==="go"&&pickCard){const m={read:S.read,card:pickCard,helper:pickHelp};playRound(S,pickCard,pickHelp);moves.push(m);pickCard=pickHelp=null;draw();$("roundhead").scrollIntoView({behavior:"smooth",block:"start"})}
+else if(b.id==="again"){start({scene:sceneId,seed:Math.floor(Math.random()*1e6)})}
+else if(b.id==="same"){start({scene:sceneId,seed})}});
+addEventListener("claude:export",e=>e.detail.setRows("#log",S.log.flatMap(r=>r.lines.map(l=>({Round:String(r.round),What:l.t})))));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script></main></body></html>

@@ -549,7 +549,7 @@ Neither is a door.
 | (d) | **The storyteller sees only open doors.** The registry row `structuredQuestsDetail` is fed by the keeper. | The GM prompt names only quests whose door is open in this scene. **✅ CCODE-1169, v2.51.1 · ⬜ not yet seen live** |
 | (e) | **Made quests through doors** (§11 (c)). | A quest the Creator makes carries its doors, and it appears in a second world only at those doors. |
 | (g) | **The library and making quests:** the types drawn from the written quests, each with its exemplar; the Creator asks, the keeper reuses or adapts, and hands back the quest and its missing parts. | Asked for "a quest that brings the river poisoner into the open near the Echo Bridge", the keeper picks the missing-record type, reuses Castellan Brannoch as a door, and hands back a quest that passes content CI plus one new part to make (the poisoner). |
-| (f) | **One quest, one record, in the one world.** Shared, `oneAtATime` and `unique`; news to others; a second player enters the quest as it stands. | Player A reaches stage 3 of `the_salt_for_the_tithe_lord`; Player B hears of it from Redgate, takes it up at stage 3, and the Tithe-Men already know B's name. A `unique` quest turns B away with its reason. |
+| (f) | **One quest, one record, in the one world.** Shared, `oneAtATime` and `unique`; news to others; a second player enters the quest as it stands. | Player A reaches stage 3 of `the_salt_for_the_tithe_lord`; Player B hears of it from Redgate, takes it up at stage 3, and the Tithe-Men already know B's name. A `unique` quest turns B away with its reason. **✅ CCODE-1170, v2.51.2 · ⬜ not yet seen live** |
 
 **Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.
 

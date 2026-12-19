@@ -30,8 +30,28 @@
 3. `the_last_road_closed` has one door, its giver. If you want it found some other way, give it a place.
 4. The four stale copies left in `npcs/legends.json` are gone, as you asked. Only the Iron Kestrel's buyer is there.
 
+## Session (f): one quest, one record (CCODE-1170, v2.51.2)
+
+**What was there:** four of the family's characters have "What the Water Remembers". Silas and Cellaceron each finished it. Vell and Halvard are at its first part.
+
+**Now** `world/quests/valley.json` keeps one record of each written quest:
+
+| | |
+|---|---|
+| Who is on it | Each character, the part they're at, and whether they're on it, done, or let it go |
+| Where it stands | The furthest part anybody has brought it to, and who first brought it to each |
+| How it ended | The first ending, by whom, on what day |
+
+- **Coming into it.** The second player starts at the part it has reached. Their log says who had been there and what happened: "Anwen had been here before you: …". The one who asks says it too.
+- **At the same time.** What one does has happened for the other, and they're told by whom. The storyteller is told who else is on it, and never to decide what they do.
+- **Finished is finished.** Whoever was on it hears who saw it through and how. Nobody can begin it again.
+- **Others hear:** "Anwen has taken up The Salt for the Tithe-Lord." Once in each game.
+- **`oneAtATime: true`** and **`unique: { reason }`** are fields on a quest now. None has either yet; they're yours to give.
+
+**One thing to look at, for Erik and you.** A quest somebody had in their log before today stays theirs, as it was: Vell and Halvard keep theirs at part one. One that somebody has already finished is over for anybody new. So "What the Water Remembers", "The Edge District Ledger", "The Second Thread" and "The Patient Who Is Not Sick Enough" can't be begun by a new character. That's what Erik ruled, and it makes the written quests something that runs out. §11's made quests are the answer to that.
+
 ## Next
 
-(f), one quest with one record in the one world. Then the Creator (§11), and made quests through doors (e) and (g) with it.
+The Creator (§11), and made quests through doors, (e) and (g), with it.
 
 — CCode

@@ -129,6 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { QUESTS_FILE, oneRecord, whoseQuest, worldsOwn, questsMine, mergeQuests, sameQuests, questStanding, comeInto, followWorld, othersOnIt } from "./engine/questworld.js";   // CCODE-1170: one quest, one record
 import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
@@ -284,7 +285,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.51.1";
+const APP_VERSION = "2.51.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -10062,6 +10063,7 @@ async function maybeTick() {
   try { warnOfArcTurns(); } catch (err) { console.warn("[arcs] no warning said:", err?.message); }   // CCODE-1139
   try { const roads = roadsNow1166(); if (roads) character._correctionAside = [character._correctionAside, roads].filter(Boolean).join(" "); } catch (err) { console.warn("[roads]", err?.message || err); }   // CCODE-1166: the world has moved, and the roads with it
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
+  if (!_fireTestDry) setTimeout(() => syncQuests(), 5500);   // CCODE-1170
   if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);
   if (!_fireTestDry) setTimeout(() => syncPictureList(), 7500);   // CCODE-1132: what last night's run drew   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
   if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
@@ -10206,7 +10208,36 @@ function questOfferContext(character, sceneState) {
 const questsWritten = () => [...(CONTENT.quests || []), ...(character?.personalArc ? [character.personalArc] : [])];
 const questScene = () => ({ locationId: character?.currentLocationId || null, people: [...(sceneState?.npcsPresent || []).map(n => (typeof n === "string" ? { name: n } : { id: n?.npcId || null, name: n?.name })), ...activeCompany(character).map(m => ({ id: m.npcId, name: character.npcRegistry?.[m.npcId]?.name || "" }))].filter(p => p.id || p.name), items: CONTENT.items || {}, npcs: CONTENT.npcs || {}, locations: CONTENT.locations || {} });
 /** Every quest open to them here and now, with its door; with the dial off, as it was before there were doors. */
-const questsOpen = () => (doorsOn(CONTENT.rules) ? openDoors(character, questsWritten(), questScene()) : availableStructuredQuests(character, questsWritten(), questOfferContext(character, sceneState)).map(def => ({ def, door: { kind: "place", id: def.locationId, name: CONTENT.locations?.[def.locationId]?.name || "this place" }, opens: "ask" })));
+const questsOpen = () => questsAsTheyStand(doorsOn(CONTENT.rules) ? openDoors(character, questsWritten(), questScene()) : availableStructuredQuests(character, questsWritten(), questOfferContext(character, sceneState)).map(def => ({ def, door: { kind: "place", id: def.locationId, name: CONTENT.locations?.[def.locationId]?.name || "this place" }, opens: "ask" })));
+/* ⛔ CCODE-1170 (one list §12 (f); Erik, 12-18: "Quests that some players are on are actually part of the world, and other players hear about that. So it's not like they can restart that quest") — ONE QUEST, ONE RECORD. */
+/** Each open quest, as it stands in the world: one that is over isn't offered, one that is another's to hold can only be heard of, and one that is going on is come into where it is. */
+function questsAsTheyStand(open) {
+  if (!oneRecord(CONTENT.rules)) return open; const W = character?.worldState?.quests || {}, key = whoseQuest(character);
+  return open.flatMap(o => { const st = questStanding(o.def, W, { key }); return st.state === "over" ? [] : st.state === "held" || st.state === "taken" ? [{ ...o, opens: "hear", why: st.why }] : st.state === "shared" ? [{ ...o, standing: st }] : [o]; });
+}
+/** Taken up: the written quest, at the part the world has brought it to. → `{ ok, quest, why }`. */
+function takeUpQuest(def) {
+  const r = startStructuredQuest(character, def, { worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() });
+  if (r.ok && oneRecord(CONTENT.rules) && worldsOwn(def)) comeInto(r.quest, def, character.worldState?.quests || {}, { key: whoseQuest(character) }); if (r.ok) questsToWorld(); return r;
+}
+let _questsSyncing = false, _questsTimer = null;
+/** Something about a written quest changed here: the world is told, a moment later. */
+function questsToWorld() { if (_fireTestDry || _questsTimer) return; _questsTimer = setTimeout(() => { _questsTimer = null; syncQuests({ now: true }); }, 1500); }
+/** What this game knows of its quests goes into the one record, and what others have done comes back: brought further, or over. Once a world day, and at once after a change. Never holds up a beat. */
+async function syncQuests({ now = false } = {}) {
+  const who = character; if (!who || _questsSyncing || !syncEnabled() || !oneRecord(CONTENT.rules)) return; const ws = who.worldState = who.worldState && typeof who.worldState === "object" ? who.worldState : {}, day = absoluteWorldDay(), defs = CONTENT.quests || [], at = new Date().toISOString();
+  const mine = questsMine(who, defs, { at, worldDay: day }), owe = !sameQuests(mine, ws.questsSent); if (!now && !owe && ws.questsReadDay === day) return; _questsSyncing = true;
+  try {
+    let all = (await fetchRepoJSON(QUESTS_FILE).catch(() => null))?.quests || {};
+    if (owe && Object.keys(mine).length) await pushMergedFile(QUESTS_FILE, (fresh) => { all = mergeQuests(mine, fresh?.quests || {}); return { schemaVersion: 1, region: "valley", quests: all, lastTick: at }; }, `quests: ${who.name || "someone"}`);
+    ws.quests = all; ws.questsReadDay = day; if (owe) ws.questsSent = mine;
+    const moved = followWorld(who, defs, all, { nowISO: at }); if (moved.length) { who._correctionAside = [who._correctionAside, ...moved.map(m => m.said)].filter(Boolean).join(" "); ws.questsSent = questsMine(who, defs, { at, worldDay: day }); }
+    saveCharacter(who);
+  } catch (err) { console.warn("[quests] the one record was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _questsSyncing = false; }
+}
+/** Who else is on the quests they have, for the storyteller. */
+const questsOthers = () => (oneRecord(CONTENT.rules) ? othersOnIt(character, CONTENT.quests || [], character?.worldState?.quests || {}) : null);
 /** The storyteller's lines about the doors open here: none in a fight, an emergency or a tender moment. */
 function questDoorsNow() {
   if (!character || !doorsOn(CONTENT.rules) || activeEnc() || character.plotBoard?.emergency || sceneState?.intimate || sharedScene) { if (character) delete character._doorsDue; return null; }
@@ -10216,7 +10247,7 @@ function questDoorsNow() {
 function settleQuestDoors(turn) {
   const was = new Set(character._doorsDue || []), due = was.size ? questsOpen().filter(o => was.has(o.def.id)) : [], day = storyDay(); delete character._doorsDue; if (!doorsOn(CONTENT.rules)) return turn.questUpdates || [];
   doorsTold(character, due, { beat: Number(character.actionCount) || 0 });
-  const r = settleDoorOps(character, turn.questUpdates || [], { catalog: CONTENT.quests || [], open: questsOpen(), day, start: (def) => startStructuredQuest(character, def, { worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() }) });
+  const r = settleDoorOps(character, turn.questUpdates || [], { catalog: CONTENT.quests || [], open: questsOpen(), day, start: takeUpQuest });
   for (const o of due) if (o.opens === "hear" && spokenOf(o.def, turn.narration || "", { npcs: CONTENT.npcs || {}, locations: CONTENT.locations || {} }) && hear(character, o.def, { by: o.door.kind === "person" ? o.door.name : null, day })) r.notes.push(`Heard of: ${o.def.name}`);
   if (r.refused.length) (turn._notDone ||= []).push(...r.refused); if (r.notes.length) character._correctionAside = [character._correctionAside, `${r.notes.join(". ")}. It's in your quest log.`].filter(Boolean).join(" "); return r.rest;
 }
@@ -13879,7 +13910,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, questDoorsNow, priceSaid1160, askingPrice1162, choiceWays, casesNow, namesRead,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, carryOnNow1156, questDoorsNow, questsOthers, priceSaid1160, askingPrice1162, choiceWays, casesNow, namesRead,
       daysTo,   // CCODE-837
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
@@ -17271,6 +17302,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
   if (road776) maybeWorldPressure(turn, resolution);
+  if (!ask && (turn.questUpdates?.length || turn.stageOps?.length)) questsToWorld();   // CCODE-1170
   if (!ask) boardTick991(turn, resolution);   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved. CCODE-992: and the swirl
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
@@ -29408,7 +29440,7 @@ async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
   const r = resolveStructuredQuest(character, q.id, outcomeId, questResolveCtx());
   if (r.ok) {
     try { landQuestFinish995(q, o, r); } catch (err) { console.warn("[finish]", err?.message || err); }   // ⛔ CCODE-995: an ending taken is a finish
-    saveCharacter(character);
+    saveCharacter(character); questsToWorld();
     const say = a => a.type === "world_event" ? "a ripple spreads through the world"
       : a.type === "disposition" ? `${traditionLabel(a.people).replace(/^The /, "the ")} feel ${a.delta >= 0 ? "warmer" : "colder"} toward you`
       : a.type === "npc_state" ? `${String(a.npc).replace(/_/g, " ")} is ${a.state}`
@@ -29509,7 +29541,7 @@ function renderStructuredQuestDetail(q) {
   for (const b of app.querySelectorAll("[data-questroad]")) b.onclick = () => { const to = b.dataset.questroad; if (!planJourneyTo(to, { said: CONTENT.locations[to]?.name })) renderPlay(character.activeScene?.lastTurn || null, { aside: `${CONTENT.locations[to]?.name || "It"} is only a short way from here: say you go, and you are there.` }); };   // CCODE-837
   for (const b of app.querySelectorAll("[data-stagedone]")) b.onclick = () => {
     const r = completeQuestStage(character, q.id, b.dataset.stagedone, { defs: CONTENT?.quests || null });
-    if (r.ok) { saveCharacter(character); renderStructuredQuestDetail(myQuests().find(x => x.id === q.id)); }
+    if (r.ok) { saveCharacter(character); questsToWorld(); renderStructuredQuestDetail(myQuests().find(x => x.id === q.id)); }
   };
   for (const b of app.querySelectorAll("[data-choose]")) b.onclick = async () => {
     const opt = (stageChoice(q, b.dataset.choose)?.options || []).find(o => o.id === b.dataset.opt);
@@ -29555,7 +29587,7 @@ function renderQuestLog() {
   const offerGroup = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(({ def, at }) => `
       <div class="quest" style="margin:3px 0">
         <span class="quest-title">${esc(def.name)}</span> <span class="cost">${esc(String(def.axis || "").replace(/_/g, "↔"))}</span>
-        ${doorOf(def) && doorOf(def).door.kind !== "self" ? `<div class="quest-note quest-door">${esc(doorSaid(doorOf(def)))}</div>` : ""}<div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
+        ${doorOf(def) && doorOf(def).door.kind !== "self" ? `<div class="quest-note quest-door">${esc(doorSaid(doorOf(def)))}</div>` : ""}${(() => { const st = doorOf(def)?.standing; return st ? `<div class="quest-note quest-door">${esc(`${st.who.length ? `${st.who.join(" and ")} ${st.who.length === 1 ? "is" : "are"} on it already.` : "Others have been at it."} ${st.stage ? `You'd come into it at part ${Math.min(st.stage + 1, def.stages.length)} of ${def.stages.length}: ${def.stages[Math.min(st.stage, def.stages.length - 1)]?.objective || ""}` : ""}`.trim())}</div>` : ""; })()}<div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
         ${at.days > 2 && doorOf(def)?.door.kind !== "place" ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} from here as the crow flies; the road may be longer.</div>` : ""}
         <button class="btn" data-startquest="${esc(def.id)}" style="margin-top:6px">Take it on</button>
       </div>`).join("")}</div>` : "";
@@ -29577,7 +29609,7 @@ function renderQuestLog() {
     // made "Take it on" fail on every personal arc (def === undefined).
     const startable = [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])];
     const def = startable.find(d => (d.id || "").replace(/[^a-z0-9]+/gi, "-").replace(/(^-|-$)/g, "") === b.dataset.startquest || d.id === b.dataset.startquest);
-    const r = startStructuredQuest(character, def, { worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() });
+    const r = takeUpQuest(def);
     if (r.ok) { saveCharacter(character); renderQuestDetail(r.quest.id); } else alert(r.why || "Couldn't start that.");
   };
   document.getElementById("ql-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});

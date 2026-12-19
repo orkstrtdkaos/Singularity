@@ -547,7 +547,7 @@ export const GM_CONTEXT = [
   { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM + ownStoryClosedForGM (CCODE-980)", carries: ["active structured quests", "stages", "personalArc once taken", "their own story's close, once an ending closed it"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
     build: (env) => [structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
-      locations: env.CONTENT.locations || null, far: env.app?.daysTo }), ownStoryClosedForGM(env.character)].filter(Boolean).join("\n") || null },   // CCODE-837: where each one is, and how far off · CCODE-980: a closed story
+      locations: env.CONTENT.locations || null, far: env.app?.daysTo }), ownStoryClosedForGM(env.character), env.app?.questsOthers?.() || null].filter(Boolean).join("\n") || null },   // CCODE-837: where each one is, and how far off · CCODE-980: a closed story
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
   { key: "traditionArcDetail", slot: "so", changes: "scene", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],

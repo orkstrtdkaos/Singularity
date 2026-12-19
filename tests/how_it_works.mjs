@@ -18783,7 +18783,7 @@ console.log("\n── §237 · somebody else takes the fight ──");
   /* ---- 2 · ⛔ BOTH OF ERIK'S CASES, ON THE SAME PARTY ---- */
   // ⚑ TOO EASY FOR THE PC: the one who would actually be TESTED sorts first, because that is the send that
   // means something and the one they grow from. Not the strongest — the most tested.
-  const hard237 = forThreat(400);
+  const hard237 = forThreat(340);   // CCODE-1158: 400 is past one and a half times the strongest of them, which is "far above" for anybody
   check("§237: ⛔ too hard for the PC — the people it is a REAL FIGHT for lead the list",
     hard237.length > 0 && ["even", "hard"].includes(hard237[0].band.key),
     hard237.map(c => `${c.name}: ${c.band.label}`).join(" · "));
@@ -51384,6 +51384,29 @@ console.log("\n── §792 · a character let go into the world (CCODE-1157) �
   check("§792: ⛔ the game: offered from the list and at the end of making somebody; asked before it is done; the save is marked only once the world has them; not played while they live there, and taken up again from the list",
     /await askYes\(`Let \$\{c\.name\} go into the world/.test(page) && page.indexOf("const r = await releaseIntoWorld(") < page.indexOf("c.released = {") && /if \(!r\.ok\) \{[\s\S]{0,80}couldn't settle/.test(page) && /data-release=/.test(list) && /data-take-up=/.test(list) && /\?\.released \? `<button class="btn secondary" data-take-up/.test(list) && /id="bio-release"/.test(app) && /state\._toRelease\) \{ const made = character; character = null; renderRelease\(made\); return; \}/.test(app) && (app.match(/if \(c\.released\) \{/g) || []).length === 2);
   check("§792: a game takes them in with the rest of the shared world, not twice when the story has them already, and lets them go when they are taken up", /record\.releasedFrom\.characterId === character\?\.id \|\| character\?\.npcRegistry\?\.\[`pc-\$\{record\.releasedFrom\.characterId\}`\]/.test(app) && /n\?\.releasedFrom && view\?\.length && !view\.some/.test(app) && /settledNews\(sharedCanonView, told/.test(app));
+}
+
+/* ═════ §793 — READ, OR HIDE: THE SENSE STEP OFFERS BOTH (CCODE-1158; Erik, 12-18) ═════
+ * "you're supposed to be able to choose to conceal during the read step too.. it's a choice, read or conceal." The engine has had the choice since SNG-500 §4; the panel's list was made of reads and guards only. */
+console.log("\n── §793 · read, or hide (CCODE-1158) ──");
+{
+  const B = await import("../engine/skill_battle.js"), T = await import("../engine/battle_turn.js"), R = await import("./lib/realgame.mjs"), C = await (await import("./headless_content.mjs")).loadContentHeadless(), sb = C.skillBattle.engine, app = rd("app.js").replace(/\r\n/g, "\n");
+  const all = Array.isArray(C.abilities) ? C.abilities : Object.values(C.abilities), hiding = all.filter(a => a.obscure === true), verbs = Object.fromEntries(hiding.map(a => [a.id, B.senseHideVerb(a, sb)]));
+  check("§793: ⛔ every craft marked as one that hides can be chosen to hide with, once, by the verb it hides with and never by a blow; and nothing else can",
+    hiding.length >= 16 && hiding.every(a => a.functions.includes(verbs[a.id]) && !sb.persistentEffects.attackFunctions.includes(verbs[a.id])) && verbs.afterimage === "conceal" && verbs.misdirect === "deceive" && verbs.kindle === "make" && verbs.stillness_field === "conceal" && all.filter(a => a.obscure !== true).every(a => B.senseHideVerb(a, sb) === null) && B.senseHideVerb(null) === null && B.senseHideVerb({ obscure: true, functions: ["strike"] }, sb) === null, verbs);
+  // the rows the panel makes, through the list's own rule
+  const c = { name: "S", level: 20, abilities: [{ abilityId: "afterimage", level: 2 }, { abilityId: "radiant_lance", level: 1 }], attributes: { mental: 6, physical: 5, practical: 5, social: 5 }, subAttributes: {}, inventory: [], health: 100, maxHealth: 100, energy: 100, maxEnergy: 100 };
+  const catalog = Object.fromEntries(all.map(a => [a.id, a])), skills = T.battleSkillsForCharacter(c, { catalog, rules: C.rules, sb }), from = app.indexOf("const hideVerb = (id) =>"), rule = app.slice(from, app.indexOf("\n", from)), pick = app.slice(app.indexOf("const stepSkills = "), app.indexOf("// CCODE-46: PRICE each move"));
+  const list = new Function("skills", "turn", "senseFns", "guardFns", "senseHideVerb", "fullCatalog", "CONTENT", "kindMoves", `${rule}\n${pick}\nreturn stepSkills;`)(skills, { phase: "sense" }, sb.senseStep.senseFunctions, sb.senseStep.guardFunctions, B.senseHideVerb, () => catalog, { skillBattle: C.skillBattle }, null);
+  check("§793: ⛔ in the sense step the panel lists the reads, the guards and the one row a craft hides with, and no blow", list.filter(s => s.id === "afterimage").map(s => s.function).join() === "conceal" && list.some(s => s.function === "reveal") && !list.some(s => ["strike", "break"].includes(s.function)), list.map(s => `${s.id}/${s.function}`));
+  check("§793: the row says what it buys and what it costs, and the step says the choice", /hide from them \\u00b7 no read/.test(app) && /Beat it cleanly and the bonus action is yours/.test(app) && /\$\{guardTag\}\$\{hideTag\}/.test(app) && /hint: "Read them, hide from their read, or raise a guard early\./.test(app));
+  // and chosen there, it is the hide the engine pays for
+  const enc = Object.values(C.encounters).find(e => e.id === "zone_raider_duel"), hide = skills.find(s => s.id === "afterimage" && s.function === "conceal"); let hid = 0, won = 0;
+  for (let i = 0; i < 40; i++) { const def = JSON.parse(JSON.stringify(enc)), r = R.playDuel({ character: JSON.parse(JSON.stringify(c)), content: C, def, rng: R.mulberry32(i + 1), maxTurns: 1, policy: (sk) => ({ sense: sk.find(s => s.id === hide.id && s.function === "conceal"), action: sk.find(s => s.id === "radiant_lance"), bonus: null }) }), s = r.transcript.find(t => t.step === "sense"); if (s?.decl === hide.name) hid++; if (s?.bonusEarned) won++; }
+  check("§793: …through the real turn: a hide from that row is a hide, and beats a reader to the bonus action often", hid === 40 && won >= 8, { hid, won });
+  // and the word for a foe is what happens when it is fought (Aevi's Q72 c)
+  const { threatBand } = await import("../engine/threat.js"), word = (q) => threatBand(100, 100 * q).label;
+  check("§793: ⛔ a foe is called what it turns out to be: a real fight from 0.8 of your power to 1.1, above you to 1.5, far above you past it", word(0.79) === "beneath you" && word(0.8) === "a real fight" && word(1.09) === "a real fight" && word(1.1) === "above you" && word(1.49) === "above you" && word(1.5) === "far above you" && word(2.5) === "beyond you", [0.79, 0.8, 1.09, 1.1, 1.5, 2.5].map(word));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

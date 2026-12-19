@@ -54,10 +54,12 @@ export function groupPower(solo, others = 0, cfg = {}) {
 
 // Plain defaults, awaiting Aevi's authored ladder (CCODE-52). `atRatio` is threat/power — the point at or above
 // which a foe reads as this rung. Ordered hardest-first so the first match wins.
+// ⛔ CCODE-1158 (Aevi's Q72 c: "a real fight", lost 5 in 6): EACH WORD IS WHAT HAPPENS. Five characters, level 5 to 34, 150 fights at each size, one plain hand. Won: at 0.8 of their power 80 in 100, at 1.0 48, at 1.1 19, at
+//  1.25 10, at 1.5 none. "A real fight" ran from 0.8 to 1.25, so it meant anything from 80 to 10; now it stops at 1.1, and "above you" at 1.5, where nobody won.
 export const DEFAULT_BANDS = [
   { key: "flee",     atRatio: 2.50, label: "beyond you",        counsel: "Do not fight this. Run, hide, or find another road." },
-  { key: "dire",     atRatio: 1.75, label: "far above you",     counsel: "This will most likely kill you. Escape is the sane move." },
-  { key: "hard",     atRatio: 1.25, label: "above you",         counsel: "Winnable only if everything goes right, and it will cost." },
+  { key: "dire",     atRatio: 1.50, label: "far above you",     counsel: "This will most likely kill you. Escape is the sane move." },
+  { key: "hard",     atRatio: 1.10, label: "above you",         counsel: "Winnable only if everything goes right, and it will cost." },
   { key: "even",     atRatio: 0.80, label: "a real fight",      counsel: "A true contest — your choices decide it." },
   { key: "trivial",  atRatio: 0.45, label: "beneath you",       counsel: "You should win this, but it can still cost you." },
   { key: "beneath",  atRatio: 0.00, label: "beneath notice",    counsel: "Not a fight. Something else would have to make this matter." },

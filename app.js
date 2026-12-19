@@ -9,7 +9,7 @@ import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds
 import { resistAgainst, againstOdds, resolveAgainst, outmatched } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
 import { workingOf, upEntry, raiseUp, liveUp, dropUp, upCfg, hoursLeftWords, upLine } from "./engine/activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
-import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
+import { foeChose, senseHideVerb, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
@@ -278,7 +278,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.50.0";
+const APP_VERSION = "2.50.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -32920,7 +32920,7 @@ function sbLogRound(enc, decl, rr, beforeMom, scouting, receipt = sbLastRoundRec
 // This REPLACES the arm-then-pick weave gesture Erik called unintuitive: braiding is now simply selecting a second
 // craft in the same step — the same mechanics (both effects land, both cost) with none of the modality.
 const SB_STEPS = [
-  { key: "sense",  label: "Sense",  glyph: "\u25ce", hint: "Read them first — it costs the craft's energy, but it is NOT a free hit for them any more. Skip it to conserve." },
+  { key: "sense",  label: "Sense",  glyph: "\u25ce", hint: "Read them, hide from their read, or raise a guard early. A read costs the craft's energy, but it is NOT a free hit for them any more. Skip it to conserve." },
   { key: "action", label: "Action", glyph: "\u2694", hint: "Your real move this turn." },
   { key: "bonus",  label: "Bonus",  glyph: "\u2726", hint: "Earned by a good read — a FULL extra action. The payoff." }
 ];
@@ -33077,6 +33077,9 @@ function skillBattlePanel() {
   // above rather than bending it. The engine charges for it: guard here and you earn no read (setup bonus 0,
   // sense tier 0), which is what makes it a decision instead of a strictly-better opening.
   const guardFns = CONTENT.skillBattle?.engine?.senseStep?.guardFunctions || [];
+  // ⛔ CCODE-1158 (Erik, 12-18: "you're supposed to be able to choose to conceal during the read step too.. it's a choice, read or conceal"): the third thing the step can be spent on. The engine has had it since
+  // SNG-500 §4; this list never offered it, so a hiding craft could only be had by typing. One row a craft: the verb it hides with. Only a craft its author marked `obscure`.
+  const hideVerb = (id) => senseHideVerb(fullCatalog()[id], CONTENT.skillBattle?.engine), hidesHere = (x) => !!x.id && hideVerb(x.id) === x.function;
   // CCODE-51 (Erik: "the skills you can use seem to be unfiltered... why does hunter's strike show up??? it should
   // be mainly about movement, concealing, binding, sensing"). The step filter only knew about the SENSE step, so
   // every kind offered the whole kit on its action step — a knife-fighting craft as a way to win a footrace. Each
@@ -33086,7 +33089,7 @@ function skillBattlePanel() {
   const kindNow = encounterKind(def) || "fight";
   const kindMoves = CONTENT.skillBattle?.engine?.kinds?.[kindNow]?.moveFunctions || null;
   const stepSkills = turn.phase === "sense"
-    ? skills.filter(x => senseFns.includes(x.function) || guardFns.includes(x.function))
+    ? skills.filter(x => senseFns.includes(x.function) || guardFns.includes(x.function) || hidesHere(x))
     : (kindMoves ? skills.filter(x => x.itemMove || x.plain || kindMoves.includes(x.function)) : skills);
   // CCODE-46: PRICE each move — an estimated chance to win the exchange, with the confidence itself fogged.
   // Reading them buys precision; holding a counter-craft to what they are doing buys it too.
@@ -33137,10 +33140,12 @@ function skillBattlePanel() {
       const guardTag = guardHere
         ? `<span class="sb-guard-early" title="Raise it NOW and it stands for this round\u0027s action AND the next. You don\u0027t spend a whole turn getting your guard up.&#10;&#10;THE TRADE: you guarded instead of looking, so this step earns you NO read. You get no setup bonus on the action, and learn nothing about them this turn.">\u{1f6e1} up early \u00b7 no read</span>`
         : "";
+      const hideTag = turn.phase === "sense" && !guardHere && hidesHere(s)
+        ? `<span class="sb-guard-early" title="Spend the step not being read. Their read of you is set against your own roll, and a tie is yours. Beat it cleanly and the bonus action is yours.&#10;&#10;THE TRADE: you hid instead of looking, so you learn nothing about them this turn.">\u{1f32b} hide from them \u00b7 no read</span>` : "";
       const findsLine = s.finds ? `<span class="sb-skill-does">finds ${esc(s.finds)}</span>` : ""
         + (s.itemNote ? `<span class="sb-skill-does sb-item-note">${esc(s.itemNote)}</span>` : "");
       return `<div class="sb-skill-row${on ? " picked" : ""}" style="border-left:3px solid ${FAMILY_COLOR[f]}">
-        <button class="btn secondary sb-skill${on ? " on" : ""}" data-sbskill="${i}" title="${on ? "Deselect" : selFull ? "Two crafts already chosen for this step — deselect one first" : "Choose this for the " + step.label.toLowerCase() + " step"}">${on ? `<span class="sb-pick-n">${pick + 1}</span> ` : ""}${esc(s.name)} <span class="cost">${esc(s.function)} · T${s.tier}${s.energyCost ? ` · ${s.energyCost}e` : ""}</span>${does ? `<span class="sb-skill-does">${esc(does)}</span>` : ""}${findsLine}${oddsTag}${guardTag}${finTag}</button>${info}
+        <button class="btn secondary sb-skill${on ? " on" : ""}" data-sbskill="${i}" title="${on ? "Deselect" : selFull ? "Two crafts already chosen for this step — deselect one first" : "Choose this for the " + step.label.toLowerCase() + " step"}">${on ? `<span class="sb-pick-n">${pick + 1}</span> ` : ""}${esc(s.name)} <span class="cost">${esc(s.function)} · T${s.tier}${s.energyCost ? ` · ${s.energyCost}e` : ""}</span>${does ? `<span class="sb-skill-does">${esc(does)}</span>` : ""}${findsLine}${oddsTag}${guardTag}${hideTag}${finTag}</button>${info}
         ${verbs ? verbs.slice(1).map(({ s: v, i: vi }) => {
           const vOn = sel.indexOf(vi) >= 0, vPick = sel.indexOf(vi);
           const vOdds = priceOf(v), vFin = finisherPotential(v, fullCatalog()[v.id], sb);

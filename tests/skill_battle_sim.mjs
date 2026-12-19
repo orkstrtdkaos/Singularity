@@ -900,7 +900,7 @@ check("CCODE-52: built power, not level — a character who built deep reads as 
 check("CCODE-52 (the one that matters): the SAME foe reads differently at two levels — the band is relative",
   threatBand(p5, 27).key === "even" && threatBand(p20, 27).key === "beneath");   // CCODE-1149: 45 on the old scale, where an even fight was really at 0.6 of it
 check("CCODE-52: Erik's Millbrook arc — the thing you fled at 5 is a real fight at 20, and there is STILL something beyond you",
-  threatBand(p5, 108).key === "flee" && threatBand(p20, 108).key === "even" && threatBand(p20, 540).key === "flee");
+  threatBand(p5, 95).key === "flee" && threatBand(p20, 95).key === "even" && threatBand(p20, 540).key === "flee");
 check("CCODE-52: the ceilings are GONE — a threat-300 foe is genuinely harder than a threat-70 one",
   (() => {
     const a = synthesizeOpponentSheet({ threat: 70 }, sb), b = synthesizeOpponentSheet({ threat: 300 }, sb);

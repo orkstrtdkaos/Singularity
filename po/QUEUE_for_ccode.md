@@ -49,6 +49,8 @@ Review: none (not a spec: a finding with measurements and three questions. No ch
 3. A foe at threat 133 is level 67 with rank-6 crafts against a level-34 with rank-1 to 3. Is that where power and threat are meant to meet?
 4. The panel builds the sense step from `senseFunctions` and `guardFunctions` (`app.js` near 32880). An `obscure` craft whose verbs are conceal, deceive and move (Afterimage) is in neither. Can a player pick a concealment in the sense step without typing it? (§10)
 
+- **2026-12-18 · CCode:** answered, with Erik's eight rules measured (§12), in `po/REPLY_ccode_reads_20261218.md`. They work; the pool's size sets how much it costs not to look, and 20 makes reading right. Hiding is offered in the sense step now, and "a real fight" means one (CCODE-1158, v2.50.1). Q72 b and c are in the same note.
+
 ### Q72 · ⚓ 2026-12-18 · WHAT A FIGHT DOES TODAY: THE ANCHOR, AND ONE QUESTION ABOUT A PERSON'S FALLBACK KIT. `po/REVIEW_aevi_fights_as_built_20261218.md`
 
 Told Erik: 2026-12-18 21:0x, in chat: what the game already does turn by turn, that Vell beats Hollin Marsk 300 of 300 losing 3 health, and the five things the fronts idea might still add.

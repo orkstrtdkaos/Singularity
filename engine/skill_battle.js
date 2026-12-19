@@ -863,6 +863,11 @@ export function senseResistOf(oppSheet = {}, sb) {
  *  a conceal craft (`senseResistOf`); this is the other thing — what you CHOSE this round.
  */
 export function isObscureDecl(decl) { return decl?.obscure === true; }
+/** CCODE-1158: the verb a craft HIDES with in the sense step: its own conceal or deceive, else the first of its verbs that is no blow. Null for a craft its author did not mark `obscure`. Pure. */
+export function senseHideVerb(def, sb = null) {
+  if (def?.obscure !== true) return null; const fns = Array.isArray(def.functions) ? def.functions : [], hide = sb?.senseStep?.concealFunctions || ["conceal", "deceive"], hit = sb?.persistentEffects?.attackFunctions || ["strike", "break"];
+  return hide.find(f => fns.includes(f)) || fns.find(f => !hit.includes(f)) || null;
+}
 // (isSenseDecl removed — BUILD_LIST_2.0.0 §1: `decl.sense` was set nowhere, and the note below says why requiring it would be wrong.)
 
 /** ⛔ THE OBSCURER WINS TIES, AND THIS IS THE RULE AEVI FLAGGED AS MOST LIKELY TO BE SOFTENED.

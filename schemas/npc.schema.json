@@ -325,6 +325,7 @@
    ],
    "description": "⛑ WHAT THIS PERSON IS FOR — `docs/VOCATIONS.md`. ⛔ AUTHORED, NEVER DERIVED: clustering 40 people by their crafts' verb families put 17 in KEEPER and ZERO in EDGE, with the coliseum's HARM champion in the KEEPER column. ⚠️ Verb counts measure COMPETENCE; a vocation is PURPOSE. ⚑ COMMANDER is in the enum and NOBODY HOLDS IT — the ninth vocation has no crafts and no coliseum cell, and the enum says so rather than hiding it."
   },
+  "releasedFrom": { "type": "object", "description": "CCODE-1157: they were somebody's own character, let go into the world: { characterId, worldDay }." },
   "mask": {
    "type": "object",
    "description": "⛔ WHAT THIS PERSON SHOWS WHILE A SAVE DOES NOT KNOW THEM — `{ name, title, showsAs, tells }` (SNG-641/642, RULED Erik 2026-09-24). ⛑ It lives on the RECORD because a mask belongs to the person wearing it, and `masksFrom` derives the reader's map from whoever carries one rather than from a list. Lucifer shows as Eosphor, the Dawn Seraph, until the save knows him — and `knownSovereigns` is what takes it off.",

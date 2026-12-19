@@ -59,6 +59,7 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
   if (rating && RATING_ORDER.includes(String(rating))) card.rating = String(rating);
   // ⛔ CCODE-1156: somebody in the dark can't be met, and somebody picked up from another character's own people is a person in that one's story, not another traveler beside them
   if (character.status === "dead") card.down = true;
+  if (character.released) card.released = true;   // CCODE-1157: they are a person of the world now, met as one
   if (character.carriedFrom?.characterId) card.carriedFrom = String(character.carriedFrom.characterId);
   // ⛔ CCODE-359 — AND WHERE THEY ARE, at the grain a meeting needs. Erik: "Silas is about to come back to Millbrook to check on
   // everything - it would be great to have Adelheid and he meet." ⚠️ This reverses SNG-595's "no position" on his word: two
@@ -163,7 +164,7 @@ export function travelersHere(index, { selfId = null, self = null, where = null,
   if (!key) return [];
   const t = Number(now) || Date.now();
   return Object.values(index?.travelers || {})
-    .filter(c => c?.id && !c.down && !isSelfCard(c, self, selfId) && c.where && meetKey(c.where) === key && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
+    .filter(c => c?.id && !c.down && !c.released && !isSelfCard(c, self, selfId) && c.where && meetKey(c.where) === key && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
     .sort((a, b) => (+new Date(b.updatedAt) || 0) - (+new Date(a.updatedAt) || 0));
 }
 
@@ -181,7 +182,7 @@ export function travelersNear(index, { selfId = null, selfPlayerKey = null, self
   const t = Number(now) || Date.now();
   const from = locations?.[fromLocationId] || null;
   return Object.values(index?.travelers || {})
-    .filter(c => c?.id && !c.down && c.where?.locationId && !isSelfCard(c, { playerKey: selfPlayerKey, name: selfName, carriedFrom: selfCarries }, selfId)
+    .filter(c => c?.id && !c.down && !c.released && c.where?.locationId && !isSelfCard(c, { playerKey: selfPlayerKey, name: selfName, carriedFrom: selfCarries }, selfId)
       && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
     .map(c => {
       const to = placeOfCard(c, locations);   // ⛔ CCODE-909: a place only their game made is measured by the record they carry
@@ -235,7 +236,7 @@ export function travelersHereForGM(index, { character = null, where = null, now 
 export function cardChanged(prev, next, { now = Date.now(), refreshMs = PRESENCE_REFRESH_MS } = {}) {
   if (!next) return false;
   if (!prev) return true;
-  if (["name", "playerKey", "level", "origin", "background", "pronouns", "rating", "down", "carriedFrom"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;   // CCODE-963: a rating too
+  if (["name", "playerKey", "level", "origin", "background", "pronouns", "rating", "down", "released", "carriedFrom"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;   // CCODE-963: a rating too
   // ⛔ CCODE-359: a move is a change; so is a presence that has gone stale while its player is still here, playing.
   if ((prev.where?.locationId ?? null) !== (next.where?.locationId ?? null) || meetKey(prev.where) !== meetKey(next.where)) return true;
   if (!!prev.where?.place !== !!next.where?.place) return true;   // CCODE-909: a card that now carries its place goes up at once, not in six hours
@@ -332,7 +333,7 @@ export function ledgerPeopleFor({ what = "", registry = {}, presentNames = [] } 
 export function namedTravelers(text, index, { selfId = null, self = null, registry = null } = {}) {
   const words = normName(text);
   if (words.length < 4) return [];
-  const cards = Object.values(index?.travelers || {}).filter(c => c?.id && c.name && !isSelfCard(c, self, selfId));
+  const cards = Object.values(index?.travelers || {}).filter(c => c?.id && c.name && !c.released && !isSelfCard(c, self, selfId));
   const known = Object.values(registry || {}).map(n => n?.name).filter(Boolean);
   const knownFull = new Set(known.map(normName));
   const knownGiven = new Set(known.map(givenName).filter(Boolean));

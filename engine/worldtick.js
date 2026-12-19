@@ -49,6 +49,7 @@ import { smartClamp } from "./namematch.js"; // SNG-076: word-boundary clamp for
 import { generatedRecords } from "./generate.js";
 import { syncEnabled, fetchRepoJSON, fetchLedgerMonths, fetchLedgerAll, pushMergedFile } from "./sync.js";
 import { protectsOffscreen, nemesisIdOf } from "./nemesis.js";   // ⛔ SNG-648 §3.2: a bound nemesis is not killed offscreen   // CCODE-354: no owned-file writes left here — the region file is shared
+import { settleIn, takeOut } from "./release.js";   // CCODE-1157
 import { travelerCard, cardChanged, mergeTravelerCard, ledgerMonthsSince, whereOf, meetKey } from "./travelers.js";   // SNG-595: a fellow traveler is a person the world has a record of
 import { stampEventChange, mergeEventStages, mergeQuestOutcomes, actorOf, questKey } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
 import { bandDialsOf } from "./melee.js";                                    // SNG-634 C1: a raiding power bleeds on the dials a band does
@@ -1980,6 +1981,18 @@ export async function syncSharedCanon({ character, profile, content, region = "v
   // ⛔ CCODE-422: and the world's looks for authored subjects, which are not entities and so are not in the view
   const looks = store ? (ensureCanonStore(store, region).looks || {}) : {};
   return { synced: true, promoted, view, looks, store };
+}
+
+/** ⛔ CCODE-1157 (Erik 12-18: "an option to release unplayed characters into the world"): a character let go into the shared world as a person of it, and taken up again. Through the canon's own merge, against what is
+ *  there now, so two games can't both put somebody under one name. → `{ ok, why? }`. Never throws. */
+export async function releaseIntoWorld(person, { authored = {}, region = "valley", now = Date.now(), push = pushMergedFile } = {}) {
+  let got = { ok: false, why: "the shared world couldn't be reached. Try again in a moment" };
+  try { const worldDay = absoluteWorldDay(now); await push(CANON_PATH(region), (remote) => { got = settleIn(ensureCanonStore(remote || {}, region), person, { authored, worldDay }); return got.ok ? got.store : null; }, `canon: ${person.name} lives in the world now`); return { ok: got.ok, ...(got.why ? { why: got.why } : {}) }; }
+  catch (err) { console.warn("[release]", err?.message || err); return { ok: false, why: "the shared world couldn't be reached. Try again in a moment" }; }
+}
+export async function takeFromWorld(character, { region = "valley", push = pushMergedFile } = {}) {
+  try { await push(CANON_PATH(region), (remote) => { const s = ensureCanonStore(remote || {}, region); return takeOut(s, character.id) ? s : null; }, `canon: ${character.name} is being played again`); return { ok: true }; }
+  catch (err) { console.warn("[release]", err?.message || err); return { ok: false, why: "the shared world couldn't be reached. Try again in a moment" }; }
 }
 
 /** CCODE-769 (po/SPEC_aevi_said_and_shown.md, session 5) — A LIE A CRAFT HOLDS FOR A WHOLE PEOPLE IS HELD IN EVERYBODY'S GAME, and whoever

@@ -130,6 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
+import { canRelease, releaseDraft, homesFor, personFrom, settledNews, fillAsk, readFill } from "./engine/release.js";   // CCODE-1157: a character let go into the world
 import { deathSceneAsk, reachSceneAsk, readDeathScene } from "./engine/deathscene.js";   // CCODE-1156: the dying, told
 import { whoCarriesOn, theOneWhoFell, whoTheyKnow, characterFrom, questToBringBack, wayIn, carryOnForGM, playedBack, otherSide, pointsUnspent } from "./engine/carryon.js";   // CCODE-1156: carrying on as one of your own people
 import { choseSettings, takeLaterSettings } from "./engine/settings.js";   // CCODE-1152: the later choice of how the story is told wins, on every device
@@ -167,7 +168,7 @@ import { knownIndex, figureArtRecord } from "./engine/whois.js";
 import { subjectOf } from "./engine/subject.js";   // CCODE-1144: one answer to "what is this?"   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, syncOffstage, syncPowerDeeds, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, syncOffstage, releaseIntoWorld, takeFromWorld, syncPowerDeeds, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown, questKey } from "./engine/worldevents.js";
 import { figuresOn } from "./engine/offstage.js";   // CCODE-1142
 import { latelyOf, agoShort, wasOrdinary } from "./engine/newshome.js";   // CCODE-1140: every line of news goes where it belongs
@@ -277,7 +278,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.11";
+const APP_VERSION = "2.50.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5853,6 +5854,7 @@ function renderRoster() {
         ${rosterFace(c)}
         <div class="roster-who">
         <div class="roster-name"><strong>${esc(c.name)}</strong> <span class="hint">${esc(c.origin)} · level ${c.level}</span></div>
+        ${(() => { const r = loadCharacter(c.id)?.released; return r ? `<div class="hint">lives in the world now, at ${esc(r.homeName || "a place of their own")}</div>` : ""; })()}
         ${(() => { const cf = loadCharacter(c.id)?.carriedFrom; return cf?.name ? `<div class="hint">carrying on after ${esc(cf.name)}</div>` : ""; })()}
         ${(() => { const dead = loadCharacter(c.id); return inTheDark(dead) ? (() => { const k = darkCard(dead.name, courseNow(dead), { now: Date.now() }); return `<div class="hint">☠ ${esc(k.title)}. ${esc(k.next || k.now)}</div>`; })() : dead?.status === "dead" ? `<div class="hint">☠ ${esc(deathLine(dead, absoluteWorldDay(), CONTENT.rules || {}))}</div>` : ""; })()}
         ${(() => {
@@ -5872,7 +5874,7 @@ function renderRoster() {
             })();
         })()}
         </div>
-        <div class="roster-actions"><button class="btn" data-play="${esc(c.id)}">Play</button><button class="roster-del-icon" data-del="${esc(c.id)}" title="Delete ${esc(c.name)} from this device" aria-label="Delete ${esc(c.name)}">🗑</button></div>
+        <div class="roster-actions">${loadCharacter(c.id)?.released ? `<button class="btn secondary" data-take-up="${esc(c.id)}">Take them up again</button>` : `<button class="btn" data-play="${esc(c.id)}">Play</button><button class="roster-del-icon" data-release="${esc(c.id)}" title="Let ${esc(c.name)} go into the world, to live there as a person anybody can meet" aria-label="Let ${esc(c.name)} go into the world">🌍</button>`}<button class="roster-del-icon" data-del="${esc(c.id)}" title="Delete ${esc(c.name)} from this device" aria-label="Delete ${esc(c.name)}">🗑</button></div>
       </div>`).join("")}</div>
     <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
       <button class="btn" id="new-char">New Character</button>
@@ -5889,6 +5891,8 @@ function renderRoster() {
   if (discBtn) discBtn.onclick = () => renderDiscover();
   for (const id of ["switch-player", "switch-player-2"]) { const sw = document.getElementById(id); if (sw) sw.onclick = () => renderPlayerPick(); }
   document.getElementById("new-char").onclick = () => renderCreate();
+  for (const b of app.querySelectorAll("[data-release]")) b.onclick = async () => { b.disabled = true; const pull = await syncPullCharacter(loadCharacter(b.dataset.release)); renderRelease(migrate(pull.character)); };   // CCODE-1157: the newest copy of them
+  for (const b of app.querySelectorAll("[data-take-up]")) b.onclick = () => takeUpAgain(b.dataset.takeUp);
   for (const btn of app.querySelectorAll("[data-play]")) {
     btn.onclick = async () => {
       btn.disabled = true; btn.textContent = "Loading…";
@@ -5899,6 +5903,7 @@ function renderRoster() {
       // SNG-309/SNG-209 — ⛔ ONLY A SEALED DEATH IS A TERMINUS. Death is a STATE at a DEPTH with a road
       // back; this alert used to fire on `c.dead`, which made every death final and contradicted the model
       // the rest of the game runs on. A retrievable death says where they are and that someone still can.
+      if (c.released) { saveCharacter(c); renderRoster(); return; }   // CCODE-1157: let go on another device
       if (inTheDark(c)) { character = c; if (pull.note) saveCharacter(c); await renderTheDark({ fresh: true }); return; }   // CCODE-1155: out of play, and this is their page
       if (deathStopsPlay(c)) { alert(deathLine(c)); renderRoster(); return; }
       character = c;
@@ -6033,6 +6038,7 @@ async function renderDiscoverCharacters(entry) {
     if (c.dead) { alert(c.name + " fell in the valley. Their story is over."); renderRoster(); return; }
     character = c;
     saveCharacter(character);
+    if (c.released) { character = null; renderRoster(); return; }   // CCODE-1157: they live in the world; the list says so, and can take them up
     if (inTheDark(c)) { renderTheDark({ fresh: true }); return; }   // CCODE-1155
     enterPlay();
   };
@@ -9796,6 +9802,47 @@ async function renderTheDark({ fresh = false } = {}) {
   });
   if (out && course.next) _darkTimer = setTimeout(() => { if (character === who && document.querySelector(".dark-page") && document.activeElement?.id !== "dark-held") renderTheDark(); }, Math.max(15000, Math.min(60000, course.next.arrives - now + 500)));
 }
+/* ═════ ⛔ CCODE-1157 (Erik, 12-18: "an option to release unplayed characters into the world... they can meet them as they grow and even party up and take them on as followers, or follow them") — LETTING A
+ *  CHARACTER GO. `engine/release.js` has the rules; this is the page, and what each game does with somebody who has settled. ═════ */
+const RELEASE_FIELDS = [["role", "What do they do?", "e.g. reads old ledgers for people who suspect they were cheated", 1], ["wants", "What do they want?", "One thing, concrete.", 2], ["fears", "What do they fear?", "One thing, concrete.", 2], ["voice", "How do they talk?", "A sentence or two.", 2], ["days", "What would somebody find them doing?", "On an ordinary day.", 2], ["knows", "What could they tell a stranger?", "One thing on each line.", 3]];
+function renderRelease(c, { told = null, home = null, say = "" } = {}) {
+  const can = canRelease(c, { shared: syncEnabled() }); if (!can.ok) { alert(`${c.name || "They"} can't be let go yet: ${can.why}.`); renderRoster(); return; }
+  const homes = homesFor(c, CONTENT.locations || {}, { days: walkingDays }), t = told || releaseDraft(c, { backgroundName: backgroundById(c.background)?.name || "" }), at = home || homes[0]?.id || "";
+  chrome(`<div class="screen release-page">
+    ${c.portrait && !artOff() ? `<img class="dark-face" src="${esc(c.portrait)}" alt="${esc(c.name)}" data-lightbox="portrait" data-lookonly>` : ""}
+    <h2>Let ${esc(c.name)} go into the world</h2>
+    <p>${esc(c.name)} becomes a person of the world, in every player's game: at level ${esc(c.level || 1)}, with their own crafts, growing from here. Anybody can meet them, take them along, follow them or cross them.</p>
+    <p class="hint">You stop playing them. Their story is kept, and you can take them up again from your list of characters.</p>
+    <div class="field"><label for="rel-home">Where do they settle?</label><select id="rel-home">${homes.map(h => `<option value="${esc(h.id)}"${h.id === at ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></div>
+    ${RELEASE_FIELDS.map(([k, label, ph, rows]) => `<div class="field"><label for="rel-${k}">${label}</label>${rows === 1 ? `<input id="rel-${k}" style="width:100%" value="${esc(t[k] || "")}" placeholder="${esc(ph)}">` : `<textarea id="rel-${k}" rows="${rows}" style="width:100%" placeholder="${esc(ph)}">${esc(t[k] || "")}</textarea>`}</div>`).join("")}
+    <div class="dark-acts">${getApiKey() ? `<button class="btn secondary" id="rel-fill">✦ Fill in the blanks from their story</button>` : ""}
+      <button class="btn" id="rel-go">Let ${esc(c.name)} go</button> <button class="btn secondary" id="rel-no">Not yet</button></div>
+    <p class="hint" id="rel-said" role="status">${esc(say)}</p></div>`);
+  const el = (id) => document.getElementById(id), read = () => Object.fromEntries(RELEASE_FIELDS.map(([k]) => [k, el(`rel-${k}`).value.trim()])), place = () => CONTENT.locations?.[el("rel-home").value] || null, busy = (on, words) => { for (const b of app.querySelectorAll(".release-page button")) b.disabled = on; el("rel-said").textContent = words; };
+  el("rel-no").onclick = () => renderRoster();
+  const fill = el("rel-fill"); if (fill) fill.onclick = async () => {
+    const was = read(), there = place(); busy(true, "Reading their story…");
+    try { const { system, user } = fillAsk(c, was, { home: there, ratingLine: ratingLineForGM(ratingCeiling(profile)) }), got = await callClaudeJSON([{ role: "user", content: user }], { task: "bio-gen", system }); if (el("rel-home")) renderRelease(c, { told: readFill(got, read()), home: el("rel-home").value }); }
+    catch (err) { console.warn("[release] the blanks were not filled:", err?.message || err); if (el("rel-said")) busy(false, `Nothing came back${whyNot(err)}. You can write it yourself, or try again.`); }
+  };
+  el("rel-go").onclick = async () => {
+    const there = place(); if (!there) { busy(false, "Choose where they settle first."); return; }
+    if (!await askYes(`Let ${c.name} go into the world?\n\nThey settle at ${there.name}, and every player's game has them from its next visit. You can take them up again later.`, { yes: "Let them go", no: "Not yet" })) return;
+    const day = absoluteWorldDay(), person = personFrom(c, { told: read(), home: there, worldDay: day, rating: ratingCeiling(profile), catalog: abilityCatalog1157(c), cfg: CONTENT.rules?.npcStanding || {} }); busy(true, `${c.name} is finding their way to ${there.name}…`);
+    const r = await releaseIntoWorld(person, { authored: CONTENT.npcs || {} }); if (!r.ok) { if (el("rel-said")) busy(false, `${c.name} couldn't settle: ${r.why}.`); return; }
+    c.released = { personId: person.id, home: there.id, homeName: there.name, worldDay: day, at: new Date().toISOString() }; saveCharacter(c); syncTravelers({ character: c, profile, locations: CONTENT.locations || {} }).catch(() => {});
+    const { _gen, ...rec } = person; CONTENT.npcs[person.id] = { ...rec, _canon: { type: "npc", entityId: person.id, tier: "canonical" } }; if (character?.id === c.id) character = null; renderRoster();
+  };
+}
+/** The crafts this character's record can name: the world's, and their own. */
+const abilityCatalog1157 = (c) => ({ ...(fullCatalog() || {}), ...(c.customAbilities || {}) });
+/** Taken up again: out of the world's record first, so nobody meets them while they are played. */
+async function takeUpAgain(id) {
+  const c = loadCharacter(id); if (!c?.released) return; if (!await askYes(`Take ${c.name} up again?\n\nThey leave ${c.released.homeName || "where they settled"} as a person of the world. People who have met them still know them.`, { yes: "Play them", no: "Leave them be" })) return;
+  const r = await takeFromWorld(c); if (!r.ok) { alert(`${c.name} couldn't be taken up: ${r.why}.`); return; }
+  delete CONTENT.npcs[c.released.personId]; delete c.released; saveCharacter(c); renderRoster();
+}
+
 /* ═════ ⛔ CCODE-1156 (Erik, 12-18: "letting them pick up and play a companion. If they are able to resurrect the main player they get to choose which character they play that session, otherwise the other
  *  becomes an npc") — CARRYING ON AS ONE OF YOUR OWN PEOPLE. `engine/carryon.js` has the rules. ═════ */
 /** The people who walked with the one who fell, as anybody could be picked up and played. */
@@ -10035,6 +10082,7 @@ async function maybeTick() {
       applyRecordWords();   // §28.1: a look somebody changed for everybody is the record's from now on
     }
     hydrateCanonIntoContent(sharedCanonView);
+    { const ws = character.worldState, told = ws.settledTold = ws.settledTold || [], news = settledNews(sharedCanonView, told, { selfId: character.id, locations: CONTENT.locations || {} }); if (news.length) ws.unseenNews = [...(ws.unseenNews || []), ...news.map(n => ({ ...n, day: readClock(character.clock).day, worldDay: absoluteWorldDay() }))].slice(-20); }   // CCODE-1157
     surfacePromotions(canon.promoted || []);
     if ((canon.promoted || []).length) autoVerifyLeg("b9p3-promote", "an entity promoted into shared canon");
     if (sharedCanonView.some(v => v.decision === "adapt" || v.decision === "filter")) autoVerifyLeg("b9p3-lens", "shared canon dialed down/filtered by the rating-lens");
@@ -10074,7 +10122,9 @@ async function maybeTick() {
  *  clash). The records are already lens-resolved (shown/adapted) — a filtered one never arrives. */
 function hydrateCanonIntoContent(view) {
   const creatures = [];
+  for (const [id, n] of Object.entries(CONTENT.npcs || {})) if (n?.releasedFrom && view?.length && !view.some(v => v.record?.id === id)) delete CONTENT.npcs[id];   // CCODE-1157: taken up again by whoever played them
   for (const { record } of view || []) {
+    if (record?.releasedFrom && (record.releasedFrom.characterId === character?.id || character?.npcRegistry?.[`pc-${record.releasedFrom.characterId}`])) continue;   // CCODE-1157: themselves, or somebody this story has already as a person
     const type = record?._canon?.type;
     if (type === "location" && !CONTENT.locations[record.id]) CONTENT.locations[record.id] = record;
     else if (type === "npc" && !CONTENT.npcs[record.id]) CONTENT.npcs[record.id] = record;
@@ -12919,6 +12969,7 @@ function renderCreate() {
         <button class="btn secondary" id="bio-weave">✦ Weave in the valley</button>
         ${revertTo ? `<button class="btn secondary" id="bio-revert">↺ Revert to what I wrote</button>` : ""}
         <button class="btn" id="bio-done">Begin in ${esc(CONTENT.locations?.[state.startingLocation || defaultStart(state.origin)]?.name || "the Valley")}</button>
+        ${syncEnabled() ? `<button class="link-btn" id="bio-release">Or let them go into the world, as a person anybody can meet</button>` : ""}
       </div>
       ${/* SNG-220 §2d: say what the button does, right next to it — and it's now honest (§2a/§2b make it integrative). */""}
       <div class="hint" style="margin-top:6px">✦ Fills in the blanks and enriches what you've written with the valley's lore — it <strong>keeps your words</strong>, and everything stays editable.</div>
@@ -12941,6 +12992,7 @@ function renderCreate() {
     };
     if (revertTo) document.getElementById("bio-revert").onclick = () => renderBioStep(revertTo); // SNG-220 §2c: put their own words back
     document.getElementById("bio-done").onclick = () => finish(read());
+    { const go = document.getElementById("bio-release"); if (go) go.onclick = () => { state._toRelease = true; finish(read()); }; }   // CCODE-1157 (Erik: "or even if they just want to create new NPCs")
   }
 
   /* ⛔ A CHARACTER IS BORN ONCE. `finish` mints an id from the clock, saves, and starts the first scene — and nothing
@@ -13104,6 +13156,7 @@ function renderCreate() {
     saveCharacter(character);
     if (!profile.charactersPlayed.includes(character.id)) profile.charactersPlayed.push(character.id);
     saveProfile(profile);
+    if (state._toRelease) { const made = character; character = null; renderRelease(made); return; }   // CCODE-1157: the whole build, and then the world is theirs
     enrichPersonalArc(character); // best-effort, non-blocking (no-op without an API key)
     /* ═════ O3 · THE CODA: AFTER CREATION, BEFORE THE FIRST SCENE ═════
      * ✅ AEVI: *"Same globe, now the world as it is … `coda_4` 'Begin here.' Then the first scene."*

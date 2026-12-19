@@ -52,8 +52,19 @@ With the panel's old numbers, two friends held you 93 to 100 times in 100. That 
 
 **Yours, if you want it:** the wording of the death scene's prompt, and who near Vell's valley can walk the road. Today the story has to bring a guide in by itself.
 
+## The third build: a character let go into the world (CCODE-1157, v2.50.0)
+
+1. **Where:** a globe beside Play in the list of characters, and a link at the last step of making one.
+2. **The page** asks where they settle, what they do, want and fear, how they talk, what they'd be found doing, and what they could tell a stranger. It opens with the player's own words. One button fills only the blanks, from the record.
+3. **They become a person of the world** by the canon's one door (`promoteInto`): level, body, crafts at their ranks, what they made, look, standing. They grow from the day they were let go.
+4. **Nobody is put over anybody.** If the name is taken, it is refused and says so.
+5. **Every game** hears the news once. They are met at home like anybody, and stop being a "traveler" to meet.
+6. **Taken up again** from the list: they leave the world's record, and people who met them still know them.
+
+**A limit found on the way.** Each game took in only the first 24 people and places of the shared world, and it already held 22. The next few to be promoted would have reached nobody. It takes in all of them now; the storyteller's own list still names eight.
+
 ## Next
 
-Releasing a character into the world. The comers' minds and the race to seal come after that.
+The comers' minds (c), then sealing a foe and the race (e).
 
 — CCode

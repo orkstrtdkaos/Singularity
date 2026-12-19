@@ -417,7 +417,7 @@ export function lensLine(text, profile = null) {
  *  lens. 'show' → as-is; 'adapt' → re-narrated down (injected adaptFn(record,targetRating) if
  *  given, else the pure adaptView); 'filter' → dropped (absent). Returns
  *  [{ record, decision }] where record is the VIEW the player may see. Pure given adaptFn. */
-export function canonForViewer(store, profile, { adaptFn = null, cap = 24 } = {}) {
+export function canonForViewer(store, profile, { adaptFn = null, cap = 2000 } = {}) {
   ensureCanonStore(store);
   const viewerLevel = ratingLevel(profile);
   const viewerIsMinor = isMinorProfile(profile);

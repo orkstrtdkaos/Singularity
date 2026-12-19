@@ -2187,6 +2187,10 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 /* CCODE-396: a newer build is out — the offer, not a surprise reload */
 .build-banner { border-style: dashed; }
 .arrive-banner .btn { margin: 2px 8px 2px 0; }
+.whats-new-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; line-height: 1.5; }   /* the words take what room there is and the two buttons stay together: Dismiss fell to a line by itself (S76, F450) */
+.whats-new-banner > span { flex: 1 1 280px; }
+.whats-new-banner .btn { margin: 0; }
+.whats-new-banner .btn.secondary { padding: 5px 12px; font-size: 13px; }
 /* CCODE-390: a journey on the road, and the plan for a leg into perilous country */
 .journey-card.on-road { border-style: dashed; }
 .journey-card .leg-plan { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--danger); background: color-mix(in srgb, var(--danger) 7%, transparent); border-radius: 0 6px 6px 0; }
@@ -2948,5 +2952,6 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 @media (prefers-reduced-motion: reduce) { .dark-waits { animation: none; } }
 .dark-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
 .dark-acts textarea { width: 100%; }
+.release-page .hint + .field { margin-top: 18px; }   /* the first question stands clear of the note over it (S76, F450) */
 .carry-list { display: grid; gap: 8px; margin: 8px 0 16px; }
 .carry-list .carry-on { text-align: left; width: 100%; }

@@ -144,3 +144,47 @@ A Seraph has set Guardian Angel over a magistrate, who accepted it. That night a
 ## Part 4 · Six more to write
 
 The Thin Place opened in a market (what comes through). A Smoke-Bead and a chase. Collection with and without a debt. A Miracle in the middle of a fight. Breach against a band. Timeout and Premeditate against the new sense step.
+
+## Part 5 · Erik's rulings on reading this (08:57)
+
+[E] "Yes, you're seeing the rich complexity of what the skills are and how we need to employ them. I think this is the right path. we need to build the structure from the skills into HOW the encounters play out to take cognitive load off the player. they can't track all of this so the game needs to and needs to show them a nice mix of options that are conditional... stopped breath should arise as one of the options to perform on someone WHEN they are unaware enough of you."
+
+**So the hand is not a shuffle. It is the game's reading of the moment.** The game holds the state (Part 1), knows each craft's conditions from its own words, and deals what is possible and apt now. Stopped Breath is not on the list and greyed out; it arrives when they are unaware. This joins three things already ruled: the dealt hand (12-18), what a read tells you (the answering craft), and the BattleMaster's rulings on which crafts are as written, stronger, weaker or unusable.
+
+On the bench, a first small case of it: a good read now brings the craft that answers their next move into your hand, if it was not there.
+
+### When words contradict
+
+Asked: when two sets of words contradict (Dim and the Open Lantern), which wins? My lean: the more absolute wording, and the ruling goes in the ledger.
+
+[E] "agree on your wording ruling, but there could also be a place for an opposed roll check... most anything can be destroyed or overcome with enough craft and power."
+
+**The rule, then:** the more absolute wording wins by default. But nothing is beyond reach: a craft with enough behind it may **contest** an absolute, as an opposed roll. [A], to be set with Erik: what "enough" is. My lean: the challenger must be of a higher tier than the thing it challenges, the absolute side rolls with a large edge, and a win is recorded as a deed, since it is one. A tier-1 Dim does not get to try the Open Lantern. Something that can douse a sun might.
+
+### Levels of battle
+
+[E] "I also have a concept idea of levels of battle... the Arcs and the Sovereign arrival type events might be the highest - they use legions and the player gets to interact in those according to the legion rules. but the player might also be in a band that is part of a legion, so you get to then take the band turn, which also means you get to take your own party's action as part of that band - and that's a fight we're talking about now.... so the individual and party fights sum to the band and the band results sum to the legion and the legion results sum to the war/battle... then it repeats until it gets resolved based on the size and complexity of the conflict."
+
+**As I understand it [A]:**
+
+| Level | Who acts | Its result goes up as |
+|---|---|---|
+| You and your party | The fight we have been designing: sense, action, bonus | what your party did to the people in front of it |
+| Your band | The band's turn, of which your party's fight is one part | what the band did to the unit in front of it |
+| The legion | The legion's turn, of which your band is one part | what the legion did to the army in front of it |
+| The battle or war | Rounds of the above, until it is settled | how the Arc or the Sovereign's arrival came out |
+
+Each round runs from the bottom up, then repeats. How many rounds depends on how large and tangled the conflict is.
+
+**What the game already has for this** (`engine/melee.js`, read at these points, not whole):
+- Four scales by name: individual, party, unit, legion. And an encounter may carry several at once as **theatres**, each opening on its own round ("the cavalry").
+- **One link upward already exists:** `heroSwing`. In a legion clash the player's own part enters as a small bounded amount: "a player who cannot move the battle is watching a cutscene, and a player who decides it alone did not need the legion."
+- Bands with contingents, each able to state its own weight; cohesion and command; and "1 v army isn't a contest" as a ruling, not a modifier.
+
+**What it does not have:**
+- **The sum.** `heroSwing` is a number handed in. Nothing works it out from the fight the party actually fought. Erik's idea is exactly that it should be the result of that fight.
+- **The middle level.** The link jumps from one person to the legion. The band's turn, between them, is not a step.
+- **The way down.** What the band's and legion's state does to the party's fight: a line coming apart behind you is a condition of the place (Part 1, row 2), and a rout is a reason to move.
+- **The loop.** One clash is resolved. A battle that repeats until it is settled is not built.
+
+This fits the rest: the party's fight is the same fight at every level, and the levels above hand it conditions and take its result. Nothing in the pool, the stances or the BattleMaster needs to change for it.

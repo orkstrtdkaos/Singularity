@@ -11,5 +11,5 @@ Rule 4 (Erik, 09-05): a harness drives the production path, never a simpler figh
 
 The four generated files are not committed.
 
-**Tried here, not in the game:** a hand dealt each round; a craft just used sits out a round; what a matchup is worth (x1, x3, x5); a shield or ward having an edge on a strike; a read judged on your own roll (guardedness weight 0); the shared pool of 20 in the sense step with press as a third choice (notes 12 to 15); the ring of stances with strike outside it (notes 16 and 17).
-**Not in it yet:** your people (the party is not passed to `playTurn`), weaving a second craft, fogged odds on each card, who they are going for.
+**On the page, not in the game.** Decided by Erik and on to start: the shared pool with press (notes 12 to 15 of the fights review); the ring of stances with aimed and adapted use (16 to 18); a hand each round, shaped by what is so (a good read brings the answering craft to hand; the rulings note, Part 5). Still open: the stance edge's size; a craft sitting out the round after it is used. Retired 12-19: a read judged on your own roll, the matchup dial, a guard's edge on a strike.
+**Not in it yet:** your people, skills shutting off, the foe pressing, conditions of the place, weaving a second craft, who they are going for.

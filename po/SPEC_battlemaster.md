@@ -84,6 +84,12 @@ A model call each time it is asked. Unmeasured guesses, to be replaced by counts
 3. A shadow trial: it runs beside real fights, rules, and changes nothing. Count how often it is called, how often it says something the numbers did not already say, and how often its rulings agree with each other.
 4. Only then on the bench, applied, against the same fights without it.
 
+## 8b · Ruled since (12-19 08:57), full words in the rulings note, Part 5
+
+- **The hand is the game's reading of the moment.** The game tracks the state and deals options that are conditional on it: "stopped breath should arise as one of the options to perform on someone WHEN they are unaware enough of you." The BattleMaster's craft rulings are what decide which cards can arise.
+- **When words contradict,** the more absolute wording wins, and a craft with enough behind it may contest an absolute by an opposed roll: "most anything can be destroyed or overcome with enough craft and power."
+- **Levels of battle:** a party's fight sums into its band's turn, the band's into the legion's, the legion's into the battle, round after round. The BattleMaster rules the party's fight; the levels above hand it conditions and take its result.
+
 ## 9 · Open, for Erik
 
 - The sizes in §5.3.

@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "crafts": {
+    "made_field_reckoning": {
+      "def": {
+        "id": "made_field_reckoning",
+        "name": "Field Reckoning",
+        "description": "Reads a stranger's wounds, condition and load at a glance, naming what is hurt, what is carried, and what they will need next. It sees only what shows on the body and in the pack, not what the person feels or intends.",
+        "energyCost": 4,
+        "attribute": "practical",
+        "axes": {},
+        "notFor": "It cannot see inside the body, read hidden feelings, or tell what a person plans to do.",
+        "narrationHints": "Reads a stranger's wounds, condition and load at a glance, naming what is hurt, what is carried, and what they will need next. It sees only what shows on the body and in the pack, not what the…",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Glance",
+            "grants": "Identify the visible wounds, exhaustion and main contents of a pack on a person you can see clearly.",
+            "cannot": "Judge injuries hidden under clothing or know what the pack is for.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Survey",
+            "grants": "Assess a group's injuries and loads together, and rank who needs attention first.",
+            "cannot": "Diagnose internal damage or identify poisons without touching the person.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "Ledger of the Body",
+            "grants": "Name the likely course of a wound and what it will need over the next day, from injury and load alone.",
+            "cannot": "Heal the injury or predict wounds that have not yet happened.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "role": "Ledger-keeper of the old counts, Public Arcade"
+      },
+      "seen": [
+        "reads a stranger's injuries and pack at a glance"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_hand_comparison": {
+      "def": {
+        "id": "made_hand_comparison",
+        "name": "Hand Comparison",
+        "description": "Sets two or more pieces of handwriting side by side and finds the points where they match or differ, to show whether one person wrote them all. It works on the written marks alone.",
+        "energyCost": 4,
+        "attribute": "mental",
+        "axes": {},
+        "notFor": "It cannot name who wrote a document, only whether the samples are likely from one hand.",
+        "narrationHints": "Sets two or more pieces of handwriting side by side and finds the points where they match or differ, to show whether one person wrote them all. It works on the written marks alone.",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Side by Side",
+            "grants": "Tell whether two short samples were probably written by the same person.",
+            "cannot": "Work from one sample alone or from very short scraps.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Panel",
+            "grants": "Compare many samples at once and sort them into likely writers.",
+            "cannot": "Separate writers who have deliberately copied each other's hand.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "Court Hand",
+            "grants": "Give a comparison clear enough to stand as evidence before a count's court.",
+            "cannot": "Prove intent or guilt, only shared authorship.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "role": "Ledger-keeper of the old counts, Public Arcade"
+      },
+      "seen": [
+        "careful comparison of hands"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_letterform_reading": {
+      "def": {
+        "id": "made_letterform_reading",
+        "name": "Letterform Reading",
+        "description": "Reads the small habits of a writer, such as how they close loops and join strokes, to learn about their training, their haste, and sometimes their state of mind when they wrote.",
+        "energyCost": 4,
+        "attribute": "mental",
+        "axes": {},
+        "notFor": "It cannot read the writer's words for truth or know what they meant by them.",
+        "narrationHints": "Reads the small habits of a writer, such as how they close loops and join strokes, to learn about their training, their haste, and sometimes their state of mind when they wrote.",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Habit",
+            "grants": "Notice a writer's regular letter forms and what schooling or trade they likely had.",
+            "cannot": "Tell anything from a single unusual letter.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Hurry",
+            "grants": "Tell whether a writing was done fast, under strain, or with care from its strokes.",
+            "cannot": "Say how the writer felt in any exact sense.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "Close Reading",
+            "grants": "Recognise a writer across years of documents from their letter closings alone.",
+            "cannot": "Recover erased or burned text.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "role": "Ledger-keeper of the old counts, Public Arcade"
+      },
+      "seen": [
+        "reads a hand by how it closes its letters"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_fair_copy": {
+      "def": {
+        "id": "made_fair_copy",
+        "name": "Fair Copy",
+        "description": "Sets and holds exact rules for making a clean copy of a document, including spacing, letter form, and the order of entries, so that the copy can be trusted as the original. It governs the making of copies.",
+        "energyCost": 4,
+        "attribute": "practical",
+        "axes": {},
+        "notFor": "It cannot make a copy match an original it has never seen, or stop a forger who knows the standard.",
+        "narrationHints": "Sets and holds exact rules for making a clean copy of a document, including spacing, letter form, and the order of entries, so that the copy can be trusted as the original. It governs the making of…",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "make"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Clean Hand",
+            "grants": "Make a copy that follows set standards of layout and letter form.",
+            "cannot": "Copy a hand that is not your own.",
+            "functions": [
+              "make"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Standard",
+            "grants": "Write rules for a copying house so that several scribes produce matching copies.",
+            "cannot": "Enforce those rules on people who refuse to follow them.",
+            "functions": [
+              "make"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "Authentic Copy",
+            "grants": "Produce a copy that can be checked against the original and passed as true by the count's clerks.",
+            "cannot": "Alter the original text or certify a copy that was made from a false source.",
+            "functions": [
+              "make"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "role": "Ledger-keeper of the old counts, Public Arcade"
+      },
+      "seen": [
+        "sets exact standards for a fair copy"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_hand_reading": {
+      "def": {
+        "id": "made_hand_reading",
+        "name": "Hand Reading",
+        "description": "Identifies a writer or carver by the habits in their strokes and cuts, such as pressure, slant, and the order of marks. It matches unknown work to a known hand.",
+        "energyCost": 4,
+        "attribute": "mental",
+        "axes": {},
+        "notFor": "It cannot make a forgery undetectable or tell what the writer intended.",
+        "narrationHints": "Identifies a writer or carver by the habits in their strokes and cuts, such as pressure, slant, and the order of marks. It matches unknown work to a known hand.",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal",
+          "track"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Known Habits",
+            "grants": "Recognises a familiar hand from its marks and habits.",
+            "cannot": "Cannot identify a hand it has never seen a sample of.",
+            "functions": [
+              "reveal",
+              "track"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Following the Hand",
+            "grants": "Traces a single writer or carver across several pieces of work, even when disguised.",
+            "cannot": "Cannot separate two writers who have trained in the same style.",
+            "functions": [
+              "reveal",
+              "track"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "The Signed Stroke",
+            "grants": "Identifies a hand from a few marks and tells whether it was copied or forced.",
+            "cannot": "Cannot read a hand through marks that were made by a machine or a stencil.",
+            "functions": [
+              "reveal",
+              "track"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "role": "Threnodist keeper of the old counts"
+      },
+      "seen": [
+        "reads a hand by its habit of sign and cut"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_band_reckoning": {
+      "def": {
+        "id": "made_band_reckoning",
+        "name": "Band Reckoning",
+        "description": "Reads the age and order of banded or ringed material by the grain and wind of its layers, giving a count without cutting into it. It reads only what the layers themselves record.",
+        "energyCost": 4,
+        "attribute": "mental",
+        "axes": {},
+        "notFor": "It cannot read what the bands do not record, such as a count written somewhere else or the meaning behind the layers.",
+        "narrationHints": "Reads the age and order of banded or ringed material by the grain and wind of its layers, giving a count without cutting into it. It reads only what the layers themselves record.",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Counting the Grain",
+            "grants": "Counts the bands of a ring or coil at a glance and tells their rough order.",
+            "cannot": "Cannot tell the cause of any band or what happened during it.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Reading the Wind",
+            "grants": "Tells the season or conditions each band grew in, and spots a band that was forced or broken.",
+            "cannot": "Cannot read bands that have been sanded away or hidden under other material.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "The Whole Count",
+            "grants": "Reads a full ring, however long, and matches its count against other rings to confirm a date.",
+            "cannot": "Cannot count what has no layers, and cannot reach past the material to events it did not record.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "role": "Threnodist keeper of the old counts"
+      },
+      "seen": [
+        "counts a ring's bands by their wind"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_lamp_collation": {
+      "def": {
+        "id": "made_lamp_collation",
+        "name": "Lamp Collation",
+        "description": "Lays two drawings or records over each other against a light so that what is open in one and closed in the other shows plainly. It finds the differences between two versions of the same thing.",
+        "energyCost": 4,
+        "attribute": "practical",
+        "axes": {},
+        "notFor": "It cannot tell which version is true or why the difference exists.",
+        "narrationHints": "Lays two drawings or records over each other against a light so that what is open in one and closed in the other shows plainly. It finds the differences between two versions of the same thing.",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Setting Two Sheets",
+            "grants": "Finds the differences between two drawings or records laid against a light.",
+            "cannot": "Cannot compare more than two sheets at once.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Reading Open and Shut",
+            "grants": "Sees which lines were added, erased, or closed off, even when the change is faint.",
+            "cannot": "Cannot recover a line that was scraped out completely.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "The Full Overlay",
+            "grants": "Lays several records together and shows the sequence of changes across them.",
+            "cannot": "Cannot show what was meant to be left out of the record entirely.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "role": "Threnodist keeper of the old counts"
+      },
+      "seen": [
+        "overlays two drawings against the lamp to read open against shut"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    },
+    "made_hoof_and_leg_reading": {
+      "def": {
+        "id": "made_hoof_and_leg_reading",
+        "name": "Hoof and Leg Reading",
+        "description": "Runs the hands along a horse's legs and over its shoes to find heat, swelling, cracks, and loose iron before they fail. It reads only the body under the hands, not the animal's temper or what it will do next.",
+        "energyCost": 4,
+        "attribute": "practical",
+        "axes": {},
+        "notFor": "Diagnosing what lies inside the hoof, or judging a horse that will not be handled.",
+        "narrationHints": "Runs the hands along a horse's legs and over its shoes to find heat, swelling, cracks, and loose iron before they fail. It reads only the body under the hands, not the animal's temper or what it…",
+        "levelReq": 1,
+        "powerSystem": "learned",
+        "functions": [
+          "reveal"
+        ],
+        "effectTags": [],
+        "tradition": "threnodist",
+        "tier": 1,
+        "harmRung": "none",
+        "tree": [
+          {
+            "rank": 1,
+            "name": "Sound Check",
+            "grants": "Finds heat, swelling, loose shoes, and tender spots on a horse you can touch and lay hands on.",
+            "cannot": "Sees inside the hoof or the joint, and cannot tell a sound horse from a lame one that hides its pain.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 2,
+            "name": "Strain Sense",
+            "grants": "Feels an old or hidden strain in the legs and back, and tells which leg is carrying wrong after a few steps.",
+            "cannot": "Heals what it finds, and reads nothing beyond the horse's body.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "broaden",
+            "harmRung": "none",
+            "gainAxes": []
+          },
+          {
+            "rank": 3,
+            "name": "Whole Reading",
+            "grants": "Reads the soundness of any beast it can touch, including a harnessed team, from a few touches along the body.",
+            "cannot": "Reads the animal's mind or intent, and cannot fix what it finds.",
+            "functions": [
+              "reveal"
+            ],
+            "gains": "deepen",
+            "harmRung": "none",
+            "gainAxes": []
+          }
+        ],
+        "madeInPlay": true
+      },
+      "of": {
+        "kind": "person",
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel",
+        "role": "chain-ferryman at the east landing"
+      },
+      "seen": [
+        "checks a horse's shoe and legs by hand"
+      ],
+      "by": {
+        "key": "player-8q2q06:char-mxlyr5pq",
+        "name": "Maren Tollaway"
+      },
+      "day": 172,
+      "at": "2026-12-19T10:20:17.606Z",
+      "status": "waiting"
+    }
+  },
+  "lastTick": "2026-12-19T10:20:18.030Z"
+}

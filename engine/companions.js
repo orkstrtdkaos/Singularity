@@ -65,7 +65,17 @@ export function resolveShapes(content = {}) {
   const bondAt = (stages, stage) => { const n = companionStageCount(stages), s = Number(stage) || 0; return s <= 1 ? 0 : s > n ? null : companionStageThresholds(n, rules)[s - 2]; };
   const fix = (rec, stages) => { for (const k of ["shapeAt", "fullFormAt"]) { const a = rec?.[k]; if (a && typeof a === "object" && a.stage != null) a.bond = bondAt(stages, a.stage); } };
   for (const c of Object.values(comps)) fix(c, c?.stages);
-  for (const n of Object.values(content.npcs || {})) if (n?.companionId && comps[n.companionId]) fix(n, comps[n.companionId].stages);
+  for (const n of Object.values(content.npcs || {})) if (n?.companionId && comps[n.companionId]) {
+    fix(n, comps[n.companionId].stages);
+    if (!n.shapeLook && comps[n.companionId].shapeLook) n.shapeLook = comps[n.companionId].shapeLook;   // CCODE-1153: one being, one look in each shape, whichever of the two is on the page
+  }
+}
+
+/** CCODE-1153: how far a shape that comes with a bond has come, for this character: "coherent", "physical", or null. The bond with them, or with the companion that is part of them. Pure. */
+export function formHeld(rec, character = null) {
+  if (!rec?.shapeAt?.shape) return null;
+  const held = Math.max(0, ...[rec.id, rec.companionId].filter(Boolean).map(id => Number(character?.companionBonds?.[id]) || 0)), reached = (a) => a?.bond != null && held >= Number(a.bond);   // CCODE-1132: a stage not written yet never comes
+  return !reached(rec.shapeAt) ? null : reached(rec.fullFormAt) ? "physical" : "coherent";
 }
 
 /** SNG-200 §1: the stage a bond has reached against this companion's authored stage count. Pure. */
@@ -357,9 +367,9 @@ export function companionAs(base, character = {}) {
   else if (!chosen && seemsStill(base, character)) c = { ...c, gender: null, sex: null, pronouns: `${base.presents.as}/its`, seems: base.presents.as };
   if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
   // ⛔ CCODE-1130 (Erik, 12-18): an Aevi-style companion takes a shape at a bond (`shapeAt: { bond, shape }`): Aevi, her woman shape at bond 3
-  const held = Number(character?.companionBonds?.[base.id]) || 0, reached = (a) => a?.bond != null && held >= Number(a.bond);   // CCODE-1132: a stage not written yet never comes
-  if (base.shapeAt?.shape && reached(base.shapeAt)) {
-    const form = reached(base.fullFormAt) ? "physical" : "coherent", look = String(base.shapeLook?.[form] || "").trim();
+  const form = formHeld(base, character);
+  if (form) {
+    const look = String(base.shapeLook?.[form] || "").trim();
     // ⛔ CCODE-1152 (Aevi, 12-18: "Read `shapeLook[c.form]` in place of `appearance` once the shape is reached"): how they look in the shape they have taken, for the page, the portrait and the storyteller alike
     c = { ...c, shape: String(base.shapeAt.shape), form, ...(look ? { appearance: companionProse(base, chosen, look), shaped: true } : {}) };
   }
@@ -367,7 +377,7 @@ export function companionAs(base, character = {}) {
 }
 
 /** The seed their portrait is drawn and kept under. A chosen gender has its own, or the old face (yours, or the world's) would still be shown; so has each shape they take (CCODE-1152). */
-export const companionArtSeed = c => `companion-${c.id}${c.shaped ? `-${c.form}` : ""}${c.genderChosen ? `-${c.gender}` : ""}`;
+export const companionArtSeed = c => `companion-${c.id}${c.genderChosen ? `-${c.gender}` : ""}${c.shaped ? `@${c.form}` : ""}`;   // CCODE-1153: a form as every picture says it, so a shape has a stack and a world's look of its own
 
 /** Resolve a character's companion ids against the loaded content. */
 export function activeCompanions(character, companionCatalog = {}) {

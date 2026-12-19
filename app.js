@@ -108,7 +108,7 @@ import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor, npcGear } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, applyLadderBonuses, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
-import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, keepItsSeeming, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
+import { companionBonus, companionsForGM, activeCompanions, formHeld, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, keepItsSeeming, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
@@ -127,9 +127,10 @@ import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mounts
 import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, paidOnce, payOff, settleDebt, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
-import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
+import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { choseSettings, takeLaterSettings } from "./engine/settings.js";   // CCODE-1152: the later choice of how the story is told wins, on every device
+import { STACKS_FILE, inForm, formOf, formsOf, formNow, formsShown, meetForm, drawnAs, shareFavourite, takeBack, likesIt, stackOf, mayShare } from "./engine/picturestack.js";   // CCODE-1153: a stack of pictures for everybody, and one for each form
 import { storedAt, WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
 import { ART_SERVICE, firstAddress, canonLookRecord } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
@@ -273,7 +274,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.7";
+const APP_VERSION = "2.49.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -521,7 +522,7 @@ function showStandingHere(communityId) {
 function whoIsCtx() {
   const ws = character?.worldState || {};
   // CCODE-395: `faced` is what a creature's card rests on — this character's own encounter records, and nothing else
-  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile, stageOf: (id) => arcStageNow(CONTENT, character, id) };   // CCODE-854: the viewer, for the rating lens
+  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile, stageOf: (id) => arcStageNow(CONTENT, character, id), lookNow: formLookOf };   // CCODE-854: the viewer, for the rating lens
 }
 
 /** The popup itself. Deliberately shaped like the roll breakdown: what it is, what is known, and a way
@@ -645,13 +646,14 @@ function showWhoIs(known) {
   //
   // ⚠️ SEEDED ON THE STABLE ID, so the same figure has the SAME face every time they surface — a portrait
   // that re-rolls is worse than none, because it quietly says this is a different person.
-  let whoPortrait = "";
+  let whoPortrait = "", whoStack = "";
   try {
     if (known.kind === "figure" || known.kind === "person" || known.kind === "npc") {
       // ✅ FL1 (Aevi): ONE HELPER, TWO CALLERS. The film's figure shot shows THIS picture — `figurePortrait` owns the order
       // (the kept look → the world's look → the seeded mint on `whois-<canonId>`), so the card and the film cannot drift apart.
       const fp = figurePortrait(known);
       const url = fp?.url || null, artSeed = fp?.artSeed || `whois-${known.codexId || known.id || known.label}`;
+      if (url) whoStack = stackUnder(artSeed, url);
       if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — and draw them again if this is not them" style="width:100%; ${wholePortrait(artSeed, url) ? "max-height:min(64vh,620px); object-fit:contain" : "max-height:240px; object-fit:cover; object-position:center 18%"}; border-radius:6px; margin-bottom:8px; cursor:zoom-in">`
     }
     // ⛔ CCODE-395: and the three new kinds get the picture their own record already draws — a place its authored look (CCODE-391), a
@@ -673,7 +675,7 @@ function showWhoIs(known) {
   } catch { /* a face is never worth breaking the card for */ }
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="${esc(known.label)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">${esc(known.label)} <span class="hint">· ${esc(known.kind)}</span></div>
-    <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">${whoPortrait}
+    <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">${whoPortrait}${whoStack}
       <div class="help-short">${subjectHtml(known)}</div>
       ${latelyHtml(known)}
       ${/* ⛔ THE GATE IS "DO I HAVE A RECORD OF THEM", NOT WHICH BRANCH OF `whoIs` ANSWERED. Measured in the
@@ -2536,8 +2538,10 @@ function codexTopImage(open) {
   try {
     // CCODE-171: the same identity the popup resolves, so the page and the card are one person.
     // CCODE-171: ONE helper builds the seed, so the page cannot drift from the card by being written twice.
-    const comp = open.kind === "person" ? companionPortrait(companionOfSeed(open.entityId) || companionOfSeed(open.id)) : null;
-    const artSeed = comp?.artSeed || personArtSeed(character, { entityId: open.entityId || open.id, topicId: open.id, label: open.label });
+    let comp = open.kind === "person" ? companionPortrait(companionOfSeed(open.entityId) || companionOfSeed(open.id)) : null;
+    const seed0 = comp?.artSeed || personArtSeed(character, { entityId: open.entityId || open.id, topicId: open.id, label: open.label });
+    if (!comp && open.kind === "person" && formsOf(formsRecord(canonSubjectOf(seed0))).length) comp = figurePortrait({ id: canonSubjectOf(seed0), label: open.label });   // CCODE-1153: their card's picture, in the form they are in
+    const artSeed = comp?.artSeed || seed0;
     // ⛔ SNG-576: a player's OWN locked look wins at their table; beneath it is the WORLD'S look, not a
     // generator. `lookOf` owns the order so these three surfaces cannot disagree about one person again —
     // which is SNG-402's finding exactly: "the drift is BETWEEN pictures of the same subject".
@@ -2558,7 +2562,7 @@ function codexTopImage(open) {
       { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false,
         promptOpts: { aesthetic: aestheticFor(fig, CONTENT.visualAesthetics), keeps: keepsForSubject("figure", artSeed) } });   // SNG-435 §C3
     if (!url) return "";
-    return `<img class="codex-top-art${wholePortrait(artSeed, url) ? " art-whole" : ""}" src="${esc(url)}" alt="${esc(open.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look">`;
+    return `<img class="codex-top-art${wholePortrait(artSeed, url) ? " art-whole" : ""}" src="${esc(url)}" alt="${esc(open.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look">${open.kind === "person" ? stackUnder(artSeed, url) : ""}`;
   } catch { return ""; }   // a face is never worth breaking the page for
 }
 
@@ -2587,17 +2591,21 @@ function bestiaryOf(id) {
  *  line, and "Draw again" found no record at all, because it looked in the world's legends and the people you have met. */
 function companionPortrait(c) {
   if (!c) return null;
-  const artSeed = companionArtSeed(c);
+  const artSeed = companionArtSeed(c);   // CCODE-1153: the form is in it
+  return pictureBySeed(artSeed, companionArtRecord(c));
+}
+/** The picture kept under a seed, or one drawn from `rec`: yours, the world's, a shared one, and only then a new one. → `{ url, artSeed }` or null. CCODE-1153: one for a companion and for anybody in a form of theirs. */
+function pictureBySeed(artSeed, rec, promptOpts = {}) {
   const chosen = lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
-  const url = chosen || ensureImage({ ...companionArtRecord(c), id: artSeed }, "npc",
-    { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { keeps: keepsForSubject("figure", artSeed) } });
+  const url = chosen || ensureImage({ ...rec, id: artSeed }, "npc",
+    { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { ...promptOpts, keeps: keepsForSubject("figure", artSeed) } });
   return url ? { url, artSeed } : null;
 }
 const companionArtRecord = c => ({ id: companionArtSeed(c), beast: !c.person && !c.shape, wholeLook: !!c.shaped, name: c.name, role: c.shaped ? undefined : c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
 /** The companion a portrait seed or a codex entry is about, as this character knows them; null for anybody else. */
 function companionOfSeed(seed) {
   const s = String(seed || "").replace(/^(whois-)+/, "");
-  const id = Object.keys(CONTENT.companions || {}).find(k => s === `companion-${k}` || s.startsWith(`companion-${k}-`));
+  const id = Object.keys(CONTENT.companions || {}).find(k => s === `companion-${k}` || s.startsWith(`companion-${k}-`) || s.startsWith(`companion-${k}@`));
   return id ? companionAs(CONTENT.companions[id], character) : null;
 }
 
@@ -2612,6 +2620,10 @@ function figurePortrait(known) {
     const canonId = character ? canonicalPersonId(character, { entityId: known.codexId || known.id, label: known.label }) : null;
     const seedKey171 = canonId || seed;
     const artSeed = dyingArt ? `whois-death-${seedKey171}` : `whois-${seedKey171}`;
+    if (!dyingArt && formsOf(formsRecord(seedKey171)).length) {   // CCODE-1153: somebody with more than one form, in the one they are in
+      const rec = figureArtRecord(rosterFigureOf(artSeed)) || { name: known.label, role: known.role || "", gender: known.gender || formsRecord(seedKey171)?.gender || undefined, appearance: known.appearance || "" };
+      return pictureInForm("whois-", seedKey171, formNowOf(seedKey171), rec, { aesthetic: aesW });
+    }
     const chosen = lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
     const rosterFig = rosterFigureOf(artSeed);
     const artRec = figureArtRecord(rosterFig, { dead: !!known.dead })
@@ -2639,6 +2651,12 @@ const _filmLandSince = new Map();
 function sheetFigureOf(seed) {
   const id = String(seed || "").replace(/^whois-(?:death-)?/, ""), known = authoredSubjectId("person", id) || id;
   return rosterFigureOf(seed) || writtenFig(CONTENT.npcs?.[known]) || metFig(character?.npcRegistry?.[id], id);
+}
+/** CCODE-1153: somebody as they are drawn in a form other than their first, from a picture's seed (`whois-tolvess@dragon`); null for anything else. */
+function formArtRecord(seed) {
+  const [s, form] = formOf(seed); if (!form || /^whois-death-/.test(s) || companionOfSeed(seed)) return null;
+  const id = s.replace(/^whois-/, ""), f = formsOf(formsRecord(id)).find(x => x.id === form), rec = figureArtRecord(rosterFigureOf(id)) || formsRecord(id);
+  return rec ? { ...drawnAs(rec, f), id: seed, name: rec.name } : null;
 }
 function rosterFigureOf(seed) {
   const id = String(seed || "").replace(/^whois-(?:death-)?/, "");
@@ -2679,9 +2697,7 @@ function canonSubjectOf(artSeed) {
   // SEPARATE field "so the card can show the life or the end without one overwriting the other's cached mint."
   if (/^whois-death-/.test(raw)) return null;
   // ⛑ CCODE-747: nor is a companion whose gender THIS player chose how the whole family's companion looks
-  if (/^companion-.+-(female|male|neither)$/.test(raw)) return null;
-  // CCODE-1152: and a shape they have taken isn't how they look in their first one
-  if (/^companion-.+-(coherent|physical)$/.test(raw)) return null;
+  if (/^companion-.+-(female|male|neither)(@|$)/.test(raw)) return null;
   return raw.replace(/^(whois-|companion-)/, "");
 }
 
@@ -2693,9 +2709,79 @@ const artOff = () => getArtMode() === "off";
 function lookOf(id, { mine = null, authored = null } = {}) {
   // ⛔ CCODE-422: an authored person's look is filed under their AUTHORED id — found through the registry record when the card has that
   const known = authoredSubjectId("person", id) || id;
-  return lookFor(id, { mine, canon: portraitFiled(known) || canonLookOf("person", known), authored, cached: storedPicture("people", known) });   // ⛔ CCODE-842: an approved portrait is how a legend's page shows them; a player's own look still wins at their table
+  const liked = stackOf(_stacks, lookKey("person", known), { level: viewerRatingLevel() })[0]?.url || null;   // CCODE-1153
+  return lookFor(id, { mine, canon: portraitFiled(known) || canonLookOf("person", known), authored, liked, cached: storedPicture("people", known) });   // ⛔ CCODE-842: an approved portrait is how a legend's page shows them; a player's own look still wins at their table
 }
 const portraitFiled = id => filedSheet("show", String(id || ""));
+/* ═════ ⛔ CCODE-1153 (the one list, picture stacks; Erik 12-18: "those people favorite can be shared as well... and their pics can form stacks so you can see them in more than one photo") ═════
+ * `engine/picturestack.js` has the rules. `_stacks` is the shared file as this page last read it. */
+let _stacks = {};
+/** The record that says which forms somebody has: the written one, else this game's own. */
+function formsRecord(id) { const a = authoredSubjectId("person", id) || String(id || ""); return CONTENT.companions?.[a] || CONTENT.npcs?.[a] || (CONTENT.legends?.roster || []).find(f => f?.id === a) || character?.npcRegistry?.[id] || null; }
+/** Which form they are in now, for this character: by the story, by the bond, or by the arc they arrive on. */
+function formNowOf(id) {
+  const rec = formsRecord(id); if (!formsOf(rec).length) return "";
+  return formNow(rec, { shape: character?.npcRegistry?.[id]?.shape || null, held: formHeld(rec, character), stage: rec.forms ? sovereignFormFor(rec, { stageOf: a => arcStageNow(CONTENT, character, a) })?.form || null : null });
+}
+/** How they look in the form they are in, for somebody with more than one; null for everybody else. */
+function formLookOf(id) { const all = formsOf(formsRecord(id)), now = all.length ? formNowOf(id) : "", f = all.find(x => x.id === now); return f && (f.id || f.key) ? f.look : null; }
+/** Somebody's picture in one form. A form with no look of its own and no picture chosen shows the first. `artRec`: their record as it is drawn. → `{ url, artSeed }`. */
+function pictureInForm(prefix, id, form, artRec, promptOpts = {}) {
+  const f = formsOf(formsRecord(id)).find(x => x.id === form) || null, artSeed = `${prefix}${inForm(id, form)}`;
+  if (form && !f?.look && !lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url) return pictureInForm(prefix, id, "", artRec, promptOpts);
+  return pictureBySeed(artSeed, form || f?.key ? drawnAs(artRec, f) : artRec, promptOpts);
+}
+/** Where a picture's favourites are kept, or null for what isn't in everybody's world: a person (in a form), or a creature. */
+function favouriteKey(regen) {
+  if (regen?.kind === "beast") return bestiaryOf(regen.subjectId) ? lookKey("creature", regen.subjectId) : null;
+  if (regen?.kind !== "figure" && regen?.kind !== "npc") return null;
+  const id = canonSubjectOf(regen.subjectId); if (!id) return null;
+  const known = authoredSubjectId("person", id) || (canonEntityOf(id) ? id : null); return known ? lookKey("person", known) : null;
+}
+/** The pictures in a stack that this player may see: the world's look first, then the favourites. */
+function stackFor(regen) {
+  const key = favouriteKey(regen); if (!key) return [];
+  const id = key.slice(key.indexOf(":") + 1), canon = key.startsWith("person:") ? (portraitFiled(id) || canonLookOf("person", id))?.image || null : null;
+  return stackOf(_stacks, key, { canon, level: viewerRatingLevel() });
+}
+const stackSaid = r => (r.what === "canon" ? "how the world sees them" : `a favourite${r.from ? ` from ${r.from}'s game` : ""}${r.by.length > 1 ? `, liked by ${r.by.length}` : ""}`);
+/** The other forms of somebody this character has met them in, each with its picture: `[{ name, url, artSeed }]`. */
+function otherForms(artSeed) {
+  const prefix = (/^(whois-|companion-)/.exec(String(artSeed || "")) || [""])[0], id = canonSubjectOf(artSeed); if (!prefix || !id) return [];
+  const [whose, now] = formOf(id), rec = formsRecord(whose); if (!formsOf(rec).length) return [];
+  const base = prefix === "companion-" ? companionArtRecord({ ...rec, shaped: false, shape: null }) : figureArtRecord(rosterFigureOf(whose)) || rec;
+  return formsShown(rec, { now: formNowOf(whose), met: character?.npcRegistry?.[whose]?.formsMet || [] }).filter(f => f.id !== now).map(f => { const p = pictureInForm(prefix, whose, f.id, base); return p && p.artSeed === `${prefix}${inForm(whose, f.id)}` ? { name: f.name, ...p } : null; }).filter(Boolean);
+}
+/** Under somebody's picture: how many there are to look through, and them in the other forms this character has met. */
+function stackUnder(artSeed, url) {
+  if (!url || artOff()) return "";
+  const regen = { kind: "figure", subjectId: artSeed }, n = new Set([String(url).split("#")[0], ...stackFor(regen).map(r => r.url.split("#")[0])]).size, who = REGEN_KINDS.figure.label(formOf(artSeed)[0]);
+  let forms = []; try { forms = otherForms(artSeed); } catch (err) { console.warn("[stack]", err?.message); }
+  return `${n > 1 ? `<div class="hint stack-count">${n} pictures. Open it to look through them.</div>` : ""}${forms.length ? `<div class="stack-forms">${forms.map(f => `<figure class="stack-form"><img src="${esc(f.url)}" alt="${esc(`${who}, ${f.name}`)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(f.artSeed)}" loading="lazy"><figcaption class="hint">${esc(f.name)}</figcaption></figure>`).join("")}</div>` : ""}`;
+}
+/** What the arrows walk when somebody's picture is opened: theirs in this form, then each other form met. The one that was opened is first. */
+function stackItems(regen, url, caption) {
+  const seen = new Set([String(url).split("#")[0]]), out = [], put = (r, of, note) => { const u = r.url.split("#")[0]; if (!seen.has(u)) { seen.add(u); out.push({ url: r.url, caption: of.caption, note, regen: of.regen, shared: r.what || null, versionOf: url }); } };
+  for (const r of stackFor(regen)) put(r, { caption, regen }, stackSaid(r));
+  if (regen.kind === "figure") for (const f of otherForms(regen.subjectId)) { const of = { caption: `${String(caption || "").split(", ")[0]}, ${f.name}`, regen: { ...regen, subjectId: f.artSeed, label: REGEN_KINDS.figure.label(f.artSeed) } }; const rest = stackFor(of.regen), top = rest.find(r => r.url.split("#")[0] === f.url.split("#")[0]); put({ ...f, what: top?.what }, of, top ? stackSaid(top) : null); for (const r of rest) put(r, of, stackSaid(r)); }
+  return out;
+}
+/** ♥ Share this picture as a favourite, or take it back. → why not, or null. */
+async function likePicture(regen, url) {
+  const key = favouriteKey(regen), by = character?.playerKey || getPlayerKey();
+  if (!key || !mayShare(url)) return "only a picture the game drew, of somebody in everybody's world, can be shared";
+  if (!syncEnabled()) return "the favourites are in the shared world, and sync is off";
+  const had = likesIt(_stacks, key, url, by);
+  try {
+    await pushMergedFile(STACKS_FILE, (fresh) => {
+      const theirs = fresh?.stacks || {}, next = had ? takeBack(theirs, key, { url, by }) : shareFavourite(theirs, key, { url, by, from: character?.name || null, level: viewerRatingLevel(), day: absoluteWorldDay() });
+      _stacks = next; return { schemaVersion: 1, region: "valley", _note: "The pictures players shared as favourites, by who or what they show and the form they are in. `level`: the rating it was drawn at. Written by the game (engine/picturestack.js).", stacks: next, lastTick: new Date().toISOString() };
+    }, `pictures: a favourite of ${key}${had ? " taken back" : ""}`);
+    return null;
+  } catch (err) { return err?.message || "the shared world could not be reached"; }
+}
+/** Whoever is here in one of their forms has been met in it. */
+function meetForms(people = []) { for (const p of people) { const n = character?.npcRegistry?.[p?.id]; if (n && formsOf(formsRecord(p.id)).length) meetForm(n, formNowOf(p.id)); } }
 /** Is this picture a legend's approved portrait? It is shown whole: cropped to a strip, it is a chin and a wall. */
 const wholePortrait = (artSeed, url) => { const id = canonSubjectOf(artSeed), p = id && portraitFiled(authoredSubjectId("person", id) || id)?.image; return !!p && p === url; };
 
@@ -2711,6 +2797,7 @@ function canonLookOf(kind, id) {
 function authoredSubjectId(kind, id) {
   const s = String(id || "");
   if (!s) return null;
+  if (s.includes("@")) { const [whose, form] = formOf(s), known = authoredSubjectId(kind, whose); return known ? inForm(known, form) : null; }   // CCODE-1153: somebody in another form is in every world as surely as they are
   const real = (r) => !!r && !r._gen && !r._canon;
   if (kind === "person") {
     if (real(CONTENT.npcs?.[s]) || CONTENT.companions?.[s]) return s;
@@ -2808,14 +2895,14 @@ const REGEN_KINDS = {
   // stored on a record, so a CHOSEN one needs somewhere to live: `figureImages`, keyed by that same seed.
   figure: {
     needsId: true,
-    label: id => rosterFigureOf(id)?.name || companionOfSeed(id)?.name || "this figure",
+    label: id => { const [seed, form] = formOf(id), name = rosterFigureOf(seed)?.name || companionOfSeed(id)?.name || character?.npcRegistry?.[seed.replace(/^whois-(?:death-)?/, "")]?.name || "this figure", f = form && formsOf(formsRecord(seed.replace(/^(whois-|companion-)/, ""))).find(x => x.id === form); return f ? `${name}, ${f.name}` : name; },   // CCODE-1153
     // CCODE-173: the SAME record the card drew from — a re-roll must be the same description, new seed.
     // ⛔ CCODE-181: "some images say they fail to redraw." `rosterFigureOf` searches the EPIC roster only —
     // 66 legends — while the whois card opens for ANY person the player knows. So Pell, Aldric, Mara Wells,
     // every ordinary NPC, resolved to nothing and Draw again reported failure. Since CCODE-171 the seed IS
     // the canonical person id, so the registry is exactly the right second place to look.
     find: id => figureArtRecord(rosterFigureOf(id), { dead: /^whois-death-/.test(String(id)) })
-      || character?.npcRegistry?.[String(id).replace(/^whois-(?:death-)?/, "")] || (companionOfSeed(id) ? companionArtRecord(companionOfSeed(id)) : null),
+      || character?.npcRegistry?.[String(id).replace(/^whois-(?:death-)?/, "")] || (companionOfSeed(id) ? companionArtRecord(companionOfSeed(id)) : formArtRecord(id)),   // CCODE-1153: or somebody in one of their other forms
     current: id => character?.figureImages?.[id] || null,
     keep: (id, url) => { character.figureImages = character.figureImages || {}; character.figureImages[id] = url; return true; },
     words: rec => rec?.appearance || "",
@@ -2824,7 +2911,7 @@ const REGEN_KINDS = {
     // digest, whose face the whole family sees or does not.
     canon: async (id, url, seedKey, words = null) => {
       character.figureImages = character.figureImages || {}; character.figureImages[id] = url;
-      const fig = rosterFigureOf(id);
+      const fig = formArtRecord(id) || rosterFigureOf(id);
       const authoredId = authoredSubjectId("person", canonSubjectOf(id));   // ⛔ CCODE-422: The One Called Zeus, Halvex — authored figures
       return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: words || fig?.appearance || fig?.imagePrompt || null,
       by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay(), kind: "person", authored: !!authoredId }), "person");
@@ -3406,13 +3493,14 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
     // picture is content, and deleting it would leave a hole nothing refills.
     const canDiscard = isDraw172 || (!!it.meta && list.length > 1)
       || (isGeneratedImage(it.url) && !!it.regen?.subjectId && !!spec?.keep);
+    const shown = it.regen ? stackFor(it.regen).find(r => r.url.split("#")[0] === String(it.url).split("#")[0]) : null, favKey = !it.lookOnly && shown?.what !== "canon" && syncEnabled() && mayShare(it.url) ? favouriteKey(it.regen) : null, isFav = !!favKey && likesIt(_stacks, favKey, it.url, character?.playerKey || getPlayerKey());   // CCODE-1153
     el.innerHTML = `<div class="lightbox-inner">
       <img src="${esc(it.url)}" alt="${esc(it.caption || "")}" data-lbimg>
       ${(() => {
         // CCODE-172: the counter says WHICH RING the arrows are on, so the mode is never a guess.
         const run = runOf(i);
         const pos = run ? `version ${run.indexOf(i) + 1} of ${run.length}` : (list.length > 1 ? `${i + 1}/${list.length}` : "");
-        const wider = run && list.length > 1 ? ` · ${i + 1}/${list.length} in the gallery` : "";
+        const wider = run && list.length > run.length ? ` · ${i + 1}/${list.length} in the gallery` : "";   // CCODE-1153: a stack opened from a card is the whole list
         const bits = [it.caption, it.note, pos && `${pos}${wider}`, isNewDraw && "a new draw", isCurrent && "the one in use",
           myKeeps.length && `${myKeeps.length} kept look${myKeeps.length === 1 ? "" : "s"} guiding them`].filter(Boolean);
         return bits.length ? `<div class="lightbox-cap">${bits.map(esc).join(" · ")}${run ? `<span class="lb-ring" title="The arrows are walking this subject's versions. Nothing else is in the way.">⇄ versions</span>` : ""}</div>` : "";
@@ -3457,15 +3545,17 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       <div class="lightbox-actions">
       ${canRegen ? `<button class="lightbox-regen" data-lbregen title="Draw ${esc(it.regen.label || "this")} again — same description, a new hand. The one you have now is kept beside it; nothing is replaced unless you choose it.">↻ Draw again</button>` : ""}
       ${canRebuild ? `<button class="lightbox-rebuild" data-lbrebuild title="Describe ${esc(it.regen.label || "this")} differently — for when the picture is not merely unlucky but wrong (wrong place, wrong look, the wrong thing happening)">✎ Describe differently</button>` : ""}
-      ${canDiscard ? `<button class="lightbox-discard" data-lbdiscard title="${isDraw172 ? "Throw this draw away — it was never saved" : "Delete this picture from your gallery, and stop it guiding what they look like"}">✕ Discard</button>` : ""}
+      ${canDiscard && !it.shared ? `<button class="lightbox-discard" data-lbdiscard title="${isDraw172 ? "Throw this draw away — it was never saved" : "Delete this picture from your gallery, and stop it guiding what they look like"}">✕ Discard</button>` : ""}
       ${canSetDefault ? `<button class="lightbox-default" data-lbdefault title="Make this the picture shown for ${esc(it.regen.label || "this")} everywhere — the others stay in the stack${it.words ? ". The words it was drawn from stay with this picture" : ""}">${it.words ? "★ For this picture only" : "★ Set as default"}</button>` : ""}
       ${canonOk ? `<button class="lightbox-keep" data-lbcanon title="Make this how ${esc(it.regen.label || "this")} looks for EVERYONE by default — anyone can still draw their own; theirs wins at their table.${it.words ? " The words it was drawn from become the record's, with who changed them and when." : ""}">${it.words ? "☑ And keep these words for everyone" : "☑ Canon look"}</button>`
         : canCanon ? `<button class="lightbox-keep" disabled title="Not in the shared world yet — something the game grew joins it when the world promotes it, and its look can go with it then. Keep it for yourself meanwhile.">☑ Canon look — not in the shared world yet</button>` : ""}
       ${canKeep ? `<button class="lightbox-keep${isKept ? " kept" : ""}" data-lbkeep title="${isKept ? "Stop using this one as a guide to what they look like" : `Keep this look for ${esc(it.regen.label || "them")} — future pictures of them will be drawn toward it. Keep as many as you like; what they agree on counts most.`}">${isKept ? "★ kept — remove" : "☆ Keep this look"}</button>` : ""}
+      ${favKey ? `<button class="lightbox-keep${isFav ? " kept" : ""}" data-lbfav title="${isFav ? "Take it out of the shared stack, unless somebody else likes it too" : `Let every player see this picture of ${esc(it.regen.label || "them")}. It goes under the world's own look and never replaces it, and only players whose content rating allows it are shown it.`}">${isFav ? "♥ Shared. Take it back" : shown ? "♡ I like this one too" : "♡ Share as a favourite"}</button>` : ""}
       ${it.extra?.run && imagesEnabled() ? `<button class="lightbox-regen" data-lbextra title="${esc(it.extra.title || "")}">${esc(it.extra.label || "↻ Draw")}</button>` : ""}
       </div>
     </div>`;
     el.querySelector("[data-lbclose]").onclick = close;
+    { const fb = el.querySelector("[data-lbfav]"); if (fb) fb.onclick = async () => { fb.disabled = true; fb.textContent = "Sending…"; const why = await likePicture(it.regen, it.url); render(); if (why) { const b2 = el.querySelector("[data-lbfav]"); if (b2) b2.textContent = `Not shared: ${why}`; } }; }   // CCODE-1153
     // §4: name the failure. A dead draw that just sits blank reads as "the button doesn't work".
     const shownImg = el.querySelector("[data-lbimg]");
     if (shownImg) shownImg.onerror = async () => {
@@ -3666,7 +3756,8 @@ function wireLightbox() {
       const regen = kind && REGEN_KINDS[kind]
         ? { kind, subjectId: img.dataset.regenSubject || null, label: REGEN_KINDS[kind].label(img.dataset.regenSubject), prompt: _regenPrompts.get(String(url)) || null }
         : null;
-      openLightbox([{ url, caption: img.getAttribute("alt"), regen, ...("lookonly" in img.dataset ? { lookOnly: true } : {}) }]);
+      let more = [], note = null; if (regen && !("lookonly" in img.dataset)) try { more = stackItems(regen, url, img.getAttribute("alt")); const own = stackFor(regen).find(r => r.url.split("#")[0] === String(url).split("#")[0]); note = own ? stackSaid(own) : null; } catch (err) { console.warn("[stack]", err?.message); }   // CCODE-1153: the rest of their stack, for the arrows
+      openLightbox([{ url, caption: img.getAttribute("alt"), note, regen, ...("lookonly" in img.dataset ? { lookOnly: true } : {}) }, ...more]);
     }
   });
 }
@@ -6582,7 +6673,7 @@ function placePicture(id) { const loc = CONTENT.locations?.[id]; return loc ? lo
 function creaturePicture(creature) {
   if (!creature?.id) return null;
   const seedKey = `beast-${creature.id}`;
-  return character?.beastImages?.[creature.id] || ensureImage({ id: seedKey, name: creature.name, look: creature.look }, "beast", { ratingLevel: viewerRatingLevel(), seedKey });
+  return character?.beastImages?.[creature.id] || stackOf(_stacks, lookKey("creature", creature.id), { level: viewerRatingLevel() })[0]?.url || ensureImage({ id: seedKey, name: creature.name, look: creature.look }, "beast", { ratingLevel: viewerRatingLevel(), seedKey });
 }
 const thingPicture = (it) => (it ? itemImage(it, { ratingLevel: viewerRatingLevel() }) : null);
 function locationImageFor(locId) {
@@ -9569,6 +9660,7 @@ async function syncPictureList() {
     for (const e of Object.values(list)) if (e?.done && e.sheet?.at && (sheetTries()[e.sheet.at] || 0) < e.sheet.go) sheetTries(e.sheet.at, e.sheet.go);   // drawn: there to approve
     if (drawn.length) await pushMergedFile(WANTED_FILE, (fresh) => { const l = fresh?.wanted || {}; markDrawn(l, tonight); pruneWanted(l, { today: tonight?.day || null }); _wantedNow = l; return { schemaVersion: 1, region: "valley", wanted: l, lastTick: new Date().toISOString() }; }, `pictures: ${drawn.length} drawn at the night run`);
     else _wantedNow = list;
+    _stacks = (await fetchRepoJSON(STACKS_FILE).catch(() => null))?.stacks || _stacks;   // CCODE-1153
     await syncDrawnPlaces();
     await wantWhereHeading();
   } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
@@ -14655,12 +14747,13 @@ function showCompanionPanel(companionId) {
   // ⚠️ NO COMPANION AUTHORS AN IMAGE — all nine have `image: undefined`. They go through the same
   // ensureImage path an NPC does, seeded on the companion id so the face is STABLE across openings rather
   // than a new stranger each time. Art mode off / no key simply yields nothing; the panel still reads.
-  let portrait = "";
+  let portrait = "", compStack = "";
   try {
     // ⛔ CCODE-169: A COMPANION'S FACE IS A PERSON'S FACE. This was the TENTH image surface and carried no
     // `data-lightbox` — the identical gap Erik reported on the codex card, still open one panel over, and
     // found by counting <img> tags rather than by waiting for him to hit it.
     const { url, artSeed } = companionPortrait(c) || {};
+    if (url) compStack = stackUnder(artSeed, url);
     if (url) portrait = `<img class="comp-portrait" src="${esc(url)}" alt="${esc(dn)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look" style="width:100%; max-height:220px; object-fit:cover; border-radius:6px; margin-bottom:8px; cursor:zoom-in">`;
   } catch { /* a portrait is never worth breaking the panel for */ }
 
@@ -14731,7 +14824,7 @@ function showCompanionPanel(companionId) {
       <div class="hint comp-role">${esc(c.role || "")}${c.genderChosen ? ` · ${esc(c.gender)}, ${esc(c.pronouns || "")}` : ""}</div>
     </div>
     <div class="comp-scroll" style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; margin:8px 0">
-    ${portrait}
+    ${portrait}${compStack}
     <div class="comp-bond">
       <div class="comp-bond-line"><strong>bond ${b.bond}/${maxBond}</strong> · stage ${b.stage} of ${b.stageCount}${nextAt != null ? ` · next at ${nextAt}` : " · deepest"}</div>
       <div class="comp-bond-bar"><span style="width:${Math.max(2, Math.min(100, b.bond / maxBond * 100))}%"></span></div>
@@ -15415,6 +15508,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const namesBefore = Object.fromEntries(Object.entries(character.npcRegistry || {}).map(([id, n]) => [id, { name: n?.name, nameRevealed: !!n?.nameRevealed }]));
   const deadBefore962 = new Set(Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.status === "dead").map(([id]) => id));
   applyStep("npcUpdates", () => applyNpcUpdates(character, turn.npcUpdates || [], memCtx));
+  applyStep("npcUpdates", () => meetForms(peopleHere((turn.scene?.npcsPresent || []).map(n => n?.name))));   // CCODE-1153
   applyStep("npcUpdates", () => fellThisTurn(deadBefore962));   // CCODE-962 (§29): a legend killed in play is dead in the world (part of what npcUpdates wrote)
   for (const l of namesLearnedUnsaid(namesBefore, character.npcRegistry, turn.narration)) turn.narration = (turn.narration || "") + `\n\n*✦ You have a name for ${l.was.replace(/^The /, "the ")}: ${l.now}.*`;   // CCODE-760 (F75)
   // legacy relationshipDeltas: tolerated but may only UPDATE existing people — this path once minted

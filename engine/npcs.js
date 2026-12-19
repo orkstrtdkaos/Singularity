@@ -14,6 +14,8 @@ import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone 
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
 import { personName, mintedWants, nameOf, isPlaceholderName } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
 import { drivesOf, readLine } from "./npcgrown.js";
+import { authoredFor } from "./npcsheet.js";
+import { shapeSaid, meetForm, formNow } from "./picturestack.js";   // CCODE-1153
 import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
 import { absoluteWorldDay } from "./worldtime.js";   // ⛔ CCODE-878: a meeting is dated on the world's calendar too
@@ -837,6 +839,11 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       }
     }
     if (u.description && !n.description) n.description = smartClamp(String(u.description), 600); // SNG-152
+    if (u.shape) {   // CCODE-1153: somebody with more than one shape changed into another of theirs; one they haven't got is not written
+      const rec = authoredFor(n, { npcs: ctx.npcs || {} }) || n, to = shapeSaid(rec, u.shape);
+      if (to && normName(to) !== normName(n.shape || "")) { n.shape = to; n.history = [...(n.history || []), `[d${ctx.day ?? "?"}] In another shape now: ${to}.`].slice(-CAPS.history); }
+      if (to) meetForm(n, formNow(rec, { shape: to }));
+    }
     if (u.title && !n.title) n.title = smartClamp(String(u.title), 80);   // CCODE-776: an office learned later is learned (SNG-638 N5 kept it only from the first meeting)
     if (u.gender && !n.gender) n.gender = String(u.gender).slice(0, 40);       // SNG-143: fill it the first time the GM records it
     if (u.pronouns && !n.pronouns) n.pronouns = String(u.pronouns).slice(0, 40);

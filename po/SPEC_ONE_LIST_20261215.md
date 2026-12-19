@@ -613,4 +613,5 @@ The whole plan is in `po/PLAN_ccode_picture_list.md`. Session (a) is built and d
 - **In the game:** a portrait can be flipped through (canon first, then favourites), and the form shown is the one the person is in now. Popups show the top of the right form's stack.
 - **Kept and shared:** a favourite marked in one game is offered to every game, under the canon and never replacing it. Erik approves what becomes canon, as he does now.
 - **Done when:** a dragon met in two forms shows both stacks in the People list. A favourite marked in Maren's game appears, second in the stack, in Silas's. A viewer at a milder rating never sees a picture above it.
+- **✅ CCODE-1153, v2.49.8 · ⬜ not yet seen live.** All three hold in §788, and the first and third were seen in a local copy of the game. The two dragons need their looks (`shapeLook`, Aevi's), and a Needling's mask is left: both in `po/REPLY_ccode_evening_20261218.md`.
 

@@ -81,6 +81,15 @@
       "description": "CCODE-899: how often each craft they have was seen again under other words (craft id → count). A rank every `npcStanding.sightingsPerRank`, up to `practisedRankCap`.",
       "additionalProperties": { "type": "number" }
     },
+    "shape": {
+      "type": "string",
+      "description": "CCODE-1153: the shape somebody with more than one is in now, as their record names it (`shapeLook`): the storyteller says when they change. Read by `formNow` (which picture, which look) and `shapeNow` (romance)."
+    },
+    "formsMet": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "CCODE-1153: the forms this character has met them in (`first` for the one they are met in). A form that isn't here isn't shown, named or counted on their page."
+    },
     "skillsObserved": {
       "type": "array",
       "description": "97% — things the character has SEEN them do. Read by `contributionsOf` for what they bring to a fight or a watch."

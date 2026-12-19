@@ -76,7 +76,8 @@ import { npcRegistryForGM, npcQuestSeedBlock, bearersOf, carriedForGM, findExist
 import { debtRefusalAt } from "./holdings.js";   // §177: "The GM block reads it" — now it does
 import { presenceForGM, resolvePresence } from "./presence.js";   // SPEC_npc_presence_cadence: who the day could offer
 import { placeMemoryForGM, recallForGM, backForGM, awayFrom } from "./places.js";
-import { sheetsForGM, deathRankFor } from "./npcsheet.js";     // the person-keyed sheet, first live caller
+import { shapesForGM, formNow } from "./picturestack.js";   // CCODE-1153: somebody with more than one shape
+import { sheetsForGM, deathRankFor, authoredFor } from "./npcsheet.js";     // the person-keyed sheet, first live caller
 import { groundForGM } from "./places.js";       // R28: authored ground is canon
 import { assignmentsForGM } from "./assignments.js"; // SNG-191 §4: delegated commitments the world is honouring
 import { arcsForGM, seasonalDetailForGM } from "./latentarcs.js"; // SNG-191 §7: surfaced arcs + §7.4 seasonal pressure
@@ -258,6 +259,11 @@ export const GM_CONTEXT = [
     reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
     build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, [...(env.sceneState?.npcsPresent || []).map(n => n?.name),
       ...((gatheringAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay })?.guests) || []).map(g => g.name)]), env.character?.name || "the character") },   // CCODE-1119: a guest at the table is here
+  { key: "shapeDetail", slot: "people", changes: "turn", builder: "picturestack.shapesForGM", carries: ["who here has more than one shape, how they look in each, and which they are in", "how to say that they changed"],
+    reachedBy: "somebody in the scene whose record lists a look for each of two shapes (`shapeLook`), theirs to change", spec: "the one list, picture stacks (CCODE-1153)", views: ["turn"],
+    say: v => `## MORE THAN ONE SHAPE (HARD: describe them only as the shape they are in)\n${v}`,
+    build: (env) => shapesForGM((env.sceneState?.npcsPresent || []).map(p => { const e = env.character?.npcRegistry?.[p?.id] || Object.values(env.character?.npcRegistry || {}).find(n => n?.name && n.name === p?.name) || null, rec = authoredFor(e || p, { npcs: env.CONTENT?.npcs || {} }) || env.CONTENT?.npcs?.[p?.id] || null;
+      return rec?.shapeLook ? { name: e?.name || p.name, rec, now: formNow(rec, { shape: e?.shape || null }) } : null; })) },
   { key: "sheetsDetail", slot: "people", changes: "turn", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
     reachedBy: "a scene with named people in it", spec: "§13 / sheet-architecture §2", views: ALL,
     build: (env) => {

@@ -43,6 +43,8 @@ Review: none (not a spec: a prototype outside the game and a mapping note. The s
 
 **Owed by me:** the orchestrator shadow-trial spec (§18); a second tuning of the numbers after Erik plays.
 
+- **2026-12-18 · CCode:** your three questions are answered at the end of `po/REPLY_ccode_evening_20261218.md`. Picture stacks are built (CCODE-1153, v2.49.8), and that note says what the two dragons, the great powers and the Needlings need from you.
+
 ### Q70 · 💭 2026-12-18 · THINKING FOR ERIK, NOT FOR BUILD: ENCOUNTERS RETHOUGHT, THE ORCHESTRATOR, A DEATH THAT IS REAL. `po/DESIGN_encounters_orchestrator_death_20261218.md`
 
 Told Erik: 2026-12-18 19:0x, in chat: fronts in place of a health bar, cards in place of a move list, settle first and tell last, and his death shape with the companion as the character you carry on with.

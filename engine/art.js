@@ -1295,7 +1295,7 @@ export function isGeneratedImage(url) {
  *
  *  ⚠️ RETURNS THE REASON, NOT ONLY THE URL. A look a player cannot account for is one they cannot argue with,
  *  and "why am I seeing this face" is the question this whole ticket exists to answer. PURE. */
-export function lookFor(subjectId, { mine = null, canon = null, authored = null, cached = null } = {}) {
+export function lookFor(subjectId, { mine = null, canon = null, authored = null, liked = null, cached = null } = {}) {
   if (getArtMode() === "off") return { url: null, source: "off", why: "pictures are off" };   // ⛔ CCODE-936: with pictures off no look is shown, so none is asked for
   const url = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
   const own = url(mine);
@@ -1311,6 +1311,9 @@ export function lookFor(subjectId, { mine = null, canon = null, authored = null,
   }
   const said = url(authored?.image);
   if (said) return { url: said, source: "authored", why: "this is the look it was written with" };
+  // CCODE-1153: a picture a player shared as a favourite, where nobody has settled on one for everybody: somebody's choice, so ahead of a drawing nobody chose
+  const fav = url(liked);
+  if (fav) return { url: fav, source: "favourite", why: "a player's favourite, while the world has no look of its own for them" };
   // ⛔ CCODE-422 — A PICTURE THE GAME CACHED IS NOT A CHOICE ANYBODY MADE. It stood ahead of the world's look (a place's generate-once
   // image and a kept one share a field), so a canon look could never reach a player who had merely visited. Last, and only a default.
   const drawn = url(cached);

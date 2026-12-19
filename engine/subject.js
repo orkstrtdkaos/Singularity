@@ -30,13 +30,13 @@ export function topicFor(character, { ids = [], label = null, kind = null } = {}
 const factsOf = (topic, not = []) => fullerFacts(topic?.facts).map(f => { const p = factParts(f), t = said(p.text).replace(/^\[[^\]]*\]\s*/, ""); return t ? (p.away ? `While you were away: ${t}` : t) : ""; }).filter(t => t && !not.some(n => same(n, t))).slice(-SUBJECT.facts).map(t => stop(cap(t)));
 
 /** A person, from every record there is of them. Null when nobody here has heard of them. Pure. */
-export function personSubject(id, { character = {}, content = {}, ws = {}, roster = [], label = null } = {}) {
+export function personSubject(id, { character = {}, content = {}, ws = {}, roster = [], label = null, lookNow = null } = {}) {
   const page0 = topicFor(character, { ids: [id], label }), metId = canonicalPersonId(character, { npcId: id, entityId: page0?.topic?.entityId || id, label: label || page0?.topic?.label || null }), met = metId ? character?.npcRegistry?.[metId] : null;
   const ids = [...new Set([id, metId, page0?.topic?.entityId].filter(Boolean))], fig = roster.find(f => ids.includes(f?.id)) || null, own = ids.map(i => content.npcs?.[i] || content.companions?.[i] || content.companions?.[String(i).replace(/^companion-/, "")]).find(Boolean) || null;
   const name = met?.name || fig?.name || page0?.topic?.label || own?.name || label, page = page0 || topicFor(character, { ids, label: name, kind: "person" }), topic = page?.topic || null;
   if (!met && !fig && !topic) return null;
   const role = [met?.role, fig?.role, own?.role].map(said).find(Boolean) || "", about = [topic?.summary, met?.description, fig?.signature].map(v => first(v)).find(Boolean) || "";
-  const line = role ? stop(cap(role)) : about || factsOf(topic)[0] || "Somebody you have met.", look = first([met?.appearance, fig?.appearance, own?.appearance].map(said).find(Boolean) || "");
+  const line = role ? stop(cap(role)) : about || factsOf(topic)[0] || "Somebody you have met.", look = first([lookNow?.(metId || fig?.id || id), met?.appearance, fig?.appearance, own?.appearance].map(said).find(Boolean) || "");   // CCODE-1153: how they look in the form they are in
   const told = [line, look], keep = (xs) => xs.map(said).filter(t => t && !told.some(x => same(x, t)) && (told.push(t), true));
   const world = fig ? (whoIs(fig.id, "figure", { ws, content, character: {}, roster })?.lines || []) : [];
   const parts = [

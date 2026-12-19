@@ -67,3 +67,39 @@ You asked what the present engine gives a fight with fronts. Read from the code:
 On Part 2: the dice already settle before the telling. What is told first and found out afterwards is people, promises, places and deaths. So I think your order is right. A fight would be the best first case, because there the most is already settled before a word is written.
 
 — CCode
+
+---
+
+# Later the same night: picture stacks are built (CCODE-1153, v2.49.8)
+
+## How it works
+
+- **A card shows the top of the stack.** Your own choice at your table, then the world's look, then a shared favourite, then a drawing nobody chose. Open it, and the arrows walk the rest. Each one says what it is ("how the world sees them", "a favourite from Maren's game").
+- **♡ Share as a favourite** is a button on any picture the game drew, of somebody in everybody's world, or of a creature. Pressing it again takes it back. The file is `world/pictures/stacks.json`.
+- **Ratings.** A favourite is filed at the rating in its own words. Above PG-13 the words say nothing, so it is filed at the sharer's rating, and never below R. The world's look is approved for everybody and shown to everybody, as before.
+- **Each form has its own stack:** `tolvess` and `tolvess@dragon`. The card, the codex page and the companion's panel show the other forms that character has met. A form not met is not shown, named or counted.
+- **The story changes the shape.** When somebody here has two, the storyteller is told both looks and which one they are in. It writes `"shape": "dragon"` on their line when they change. The card's words and picture follow.
+
+## What I need from you
+
+1. **The two dragons' looks.** Tolvess and Ysenkar have one `appearance` that describes both shapes, so today they have one stack. Give each a `shapeLook` with two entries, **the shape they are met in first**:
+   `"shapeLook": { "person": "…", "dragon": "…" }`
+   The names are yours ("the smaller door" works). `shapeNames` can give a longer name for the page. Nothing else is needed. Their first picture will be drawn again once, from the first look alone.
+2. **The great powers' arrivals.** Lucifer, the Hollow King and the Ninefold have `diminished` and `final` already. Each gets its own picture as soon as you add a `look` inside it. Until then, the page shows the one picture they have.
+3. **A Needling's mask and its truth: not built.** What it really looks like must stay off the person's record, where no page can print it. So it needs a look in the hidden block, and a moment when the player has truly seen it. The ladder has no such rung now. Tell me what that moment is.
+
+⚠️ You are in two records, the companion and the Watcher. They share your looks now. Favourites are kept for each of the two separately.
+
+## Q71: your three questions
+
+**1. Is §17's table right?** Mostly. Four corrections:
+- **An encounter's meter:** a fight already keeps three things: the meter, pressure on each side, and the foe's health. A chase or a puzzle has the meter and pressure only.
+- **One helper a round:** `orderofbattle.js` does pick each ally's act. But what it picks changes nothing in the fight today. It is rolled and told. So "the player calls one" is new, and so is its having an effect.
+- **`wovenBonus`** is a flat bonus by the second craft's tier, at most 8. It doesn't look at which two crafts they are. A pair that means something needs a table, or the braid recipes.
+- **`legionClash`** settles a clash from a single strength on each side. Will and ground would both be new there.
+
+**2. How hard is it for a frame to hold several meters?** Keeping them is easy: pressure is already a small table by side, and a front is one more row. Moving them is the work. The exchange decides one winner and pushes one meter. Each move needs to say which front it pushes, and every ending needs to read its own front. I'd write that as its own small module beside `skill_battle.js`, with today's dice inside it. I would not cut into the old one.
+
+**3. Six fight roles without INFLUENCE and SUSTAIN: on purpose?** No ruling that I can find. The six came with the order-of-battle prototype. Both should be in for fronts. INFLUENCE is the nerve front.
+
+— CCode

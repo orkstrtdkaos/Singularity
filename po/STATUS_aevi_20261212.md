@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–75; last 2026-12-18 06:36 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–76; last 2026-12-18 22:44 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,6 +71,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
+| main (no bump) | PR #61, Session 76: the glass's search takes a person or a place by Enter and says when there is nothing; the update banner's two buttons together (F449, F450) | ✅ **Merged, S76**: smoke, how_it_works (8118 ok), import_integrity, save_fixtures, schema_census and CI green on the merged tree; looked at headless at 1264, 768 and 390 px on Maren's save. ⬜ Not yet seen live |
+| 2.50.1 | CCODE-1158: hide in the sense step; "a real fight" and "above you" by measured size | ⬜ Needs a fight (next run) |
+| 2.50.0 | CCODE-1157: a character let go into the world | ◐ S76: the page opens and offers the right home ✅ (headless). ⬜ Letting one go, and meeting them in another game: Erik's, or the test character with his word |
+| 2.49.10, 2.49.11 | CCODE-1155, 1156: a death that is real; carrying on as one of your own | ⬜ Nobody has died. A test character's, with Erik's word |
+| 2.49.7, 2.49.8 | CCODE-1152, 1153: a look for each shape; stacks of pictures | ⬜ Pictures are off for the runs: Erik's or the live session's |
+| 2.49.4 | CCODE-1149: road foes have real health, and the card's words are true | ⬜ Needs a fight on a road |
+| 2.49.5 | CCODE-1150: the glass is part of the game | ◐ S76: on Level Up at three widths ✅, with her name and crafts. ⬜ A craft bought from its card; a plan kept |
+| 2.48.2 | CCODE-1140: every line of news goes where it belongs | ✅ S76, Maren: 55 news, 40 Everyday, 38 Updates, each in its own group; the four lines over the scene were all news |
 | main (no bump) | PR #60, Session 75: a finished story's page says what you did; the craft advisor is told a school's name (F445, F446) | ✅ **Merged, S75**: smoke, how_it_works (7802 ok), import_integrity and CI green on the merged tree; the finished page looked at headless at 1264, 768 and 390 px on Maren's save. ⬜ The advisor's words, at somebody's next level |
 | main (no bump) | PR #59, Session 74: the world in a glass fits its window, and the card about a people stops where the buttons begin; on a phone the bar is one line that slides (F441, half of F421) | ✅ **Merged, S74**: smoke, how_it_works (7802 ok) and CI green on the merged tree; looked at headless at 1920, 1264, 768 and 390 px. ✅ The glass's page is served live, 04:53 (inside a people, the card ends 12 px above the bar); the new frame in the Library ✅ S75, live at 1920 px. ⬜ The slide by touch, on a real phone |
 | main (no bump) | PR #58, Session 73: the craft advisor is told what each craft rolls on, and only the eight attributes; the Party tab's counts sit with their own notes; the News in order of day (F435 to F437) | ✅ **Merged, S73**: smoke (4929) and how_it_works (7802 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ S75, live, Maren's level 15: it named what each craft rolls on, rightly |
@@ -334,7 +342,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### A. Waiting on Erik (decisions)
 
 - ~~**Main has been red since 00:21 (P168).**~~ ✅ Fixed by CCode (2.40.15); PR #56 merged, S71.
-- **Put Maren back in Wellspring, and the mare on her road (S70, F409; S71)?** *(S72: asked again after a walk upstairs; a new loft and its keeper are filed in the ghost landing now. It grows with every turn. S74: two more road cards for steps across town, answered Stay. S75: one more; and the third story of her own is set there too.)* CCode fixed the cause and left her save for your word. Until then every typed step in her own town asks about a journey, and her new story's last part is set in the town that doesn't exist. A yes covers three things: fold the ghost landing into Wellspring, put the hired mare on record, plan the Grief House again.
+- **The grey mare on Maren's road, and the ghost landing off the map (S70, S71; S76)?** ~~Put Maren back in Wellspring.~~ *(S76: she's back, by the game's own road card, for a day and a ration.)* Two things are left that only your word can do: put the hired mare on her record, so the Grief House is 9.6 days and not 38.4 on foot (the hire is paid and clear), and fold the ghost landing into Wellspring, with Sol and Motet, who are on record as waiting there.
 - **The words of the six shapes (S72, F429), only if you want them different.** New players were reading our notes; I wrote twelve plain lines (`class_archetypes.json`), live with PR #57.
 - **U71 (S71): what should Marrow's aura cost?** *(S72: I stilled it, and lost nothing. The line says −10, but odds stop at 95, so it really costs her best crafts 1 to 6.)* It helps none of Maren's crafts and takes 10 from fourteen, and one tap stills it, so nobody would leave it on. I'd have a companion that close give something back at its last bond stages, on the crafts about endings.
 - **U70 (Session 70): how dim is dim?** The purse's empty rows ("Marks 0") are 2.6:1 and hard to read. You asked for them dim, never missing. I'd use the same grey as the word "none" beside them.
@@ -384,6 +392,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 76 (2.50.1, Maren); details in the log, row P191. The order is still P182, P175, P187, P189, then P191 and P156; P186 is one character and fires on every turn of hers.**
+- **P191 / F447 (P2; money):** a hire paid for on Day 10 was billed again on Day 13. The record keeps the price and not the payment.
+- **P156 / F448 (P2; roads):** nineteen days, four weeks and two days to the same house, in half an hour.
+- **P173 / F451 (P2; places):** a crossing told, then offered on a card, then told again.
 **From Session 75 (2.47.2, Maren); details in the log, rows P189 and P190. The order I'd take them in: P182, P175, P187, P189; P186 is one character.**
 - **P175, again (P1; a story of one's own):** the third is the first told again, two turns after the second ended. Maren's own story is stopped on it.
 - **P187, again (P2; the telling):** a complete reply thrown away over one raw line break. Two of her last eleven turns, ten seconds and a second telling each time.

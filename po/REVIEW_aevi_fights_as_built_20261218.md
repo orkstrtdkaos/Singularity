@@ -325,3 +325,28 @@ Not on the bench yet.
 - The foe never presses on the bench; the game chooses its sense act and has no such choice.
 
 **Driven back when nobody attacked: a finding for CCode.** In `skill_battle.js` a side is driven back when momentum fills the meter or one exchange is won by a crushing margin. Neither test looks at what was declared. So a ward against a resist moves momentum by the gap in margins like any other exchange and can drive the loser back, costing health. Erik: it should not. The bench cannot switch this off cleanly, since the health, the pressure count and the momentum reset all happen inside the round.
+
+## 16 · The same thinking for the action step: Erik's first four answers (23:0x)
+
+Asked as four questions with my lean first. His answers:
+
+| Question | [E] |
+|---|---|
+| What decides the upper hand before the dice: a few stances, the verb table made big, or both? | **Both.** Stance sets the big swing; the verb table adds a small extra inside it |
+| A craft with several verbs (381 of 432): how does it count when played? | In his words: "player chooses a specific use, a weaker adapted use that picks the best verb against, or an equal split." So three ways to play one craft: **aimed** (one verb you name, full strength), **adapted** (weaker, but it takes its best verb against what they did), **split** (its verbs share the effect equally) |
+| One side's action succeeds and the other's fails: what beyond the effect? | **Full effect, and the loser is driven back.** No bonus action from the action step |
+| Neither side attacked: | **Nothing moves.** No one is driven back and momentum stays |
+
+**What stances the game's own table already holds [A].** Grouping the 24 verbs and netting each pair both ways (`functionMatchup.edges`):
+
+- **Guard** (shield, ward, resist) beats **Control**: resist has +2 on bind and on command, and command has −2 on resist.
+- **Control** (bind, command, hinder) beats **Move**: bind +2 and +3, command +2, hinder +1 and +2, and move has −2 on bind and on hinder.
+- **Move** (move, travel) beats **Break**: +1.
+- **Break** (break, open, transform) beats **Guard**: +2 to +3.
+
+That is a ring of four, already written, each link pointing one way: Guard → Control → Move → Break → Guard.
+
+- **Strike** sits outside it. Move beats it (by 3). Control edges it (by 1). It beats whoever spends the round on something slow: reading (+2), tracking (+2), sustaining (+1). **Guard has no edge on it at all**, which is the gap Erik named ("a shield would more likely win against a strike").
+- The rest are the slow verbs: reveal, foresee, track, heal, mend, restore, sustain, empower, make, summon, and conceal and deceive, which have their own small web with the reading verbs.
+
+So the proposal that falls out: a ring of four stances for the big swing, with strike outside it as the thing that wounds, answered by guard (new) and by move, and punishing the slow. The verb table stays as the small extra. Sizes not set.

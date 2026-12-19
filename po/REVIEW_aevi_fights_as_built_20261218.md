@@ -364,3 +364,13 @@ So the proposal that falls out: a ring of four stances for the big swing, with s
 With an edge of 10 each way, a known counter is a gap of 20: about what a won press and a lost read are together. Not measured.
 
 **Not on the bench:** the three ways to play a many-verb craft (aimed, adapted, split). Each card is still one verb of one craft, which is "aimed".
+
+## 18 · The adapted use is half the edge (Erik, 23:20)
+
+Asked: how much weaker should the adapted use be? My lean: half the stance edge. [E] "concur."
+
+**On the bench** (with Stances on): beside "How hard" there is now "How you use it": **Aimed** is the verb on the card at the full edge. **Adapted** lets the craft take whichever of its verbs does best against what they actually do, read or no read, at half the edge; on a tie it keeps the card's verb. The log says which verb it went in as. From a test fight: "Palework went in as command where the card said ward, at half the stance edge (+12)."
+
+**Not built:** the equal split. The game resolves one verb per declaration, so sharing a craft's effect across its verbs is a rule for the engine, not something the page can lay over it.
+
+**Where the action step stands, all [E] unless marked:** stance sets the big swing and the verb table a small extra; a ring of four (Guard, Control, Move, Break) with strike outside it, beaten by guard and move and beating the slow; an edge is worth the same against the other side; a craft with several verbs is played aimed, adapted (half edge) or split; one succeeding and one failing is the full effect and the loser driven back, with no bonus action; when neither attacked nothing moves. Edge size 10 is [A], unmeasured.

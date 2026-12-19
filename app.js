@@ -73,7 +73,7 @@ import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, 
 import { newClock, readClock, advanceClock, nightHours, toldHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
 import { smartClamp, playerText, normName, resolveByName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
 import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/library.js";
-import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
+import { contributionsBy, lookKey, madeWhole } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
 import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, momentFromRefs, whoIsInIt, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
@@ -130,7 +130,8 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc, sovereignFormFor } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { QUESTS_FILE, oneRecord, whoseQuest, worldsOwn, questsMine, mergeQuests, sameQuests, questStanding, comeInto, followWorld, othersOnIt } from "./engine/questworld.js";   // CCODE-1170: one quest, one record
-import { MADE_FILE, MAKE, creating, libraryOf, nearEnough, seedsNear, spokenFor, questNeeded, pickSeed, planAsk, checkPlan, questAsk, checkQuest, filedAs, mergeMade, takeIn, unused } from "./engine/creator.js";   // CCODE-1171: something new, made whole and told to everybody
+import { MADE_FILE, MAKE, creating, libraryOf, nearEnough, seedsNear, spokenFor, questNeeded, pickSeed, planAsk, checkPlan, questAsk, checkQuest, filedAs, mergeMade, takeIn, unused, answeredBy } from "./engine/creator.js";   // CCODE-1171: something new, made whole and told to everybody
+import { writtenRipples, owedRipples, rippleAsk, checkRipples, rippleSeeds } from "./engine/ripples.js";   // CCODE-1172: what an ending changes for other people
 import { doorsOn, openDoors, doorSaid, heardOf, hear, spokenOf, doorsToTell, doorsTold, doorsForGM, settleDoorOps, placesOf } from "./engine/questdoors.js";   // CCODE-1169: a quest comes through a door
 import { whoIsAsked, comerAsk, foeAsk, readComer, readFoeSeal, writeMinds, whatTheyDid, keptOfIt } from "./engine/comers.js";   // CCODE-1167: what each of them does when you die
 import { realDeath, thresholdTries, playThreshold, settleThreshold, trySaid, courseOf, darkCard, legSaid, comeBack, inWords, fallOver, partyFor, hoursToReach } from "./engine/threshold.js";   // CCODE-1155: a death that is real
@@ -286,7 +287,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.51.3";
+const APP_VERSION = "2.51.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7135,6 +7136,12 @@ function reportContractCoverage() {
     + (ciOnly.length ? ` | contracted but not generatable (CI half only): ${ciOnly.join(",")}` : ""));
 }
 
+let _shareTimer = null;
+/** CCODE-1172: what the story has just had made goes into the one world, a moment later. */
+function shareWhatWasMade() {
+  if (_fireTestDry || _shareTimer || !syncEnabled()) return; const c = character;
+  _shareTimer = setTimeout(async () => { _shareTimer = null; try { const r = await syncSharedCanon({ character: c, profile, content: CONTENT }); if (r.synced && c === character) { sharedCanonView = r.view || sharedCanonView; hydrateCanonIntoContent(sharedCanonView); surfacePromotions(r.promoted || []); saveCharacter(c); } } catch (err) { console.warn("[made]", err?.message || err); } }, 5000);
+}
 /** The GM asked the world to grow. For each request (governor-capped per scene), author the
  *  durable in-grain entity via generate(), register it live so it's usable + revisitable NOW,
  *  and return light notes to surface. Never throws — generation must not halt a turn. */
@@ -7156,6 +7163,7 @@ async function handleGenerateRequests(turn) {
     // registering it in state.js — never editing this line. The hardcoded ["npc","location","arc"]
     // that used to sit here would have silently vetoed a newly schema'd type and made the next
     // "generation is open for creature" ship as a no-op.
+    if (type === "quest") { const text = [req.hint, req.why].filter(Boolean).join(". "); if (text.length > 20) setTimeout(() => growNow({ asked: text }), 1500); continue; }   // CCODE-1172: a whole matter goes to the Creator, and nobody waits
     if (!GENERATABLE_TYPES.has(type)) continue;                // generation disabled for this type
     const budget = Math.max(0, 3 - sceneGenCount);              // per-scene governor cap
     if (budget <= 0) break;
@@ -7193,7 +7201,7 @@ async function handleGenerateRequests(turn) {
     // re-home the fresh record onto the met id (npcs.js owns npc identity), so two ids never survive.
     if (rec && rec._gen && type === "npc") reconcileGeneratedNpcWithMeet(character, turn.npcUpdates, req, rec);
     if (rec && rec._gen && !before.has(rec.id)) {              // a NEW mint (not a reuse of authored/existing)
-      sceneGenCount++;
+      sceneGenCount++; rec._gen.madeFor = smartClamp([req.hint, req.why].filter(Boolean).join(". "), 240); if (madeWhole(rec)) shareWhatWasMade();   // CCODE-1172: one person, by the one door, in everybody's world
       // the record was born with its image in generate(); mirror it into the gallery
       if ((type === "npc" || type === "location") && rec.image) {
         try { addGalleryImage(character, { kind: type, prompt: rec.name, url: rec.image, caption: rec.name, worldDay: absoluteWorldDay() }); }
@@ -10233,6 +10241,10 @@ async function syncQuests({ now = false } = {}) {
     let all = (await fetchRepoJSON(QUESTS_FILE).catch(() => null))?.quests || {};
     if (owe && Object.keys(mine).length) await pushMergedFile(QUESTS_FILE, (fresh) => { all = mergeQuests(mine, fresh?.quests || {}); return { schemaVersion: 1, region: "valley", quests: all, lastTick: at }; }, `quests: ${who.name || "someone"}`);
     ws.quests = all; ws.questsReadDay = day; if (owe) ws.questsSent = mine;
+    for (const def of owedRipples(all, defs, { key: whoseQuest(who), tries: ws.rippleTries || {} }).slice(0, 1)) {   // CCODE-1172: what an ending of theirs changes for other people
+      const rec = all[slugify(def.id)], made = await ripplesOf(def, rec, who); ws.rippleTries = { ...(ws.rippleTries || {}), [rec.id]: (Number(ws.rippleTries?.[rec.id]) || 0) + 1 }; if (!made.length) continue;
+      await pushMergedFile(QUESTS_FILE, (fresh) => { const q = fresh?.quests || {}; if (!q[rec.id] || q[rec.id].ripples) return null; all = { ...q, [rec.id]: { ...q[rec.id], ripples: made } }; return { schemaVersion: 1, region: "valley", quests: all, lastTick: at }; }, `quests: what came of ${def.name}`); ws.quests = all;
+    }
     const moved = followWorld(who, defs, all, { nowISO: at }); if (moved.length) { who._correctionAside = [who._correctionAside, ...moved.map(m => m.said)].filter(Boolean).join(" "); ws.questsSent = questsMine(who, defs, { at, worldDay: day }); }
     saveCharacter(who);
   } catch (err) { console.warn("[quests] the one record was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
@@ -10253,30 +10265,41 @@ async function makePerson1171(part, c) {
     ...mintWorld(CONTENT, peopleVocabNow()), avoidNames: namesToAvoid(allCharactersOnDevice(), 24), namingAesthetic: namingAestheticHere(), nameOffers: namesFreeHere(c, at, CONTENT).map(n => n.name) }, { callJSON: callClaudeJSON, schema: CONTENT.genSchemas?.npc, ...genContractDeps() }).catch(() => null);
   if (!rec?.id || CONTENT.npcs[rec.id] || rec._gen?.stubbed || rec.nameProvisional) return null; rec.homeLocation = at.id; return rec;
 }
-/** ⛔ A QUEST, WHEN ONE IS NEEDED: from a seed near here, planned, its missing people made, written, checked, and filed as one change. Anything that fails is dropped whole. `force`: the developer's button. → the quest's name, or why not. */
-async function growAQuest({ force = false } = {}) {
+/** ⛔ A QUEST, WHEN ONE IS NEEDED: from a seed near here, planned, its missing people made, written, checked, and filed as one change. Anything that fails is dropped whole. `force`: the developer's button. `asked`: what the storyteller has come on, in its words (CCODE-1172). → the quest's name, or why not. */
+async function growAQuest({ force = false, asked = null } = {}) {
   const c = character; if (!c || _fireTestDry || !creating(CONTENT.rules) || !doorsOn(CONTENT.rules) || !syncEnabled() || !getApiKey()) return "off"; const beat = Number(c.actionCount) || 0, day = absoluteWorldDay(), key = whoseQuest(c);
-  const need0 = () => questNeeded(c, { open: questsOpen(), made: madeQuests(), world: c.worldState?.quests || {}, key, beat, worldDay: day, busy: !!(activeEnc() || c.plotBoard?.emergency || sceneState?.intimate || sharedScene || c.journey?.underway) });
-  if (!force) { const n = need0(); if (!n.ok) return n.why; } const before = c.questMade; if (before?.at && Date.now() - before.at < 300000) return "one is being made"; c.questMade = { beat, day, at: Date.now() };
+  const before = c.questMade, need0 = () => questNeeded({ ...c, questMade: before }, { open: questsOpen(), made: madeQuests(), world: c.worldState?.quests || {}, key, beat, worldDay: day, asked: !!asked, busy: !!(activeEnc() || c.plotBoard?.emergency || sceneState?.intimate || sharedScene || c.journey?.underway) });
+  if (!force) { const n = need0(); if (!n.ok) return n.why; } if (before?.at && Date.now() - before.at < 300000) return "one is being made"; c.questMade = { beat, day, at: Date.now() };
   const failed = (why) => { c.questMade = { beat: beat - MAKE.beats + 8, day: null, why }; console.warn("[creator]", why); return why; };
   try {
-    await readMade(); if (!force) { const n = need0(); if (!n.ok) { c.questMade = before; return n.why; } }
-    const far = await daysToPlaces(), near = nearEnough(far), all = CONTENT.quests || [], need = pickSeed(seedsNear(near, { npcs: CONTENT.npcs, locations: CONTENT.locations, made: madeQuests(), quests: all })); if (!need) return failed("nothing near here to grow one from");
+    await readMade(); if (!force) { const n = need0(); if (!n.ok) { c.questMade = before; return n.why; } }   // asked again, now the world has been read: its own mark that one is being made isn't one made (CCODE-1172)
+    const all = CONTENT.quests || [], had = asked ? answeredBy(asked, all) : null; if (had) { c.questMade = before; if (hear(c, had, { by: null, day: storyDay() })) saveCharacter(c); return `there is one already: ${had.name}`; }   // a quest that answers it is handed back, and no second is made
+    const far = await daysToPlaces(), near = nearEnough(far), stand = near.find(n => n.id === hereNow()?.id) || near[0];
+    const need = asked && stand ? { key: `asked:${slugify(asked.slice(0, 60))}`, kind: null, id: null, name: null, at: stand.id, days: stand.days, text: asked } : pickSeed(seedsNear(near, { npcs: CONTENT.npcs, locations: CONTENT.locations, made: madeQuests(), quests: all, ripples: rippleSeeds(c.worldState?.quests || {}, day, CONTENT.locations) })); if (!need) return failed("nothing near here to grow one from");
     const spoken = spokenFor(all, CONTENT.npcs), off = (id) => Math.abs((far[id] ?? 99) - need.days), ids = new Set(near.map(n => n.id)), mine = new Set(allCharactersOnDevice().map(x => x?.id));
     const people = Object.values(CONTENT.npcs).filter(n => n?.id && n.name && ids.has(n.homeLocation) && !spoken.has(n.id) && !mine.has(n.id) && !n.wasPlayed && !/^(?:dead|departed)/i.test(n.status || "") && !isMinorSubject(n)).sort((a, b) => (b.id === need.id) - (a.id === need.id) || off(a.homeLocation) - off(b.homeLocation)).slice(0, 24);
-    const places = near.map(n => CONTENT.locations[n.id]).sort((a, b) => off(a.id) - off(b.id)).slice(0, 12), library = libraryOf(all), peoples = Object.keys(CONTENT.traditionIndex?.byId || {}), hereabouts = [...new Set(people.map(p => p.domains?.primary).filter(Boolean))];
+    const places = near.map(n => CONTENT.locations[n.id]).sort((a, b) => off(a.id) - off(b.id)).slice(0, 12), library = libraryOf(all), peoples = Object.keys(CONTENT.traditionIndex?.byId || {}), hereabouts = [...new Set(people.map(p => p.domains?.primary).filter(Boolean))], feed = feedOn(CONTENT.rules) ? feedFor(worldFeedNow(), { reach: places.slice(0, 6).map(p => p.id), locations: CONTENT.locations, most: FEED.power }) : [];   // §13: the Creator and the Quest Keeper are told what is true now, as every mind is
     const ask = async (task, { system, user }) => callClaudeJSON([{ role: "user", content: user }], { task, system }).catch(() => null);
-    let p = null; for (let n = 0; n < 2 && !p?.ok; n++) p = checkPlan(await ask("quest-plan", planAsk(need, { people, places, far, library, peoples: hereabouts, again: p ? p.faults.join("; ") : null })), { people, places, library, need });   // sent back once, with the reason
+    let p = null; for (let n = 0; n < 2 && !p?.ok; n++) p = checkPlan(await ask("quest-plan", planAsk(need, { people, places, far, library, peoples: hereabouts, feed, again: p ? p.faults.join("; ") : null })), { people, places, library, need });   // sent back once, with the reason
     if (!p.ok) return failed(`the plan: ${p.faults.join("; ")}`); const plan = p.plan, made = [];
     for (const part of plan.parts) if (part.key) { const who = (await makePerson1171(part, c)) || (await makePerson1171(part, c)); if (!who) return failed(`nobody was made for "${part.as}"`); made.push(who); part.id = who.id; part.name = who.name; }
     const cast = [...new Set([plan.giver, ...plan.parts.map(x => x.id)])].map(id => made.find(m => m.id === id) || CONTENT.npcs[id]).filter(Boolean), axes = [...new Set(all.filter(q => !q._made).map(q => q.axis).filter(Boolean))], never = allCharactersOnDevice().map(x => x?.name).filter(Boolean);
-    let got = null, again = null; for (let n = 0; n < 2 && !got?.ok; n++) { got = checkQuest(await ask("quest-write", questAsk(plan, { people: cast, places, exemplar: library.find(s => s.id === plan.shape)?.exemplar, axes, peoples, again })), plan, { people: cast, places, quests: all, axes, peoples, never, region: need.kind === "place" ? CONTENT.locations[need.id]?.regionId : CONTENT.locations[need.at]?.regionId, madeIds: Object.keys(madeQuests()) }); again = got.faults.join("; "); }
+    let got = null, again = null; for (let n = 0; n < 2 && !got?.ok; n++) { got = checkQuest(await ask("quest-write", questAsk(plan, { people: cast, places, exemplar: library.find(s => s.id === plan.shape)?.exemplar, axes, peoples, feed, again })), plan, { people: cast, places, quests: all, axes, peoples, never, region: need.kind === "place" ? CONTENT.locations[need.id]?.regionId : CONTENT.locations[need.at]?.regionId, madeIds: Object.keys(madeQuests()) }); again = got.faults.join("; "); }
     if (!got?.ok) return failed(`the quest: ${again}`);
     const row = filedAs(got.def, { people: made, need, by: { key, name: c.name }, worldDay: day, at: new Date().toISOString() }); let filed = false, now = null;
     await pushMergedFile(MADE_FILE, (fresh) => { now = fresh?.quests || {}; filed = !now[row.def.id] && !Object.values(now).some(m => m.seed && m.seed === row.seed); return filed ? { schemaVersion: 1, quests: (now = mergeMade(now, { [row.def.id]: row })), lastTick: row.at } : null; }, `quests: ${row.def.name}, new in the world`);
     CONTENT.madeQuests = mergeMade(madeQuests(), now || {}); takeIn(CONTENT.madeQuests, CONTENT); if (!filed) return failed("somebody else grew one from that first"); c.questMade = { beat, day, id: row.def.id }; if (c === character) saveCharacter(c); return row.def.name;
   } catch (err) { return failed(err?.message || String(err)); }
 }
+/** CCODE-1172 (one list §11 (c)): what an ending changes for people who weren't there. What the author wrote goes first; where there is nothing, the ripple maker is asked. → the ripples. */
+async function ripplesOf(def, rec, c) {
+  const written = writtenRipples(def, rec); if (written.length) return written; if (!getApiKey()) return [];
+  const at = placesOf(def).filter(id => CONTENT.locations?.[id]), regs = new Set(at.map(id => CONTENT.locations[id].regionId).filter(Boolean)), places = [...at.map(id => CONTENT.locations[id]), ...Object.values(CONTENT.locations).filter(l => l?.id && l.name && !l._gen && regs.has(l.regionId) && !at.includes(l.id))].slice(0, 10), ids = new Set(places.map(p => p.id));
+  const people = Object.values(CONTENT.npcs).filter(n => n?.id && n.name && ids.has(n.homeLocation) && !/^(?:dead|departed)/i.test(n.status || "") && !isMinorSubject(n)).slice(0, 14), feed = feedOn(CONTENT.rules) ? feedFor(worldFeedNow(c), { reach: at, locations: CONTENT.locations, most: FEED.person }) : [], { system, user } = rippleAsk(def, rec, { people, places, feed });
+  try { return checkRipples(await callClaudeJSON([{ role: "user", content: user }], { task: "ripple", system }), def, rec, { people, places, never: allCharactersOnDevice().map(x => x?.name).filter(Boolean) }); } catch (err) { console.warn("[ripples]", err?.message || err); return []; }
+}
+/** The same, and the developer is told what came of it. */
+const growNow = async (o = {}) => { const said = await growAQuest(o); if (isDevMode()) console.log(`[creator] ${o.asked ? "asked for one" : "is one needed"}: ${said}`); };
 /** Who else is on the quests they have, for the storyteller. */
 const questsOthers = () => (oneRecord(CONTENT.rules) ? othersOnIt(character, CONTENT.quests || [], character?.worldState?.quests || {}) : null);
 /** The storyteller's lines about the doors open here: none in a fight, an emergency or a tender moment. */
@@ -18980,7 +19003,7 @@ function boardTick991(turn = null, resolution = null) {
       if (p) { pendingPlotPush = slowLine(p); character.plotBoard.push = { ...p, beat: b, slow: true }; noteNudge(character, p, b); }
     }
     if (turn) workComes1162(turn, resolution);   // CCODE-1162: last, and only on a beat with nothing else pushing
-    if (!_fireTestDry) setTimeout(() => growAQuest(), 12000);   // CCODE-1171: a new quest for the world, when one is needed
+    if (!_fireTestDry) setTimeout(() => growNow(), 12000);   // CCODE-1171: a new quest for the world, when one is needed
     nextArc997();   // …and when their own story is over, the next rises from what it left
   } catch (err) { console.warn("[board] skipped:", err?.message); }
 }

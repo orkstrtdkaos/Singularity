@@ -11,6 +11,7 @@
 //  the road is seen, never what it is for. Nothing here is read from a player's own save beyond its copy of the shared world.
 // `rules.worldFeed` "off" is the game before this.
 
+import { ripplesNow } from "./ripples.js";   // CCODE-1172
 import { aftermathOf, standingAnswer } from "./worldevents.js";
 
 /** How much each is told: lines for a power, for a person, for somebody at the edge of a scene; how long a line runs; how long a death is news. */
@@ -54,6 +55,8 @@ export function worldDigest({ ws = {}, events = {}, quests = [], arcs = [], loca
     const ago = num(worldDay) != null && num(f?.day) != null ? worldDay - f.day : null; if (!f?.name || f.outcome || ago == null || ago < 0 || ago > FEED.fallenDays) continue;
     out.push(items({ kind: "fallen", id, text: `${f.name} died${f.where?.name ? ` at ${f.where.name}` : ""}, ${agoSaid(f.day, worldDay)}.`, day: num(f.day), places: [f.where?.id].filter(Boolean), regions: [region(f.where?.id)].filter(Boolean) }));
   }
+  // CCODE-1172: what an ending has changed for people who weren't there
+  for (const x of ripplesNow(ws?.quests || {}, num(worldDay) ?? 0)) out.push(items({ kind: "ripple", id: x.id, text: x.text, day: x.day, wide: x.size >= 3, places: [x.at], regions: x.size >= 2 ? [region(x.at)].filter(Boolean) : [] }));
   const name = (pid) => arr(powers).find(p => p.id === pid)?.name || "a power";
   for (const m of Object.values(ws?.powerMinds || {})) {
     for (const x of arr(m?.missions)) if (!x.outcome && num(worldDay) != null && worldDay >= x.leave && worldDay <= x.arrive)
@@ -64,7 +67,7 @@ export function worldDigest({ ws = {}, events = {}, quests = [], arcs = [], loca
   return out;
 }
 
-const ORDER = { crisis: 0, fallen: 1, arc: 2, moving: 3 };
+const ORDER = { crisis: 0, fallen: 1, ripple: 2, arc: 3, moving: 4 };
 /** Whether something is where this mind is: in one of its places, or in the region of one. A party on the road is known only along its road. */
 function nearTo(item, places, regions) { return item.places.some(p => places.has(p)) || item.regions.some(r => regions.has(r)); }
 /** ⛔ THE PART ONE MIND WOULD KNOW, as lines: what is so where it is in full, the world's news in short elsewhere, and never its own doings back to it. `reach` is a power's places, or

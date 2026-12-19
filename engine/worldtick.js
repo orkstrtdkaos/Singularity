@@ -71,6 +71,7 @@ import { giverRegistryId } from "./quests.js";   // ⛔ CCODE-463: a giver resol
 import { HOLDS_PATH, holdCardsOf, holdCardsChanged, mergeHoldCards } from "./sharedholds.js";   // CCODE-383: a hold nearby is known
 import { TRADES_PATH, settleOrders, refundOrders, mergeOrders } from "./holdtrade.js";   // CCODE-388: trading with another player's hold
 import { questsNews, whoseQuest } from "./questworld.js";   // CCODE-1170
+import { rippleNews } from "./ripples.js";   // CCODE-1172
 import { enterDeathState, deepenDeaths, deathDepth, isRetrievable, resolveRetrieval, rollRetrieval, fallenNews, fallenKey } from "./death.js"; // SNG-209: a killed figure ENTERS the death state; the clock sinks untended deaths toward sealed
 import { endNews } from "./threshold.js";   // CCODE-1155: how a fall came out
 import { absoluteWorldDay, worldDayAt, worldCount, readClock, positionedPlace } from "./worldtime.js";
@@ -1113,8 +1114,10 @@ export async function runWorldTick({ character, content, currentDay, worldDay = 
   const fallenNews1128 = (() => { try { ws.fallenTold = ws.fallenTold && typeof ws.fallenTold === "object" ? ws.fallenTold : {}; const at1155 = { selfKey: fallenKey(character), rules: content?.rules || {} }; return [...fallenNews(ws.fallen || {}, ws.fallenTold, at1155), ...endNews(ws.fallen || {}, ws.fallenTold, { ...at1155, now: Date.now() })].slice(0, 4); } catch { return []; } })();
   // ⛔ CCODE-1170 (one list §12 (f)): "other players hear about that": somebody has taken a quest up, or seen one through
   const questNews1170 = (() => { try { ws.questsTold = ws.questsTold && typeof ws.questsTold === "object" ? ws.questsTold : {}; return questsNews(ws.quests || {}, ws.questsTold, { selfKey: whoseQuest(character), defs: content?.quests || [] }); } catch { return []; } })();
+  // CCODE-1172 (one list §11 (c)): what an ending has changed, to whoever is near enough to hear of it
+  const ripples1172 = (() => { try { return rippleNews(ws.quests || {}, ws.questsTold = ws.questsTold || {}, { worldDay: worldDay ?? absoluteWorldDay(), selfKey: whoseQuest(character), at: character.currentLocationId, locations: content?.locations || {} }); } catch { return []; } })();
   const crises1148 = regionCrises(character, { content, worldDay });   // before the gate on the character's own day: its days are real ones
-  const extraNews = [...mendNews680, ...crises1148, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...questNews1170, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
+  const extraNews = [...ripples1172, ...mendNews680, ...crises1148, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...questNews1170, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 
   // ⚠️ SNG-368: the RETURN is stamped too, on BOTH paths. The early return handed back raw entries
   // while the normal path handed back stamped ones, so a caller reading `.news[0].section` got a section on

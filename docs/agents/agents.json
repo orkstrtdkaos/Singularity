@@ -722,6 +722,22 @@
   },
   {
    "stage": "making",
+   "name": "The Ripple Maker",
+   "kind": "model",
+   "task": "ripple",
+   "model": "Sonnet 5.5",
+   "cap": 700,
+   "waits": "no",
+   "when": "Once when a written quest is seen through, in the game that ended it, where its author wrote no event into the ending",
+   "takes": "The quest, how it ended, the places and people near it, and what is true in the world now.",
+   "gives": "One to three things people near there would see, hear or find in the days after.",
+   "where": "engine/ripples.js, app.js ripplesOf",
+   "status": "built",
+   "note": "On its day each is true in every game: the minds and the storyteller read it, whoever is near hears it as news, and a new quest can grow from it.",
+   "covers": []
+  },
+  {
+   "stage": "making",
    "name": "Somebody or something new",
    "kind": "model",
    "task": "generate",

@@ -36,6 +36,7 @@ const MODEL_MAP = {
   "world-tick": "claude-sonnet-5-5",
   "generate": "claude-sonnet-5-5",
   "quest-plan": "claude-sonnet-5-5",   // CCODE-1171 (the one list §11): what a new quest is, and who it takes. At most once in thirty beats and a world day, and nobody waits
+  "ripple": "claude-sonnet-5-5",   // CCODE-1172 (§11 (c)): what an ending changes for people who weren't there. Once for a quest, in the game that ended it, and only where its author wrote nothing
   "quest-write": "claude-sonnet-5-5",   // CCODE-1171 (§12 (g)): the quest itself, after the written one of its shape; checked, and sent back once
   // CCODE-47 (Erik): "you could have haiku do a short narration of the different skills each is using to
   // describe the turn - and indicate the narration is processing - then show the big narrative result."
@@ -69,7 +70,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-5-5"
 };
 
-const BUDGETS = { "quest-plan": 1600, "quest-write": 4500, "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "death-scene": 2400, "trade-read": 500, "rescue-mind": 300, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "quest-plan": 1600, "ripple": 700, "quest-write": 4500, "power-mind": 900, "npc-sex": 700, "feed-gentle": 300, "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "death-scene": 2400, "trade-read": 500, "rescue-mind": 300, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "party-recall": 1800, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "moment-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

@@ -47,6 +47,7 @@ import { moneyToldForGM, framesForGM, saidAgainForGM } from "./telling.js";   //
 import { moneyLine } from "./money.js";     // — and the money of the place it stands in
 import { caravansForGM } from "./caravan.js";   // R49: loads on the road
 import { loreForLocation, eventsForGM, traditionMotivationsForGM } from "./state.js";
+import { ripplesForGM } from "./ripples.js";   // CCODE-1172
 import { buildRegionView, newsForGM, worldArcsForGM, collapseLedgerEvents, companionLivesForGM, arcStageNow} from "./worldtick.js";
 import { travelersForGM, travelersHereForGM, whereOf } from "./travelers.js";   // SNG-595: a name that belongs to another player · CCODE-359: and who is here
 import { worldMovedOnForGM } from "./worldevents.js";   // CCODE-354: the world moved on while this character believed otherwise
@@ -147,8 +148,9 @@ export const GM_CONTEXT = [
     build: (env) => env.location },
   { key: "region", slot: "world", changes: "scene", heads: ["ACTIVE WORLD EVENTS"], builder: "worldtick.buildRegionView + state.eventsForGM", carries: ["region facts", "active events"],
     reachedBy: "always", spec: "§9", views: ALL,
-    build: (env) => ({ ...env.CONTENT.region, activeEvents: eventsForGM(buildRegionView(env.CONTENT, env.character), env.CONTENT.events,
-      { quests: env.CONTENT.quests || [], selfId: env.character?.id || null, questOutcomes: env.character?.worldState?.questOutcomes || {} }) }) },   // CCODE-354: an answered crisis names its aftermath; CCODE-1138: the ending that stands now
+    build: (env) => ({ ...env.CONTENT.region, activeEvents: [...eventsForGM(buildRegionView(env.CONTENT, env.character), env.CONTENT.events,
+      { quests: env.CONTENT.quests || [], selfId: env.character?.id || null, questOutcomes: env.character?.worldState?.questOutcomes || {} }),
+      ...ripplesForGM(env.character?.worldState?.quests || {}, { at: env.character?.currentLocationId || null, locations: env.CONTENT.locations || {}, worldDay: absoluteWorldDay() })] }) },   // CCODE-1172: what came of a quest that ended, where they stand   // CCODE-354: an answered crisis names its aftermath; CCODE-1138: the ending that stands now
   // ⛔ R28 (ERIK 2026-09-02) — "Where a place is hand-authored, the authored ground is the truth."
   // ⚠️ 18 of 135 places have a layout; the other 117 send nothing, which is the dominant case and must
   // read as deliberate rather than broken. ⛔ THE FILE WAS AUTHORED IN AUGUST AND READ ONLY BY A TEST —

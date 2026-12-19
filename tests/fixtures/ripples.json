@@ -1,0 +1,189 @@
+{
+ "_what": "CCODE-1172: what the model really answered for three endings. Read by §807 of tests/how_it_works.mjs. None is in the game.",
+ "trials": [
+  {
+   "quest": "the_stag_that_wont_die",
+   "outcome": "antler_taken",
+   "places": [
+    "radiant_plateau_edge",
+    "greywater_stilts",
+    "harmonic_heights_terrace",
+    "kestrels_roost",
+    "old_switchback",
+    "sunken_choir",
+    "the_drifts_edge",
+    "the-low-lamp-inn",
+    "thornwake_glade"
+   ],
+   "people": [
+    "brann_tollhand",
+    "burr_the_foundling",
+    "dessa_wyck",
+    "elder_resonance",
+    "farren",
+    "fendt",
+    "greta_waystation",
+    "keeper_ilma",
+    "mother_sallowmire",
+    "old_choirmaster",
+    "reed_mother_ossa",
+    "sable_the_runner",
+    "sorel",
+    "the_ferryman_tam"
+   ],
+   "answer": {
+    "ripples": [
+     {
+      "text": "The upland graze that went quiet has a few small birds back in it, but the herders' flocks still shy away from one trampled patch near the tree-line.",
+      "at": "the_drifts_edge",
+      "who": [],
+      "after": "2",
+      "size": "1"
+     },
+     {
+      "text": "A neat stranger in good boots is asking at the Roost's lower gate whether anyone has seen an antler that hums, and he pays in Lattice silver for any answer.",
+      "at": "kestrels_roost",
+      "who": [
+       "brann_tollhand"
+      ],
+      "after": "6",
+      "size": "2"
+     },
+     {
+      "text": "The lamp on the Edge District board is left unlit at dusk, so people with notices to post wait in a grumbling line until Keeper Ilma comes out.",
+      "at": "radiant_plateau_edge",
+      "who": [
+       "keeper_ilma"
+      ],
+      "after": "12",
+      "size": "1"
+     }
+    ]
+   }
+  },
+  {
+   "quest": "the_edge_district_ledger",
+   "outcome": "saved_quietly",
+   "places": [
+    "radiant_plateau_edge",
+    "greywater_stilts",
+    "harmonic_heights_terrace",
+    "kestrels_roost",
+    "old_switchback",
+    "sunken_choir",
+    "the_drifts_edge",
+    "the-low-lamp-inn",
+    "thornwake_glade"
+   ],
+   "people": [
+    "brann_tollhand",
+    "burr_the_foundling",
+    "dessa_wyck",
+    "elder_resonance",
+    "farren",
+    "fendt",
+    "greta_waystation",
+    "keeper_ilma",
+    "mother_sallowmire",
+    "old_choirmaster",
+    "reed_mother_ossa",
+    "sable_the_runner",
+    "sorel",
+    "the_ferryman_tam"
+   ],
+   "answer": {
+    "ripples": [
+     {
+      "text": "Fendt's name has been scrubbed off the Edge District board, but a pale outline is left where it was, and people stop to look at it.",
+      "at": "radiant_plateau_edge",
+      "who": [
+       "fendt",
+       "keeper_ilma"
+      ],
+      "after": "1",
+      "size": "2"
+     },
+     {
+      "text": "Filtration shift sheets are now signed twice because nobody trusts a single signature, and the archive clerks are drowning in paper.",
+      "at": "radiant_plateau_edge",
+      "who": [
+       "sorel"
+      ],
+      "after": "7",
+      "size": "2"
+     },
+     {
+      "text": "A name nobody knows yet is chalked on the board with a blank space beside it, and Keeper Ilma keeps glancing at it between her rounds.",
+      "at": "radiant_plateau_edge",
+      "who": [
+       "keeper_ilma"
+      ],
+      "after": "16",
+      "size": "1"
+     }
+    ]
+   }
+  },
+  {
+   "quest": "the_salt_for_the_tithe_lord",
+   "outcome": "sealed",
+   "places": [
+    "cairnhold",
+    "cairn_and_scour",
+    "cairnhold_gate_yard",
+    "cairnsend",
+    "the_hollowing",
+    "the_last_cairn",
+    "the_long_grey",
+    "the_old_warden_post",
+    "the_quiet_ground"
+   ],
+   "people": [
+    "evander_morrow_unlaid",
+    "silas-mother",
+    "tender_ovel",
+    "the_unfinished_of_the_last_cairn",
+    "warden_mother_redgate",
+    "wenna_hesketh",
+    "ivo_hesketh",
+    "sorrel_gaunt",
+    "dellow_the_fetcher",
+    "maren_ossitide",
+    "neth_the_stayed",
+    "morvane_the_harvest"
+   ],
+   "answer": {
+    "ripples": [
+     {
+      "text": "The singing that ran day and night at the Scour has stopped, and the yard is so quiet the undertakers keep stepping out to listen.",
+      "at": "cairn_and_scour",
+      "who": [
+       "dellow_the_fetcher"
+      ],
+      "after": "1",
+      "size": "1"
+     },
+     {
+      "text": "Carters at Cairngate leave the old tithe-coin in the wall niche no more, and it stays empty three mornings running.",
+      "at": "cairnhold_gate_yard",
+      "who": [
+       "wenna_hesketh"
+      ],
+      "after": "5",
+      "size": "2"
+     },
+     {
+      "text": "Travellers off the march road tell of a few hooded figures stopping carts with a lantern and asking a toll that is not the old tithe, and some carts now wait for company before setting out.",
+      "at": "the_hollowing",
+      "who": [
+       "wenna_hesketh",
+       "tender_ovel"
+      ],
+      "after": "13",
+      "size": "2"
+     }
+    ]
+   }
+  }
+ ]
+}

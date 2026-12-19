@@ -25085,7 +25085,7 @@ await (async () => {
       && (o680.stated || []).some((x) => x.id === site680.id && x.mending)
       && /if \(m\.heard && m\.view\?\.mending\) drawStateMark\(ctx, "mending"/.test(readFileSync(join(root, "app.js"), "utf8"))
       // ⛑ CCODE-690: the tick runs the pass first and then learns; the news is what is learned (the 690 gates hold the rest)
-      && /localsMendPass\(character, \{ content, worldDay: absoluteWorldDay\(\) \}\)/.test(tick680) && /const extraNews = \[\.\.\.mendNews680,/.test(tick680)
+      && /localsMendPass\(character, \{ content, worldDay: absoluteWorldDay\(\) \}\)/.test(tick680) && /const extraNews = \[(?:\.\.\.ripples1172, )?\.\.\.mendNews680,/.test(tick680)
       && /String\(words\.mended\)\.replace\("\{thing\}", t\.thing\)/.test(tick680));
   }
   /* ── ✅ SNG-679 Part R, R4 + R6 (CCODE-681): a player mends, and is rewarded; mending is a job on the job list ── */

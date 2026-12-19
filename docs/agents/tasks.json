@@ -483,6 +483,21 @@
     "app.js"
    ]
   },
+  "ripple": {
+   "model": "claude-sonnet-5-5",
+   "budget": 700,
+   "name": "What came of it",
+   "icon": "🌊",
+   "stage": "making",
+   "takes": "The quest, how it ended, the places and people near it, and what is true in the world now.",
+   "gives": "One to three things people near there would see, hear or find in the days after.",
+   "calledFrom": [
+    "app.js",
+    "engine/creator.js",
+    "engine/ripples.js",
+    "engine/worldfeed.js"
+   ]
+  },
   "story-lived": {
    "model": "claude-sonnet-5-5",
    "budget": 1000,

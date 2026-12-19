@@ -40,10 +40,33 @@ They're the model's own answers, as they came, in `tests/fixtures/made_quests.js
 
 In developer play, the Quest Log ends with what's been made for the world, who for, and what nobody has touched in a month. A button there grows one now.
 
+## The second part: what the story asks for, and what an ending leaves (CCODE-1172, v2.51.4)
+
+**⛔ A bug of mine first.** As v2.51.3 shipped, no quest ever grew by itself. The game marked "one is being made", looked again at whether one was needed, saw its own mark, and said "not so soon". Only the developer's button worked. My checks had read that function without running it; a check runs it now.
+
+**What the storyteller asks for is everybody's (§11 (e)).**
+- A person or a place that comes whole, with a name of its own, goes into the shared world that same beat, with what it was made for. One that comes thin climbs by attention, as before.
+- The storyteller can ask for a **quest** now, when a telling has come on a whole matter that somebody would pay for. It goes to the Creator. If a written quest already answers it, that one is heard of, and no second is made.
+
+**Ripples (§11 (c)).** When a written quest is seen through, the game that ended it asks once what it changes for people who weren't there.
+- What you wrote into the ending goes first: its `world_event` effects. 19 of the 69 endings have one, and 15 go out as you wrote them. The ripple maker is asked for the rest, and is told what you meant. That includes two in the Ledger that speak to "you", which stay with whoever ended it.
+- One to three, each on its day. From then it's true in every game: the storyteller and every mind are told it where it is, whoever is near hears it as news, and **a new quest can grow from it.**
+- None says who ended it, has somebody die, or settles anything.
+
+**Three real answers, as they came** (`tests/fixtures/ripples.json`):
+
+| The ending | What people there see |
+|---|---|
+| The Stag: the antler taken | "A neat stranger in good boots is asking at the Roost's lower gate whether anyone has seen an antler that hums, and he pays in Lattice silver for any answer." |
+| The Ledger: Fendt saved, Grael standing | "Fendt's name has been scrubbed off the Edge District board, but a pale outline is left where it was, and people stop to look at it." |
+| The Tithe-Lord: sealed | "The singing that ran day and night at the Scour has stopped, and the yard is so quiet the undertakers keep stepping out to listen." |
+
+**The Creator and the Quest Keeper are told what's true in the world now** (§13), as every mind is. The first part left that out.
+
 ## Next
 
-- What the storyteller asks for ("a tollhand at the lower gate") through the same door, so it's in everybody's world: (e).
-- Ripples, and things: the rest of (a) and (c).
+- The comers who "fetch somebody who knows the way" (§8) get a real person, made if nobody is near.
+- Things a quest turns on: an object made with it, that can be its door.
 - New crafts, waiting on Erik's yes: (d).
 
 — CCode

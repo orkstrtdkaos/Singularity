@@ -44,7 +44,7 @@ export function mergeQuests(mine = {}, theirs = {}) {
   const out = { ...(theirs || {}) };
   for (const [id, m] of Object.entries(mine || {})) {
     const t = out[id]; if (!t) { out[id] = m; continue; } const on = { ...(t.on || {}) }; for (const [k, x] of Object.entries(m.on || {})) on[k] = on[k] && String(on[k].at || "") > String(x.at || "") ? on[k] : { ...on[k], ...x };
-    out[id] = { id, name: m.name || t.name, on, stage: Math.max(num(t.stage), num(m.stage)), stagesBy: { ...(m.stagesBy || {}), ...(t.stagesBy || {}) }, finished: earlier(t.finished, m.finished) };
+    out[id] = { id, name: m.name || t.name, on, stage: Math.max(num(t.stage), num(m.stage)), stagesBy: { ...(m.stagesBy || {}), ...(t.stagesBy || {}) }, finished: earlier(t.finished, m.finished), ...(t.ripples || m.ripples ? { ripples: t.ripples || m.ripples } : {}) };   // CCODE-1172: the first ripples written stand
   }
   return out;
 }

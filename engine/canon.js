@@ -106,6 +106,8 @@ export function applyCanonLook(store, { entityId, kind = null, authored = false 
  *  their realness is built by attention, which is the BATCH-9 §2 model and is untouched here. */
 export const SHARE_ON_SIGHT_TYPES = new Set(["creature"]);
 
+/** ⛔ CCODE-1172 (the one list §11 (b), (e); Erik, 12-17: one world): IS IT FIT TO BE EVERYBODY'S ON THE DAY IT IS MADE? A person or a place with a name of its own, that came whole. One that came thin climbs by attention, as before. */
+export const madeWhole = (r) => ["npc", "location"].includes(r?._gen?.type) && !!r?.name && !r.nameProvisional && !r._gen.stubbed && !/^(?:thin|reject)/.test(String(r._gen.contract?.verdict || r._gen.contract || ""));
 /** The local entities eligible to promote right now: nominated-tier, weight at/above the floor,
  *  and NOT already promoted (idempotent — `_gen.promotedWorldDay` marks a record as landed).
  *  §7b: a share-on-sight type skips the TIER and WEIGHT tests only. It is still excluded once promoted, so
@@ -117,6 +119,7 @@ export function promotionCandidates(character, { weightFloor = PROMOTE_WEIGHT_FL
     .filter(r => {
       if (!r?._gen || typeof r._gen !== "object" || r._gen.promotedWorldDay != null) return false;
       if (SHARE_ON_SIGHT_TYPES.has(r._gen.type)) return true;              // §7b
+      if (r._gen.madeFor && madeWhole(r)) return true;                     // CCODE-1172: what the story asked for is the world's from the day it is made
       return r._gen.tier === PROMOTE_TIER && effectiveWeight(r) >= weightFloor;
     })
     .map(r => ({ record: r, weight: effectiveWeight(r) }))
@@ -138,6 +141,7 @@ export function buildCanonRecord(record, { worldDay = null, tier = "canonical" }
     rating: g.rating || null,
     tier,                                  // 'canonical' | 'variant'
     provenance: g.provenance || null,
+    ...(g.madeFor ? { madeFor: g.madeFor } : {}),   // CCODE-1172: what it was made for, in the story's words
     // SNG-128: a friendly attribution alias so the authorship readout can name WHO authored this shared
     // record without reaching into provenance (the data was always there; this surfaces it cleanly).
     // ⚠️ AND AN EMPTY ATTRIBUTION IS NULL, NOT AN OBJECT OF NULLS. This read `g.provenance ? {...} : null`, so a

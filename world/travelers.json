@@ -163,15 +163,36 @@
       "playerKey": "player-s9z9u1",
       "level": 11,
       "origin": "enginewright",
+      "background": "precursor_marked",
+      "rating": "R+",
       "where": {
         "locationId": "gen-the-standing-annex",
         "placeName": "The Standing Annex",
         "communityId": null,
         "settlementId": "gen-the-standing-annex",
         "settlementName": "The Standing Annex",
-        "sinceWorldDay": 90
+        "sinceWorldDay": 90,
+        "place": {
+          "name": "The Standing Annex",
+          "regionId": "valley",
+          "appearance": "A narrow stone outbuilding leans against the outer wall of a larger ruin, its single doorway framed by two mismatched columns — one carved, one plain — with pale lichen creeping up the shaded side. The roof is mostly intact, a patchwork of old slate and newer timber, and a strip of grey sky shows through a gap at the far end where the eaves have pulled away. Late light falls in at a low angle…",
+          "descriptionSeed": "This is a threshold place, used by those passing through rather than staying — a spot where loads are set down, directions confirmed, and brief decisions made. It carries the practical, slightly impersonal feel of somewhere that belongs to everyone a little and no one fully, with the residual warmth of recent presence and the faint chill of a structure that is never quite occupied long enough to…",
+          "tags": [
+            "transitional"
+          ],
+          "connections": [
+            "gen-the-made-gate"
+          ],
+          "dangerLevel": 2,
+          "_mintedAs": "transit",
+          "worldPos": {
+            "colatitude": 20.957,
+            "longitude": 251.31899999999996,
+            "depth": 0
+          }
+        }
       },
-      "updatedAt": "2026-10-07T14:58:16.191Z"
+      "updatedAt": "2026-12-19T14:58:51.237Z"
     },
     "char-msgpisca": {
       "id": "char-msgpisca",

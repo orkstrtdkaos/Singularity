@@ -222,3 +222,38 @@ Silas holds two obscure crafts, Afterimage and Soul Stare. Vell holds none. Trie
 **Not settled:** the pool's size (today's cap on a read is 12); the margins at which information comes (today: tier 1 on a partial, 2 on a success, 3 at 25 or more); whether a bonus action still exists and what earns it; which actions "the basics they need" shuts off.
 
 **Can the bench try it?** Yes. The game hands the action step one signed number from the sense step, and the bench can replace that number with the pool's. One limit: with one signed number, "we each got 5" arrives as 0, which is the same for who wins the exchange but not for how well each roll lands.
+
+## 12 · The pool, cleaned up by rule (Erik, 21:56). This replaces §11's table.
+
+[E] "let's clean up the table by rules. on opposed margin comparison cases, it should only be about the bonus/penalty amount. on same action success margin comparisons as you have it. opposite you read and success they fail, you get all the bonus AND they suffer the penalty (you see them when they think they concealed). Both concealed gives margin based penalty AND incremental info loss/skill blocks. you read success but they fail the read, you get all the bonus and the extra knowledge per your margin. any time you succeed and they fail you get a bonus action... this applies both ways. so a sure way to not give up a bonus is to not read or conceal. the opposites of these cases are true too, the rules aren't different for the enemy. i agree with your instinct on which skills shut off - we'll ahve to specify that in detail because tehre's lots of types of concealment and commands limit actions too."
+
+**The rules.**
+
+1. **One rule for both sides.** Every line below holds with "you" and "they" swapped.
+2. **The step is a choice: read, conceal, or neither.** Whoever reads or conceals rolls.
+3. **There is one pool.** A read claims it as a bonus on your own action. A concealment turns it into a penalty on the other side's action.
+4. **Same choice, both succeed: split by margin.** Equal margins, half each.
+   - Both read: each takes their share of the bonus, and each learns by their own margin.
+   - Both conceal: each lays their share of the penalty on the other, and each loses information and has skills shut off, in steps, by the other's margin.
+5. **Opposite choices, both succeed: the margins set the amount, and only the amount.** The reader ahead keeps a net bonus; the concealer ahead leaves a net penalty.
+6. **One succeeds and the other fails: the one who succeeded takes everything and earns a bonus action.**
+   - Read beats a failed read: all the bonus, and what you learn goes by your margin.
+   - Read beats a failed concealment: all the bonus, **and** they carry the penalty too. "You see them when they think they concealed."
+   - Concealment beats a failed read: they carry the whole penalty and learn nothing.
+   - Concealment beats a failed concealment: they carry the whole penalty and the information loss and skill blocks.
+7. **Doing neither cannot fail,** so it never hands the other side a bonus action. It still leaves them free to succeed alone: their read takes the whole bonus and learns by its margin; their concealment lays the whole penalty and shuts off what needs the basics.
+8. **Both fail: nothing moves.** [A], unstated.
+
+**As a table** (your choice down, theirs across; "S" succeeded, "F" failed):
+
+| | They read S | They read F | They conceal S | They conceal F | They do neither |
+|---|---|---|---|---|---|
+| **You read S** | bonus split by margin; each learns by own margin | all the bonus; you learn by margin; **bonus action** | amount by margins, nothing else | all the bonus **and** they carry the penalty; **bonus action** | all the bonus; you learn by margin |
+| **You conceal S** | amount by margins, nothing else | they carry the whole penalty, learn nothing; **bonus action** | penalty split by margin; both lose information and skills in steps | they carry the whole penalty and the losses; **bonus action** | they carry the penalty and lose what needs the basics |
+| **You do neither** | they take the whole bonus and learn by margin | nothing | you carry the penalty and lose what needs the basics | nothing | nothing |
+
+(The rows for your own failure are the mirror of the columns for theirs.)
+
+**What shuts off [E agrees with the instinct, detail owed]:** what has to be aimed at the hidden one. To be specified craft by craft, "because there's lots of types of concealment and commands limit actions too."
+
+**Still open [A]:** (a) under rule 5, whether a reader who is ahead learns anything, or a successful concealment always hides; (b) the pool's size; (c) the margins at which information comes and at which skills shut off; (d) whether a decisive margin still earns a bonus action on its own, now that rule 6 gives one.
